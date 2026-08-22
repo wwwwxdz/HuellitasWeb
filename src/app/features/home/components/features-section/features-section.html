@@ -1,40 +1,68 @@
-<section class="features-section scroll-reveal container">
-  <div class="features-header">
-    <h2>¿Cómo funciona?</h2>
-    <p>Una red de apoyo colaborativa diseñada para actuar rápido cuando más se necesita.</p>
-  </div>
-
-  <div class="features-grid">
-    <div class="feature-card">
-      <div class="icon-wrapper step-report">
-        <i class="material-icons">campaign</i>
-      </div>
-      <h3>1. Reporta</h3>
-      <p>Sube fotos, ubicación y detalles. Nuestro sistema crea una alerta inmediata.</p>
+<section class="features-section">
+  <div class="features-container container">
+    <!-- Título y Subtítulo -->
+    <div class="features-header-group">
+      <h2 class="features-title">Ayudar es más fácil de lo que imaginas.</h2>
+      <p class="features-subtitle">
+        Cada situación es diferente, pero todas comienzan con un primer paso. Selecciona la opción
+        que mejor describa tu caso y descubre cómo Huellitas puede ayudarte.
+      </p>
     </div>
 
-    <div class="feature-card">
-      <div class="icon-wrapper step-community">
-        <i class="material-icons">group</i>
-      </div>
-      <h3>2. Comunidad ayuda</h3>
-      <p>Notificamos a usuarios cercanos para que se unan a la búsqueda activa.</p>
+    <!-- Pestañas (Tabs) -->
+    <div class="features-tabs">
+      @for (tab of tabContents; track tab.value) {
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="selectedTab() === tab.value"
+          (click)="selectTab(tab.value)"
+        >
+          {{ tab.label }}
+        </button>
+      }
     </div>
 
-    <div class="feature-card">
-      <div class="icon-wrapper step-matches">
-        <i class="material-icons">smart_toy</i>
+    <!-- Sub-contenedores / Pasos (Bucle for) -->
+    <div class="steps-wrapper">
+      <!-- Línea discontinua decorativa de fondo -->
+
+      <div class="steps-grid">
+        @for (step of activeTabContent().steps; track step.number) {
+          <div class="step-card">
+            <!-- Ilustración Vectorial desde public/images/Section2.svg -->
+            <div class="illustration-container">
+              <img
+                src="/images/Section2.svg"
+                alt="Paso {{ step.number }}"
+                class="step-illustration"
+              />
+            </div>
+
+            <!-- Círculo del número del paso -->
+            <div class="step-number">
+              {{ step.number }}
+            </div>
+
+            <!-- Título y Descripción -->
+            <h3 class="step-title">{{ step.title }}</h3>
+            <p class="step-description">{{ step.description }}</p>
+          </div>
+        }
       </div>
-      <h3>3. Coincidencias</h3>
-      <p>Nuestra IA compara características visuales y cruza datos de reportes.</p>
     </div>
 
-    <div class="feature-card">
-      <div class="icon-wrapper step-home">
-        <i class="material-icons">home</i>
-      </div>
-      <h3>4. Vuelve a casa</h3>
-      <p>Conectamos a las familias de forma segura para concretar el reencuentro.</p>
+    <!-- Botón de acción inferior -->
+    <div class="features-action-btn">
+      <app-button
+        [routerLink]="activeTabContent().actionLink"
+        variant="primary"
+        size="lg"
+        shape="pill"
+      >
+        <img src="/icons/HuellaIcon.svg" alt="Huella" />
+        {{ activeTabContent().actionLabel }}
+      </app-button>
     </div>
   </div>
 </section>

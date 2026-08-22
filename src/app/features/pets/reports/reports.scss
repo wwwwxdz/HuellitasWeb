@@ -1,3 +1,5 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
 /* ==========================================================================
    Contenedor Principal y Layout del Feed
    ========================================================================== */
@@ -111,7 +113,7 @@
 }
 
 .tab-btn.active {
-  background-color: rgba(var(--primary-rgb), 0.1);
+  background-color: $brand-03-100;
   border-color: var(--primary-color);
   color: var(--primary-color);
 }
@@ -123,15 +125,39 @@
   display: inline-block;
 }
 
-.btn-perdido .dot-indicator { background-color: #ef4444; }
-.btn-encontrado .dot-indicator { background-color: #3b82f6; }
-.btn-avistado .dot-indicator { background-color: #f59e0b; }
-.btn-reunido .dot-indicator { background-color: #10b981; }
+.btn-perdido .dot-indicator {
+  background-color: #ef4444;
+}
+.btn-encontrado .dot-indicator {
+  background-color: #3b82f6;
+}
+.btn-avistado .dot-indicator {
+  background-color: #f59e0b;
+}
+.btn-reunido .dot-indicator {
+  background-color: #10b981;
+}
 
-.btn-perdido.active { background-color: rgba(239, 68, 68, 0.1); border-color: #ef4444; color: #ef4444; }
-.btn-encontrado.active { background-color: rgba(59, 82, 246, 0.1); border-color: #3b82f6; color: #3b82f6; }
-.btn-avistado.active { background-color: rgba(245, 158, 11, 0.1); border-color: #f59e0b; color: #f59e0b; }
-.btn-reunido.active { background-color: rgba(16, 185, 129, 0.1); border-color: #10b981; color: #10b981; }
+.btn-perdido.active {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+.btn-encontrado.active {
+  background-color: rgba(59, 82, 246, 0.1);
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+.btn-avistado.active {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+.btn-reunido.active {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: #10b981;
+  color: #10b981;
+}
 
 /* Barra de Filtros */
 .advanced-filters-bar {
@@ -204,8 +230,8 @@
 }
 
 .select-wrapper::after {
-  content: 'expand_more';
-  font-family: 'Material Icons';
+  content: "expand_more";
+  font-family: "Material Icons";
   position: absolute;
   right: 14px;
   top: 50%;
@@ -314,8 +340,6 @@
   gap: 28px;
 }
 
-
-
 /* ==========================================================================
    Estados de Carga y Mensajes de Final
    ========================================================================== */
@@ -359,8 +383,12 @@
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .feed-end-message {
@@ -419,8 +447,3 @@
 .empty-state p {
   color: var(--text-muted, #94a3b8);
 }
-
-
-
-
-

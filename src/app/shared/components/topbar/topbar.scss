@@ -49,8 +49,11 @@
       transform: translateY(-1px);
     }
 
-    svg {
+    img, svg {
+      width: 2.136rem;
+      height: 2.136rem;
       display: block;
+      object-fit: contain;
     }
   }
 }

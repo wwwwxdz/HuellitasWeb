@@ -3,7 +3,7 @@
 
 .features-section {
   background-color: #f5f7de; // Color crema claro de fondo idéntico al mockup
-  padding: 6rem 1.5rem;
+  padding: 6rem 0rem;
   position: relative;
   overflow: hidden;
   font-family: var(--font-main), sans-serif;
@@ -21,6 +21,8 @@
   width: 100%;
   max-width: var(--container-md, 1200px);
   margin: 0 auto;
+  position: relative;
+  z-index: 5;
 
   @include mobile {
     gap: 3.5rem;
@@ -196,6 +198,75 @@
   justify-content: center;
   width: 100%;
   margin-top: 1rem;
+  position: relative;
+  z-index: 5;
+}
+
+/* --- Elementos Decorativos Flotantes (Nubes y Árboles) --- */
+.decorative-cloud {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: clamp(180px, 22vw, 320px);
+  opacity: 0.85;
+
+  &.cloud-left {
+    top: 6%;
+    left: 0%;
+  }
+
+  &.cloud-right {
+    top: 10%;
+    right: 0%;
+    transform: scaleX(-1);
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.decorative-tree {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+  width: clamp(90px, 10vw, 160px);
+
+  &.tree-left {
+    left: 0rem;
+  }
+
+  &.tree-right {
+    right: 0rem;
+    transform: scaleX(-1); // Invertir sutilmente el árbol derecho para variedad
+  }
+
+  @include tablet {
+    width: 80px;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+/* --- Ilustración Inferior de Sección 2 --- */
+.features-bottom-illustration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  pointer-events: none;
+  line-height: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
 }
 
 @keyframes fadeIn {

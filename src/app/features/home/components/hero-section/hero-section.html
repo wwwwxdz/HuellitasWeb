@@ -1,4 +1,19 @@
 <section class="hero">
+  <!-- Video de fondo con overlay oscuro -->
+  <div class="hero-video-wrapper">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="/images/videoHero.png"
+      class="hero-video"
+    >
+      <source src="/images/hero/Hero-video.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-video-overlay"></div>
+  </div>
+
   <!-- Polaroid Izquierda (Flotante) -->
   <div class="hero-polaroid polaroid-left">
     <img src="/images/hero/Hero 1.png" alt="Mascota con su dueña" />
@@ -24,18 +39,29 @@
         </app-button>
       </div>
 
+      <app-separator color="rgba(255, 255, 255, 0.2)"></app-separator>
+
       <div class="hero-stats-new">
         <div class="stat-item-new">
           <img src="/icons/MapIcon.svg" alt="Mapa" class="stat-icon" />
-          <span>Mapa interactivo</span>
+          <div class="stat-text">
+            <span>Mapa</span>
+            <span>interactivo</span>
+          </div>
         </div>
         <div class="stat-item-new">
           <img src="/icons/CampanaIcon.svg" alt="Campana" class="stat-icon" />
-          <span>Alertas cercanas</span>
+          <div class="stat-text">
+            <span>Alertas</span>
+            <span>cercanas</span>
+          </div>
         </div>
         <div class="stat-item-new">
           <img src="/icons/ApoyoIcon.svg" alt="Apoyo" class="stat-icon" />
-          <span>Apoyo comunitario</span>
+          <div class="stat-text">
+            <span>Apoyo</span>
+            <span>comunitario</span>
+          </div>
         </div>
       </div>
     </div>
@@ -51,7 +77,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
       <path
         d="M0,50 C180,90 540,10 720,50 C900,90 1260,10 1440,50 L1440,100 L0,100 Z"
-        fill="#f7f9eb"
+        fill="#F5F7DE"
       />
     </svg>
   </div>

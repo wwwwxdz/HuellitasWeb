@@ -39,14 +39,16 @@
               />
             </div>
 
-            <!-- Círculo del número del paso -->
-            <div class="step-number">
-              {{ step.number }}
+            <!-- Contenedor inferior: Número, Título y Descripción -->
+            <div class="step-content">
+              <div class="step-number">
+                {{ step.number }}
+              </div>
+              <div class="step-text-group">
+                <h3 class="step-title">{{ step.title }}</h3>
+                <p class="step-description">{{ step.description }}</p>
+              </div>
             </div>
-
-            <!-- Título y Descripción -->
-            <h3 class="step-title">{{ step.title }}</h3>
-            <p class="step-description">{{ step.description }}</p>
           </div>
         }
       </div>

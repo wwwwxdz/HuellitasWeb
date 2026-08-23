@@ -3,7 +3,7 @@
 
 .features-section {
   background-color: #f5f7de; // Color crema claro de fondo idéntico al mockup
-  padding: 6rem 0rem;
+  padding: 8rem 0rem;
   position: relative;
   overflow: hidden;
   font-family: var(--font-main), sans-serif;
@@ -17,7 +17,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 2.5rem;
   width: 100%;
   max-width: var(--container-md, 1200px);
   margin: 0 auto;
@@ -136,7 +136,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1.5rem;
+  gap: 2rem; /* Gap principal entre la Ilustración y la sección de información */
   animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -161,10 +161,19 @@
   }
 }
 
+/* --- Contenedor Inferior (Número + Textos) --- */
+.step-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem; /* Gap entre el círculo del número y el grupo de títulos */
+  width: 100%;
+}
+
 .step-number {
   width: 3.6rem;
   height: 3.6rem;
-  background-color: #5f6600; // Tono verde oliva del círculo de número
+  background-color: $brand-70; // Tono verde oliva del círculo de número
   color: #ffffff;
   border-radius: 50%;
   display: flex;
@@ -173,6 +182,16 @@
   font-size: $font-single-sleeve;
   font-weight: $weight-normal;
   box-shadow: 0 4px 12px rgba(95, 102, 0, 0.2);
+}
+
+/* --- Contenedor de Título y Subtítulo/Descripción --- */
+.step-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem; /* Gap específico e independiente entre Título y Descripción */
+  width: 100%;
+  font-family: $font-main;
 }
 
 .step-title {
@@ -184,7 +203,7 @@
 
 .step-description {
   font-size: var(--fs-body-1, 14px);
-  line-height: 1.2;
+  line-height: 1.3;
   color: #171b1b;
   margin: 0;
   max-width: 320px;
@@ -197,7 +216,6 @@
   display: flex;
   justify-content: center;
   width: 100%;
-  margin-top: 1rem;
   position: relative;
   z-index: 5;
 }
@@ -216,7 +234,7 @@
   }
 
   &.cloud-right {
-    top: 10%;
+    top: 3%;
     right: 0%;
     transform: scaleX(-1);
   }

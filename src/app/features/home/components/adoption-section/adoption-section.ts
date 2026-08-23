@@ -1,7 +1,25 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ModalComponent } from '../../../../shared/components/modal/modal';
 import { ButtonComponent } from '../../../../shared/components/button/button';
+
+export interface PetTag {
+  label: string;
+  iconUrl: string;
+}
+
+export interface AdoptPet {
+  id: string;
+  nombre: string;
+  edad: string;
+  categoria: 'perros' | 'gatos' | 'cachorros';
+  ubicacion: string;
+  imagen: string;
+  hasPeachAccent?: boolean;
+  tags: PetTag[];
+  descripcion: string;
+  contacto: string;
+}
 
 @Component({
   selector: 'app-adoption-section',
@@ -11,46 +29,77 @@ import { ButtonComponent } from '../../../../shared/components/button/button';
   styleUrl: './adoption-section.scss'
 })
 export class AdoptionSectionComponent {
+  activeTab = signal<'todos' | 'perros' | 'gatos' | 'cachorros'>('todos');
+
+  pets = signal<AdoptPet[]>([
+    {
+      id: 'max',
+      nombre: 'Max',
+      edad: '2 años',
+      categoria: 'perros',
+      ubicacion: 'Refugio Central',
+      imagen: '/images/adopt/golden.png',
+      hasPeachAccent: true,
+      tags: [
+        { label: 'Juguetón', iconUrl: '/icons/adopt/JuguetonIcon.svg' },
+        { label: 'Vacunado', iconUrl: '/icons/adopt/VacunaIcon.svg' },
+        { label: 'Ideal Familias', iconUrl: '/icons/adopt/IdealFamiliaIcon.svg' }
+      ],
+      descripcion: 'Max es un Golden Retriever súper cariñoso, obediente y juguetón. Le encanta compartir momentos al aire libre y sociabilizar con familias y niños.',
+      contacto: '987 654 321'
+    },
+    {
+      id: 'luna',
+      nombre: 'Luna',
+      edad: '4 meses',
+      categoria: 'cachorros',
+      ubicacion: 'Hogar de Tránsito',
+      imagen: '/images/adopt/luna.png',
+      hasPeachAccent: false,
+      tags: [
+        { label: 'Tranquila', iconUrl: '/icons/adopt/TranquilaICon.svg' },
+        { label: 'Desparasitada', iconUrl: '/icons/adopt/desparacitadoICon.svg' },
+        { label: 'Amigable c/ perros', iconUrl: '/icons/adopt/amigableIcon.svg' }
+      ],
+      descripcion: 'Luna es una gatita adorable, curiosa y sumamente tranquila. Le fascina jugar con lazos y acurrucarse junto a ti.',
+      contacto: '987 654 321'
+    },
+    {
+      id: 'bruno',
+      nombre: 'Bruno',
+      edad: '8 años',
+      categoria: 'perros',
+      ubicacion: 'Refugio Norte',
+      imagen: '/images/adopt/bruno.png',
+      hasPeachAccent: false,
+      tags: [
+        { label: 'Muy cariñoso', iconUrl: '/icons/adopt/carinosoIcon.svg' },
+        { label: 'Castrado', iconUrl: '/icons/adopt/castradoIcon.svg' },
+        { label: 'Ideal Depto', iconUrl: '/icons/adopt/idealDepaIcon.svg' }
+      ],
+      descripcion: 'Bruno es un perrito adulto leal, educado y lleno de amor. Se adapta maravillosamente a departamentos y busca una familia tranquila.',
+      contacto: '987 654 321'
+    }
+  ]);
+
+  filteredPets = computed(() => {
+    const tab = this.activeTab();
+    if (tab === 'todos') {
+      return this.pets();
+    }
+    return this.pets().filter(pet => pet.categoria === tab);
+  });
+
+  setTab(tab: 'todos' | 'perros' | 'gatos' | 'cachorros'): void {
+    this.activeTab.set(tab);
+  }
+
   // Modal de Adopción interactivo
-  selectedAdoptPet = signal<any | null>(null);
+  selectedAdoptPet = signal<AdoptPet | null>(null);
   isAdoptModalOpen = signal<boolean>(false);
 
-  openAdoptDetails(petKey: string): void {
-    const petsData: Record<string, any> = {
-      beagle: {
-        nombre: 'Toby',
-        raza: 'Beagle',
-        edad: '2 meses',
-        descripcion: 'Toby es un beagle súper juguetón, cariñoso y lleno de energía. Le encanta correr en el jardín y socializar con otros perritos. Está desparasitado y vacunado.',
-        imagen: '/images/adopt/beagle.png',
-        contacto: '987 654 321'
-      },
-      golden: {
-        nombre: 'Simba',
-        raza: 'Golden Retriever',
-        edad: '3 meses',
-        descripcion: 'Simba es un cachorro sumamente dulce, obediente y amigable. Le encanta estar cerca de las personas y es perfecto para familias con niños. Cuenta con cartilla completa.',
-        imagen: '/images/adopt/golden.png',
-        contacto: '987 654 321'
-      },
-      corgi: {
-        nombre: 'Max',
-        raza: 'Corgi',
-        edad: '2 meses',
-        descripcion: 'Max es un corgi activo, inteligente y muy leal. Le encanta aprender trucos nuevos y jugar a traer la pelota. Ideal para departamentos o casas.',
-        imagen: '/images/adopt/corgi.png',
-        contacto: '987 654 321'
-      },
-      husky: {
-        nombre: 'Luna',
-        raza: 'Siberian Husky',
-        edad: '2 meses',
-        descripcion: 'Luna es una husky hermosa con unos ojos azules impactantes. Es curiosa, independiente pero muy cariñosa una vez que entra en confianza. Busca una familia activa.',
-        imagen: '/images/adopt/husky.png',
-        contacto: '987 654 321'
-      }
-    };
-    this.selectedAdoptPet.set(petsData[petKey]);
+  openAdoptDetails(pet: AdoptPet): void {
+    this.selectedAdoptPet.set(pet);
     this.isAdoptModalOpen.set(true);
   }
 
@@ -61,7 +110,7 @@ export class AdoptionSectionComponent {
 
   contactOwner(): void {
     if (this.selectedAdoptPet()) {
-      alert(`Contactando para la adopción de ${this.selectedAdoptPet().nombre} al teléfono ${this.selectedAdoptPet().contacto}`);
+      alert(`Contactando para la adopción de ${this.selectedAdoptPet()?.nombre} al teléfono ${this.selectedAdoptPet()?.contacto}`);
     }
   }
 }

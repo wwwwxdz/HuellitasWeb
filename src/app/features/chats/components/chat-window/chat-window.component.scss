@@ -1,3 +1,5 @@
+@use "styles/variables" as *;
+
 :host {
   display: flex;
   flex-direction: column;
@@ -12,12 +14,12 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  gap: 12px;
+  gap: 1.6rem;
   color: var(--text-muted);
 
-  i { font-size: 56px; opacity: 0.3; }
-  h3 { font-size: 1.1rem; font-weight: 600; color: var(--text-main); margin: 0; }
-  p  { font-size: 0.85rem; margin: 0; }
+  i { font-size: 6.0rem; opacity: 0.3; }
+  h3 { font-family: var(--font-brand), $font-house; font-size: 2.0rem; font-weight: 700; color: var(--text-main); margin: 0; }
+  p  { font-size: 1.4rem; margin: 0; }
 }
 
 .chat-window {
@@ -31,12 +33,12 @@
 .chat-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: 1.4rem;
+  padding: 1.4rem 2.0rem;
   border-bottom: 1px solid var(--border-color);
   background: var(--bg-card);
   flex-shrink: 0;
-  height: 64px;
+  height: 72px;
   box-sizing: border-box;
 }
 
@@ -46,7 +48,7 @@
   justify-content: center;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 6px;
+  padding: 8px;
   border-radius: 50%;
   transition: background 0.15s, color 0.15s;
 
@@ -55,7 +57,7 @@
     color: var(--text-main);
   }
 
-  i { font-size: 22px; }
+  i { font-size: 2.2rem; }
 }
 
 .header-avatar-wrap {
@@ -64,8 +66,8 @@
 }
 
 .header-avatar {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -74,8 +76,8 @@
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: #6b7280;
   border: 2px solid var(--bg-card);
@@ -92,13 +94,14 @@
 }
 
 .header-name {
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-family: var(--font-brand), $font-house;
+  font-size: 1.6rem;
+  font-weight: 700;
   color: var(--text-main);
 }
 
 .header-status {
-  font-size: 0.75rem;
+  font-size: 1.3rem;
   color: var(--text-muted);
 
   &.online { color: #22c55e; }
@@ -108,17 +111,15 @@ app-options-dropdown {
   margin-left: auto;
 }
 
-// Nota: Los estilos de mensajes, input y modal de reporte se movieron a sus respectivos componentes
-
 .restriction-banner {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
-  margin: 16px;
+  gap: 1.6rem;
+  padding: 1.6rem;
+  margin: 1.6rem;
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.2);
-  border-radius: 12px;
+  border-radius: 16px;
   backdrop-filter: blur(8px);
   animation: fadeIn 0.3s ease-out;
 
@@ -126,15 +127,15 @@ app-options-dropdown {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     background: rgba(239, 68, 68, 0.15);
     color: #ef4444;
     border-radius: 50%;
     flex-shrink: 0;
     
     i {
-      font-size: 24px;
+      font-size: 2.4rem;
     }
   }
 
@@ -145,19 +146,19 @@ app-options-dropdown {
   }
 
   .restriction-title {
-    font-size: 0.95rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: #ef4444;
   }
 
   .restriction-reason {
-    font-size: 0.85rem;
+    font-size: 1.4rem;
     color: var(--text-main);
     font-style: italic;
   }
 
   .restriction-expiry {
-    font-size: 0.75rem;
+    font-size: 1.3rem;
     color: var(--text-muted);
     font-weight: 500;
   }

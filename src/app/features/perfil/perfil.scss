@@ -1,18 +1,19 @@
+@use "../../../styles/variables" as *;
 @use "../../../styles/breakpoints" as *;
 
 .perfil-page {
   min-height: calc(100vh - 70px);
-  padding: 3rem 1rem;
+  padding: 3.6rem 1.6rem;
   background-color: var(--bg-dark);
   transition: var(--theme-transition);
 }
 
 .perfil-container {
-  max-width: 650px;
+  max-width: 720px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 /* ==========================================================================
@@ -28,14 +29,14 @@
 }
 
 .profile-banner {
-  height: 180px;
+  height: 200px;
   background: linear-gradient(135deg, #106063 0%, #1e3c72 100%);
   position: relative;
   border-top-left-radius: 23px;
   border-top-right-radius: 23px;
   
   @include mobile {
-    height: 140px;
+    height: 150px;
   }
 
   .banner-overlay {
@@ -53,20 +54,20 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0 24px;
-  margin-top: -75px;
+  padding: 0 2.8rem;
+  margin-top: -65px;
   position: relative;
   z-index: 5;
 
   @include mobile {
-    padding: 0 16px;
-    margin-top: -55px;
+    padding: 0 1.6rem;
+    margin-top: -50px;
   }
 }
 
 .avatar-container {
-  width: 100px;
-  height: 100px;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
   border: 4px solid var(--bg-card, #18181b);
   overflow: hidden;
@@ -77,9 +78,9 @@
   flex-shrink: 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
-  @media (min-width: 600px) {
-    width: 140px;
-    height: 140px;
+  @include mobile {
+    width: 100px;
+    height: 100px;
   }
 
   &.no-hover {
@@ -114,20 +115,14 @@
     z-index: 2;
 
     i {
-      font-size: 20px;
-      @media (min-width: 600px) {
-        font-size: 24px;
-      }
+      font-size: 2.4rem;
     }
 
     span {
-      font-size: 0.68rem;
+      font-size: 1.2rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      @media (min-width: 600px) {
-        font-size: 0.75rem;
-      }
     }
   }
 
@@ -155,10 +150,7 @@
   z-index: 5;
 
   i {
-    font-size: 24px;
-    @media (min-width: 600px) {
-      font-size: 28px;
-    }
+    font-size: 2.8rem;
   }
 }
 
@@ -173,23 +165,20 @@
 
 /* Botones de acción estilo Twitter/X */
 .profile-action-button-container {
-  padding-bottom: 8px;
+  padding-bottom: 12px;
   display: flex;
   align-items: center;
-
-  @media (min-width: 600px) {
-    padding-bottom: 12px;
-  }
 }
 
 .btn-twitter-action {
-  padding: 8px 20px;
+  padding: 1rem 2.4rem;
   border: 1px solid var(--border-color, #27272a);
   background: transparent;
   color: var(--text-main, #f4f4f5);
-  font-size: 0.9rem;
+  font-family: var(--font-brand), $font-house;
+  font-size: 1.4rem;
   font-weight: 700;
-  border-radius: 9999px; // Píldora
+  border-radius: 9999px;
   cursor: pointer;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -207,23 +196,28 @@
 .profile-actions-aside {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 
   .btn-action-main {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 16px;
+    padding: 1rem 2rem;
     background: var(--primary-color);
     border: none;
-    border-radius: 9999px; // Píldora
+    border-radius: 9999px;
     color: white;
+    font-family: var(--font-brand), $font-house;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 1.4rem;
     cursor: pointer;
     transition: all 0.2s ease;
     box-shadow: 0 4px 12px rgba(60, 129, 138, 0.2);
     text-decoration: none;
+
+    i {
+      font-size: 1.8rem;
+    }
 
     &:hover {
       background: var(--primary-hover);
@@ -247,8 +241,8 @@
     }
 
     ::ng-deep .dropdown-trigger {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--bg-input, #09090b);
       border: 1px solid var(--border-color, #27272a);
@@ -258,6 +252,10 @@
       justify-content: center;
       cursor: pointer;
       transition: all 0.2s ease;
+
+      i {
+        font-size: 2.0rem;
+      }
 
       &:hover {
         background: rgba(255, 255, 255, 0.05);
@@ -269,57 +267,53 @@
 
 /* Detalles del Perfil (Debajo del avatar) */
 .profile-details-section {
-  padding: 16px;
+  padding: 2.4rem 2.8rem;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 1rem;
   text-align: left;
 
-  @media (min-width: 600px) {
-    padding: 24px;
-    gap: 8px;
+  @include mobile {
+    padding: 1.6rem;
   }
 }
 
 .name-role-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .profile-name {
-  font-size: 1.6rem;
+  font-family: var(--font-brand), $font-house;
+  font-size: 2.6rem;
   font-weight: 800;
   color: var(--text-main, #f4f4f5);
   margin: 0;
   letter-spacing: -0.5px;
-
-  @media (min-width: 600px) {
-    font-size: 1.85rem;
-  }
 }
 
 .role-badge {
-  font-size: 0.65rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   color: white;
-  padding: 3px 10px;
-  border-radius: 20px;
+  padding: 4px 12px;
+  border-radius: 9999px;
   letter-spacing: 0.5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .profile-email {
-  font-size: 0.88rem;
+  font-size: 1.4rem;
   color: var(--text-muted, #a1a1aa);
   margin: 0;
   font-weight: 500;
 }
 
 .profile-bio {
-  font-size: 0.92rem;
+  font-size: 1.5rem;
   color: var(--text-main, #e4e4e7);
   margin: 4px 0 0;
   line-height: 1.5;
@@ -333,7 +327,7 @@
 .profile-meta-details-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 1.6rem;
   margin-top: 6px;
   color: var(--text-muted, #a1a1aa);
 }
@@ -341,12 +335,12 @@
 .profile-meta-item {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.85rem;
+  gap: 6px;
+  font-size: 1.4rem;
   font-weight: 600;
 
   i {
-    font-size: 16px;
+    font-size: 1.8rem;
     color: var(--text-muted, #71717a);
   }
 }
@@ -365,25 +359,15 @@
     border: none !important;
     border-radius: 0 !important;
     border-top: 1px solid var(--border-color, #27272a) !important;
-    padding: 8px 16px !important;
-    gap: 8px !important;
+    padding: 10px 24px !important;
+    gap: 16px !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
 
-    @media (min-width: 600px) {
-      padding: 10px 24px !important;
-      gap: 16px !important;
-    }
-
     .tab-item {
-      padding: 10px 16px !important;
-      font-size: 0.9rem !important;
+      padding: 12px 24px !important;
+      font-size: 1.4rem !important;
       border-radius: 12px !important;
-
-      @media (min-width: 600px) {
-        padding: 12px 24px !important;
-        font-size: 0.95rem !important;
-      }
 
       &.active {
         background: rgba(var(--primary-rgb, 60, 129, 138), 0.08) !important;
@@ -414,7 +398,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 2.8rem;
 }
 
 /* Estados Vacíos */
@@ -428,18 +412,19 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 1.6rem;
   width: 100%;
 
   i {
-    font-size: 4rem;
+    font-size: 4.8rem;
     color: var(--text-muted, #71717a);
     opacity: 0.6;
     margin-bottom: 0.5rem;
   }
 
   h3 {
-    font-size: 1.3rem;
+    font-family: var(--font-brand), $font-house;
+    font-size: 2.0rem;
     font-weight: 700;
     color: var(--text-main, #f4f4f5);
     margin: 0;
@@ -447,8 +432,8 @@
 
   p {
     color: var(--text-muted, #a1a1aa);
-    font-size: 0.92rem;
-    max-width: 420px;
+    font-size: 1.4rem;
+    max-width: 480px;
     margin: 0 0 1rem;
     line-height: 1.5;
   }
@@ -461,17 +446,17 @@
   align-items: center;
   justify-content: center;
   padding: 5rem 0;
-  gap: 1.25rem;
+  gap: 1.4rem;
   color: var(--text-muted, #a1a1aa);
 
   p {
-    font-size: 0.95rem;
+    font-size: 1.4rem;
     font-weight: 600;
   }
 }
 
 .loading-spin-large {
-  font-size: 3rem;
+  font-size: 3.6rem;
   color: var(--primary-color);
   animation: spin 1s infinite linear;
 }

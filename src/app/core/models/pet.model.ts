@@ -68,8 +68,9 @@ export interface ReporteMascotaPuntoMapa {
   estado: number;
   latitud: number;
   longitud: number;
-  id_especie: string;
-  foto_principal: string;
+  id_especie?: string;
+  foto_principal?: string;
+  imagen_principal?: PetImage | null;
 }
 
 export interface Especie {
@@ -115,8 +116,8 @@ export interface GetReportesFilters {
 
 export interface CreateReporteMascotaRequest {
   id_usuario: string;
-  id_especie: string;
-  id_raza: string;
+  id_especie?: string;
+  id_raza?: string;
   estado: number;
   nombre?: string;
   caracteristicas: Record<string, any>;

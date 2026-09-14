@@ -293,12 +293,12 @@ export class PetService {
     } catch (error) {
       console.warn('Error al obtener razas reales. Usando mocks locales:', error);
       const allRazas: Raza[] = [
-        { id_raza: 'rz-pitbull', id_especie: 'esp-dog-id', nombre: 'Pitbull' },
-        { id_raza: 'rz-golden', id_especie: 'esp-dog-id', nombre: 'Golden Retriever' },
-        { id_raza: 'rz-schnauzer', id_especie: 'esp-dog-id', nombre: 'Schnauzer' },
-        { id_raza: 'rz-siames', id_especie: 'esp-cat-id', nombre: 'Siamés' },
-        { id_raza: 'rz-persa', id_especie: 'esp-cat-id', nombre: 'Persa' },
-        { id_raza: 'rz-canario', id_especie: 'esp-bird-id', nombre: 'Canario' },
+        { id_raza: '10000000-0000-0000-0000-000000000102', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Pitbull' },
+        { id_raza: '10000000-0000-0000-0000-000000000103', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Golden Retriever' },
+        { id_raza: '10000000-0000-0000-0000-000000000104', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Schnauzer' },
+        { id_raza: '10000000-0000-0000-0000-000000000105', id_especie: '10000000-0000-0000-0000-000000000002', nombre: 'Siamés' },
+        { id_raza: '10000000-0000-0000-0000-000000000106', id_especie: '10000000-0000-0000-0000-000000000002', nombre: 'Persa' },
+        { id_raza: '10000000-0000-0000-0000-000000000107', id_especie: '10000000-0000-0000-0000-000000000003', nombre: 'Canario' },
       ];
       if (idEspecie) {
         return allRazas.filter((r) => r.id_especie === idEspecie);

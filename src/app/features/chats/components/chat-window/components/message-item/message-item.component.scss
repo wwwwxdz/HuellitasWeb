@@ -1,8 +1,10 @@
+@use "styles/variables" as *;
+
 .msg-row {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: 10px;
+  margin-bottom: 8px;
 
   &.mine {
     flex-direction: row-reverse;
@@ -10,29 +12,29 @@
 }
 
 .msg-avatar {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
-  margin-bottom: 1px;
+  margin-bottom: 2px;
 }
 
 .msg-bubble {
   max-width: 75%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px 16px 16px 4px;
-  padding: 10px 14px 6px;
+  border-radius: 18px 18px 18px 4px;
+  padding: 12px 16px 8px;
   display: flex;
   flex-direction: column;
   position: relative;
 
   p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 1.5rem;
     color: var(--text-main);
-    line-height: 1.45;
+    line-height: 1.5;
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -40,11 +42,11 @@
   &.mine {
     background: var(--primary-color);
     border: none;
-    border-radius: 16px 16px 4px 16px;
+    border-radius: 18px 18px 4px 18px;
 
     p { color: #fff; }
-    .msg-time { color: rgba(255, 255, 255, 0.7); }
-    .read-tick { color: rgba(255, 255, 255, 0.7); &.read { color: #fff; } }
+    .msg-time { color: rgba(255, 255, 255, 0.75); }
+    .read-tick { color: rgba(255, 255, 255, 0.75); &.read { color: #fff; } }
   }
 }
 
@@ -53,17 +55,17 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  margin-top: 2px;
+  margin-top: 4px;
   align-self: flex-end;
 }
 
 .msg-time {
-  font-size: 0.65rem;
+  font-size: 1.2rem;
   color: var(--text-muted);
 }
 
 .read-tick {
-  font-size: 14px;
+  font-size: 1.6rem;
   color: var(--text-muted);
 
   &.read { color: var(--primary-color); }
@@ -73,50 +75,50 @@
 .reporte-card {
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,0.12);
   text-decoration: none;
   cursor: pointer;
   transition: opacity 0.2s;
-  min-width: 220px;
-  max-width: var(--container-xs);
+  min-width: 240px;
+  max-width: 320px;
 
   &:hover { opacity: 0.85; }
 
   .reporte-card-img {
     width: 100%;
-    height: 140px;
+    height: 150px;
     object-fit: cover;
     display: block;
   }
 
   .reporte-card-no-img {
     width: 100%;
-    height: 100px;
+    height: 110px;
     background: rgba(255,255,255,0.06);
     display: flex;
     align-items: center;
     justify-content: center;
 
-    i { font-size: 2.5rem; opacity: 0.3; }
+    i { font-size: 3.0rem; opacity: 0.3; }
   }
 
   .reporte-card-body {
-    padding: 10px 12px;
+    padding: 12px 14px;
     background: rgba(0,0,0,0.25);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
   }
 
   .reporte-card-estado {
-    font-size: 0.65rem;
+    font-size: 1.2rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    padding: 2px 8px;
-    border-radius: 20px;
+    padding: 3px 10px;
+    border-radius: 999px;
     width: fit-content;
 
     &.perdido    { background: rgba(239,68,68,0.2);   color: #ef4444; }
@@ -126,7 +128,8 @@
   }
 
   .reporte-card-nombre {
-    font-size: 0.9rem;
+    font-family: var(--font-brand), $font-house;
+    font-size: 1.5rem;
     font-weight: 700;
     color: #fff;
     margin: 0;
@@ -136,17 +139,17 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.75rem;
-    color: rgba(255,255,255,0.6);
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.65);
     margin: 0;
 
-    i { font-size: 0.85rem; }
+    i { font-size: 1.5rem; }
   }
 }
 
 .reporte-card-texto {
   margin: 6px 0 0;
-  font-size: 0.88rem;
+  font-size: 1.4rem;
   color: inherit;
 }
 
@@ -155,16 +158,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 16px;
   background: rgba(0,0,0,0.1);
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px dashed var(--border-color);
-  min-width: 200px;
-  min-height: 180px; // Altura aproximada para reservar espacio
-  gap: 8px;
+  min-width: 220px;
+  min-height: 180px;
+  gap: 1.0rem;
 
-  i { font-size: 24px; color: var(--primary); }
-  span { font-size: 0.8rem; color: var(--text-muted); }
+  i { font-size: 2.8rem; color: var(--primary-color); }
+  span { font-size: 1.3rem; color: var(--text-muted); }
 }
 
 .rotating {

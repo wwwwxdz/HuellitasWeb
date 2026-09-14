@@ -1,4 +1,4 @@
-import { Component, signal, inject, effect } from '@angular/core';
+import { Component, signal, inject, effect, afterNextRender } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AuthService } from './core/auth/auth.service';
 import { NotificationService } from './core/services/notification.service';
@@ -35,5 +35,26 @@ export class App {
 
     // Validar la sesión al arrancar la aplicación
     this.authService.checkAuth().then();
+
+    // Desvanecer el loader inicial una vez que las fuentes y la app estén listas
+    afterNextRender(async () => {
+      try {
+        if (typeof document !== 'undefined' && 'fonts' in document) {
+          await document.fonts.ready;
+        }
+      } catch {
+        // En caso de que document.fonts falle o no esté disponible
+      }
+
+      setTimeout(() => {
+        if (typeof document !== 'undefined') {
+          const loader = document.getElementById('app-loader');
+          if (loader) {
+            loader.classList.add('loader-fade-out');
+            setTimeout(() => loader.remove(), 600);
+          }
+        }
+      }, 400);
+    });
   }
 }

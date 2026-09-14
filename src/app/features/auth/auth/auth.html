@@ -54,7 +54,19 @@
         @if (successMessage()) {
           <div class="alert alert-success">
             <i class="material-icons">check_circle</i>
-            <span>{{ successMessage() }}</span>
+            <span class="success-text">{{ successMessage() }}</span>
+            @if (generatedCode && registerStep() === 2) {
+              <button 
+                type="button" 
+                class="btn-copy-code" 
+                (click)="copyCode(generatedCode)"
+                [class.copied]="copiedCode()"
+                [title]="copiedCode() ? '¡Código copiado!' : 'Copiar código'"
+              >
+                <i class="material-icons">{{ copiedCode() ? 'done' : 'content_copy' }}</i>
+                <span>{{ copiedCode() ? 'Copiado' : 'Copiar' }}</span>
+              </button>
+            }
           </div>
         }
 

@@ -8,18 +8,19 @@
   font-display: swap;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 html {
+  box-sizing: border-box;
   font-size: 62.5%;
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
 }
 
 body {
@@ -74,6 +75,18 @@ select {
   font-family: inherit;
   font-size: inherit;
   outline: none;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled,
+.form-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-muted) !important;
 }
 
 ul,

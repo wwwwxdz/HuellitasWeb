@@ -59,15 +59,17 @@ import { Router } from '@angular/router';
     }
 
     h1 {
-      font-size: 1.75rem;
-      font-weight: 800;
+      font-family: var(--font-brand), sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
       color: var(--text-main);
       margin: 0 0 1rem 0;
     }
 
     p {
+      font-family: var(--font-body), sans-serif;
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 1.4rem;
       line-height: 1.6;
       margin: 0 0 2rem 0;
     }
@@ -80,9 +82,10 @@ import { Router } from '@angular/router';
       background: var(--primary-color);
       color: white;
       border: none;
-      border-radius: 12px;
+      border-radius: 999px;
+      font-family: var(--font-brand), sans-serif;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 1.4rem;
       cursor: pointer;
       transition: all 0.2s;
     }

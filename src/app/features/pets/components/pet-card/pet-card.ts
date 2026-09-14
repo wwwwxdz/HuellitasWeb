@@ -1,4 +1,5 @@
 import { Component, input, signal, inject, effect } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PetService } from '../../../../core/services/pet.service';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { formatTimeAgo } from '../../../../core/utils/date.utils';
@@ -6,7 +7,7 @@ import { formatTimeAgo } from '../../../../core/utils/date.utils';
 @Component({
   selector: 'app-pet-card',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './pet-card.html',
   styleUrl: './pet-card.scss'
 })

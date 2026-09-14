@@ -119,8 +119,8 @@ export interface DateRange {
       }
 
       .datepicker-label {
-        font-size: 0.85rem;
-        font-weight: 600;
+        font-size: 1.3rem;
+        font-weight: 700;
         color: var(--text-main);
       }
 
@@ -148,12 +148,12 @@ export interface DateRange {
           gap: 12px;
 
           .trigger-icon {
-            font-size: 1.25rem;
+            font-size: 1.8rem;
             color: var(--primary-color);
           }
 
           .selected-text {
-            font-size: 0.9rem;
+            font-size: 1.4rem;
             font-weight: 500;
             color: var(--text-main);
 
@@ -165,7 +165,7 @@ export interface DateRange {
         }
 
         .arrow-icon {
-          font-size: 1.35rem;
+          font-size: 2.0rem;
           color: var(--text-muted);
           transition: transform 0.3s ease;
         }
@@ -229,7 +229,7 @@ export interface DateRange {
         }
 
         .panel-subtitle {
-          font-size: 0.7rem;
+          font-size: 1.2rem;
           font-weight: 800;
           color: var(--text-muted);
           text-transform: uppercase;
@@ -243,7 +243,7 @@ export interface DateRange {
           background: rgba(255, 255, 255, 0.02);
           border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
           color: var(--text-main);
-          font-size: 0.8rem;
+          font-size: 1.3rem;
           font-weight: 600;
           border-radius: 8px;
           cursor: pointer;
@@ -277,7 +277,7 @@ export interface DateRange {
           margin-bottom: 16px;
 
           .month-year {
-            font-size: 0.95rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: var(--text-main);
             text-transform: capitalize;
@@ -310,7 +310,7 @@ export interface DateRange {
 
           span {
             text-align: center;
-            font-size: 0.72rem;
+            font-size: 1.2rem;
             font-weight: 800;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -327,7 +327,7 @@ export interface DateRange {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.85rem;
+            font-size: 1.3rem;
             font-weight: 600;
             color: var(--text-main);
             border-radius: 50%;

@@ -63,9 +63,13 @@ export class FacebookService {
           listaImagenes,
         );
       }
-    } catch (error) {
-      console.error('[FACEBOOK SERVICE] Error al publicar en la página de Facebook:', error);
-      // No arrojamos la excepción para evitar interrumpir la experiencia principal del usuario
+    } catch (error: any) {
+      const fbMsg = error?.error?.error?.message || error?.message || '';
+      if (fbMsg.includes('access token') || fbMsg.includes('session is invalid') || fbMsg.includes('logged out') || fbMsg.includes('OAuth')) {
+        console.warn('[FACEBOOK SERVICE] El token o la sesión de Facebook ha caducado. La alerta fue publicada con éxito en Huellitas.');
+      } else {
+        console.warn('[FACEBOOK SERVICE] No se pudo auto-publicar en Facebook:', fbMsg);
+      }
       return null;
     }
   }
@@ -84,7 +88,6 @@ export class FacebookService {
       url: urlFoto,
       caption: caption,
       published: true,
-      privacy: JSON.stringify({ value: 'EVERYONE' }),
       access_token: accessToken,
     };
 
@@ -130,7 +133,6 @@ export class FacebookService {
       message: message,
       attached_media: JSON.stringify(attachedMedia),
       published: true,
-      privacy: JSON.stringify({ value: 'EVERYONE' }),
       access_token: accessToken,
     };
 
@@ -152,7 +154,6 @@ export class FacebookService {
     const payload = {
       message: message,
       published: true,
-      privacy: JSON.stringify({ value: 'EVERYONE' }),
       access_token: accessToken,
     };
 

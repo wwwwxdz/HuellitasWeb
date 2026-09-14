@@ -15,8 +15,8 @@ import { Component, input } from '@angular/core';
   styles: [
     `
       .custom-label {
-        font-size: 0.85rem;
-        font-weight: 600;
+        font-size: 1.3rem;
+        font-weight: 700;
         color: var(--text-main);
         display: inline-flex;
         align-items: center;

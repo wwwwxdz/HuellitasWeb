@@ -58,7 +58,7 @@
       (valueChange)="onRazaChange($event)"
       [disabled]="!idEspecie() || razas().length === 0"
       placeholder="Todas las razas"
-      [options]="$any(razas()) | appSelectOptions"
+      [options]="razas() | appSelectOptions"
     ></app-select>
   </div>
 
@@ -73,7 +73,7 @@
         [value]="color()"
         (valueChange)="onColorChange($event)"
         placeholder="Todos los colores"
-        [options]="colorOptions()"
+        [options]="coloresList() | appSelectOptions"
       ></app-select>
     }
   </div>

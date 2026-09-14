@@ -37,18 +37,18 @@
       <!-- Listado de Reportes -->
       <section class="content-area">
         <!-- Banner de Mapa -->
-        <div class="mini-map" style="position: relative; width: 100%; height: 220px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); background-color: var(--bg-card); flex-shrink: 0; cursor: pointer;" (click)="openMapFilter()">
+        <div class="mini-map-banner" (click)="openMapFilter()">
           <app-map-component
-            [reports]="[]"
+            [reports]="reports()"
             [center]="center()"
             [zoom]="12"
-            [radiusKm]="0"
+            [radiusKm]="geoFilter().active ? geoFilter().radio : 0"
             [showControls]="false"
           />
           <!-- Overlay para bloquear interacción del mapa y capturar el click del usuario -->
-          <div style="position: absolute; inset: 0; z-index: 500; cursor: pointer;"></div>
-          <button class="expand-map-btn" style="position: absolute; bottom: 12px; left: 12px; z-index: 1001; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background-color: rgba(255, 255, 255, 0.92); border: none; border-radius: 100px; font-size: 0.85rem; font-weight: 700; color: #1e293b; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); pointer-events: none;">
-            <i class="material-icons" style="font-size: 1rem;">my_location</i>
+          <div class="map-overlay-clickable"></div>
+          <button class="expand-map-btn" type="button">
+            <i class="material-icons">my_location</i>
             @if (geoFilter().active) {
               <span>Buscando en {{ geoFilter().radio }} KM</span>
             } @else {

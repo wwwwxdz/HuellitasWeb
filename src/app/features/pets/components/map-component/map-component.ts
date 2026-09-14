@@ -1,6 +1,6 @@
 import { Component, input, output, OnInit, OnDestroy, AfterViewInit, ElementRef, viewChild, PLATFORM_ID, inject, effect, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ReporteMascotaPuntoMapa } from '../../../../core/models/pet.model';
+import { ReporteMascotaPuntoMapa, PetReport } from '../../../../core/models/pet.model';
 
 // Importación dinámica segura para el navegador
 let L: any;
@@ -92,7 +92,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   mapContainer = viewChild<ElementRef<HTMLDivElement>>('mapContainer');
 
   // Inputs y Outputs
-  reports = input<ReporteMascotaPuntoMapa[]>([]);
+  reports = input<(ReporteMascotaPuntoMapa | PetReport | any)[]>([]);
   center = input<[number, number]>([-9.1214, -78.5308]);
   zoom = input<number>(13);
   radiusKm = input<number>(10);
@@ -264,10 +264,10 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
         zoomControl: false,
       }).setView(this.center(), this.zoom());
 
-      // Agregar capa base CARTO Voyager
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        maxZoom: 20,
+      // Agregar capa base OpenStreetMap
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
       }).addTo(this.map);
 
       // Crear grupo para reportes
@@ -346,7 +346,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
     if (report.estado === 3) stateClass = 'sighted';
     if (report.estado === 4) stateClass = 'reunion';
 
-    const photoUrl = report.foto_principal || 'https://ui-avatars.com/api/?name=Pet&background=eee&color=999';
+    const photoUrl = (report as any).foto_principal || (report as any).imagen_principal?.url || 'https://ui-avatars.com/api/?name=Pet&background=eee&color=999';
 
     return L.divIcon({
       html: `

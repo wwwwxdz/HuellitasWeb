@@ -1,9 +1,9 @@
 <div class="viewer-overlay" (click)="onOverlayClick($event)" (mousemove)="onDrag($event)" (mouseup)="endDrag()" (mouseleave)="endDrag()">
-  <!-- Floating Controls -->
-  <div class="floating-controls shadow-xl">
+  <!-- Floating Controls (Barra estilo Píldora / Screenshot) -->
+  <div class="floating-controls">
     <div class="info-group">
-      <i class="material-icons">visibility</i>
-      <span>Vista Previa</span>
+      <i class="material-icons eye-icon">visibility</i>
+      <span class="info-title">Vista Previa</span>
     </div>
     
     <div class="divider"></div>
@@ -20,7 +20,7 @@
 
     <div class="divider"></div>
 
-    <button class="control-btn" (click)="resetZoom()" title="Restablecer">
+    <button class="control-btn" (click)="resetZoom()" title="Restablecer / Rotar">
       <i class="material-icons">restart_alt</i>
     </button>
 

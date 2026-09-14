@@ -79,14 +79,14 @@ import { Component, input, model } from '@angular/core';
       }
 
       .check-icon {
-        font-size: 1.15rem;
+        font-size: 1.4rem;
         color: #ffffff;
         font-weight: 900;
         animation: scaleIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       .checkbox-label {
-        font-size: 0.95rem;
+        font-size: 1.4rem;
         font-weight: 600;
         color: var(--text-main);
         transition: color var(--theme-transition, 0.3s ease);

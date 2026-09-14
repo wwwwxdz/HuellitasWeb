@@ -9,20 +9,22 @@ import { FeaturesSectionComponent } from './components/features-section/features
 import { AlertsMapSectionComponent } from './components/alerts-map-section/alerts-map-section';
 import { MissionSectionComponent } from './components/mission-section/mission-section';
 import { TestimonialsCtaComponent } from './components/testimonials-cta/testimonials-cta';
+import { PetsShowcaseSectionComponent } from './components/pets-showcase-section/pets-showcase-section';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [
     TopbarComponent,
-    Navbar, 
-    Footer, 
-    HeroSectionComponent, 
-    AdoptionSectionComponent, 
-    FeaturesSectionComponent, 
+    Navbar,
+    Footer,
+    HeroSectionComponent,
+    AdoptionSectionComponent,
+    FeaturesSectionComponent,
     AlertsMapSectionComponent,
     MissionSectionComponent,
-    TestimonialsCtaComponent
+    TestimonialsCtaComponent,
+    PetsShowcaseSectionComponent,
   ],
   styleUrl: './home.scss',
   templateUrl: './home.html',

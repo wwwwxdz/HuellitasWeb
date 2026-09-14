@@ -4,36 +4,36 @@ import { authGuard, publicGuard, onlyBannedGuard } from './core/auth/auth.guard'
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./features/home/home').then(m => m.HomeComponent),
+    loadComponent: () => import('./features/home/home').then((m) => m.HomeComponent),
   },
   {
     path: 'pets/lost',
-    loadComponent: () => import('./features/pets/lost/lost').then(m => m.LostComponent),
+    loadComponent: () => import('./features/pets/lost/lost').then((m) => m.LostComponent),
   },
   {
     path: 'pets/found',
-    loadComponent: () => import('./features/pets/found/found').then(m => m.FoundComponent),
+    loadComponent: () => import('./features/pets/found/found').then((m) => m.FoundComponent),
   },
   {
     path: 'pets/map',
-    loadComponent: () => import('./features/pets/map/map').then(m => m.MapComponent),
+    loadComponent: () => import('./features/pets/map/map').then((m) => m.MapComponent),
   },
   {
     path: 'pets/report',
-    loadComponent: () => import('./features/pets/report/report').then(m => m.ReportComponent),
+    loadComponent: () => import('./features/pets/report/report').then((m) => m.ReportComponent),
     canActivate: [authGuard],
   },
   {
     path: 'pets/reports',
-    loadComponent: () => import('./features/pets/reports/reports').then(m => m.ReportsComponent),
+    loadComponent: () => import('./features/pets/reports/reports').then((m) => m.ReportsComponent),
   },
   {
     path: 'pets/reports/detail/:id',
-    loadComponent: () => import('./features/pets/detail/detail').then(m => m.PetDetailComponent),
+    loadComponent: () => import('./features/pets/detail/detail').then((m) => m.PetDetailComponent),
   },
   {
     path: 'login',
-    loadComponent: () => import('./features/auth/auth/auth').then(m => m.AuthComponent),
+    loadComponent: () => import('./features/auth/auth/auth').then((m) => m.AuthComponent),
     canActivate: [publicGuard],
   },
   {
@@ -43,32 +43,33 @@ export const routes: Routes = [
   },
   {
     path: 'recover',
-    loadComponent: () => import('./features/auth/recover/recover').then(m => m.RecoverComponent),
+    loadComponent: () => import('./features/auth/recover/recover').then((m) => m.RecoverComponent),
     canActivate: [publicGuard],
   },
   {
     path: 'banned',
-    loadComponent: () => import('./features/auth/banned/banned').then(m => m.BannedComponent),
+    loadComponent: () => import('./features/auth/banned/banned').then((m) => m.BannedComponent),
     canActivate: [onlyBannedGuard],
   },
   {
     path: 'perfil',
-    loadComponent: () => import('./features/perfil/perfil').then(m => m.PerfilComponent),
+    loadComponent: () => import('./features/perfil/perfil').then((m) => m.PerfilComponent),
     canActivate: [authGuard],
   },
   {
     path: 'perfil/:id',
-    loadComponent: () => import('./features/perfil/perfil').then(m => m.PerfilComponent),
+    loadComponent: () => import('./features/perfil/perfil').then((m) => m.PerfilComponent),
     canActivate: [authGuard],
   },
   {
     path: 'ajustes',
-    loadComponent: () => import('./features/ajustes/ajustes').then(m => m.AjustesComponent),
+    loadComponent: () => import('./features/ajustes/ajustes').then((m) => m.AjustesComponent),
     canActivate: [authGuard],
   },
   {
     path: 'chats',
-    loadComponent: () => import('./features/chats/chat-center.component').then(m => m.ChatCenterComponent),
+    loadComponent: () =>
+      import('./features/chats/chat-center.component').then((m) => m.ChatCenterComponent),
     canActivate: [authGuard],
   },
   {
@@ -78,7 +79,10 @@ export const routes: Routes = [
   },
   {
     path: 'notifications',
-    loadComponent: () => import('./features/notifications/notifications-center.component').then(m => m.NotificationsCenterComponent),
+    loadComponent: () =>
+      import('./features/notifications/notifications-center.component').then(
+        (m) => m.NotificationsCenterComponent,
+      ),
     canActivate: [authGuard],
   },
   {
@@ -89,5 +93,5 @@ export const routes: Routes = [
   {
     path: '**',
     redirectTo: '',
-  }
+  },
 ];

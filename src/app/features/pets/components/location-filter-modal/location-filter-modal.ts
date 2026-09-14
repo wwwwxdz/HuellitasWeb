@@ -1,13 +1,14 @@
 import { Component, input, output, effect, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ReporteMascotaPuntoMapa } from '../../../../core/models/pet.model';
+import { ReporteMascotaPuntoMapa, PetReport } from '../../../../core/models/pet.model';
 import { MapComponent } from '../map-component/map-component';
 
 @Component({
   selector: 'app-location-filter-modal',
   standalone: true,
   imports: [FormsModule, MapComponent],
-  templateUrl: './location-filter-modal.html'
+  templateUrl: './location-filter-modal.html',
+  styleUrl: './location-filter-modal.scss'
 })
 export class LocationFilterModal {
   isOpen = input<boolean>(false);
@@ -15,7 +16,7 @@ export class LocationFilterModal {
   initialRadius = input<number>(15);
   /** Indica si el filtro geográfico ya estaba activo antes de abrir el modal */
   initialActive = input<boolean>(false);
-  reports = input<ReporteMascotaPuntoMapa[]>([]);
+  reports = input<(ReporteMascotaPuntoMapa | PetReport | any)[]>([]);
 
   closeModal = output<void>();
   /** Emite { center, radius, active }
@@ -88,5 +89,19 @@ export class LocationFilterModal {
       radius: radius,
       active: true
     });
+  }
+
+  /** Usar ubicación GPS actual del dispositivo */
+  useCurrentLocation(): void {
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const coords: [number, number] = [pos.coords.latitude, pos.coords.longitude];
+          this.updateTempCenter(coords);
+        },
+        (err) => console.warn('Error al obtener ubicación GPS:', err),
+        { timeout: 5000 }
+      );
+    }
   }
 }

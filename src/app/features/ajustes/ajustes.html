@@ -123,7 +123,6 @@
                   disabled
                   class="input-disabled"
                 />
-                <span class="field-help-text">Tu identificador único en la plataforma. No se puede modificar.</span>
               </div>
 
               <!-- Nombre -->
@@ -135,7 +134,6 @@
                   formControlName="nombre"
                   placeholder="Tu nombre completo"
                 />
-                <span class="field-help-text">Usa el nombre por el que se te conoce para que las personas te identifiquen fácilmente al coordinar reencuentros.</span>
                 @if (getError(perfilForm, 'nombre')) {
                   <span class="field-error-insta">{{ getError(perfilForm, 'nombre') }}</span>
                 }
@@ -150,7 +148,6 @@
                   formControlName="email"
                   placeholder="Tu correo electrónico"
                 />
-                <span class="field-help-text">Utilizado para enviarte alertas críticas de mascotas desaparecidas cerca de ti.</span>
                 @if (getError(perfilForm, 'email')) {
                   <span class="field-error-insta">{{ getError(perfilForm, 'email') }}</span>
                 }
@@ -165,7 +162,6 @@
                   formControlName="telefono"
                   placeholder="Tu número telefónico"
                 />
-                <span class="field-help-text">Recomendado para que las personas que encuentren a tu mascota puedan llamarte de inmediato.</span>
               </div>
 
               <!-- Bio -->
@@ -177,7 +173,6 @@
                   placeholder="Escribe una pequeña descripción personal..."
                   rows="3"
                 ></textarea>
-                <span class="field-help-text">Cuéntale a la comunidad un poco sobre ti o tu experiencia cuidando animalitos.</span>
                 @if (getError(perfilForm, 'bio')) {
                   <span class="field-error-insta">{{ getError(perfilForm, 'bio') }}</span>
                 }
@@ -201,7 +196,6 @@
         @if (activeTab() === 'mapa') {
           <section class="settings-section">
             <h2 class="section-main-title">Mapa de Cobertura</h2>
-            <p class="section-main-subtitle">Configura tu ubicación general y el rango de notificaciones en el mapa.</p>
 
             <form [formGroup]="perfilForm" (ngSubmit)="onSavePerfil()" class="settings-form-insta">
               
@@ -243,7 +237,6 @@
                     ></app-select>
                   </div>
                 </div>
-                <span class="field-help-text">Elige tu ubicación para ayudarnos a catalogar tu zona.</span>
               </div>
 
               <!-- Mapa -->
@@ -259,7 +252,6 @@
                     (mapClick)="onLocationChange($event)"
                   ></app-map-component>
                 </div>
-                <span class="field-help-text">Haz clic en el mapa para marcar tu dirección. El círculo indica la zona donde recibirás notificaciones.</span>
               </div>
 
               <!-- Radio Control -->
@@ -305,24 +297,21 @@
         @if (activeTab() === 'seguridad') {
           <section class="settings-section">
             <h2 class="section-main-title">Seguridad y Contraseña</h2>
-            <p class="section-main-subtitle">Para actualizar tu contraseña, primero debemos verificar tu identidad enviando un código de seguridad.</p>
 
             @if (!codigoEnviado()) {
-              <div class="security-intro-box" style="padding: 24px; background: rgba(60, 129, 138, 0.05); border: 1px solid var(--border-color); border-radius: 16px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
-                <div style="display: flex; gap: 12px; align-items: flex-start;">
-                  <i class="material-icons" style="color: var(--primary-color); font-size: 2rem;">mark_email_read</i>
-                  <div>
-                    <h4 style="margin: 0 0 6px 0; color: var(--text-main); font-size: 1rem; font-weight: 700;">Verificación por Correo Requerida</h4>
-                    <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">
-                      Enviaremos un código de seguridad de 6 dígitos a tu correo registrado <strong>{{ usuario()?.email }}</strong>. Deberás introducirlo para poder registrar tu nueva contraseña.
-                    </p>
-                  </div>
+              <div class="security-intro-box">
+                <div class="security-intro-header">
+                  <app-badge status="verificacion"></app-badge>
+                  <h4 class="security-intro-title">Verificación por Correo Requerida</h4>
                 </div>
+                <p class="security-intro-text">
+                  Enviaremos un código de seguridad de 6 dígitos a tu correo registrado <strong>{{ usuario()?.email }}</strong>. Deberás introducirlo para poder registrar tu nueva contraseña.
+                </p>
                 <app-button 
                   variant="primary" 
                   [loading]="enviandoCodigo()"
                   (btnClick)="solicitarCodigoVerificacion()"
-                  style="align-self: flex-start;"
+                  class="btn-send-code"
                 >
                   Enviar código al correo
                 </app-button>

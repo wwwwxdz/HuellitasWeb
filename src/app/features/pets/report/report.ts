@@ -9,6 +9,7 @@ import { Navbar } from '../../../shared/components/navbar/navbar';
 import { Footer } from '../../../shared/components/footer/footer';
 import { Especie, Raza, Color, CreateReporteMascotaRequest } from '../../../core/models/pet.model';
 import { Select, SelectOption } from '../../../shared/components/select/select';
+import { SelectOptionsPipe, toSelectOptions } from '../../../shared/pipes/select-options.pipe';
 import { LabelComponent } from '../../../shared/components/label/label';
 import { Tabs, TabOption } from '../../../shared/components/tabs/tabs';
 import { LocationService } from '../../../core/services/location.service';
@@ -35,6 +36,7 @@ import { FacebookService } from '../../../core/services/facebook.service';
     CheckboxComponent,
     TimePickerComponent,
     MentionInputDirective,
+    SelectOptionsPipe,
   ],
   templateUrl: './report.html',
   styleUrl: './report.scss',
@@ -52,74 +54,51 @@ export class ReportComponent implements OnInit {
   isLoading = signal<boolean>(false);
   isUserVerified = signal<boolean>(true);
 
-  estadoOptions = computed<TabOption[]>(() => [
+  readonly estadoOptions: TabOption[] = [
     { value: 2, label: 'Se Perdió', icon: 'error_outline' },
     { value: 1, label: 'La Encontré', icon: 'check_circle_outline' },
     { value: 3, label: 'La Avisté', icon: 'visibility' },
-  ]);
+  ];
 
-  estadoSelectOptions = computed<SelectOption[]>(() => [
+  readonly estadoSelectOptions: SelectOption[] = [
     { value: '2', label: 'Se Perdió' },
     { value: '1', label: 'La Encontré' },
     { value: '3', label: 'La Avisté' },
-  ]);
+  ];
 
   // Listas de catálogo
   especies = signal<Especie[]>([]);
   razas = signal<Raza[]>([]);
   coloresList = signal<Color[]>([]);
 
-  especieOptions = computed<SelectOption[]>(() => {
-    return this.especies().map((esp) => ({
-      value: esp.id_especie,
-      label: esp.nombre,
-    }));
-  });
-
-  razaOptions = computed<SelectOption[]>(() => {
-    return this.razas().map((rz) => ({
-      value: rz.id_raza,
-      label: rz.nombre,
-    }));
-  });
-
-  sexoOptions = computed<SelectOption[]>(() => [
+  readonly sexoOptions: SelectOption[] = [
     { value: 'M', label: 'Macho' },
     { value: 'H', label: 'Hembra' },
     { value: 'N', label: 'No sé / Desconocido' },
-  ]);
+  ];
 
-  tamanoOptions = computed<SelectOption[]>(() => [
+  readonly tamanoOptions: SelectOption[] = [
     { value: 'pequeño', label: 'Pequeño (ej. Chihuahua, Gatos)' },
     { value: 'mediano', label: 'Mediano (ej. Cocker)' },
     { value: 'grande', label: 'Grande (ej. Golden Retriever, Labrador)' },
-  ]);
+  ];
 
-  pelajeOptions = computed<SelectOption[]>(() => [
+  readonly pelajeOptions: SelectOption[] = [
     { value: 'corto', label: 'Corto' },
     { value: 'largo', label: 'Largo' },
     { value: 'medio', label: 'Medio' },
     { value: 'rizado', label: 'Rizado' },
     { value: 'sin pelo', label: 'Sin pelo' },
-  ]);
+  ];
 
-  colorOptions = computed<SelectOption[]>(() => {
-    return this.coloresList().map((c) => ({
-      value: c.nombre,
-      label: c.nombre,
-      hex: c.hex,
-    }));
+  coloresSelectOptions = computed<SelectOption[]>(() => {
+    return toSelectOptions(this.coloresList(), { valueKey: 'nombre', labelKey: 'nombre', hexKey: 'hex', capitalize: 'first' });
   });
 
   colorSecundarioOptions = computed<SelectOption[]>(() => {
     const primary = this.color();
-    return this.coloresList()
-      .filter((c) => c.nombre !== primary)
-      .map((c) => ({
-        value: c.nombre,
-        label: c.nombre,
-        hex: c.hex,
-      }));
+    const filtered = this.coloresList().filter((c) => c.nombre !== primary);
+    return toSelectOptions(filtered, { valueKey: 'nombre', labelKey: 'nombre', hexKey: 'hex', capitalize: 'first' });
   });
 
   currentStep = signal<number>(1);
@@ -415,8 +394,8 @@ export class ReportComponent implements OnInit {
 
     const request: CreateReporteMascotaRequest = {
       id_usuario: idUsuario,
-      id_especie: this.selectedEspecieId(),
-      id_raza: this.selectedRazaId(),
+      id_especie: this.selectedEspecieId() || undefined,
+      id_raza: this.selectedRazaId() || undefined,
       estado: this.estado(),
       nombre: this.nombre().trim() || undefined,
       caracteristicas,

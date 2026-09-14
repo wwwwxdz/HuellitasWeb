@@ -1,6 +1,6 @@
 <article class="pet-card" [attr.id]="'pet-card-' + id()">
   <!-- Imagen y Badges -->
-  <div class="card-image">
+  <a [routerLink]="['/pets/reports/detail', id()]" class="card-image">
     <img
       [src]="image()"
       [alt]="status() + ' - ' + name()"
@@ -24,13 +24,17 @@
         }
       </span>
     }
-  </div>
+  </a>
 
   <!-- Contenido -->
   <div class="card-content">
     <!-- Nombre -->
     <div class="card-title-row">
-      <h3>{{ name() }}</h3>
+      <h3>
+        <a [routerLink]="['/pets/reports/detail', id()]" class="card-title-link">
+          {{ name() }}
+        </a>
+      </h3>
     </div>
 
     <!-- Ubicación -->
@@ -60,9 +64,9 @@
           <span class="like-count" style="font-size: 0.8rem; font-weight: 600;">{{ localLikesCount() }}</span>
         }
       </button>
-      <button [attr.id]="'btn-contact-' + id()" class="btn-contact" (click)="handleContact()">
-        Contactar
-      </button>
+      <a [attr.id]="'btn-detail-' + id()" class="btn-contact" [routerLink]="['/pets/reports/detail', id()]">
+        Ver detalle
+      </a>
     </div>
   </div>
 </article>

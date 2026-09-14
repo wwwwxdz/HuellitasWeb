@@ -34,6 +34,7 @@ import { ButtonComponent } from '../../shared/components/button/button';
 import { CodeInputComponent } from '../../shared/components/code-input/code-input';
 import { ModalComponent } from '../../shared/components/modal/modal';
 import { Select } from '../../shared/components/select/select';
+import { BadgeComponent } from '../../shared/components/badge/badge';
 
 @Component({
   selector: 'app-ajustes',
@@ -48,7 +49,8 @@ import { Select } from '../../shared/components/select/select';
     ButtonComponent,
     CodeInputComponent,
     ModalComponent,
-    Select
+    Select,
+    BadgeComponent
   ],
   templateUrl: './ajustes.html',
   styleUrl: './ajustes.scss',

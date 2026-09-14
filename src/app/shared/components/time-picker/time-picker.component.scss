@@ -33,14 +33,14 @@
 
   .icon-left {
     color: var(--text-muted, #64748b);
-    font-size: 1.2rem;
+    font-size: 1.8rem;
     transition: color 0.3s;
     flex-shrink: 0;
   }
 
   .icon-right {
     color: var(--text-muted, #64748b);
-    font-size: 1.2rem;
+    font-size: 1.8rem;
     margin-left: auto;
     transition: transform 0.3s;
     flex-shrink: 0;
@@ -48,7 +48,7 @@
 
   .display-value {
     flex: 1;
-    font-size: 0.95rem;
+    font-size: 1.4rem;
     font-weight: 500;
     color: var(--text-main, #0f172a);
     font-family: inherit;
@@ -92,7 +92,7 @@
   gap: 6px;
 
   .col-label {
-    font-size: 0.7rem;
+    font-size: 1.2rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -120,7 +120,7 @@
 }
 
 .divider {
-  font-size: 1.4rem;
+  font-size: 1.8rem;
   font-weight: 700;
   color: var(--text-muted, #64748b);
   padding-top: 28px;
@@ -133,7 +133,7 @@
   border: none;
   background: transparent;
   border-radius: 10px;
-  font-size: 0.95rem;
+  font-size: 1.4rem;
   font-weight: 600;
   color: var(--text-main, #0f172a);
   cursor: pointer;

@@ -66,7 +66,7 @@ export interface TabOption {
         border: 1px solid transparent;
         background: transparent;
         color: var(--text-muted, #94a3b8);
-        font-size: 0.9rem;
+        font-size: 1.4rem;
         font-weight: 700;
         border-radius: 12px;
         cursor: pointer;
@@ -75,7 +75,7 @@ export interface TabOption {
         outline: none;
 
         i {
-          font-size: 1.2rem;
+          font-size: 1.8rem;
           transition: transform 0.2s;
         }
 
@@ -114,7 +114,7 @@ export interface TabOption {
         color: var(--primary-color, #3c818a);
         padding: 2px 8px;
         border-radius: 8px;
-        font-size: 0.75rem;
+        font-size: 1.2rem;
         font-weight: 800;
         transition: all 0.3s;
       }

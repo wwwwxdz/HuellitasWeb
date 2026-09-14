@@ -1,5 +1,5 @@
-@use "styles/breakpoints" as *;
 @use "styles/variables" as *;
+@use "styles/breakpoints" as *;
 
 .report-page {
   min-height: calc(100vh - 70px);
@@ -20,11 +20,16 @@
   background-color: var(--glass-bg, rgba(24, 24, 27, 0.7));
   backdrop-filter: blur(var(--glass-blur, 12px));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: var(--border-radius-xl, 24px);
-  padding: 3rem;
+  border-radius: 24px;
+  padding: 3.6rem;
   box-shadow: var(--shadow-main);
   transition: var(--theme-transition);
   animation: formEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @include mobile {
+    padding: 1.8rem 1.2rem;
+    border-radius: 16px;
+  }
 }
 
 /* --- Layout de Columnas --- */
@@ -56,28 +61,52 @@
   }
 }
 
-/* --- Form Fields --- */
+/* --- Form Headers & Fields --- */
 .form-title {
-  font-size: 2rem;
+  font-family: var(--font-brand), $font-house;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
   font-weight: 800;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.8rem;
   color: var(--text-main);
   text-align: center;
   letter-spacing: -0.02em;
 }
 
 .form-subtitle {
-  font-size: 0.95rem;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.5rem;
   color: var(--text-muted);
   margin-bottom: 3rem;
   text-align: center;
 }
 
+.form-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.0rem;
+
+  i {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--font-brand), $font-house;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin-bottom: 1.75rem;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
 }
 
 .form-row {
@@ -93,12 +122,13 @@
 
 .form-control {
   width: 100%;
-  padding: 14px 18px;
-  border-radius: 16px;
+  padding: 1.2rem 1.8rem;
+  border-radius: 999px;
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   background-color: var(--bg-input, rgba(255, 255, 255, 0.03));
   color: var(--text-main, #f8fafc);
-  font-size: 0.95rem;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.5rem;
   font-weight: 500;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
@@ -116,6 +146,7 @@
 }
 
 textarea.form-control {
+  border-radius: 16px;
   resize: vertical;
   min-height: 120px;
   line-height: 1.5;
@@ -136,20 +167,22 @@ textarea.form-control {
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
   i {
-    font-size: 2.75rem;
+    font-size: 3.2rem;
     color: var(--primary-color);
     animation: floatIcon 3s ease-in-out infinite;
   }
 
   p {
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-family: var(--font-brand), $font-house;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: var(--text-main);
     margin: 0;
   }
 
   span {
-    font-size: 0.78rem;
+    font-family: var(--font-body), sans-serif;
+    font-size: 1.3rem;
     color: var(--text-muted);
   }
 
@@ -161,22 +194,16 @@ textarea.form-control {
 }
 
 @keyframes floatIcon {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
 }
 
 .preview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-  gap: 12px;
-  margin-top: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 14px;
+  margin-top: 1.4rem;
 }
 
 .preview-item {
@@ -201,13 +228,13 @@ textarea.form-control {
     background-color: rgba(15, 23, 42, 0.8);
     backdrop-filter: blur(4px);
     color: white;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 16px;
     cursor: pointer;
     transition: background-color 0.2s;
 
@@ -218,19 +245,13 @@ textarea.form-control {
 }
 
 @keyframes imageEntrance {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 /* --- Map Selection Step 2 --- */
 .map-selection-container {
-  height: 320px;
+  height: 340px;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--border-color);
@@ -242,7 +263,7 @@ textarea.form-control {
 .wizard-actions {
   display: flex;
   justify-content: space-between;
-  padding: 1rem;
+  padding: 1.4rem 0 0;
   border-top: 1px solid var(--border-color);
 }
 
@@ -251,13 +272,13 @@ textarea.form-control {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
-  border-radius: 14px;
+  padding: 1.2rem 2.8rem;
+  border-radius: 999px;
+  font-family: var(--font-brand), $font-house;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.5rem;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-family: var(--font-main), sans-serif;
 }
 
 .btn-primary {
@@ -267,7 +288,7 @@ textarea.form-control {
   box-shadow: 0 4px 12px rgba(60, 129, 138, 0.25);
 
   &:hover {
-    background-color: #4da3ad;
+    background-color: var(--primary-hover);
     box-shadow: 0 6px 16px rgba(60, 129, 138, 0.35);
     transform: translateY(-1px);
   }
@@ -290,20 +311,14 @@ textarea.form-control {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.8rem;
   padding: 2rem 0;
   animation: successEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes successEntrance {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .success-screen .success-icon {
@@ -320,28 +335,19 @@ textarea.form-control {
 }
 
 @keyframes pulse-success {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
-  }
-  70% {
-    transform: scale(1.05);
-    box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-  }
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 /* --- Tags Input Container Premium --- */
 .tags-input-container {
   width: 100%;
-  padding: 8px 14px;
+  padding: 10px 16px;
   border-radius: 16px;
   border: 1px solid var(--border-color);
   background-color: var(--bg-dark);
-  min-height: 52px;
+  min-height: 54px;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
@@ -365,10 +371,11 @@ textarea.form-control {
 .tag-badge {
   background: var(--primary-color);
   color: white;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-brand), $font-house;
+  font-size: 1.3rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -388,7 +395,7 @@ textarea.form-control {
     transition: opacity 0.2s;
 
     i {
-      font-size: 14px;
+      font-size: 1.6rem;
     }
 
     &:hover {
@@ -404,9 +411,9 @@ textarea.form-control {
   border: none;
   outline: none;
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: 1.4rem;
   font-weight: 500;
-  font-family: var(--font-main), sans-serif;
+  font-family: var(--font-body), sans-serif;
   padding: 4px 0;
 
   &::placeholder {
@@ -420,14 +427,8 @@ textarea.form-control {
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 /* --- Verification Warning Screen --- */
@@ -436,7 +437,7 @@ textarea.form-control {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.8rem;
   padding: 3rem 0;
   animation: successEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -471,37 +472,28 @@ textarea.form-control {
 }
 
 @keyframes pulse-warning {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(var(--primary-rgb, 60, 129, 138), 0.3);
-  }
-  70% {
-    transform: scale(1.04);
-    box-shadow: 0 0 0 15px rgba(var(--primary-rgb, 60, 129, 138), 0);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(var(--primary-rgb, 60, 129, 138), 0);
-  }
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--primary-rgb, 60, 129, 138), 0.3); }
+  70% { transform: scale(1.04); box-shadow: 0 0 0 15px rgba(var(--primary-rgb, 60, 129, 138), 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--primary-rgb, 60, 129, 138), 0); }
 }
 
 .btn-gps-locate {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 30px;
+  padding: 8px 16px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-radius: 999px;
   border: 1px solid rgba(var(--primary-rgb, 60, 129, 138), 0.3);
   background-color: rgba(var(--primary-rgb, 60, 129, 138), 0.08);
   color: var(--primary-color, #3c818a);
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  font-family: inherit;
+  font-family: var(--font-brand), $font-house;
 
   i {
-    font-size: 1.05rem;
+    font-size: 1.6rem;
     transition: transform 0.3s ease;
   }
 
@@ -541,7 +533,7 @@ textarea.form-control {
 
 /* --- Wizard Step Container --- */
 .wizard-form {
-  max-width: 880px; /* Reducimos el ancho máximo para pasos individuales para que sea más elegante */
+  max-width: 880px;
   margin: 0 auto;
 }
 
@@ -558,6 +550,11 @@ textarea.form-control {
   padding: 0 1.5rem;
   position: relative;
   user-select: none;
+
+  @include mobile {
+    padding: 0;
+    margin-bottom: 2.5rem;
+  }
 }
 
 .step-badge {
@@ -575,8 +572,8 @@ textarea.form-control {
 }
 
 .step-num {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background-color: var(--bg-dark, #09090b);
   border: 2px solid var(--border-color, rgba(255, 255, 255, 0.08));
@@ -584,23 +581,35 @@ textarea.form-control {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-brand), $font-house;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.4rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: var(--shadow-sm);
 
+  @include mobile {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+  }
+
   i {
-    font-size: 1.15rem;
+    font-size: 1.8rem;
     font-weight: 800;
   }
 }
 
 .step-label {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--font-brand), $font-house;
+  font-size: 1.3rem;
+  font-weight: 700;
   color: var(--text-muted);
   transition: all 0.3s ease;
   letter-spacing: 0.02em;
+
+  @include mobile {
+    font-size: 1.1rem;
+  }
 }
 
 .step-line {
@@ -611,6 +620,11 @@ textarea.form-control {
   transform: translateY(-16px);
   transition: all 0.4s ease;
   z-index: 1;
+
+  @include mobile {
+    margin: 0 4px;
+    transform: translateY(-22px);
+  }
 
   &.active {
     background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-color) 100%);
@@ -655,14 +669,8 @@ textarea.form-control {
 }
 
 @keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(15px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 /* --- Resumen Premium del Reporte (Paso 3) --- */
@@ -670,11 +678,12 @@ textarea.form-control {
   background-color: rgba(255, 255, 255, 0.015);
   border: 1px dashed var(--border-color);
   border-radius: 20px;
-  padding: 1.75rem;
+  padding: 1.8rem;
   box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
 
   .summary-title {
-    font-size: 1.1rem;
+    font-family: var(--font-brand), $font-house;
+    font-size: 1.8rem;
     font-weight: 700;
     color: var(--text-main);
     margin-top: 0;
@@ -689,7 +698,7 @@ textarea.form-control {
       content: "receipt_long";
       font-family: "Material Icons";
       color: var(--primary-color);
-      font-size: 1.25rem;
+      font-size: 2.0rem;
     }
   }
 }
@@ -704,7 +713,7 @@ textarea.form-control {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: 1.4rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
   padding-bottom: 8px;
 
@@ -717,16 +726,18 @@ textarea.form-control {
       color: var(--text-muted);
       line-height: 1.4;
       text-align: left;
-      font-size: 0.85rem;
+      font-size: 1.3rem;
     }
   }
 
   .label {
+    font-family: var(--font-brand), $font-house;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .value {
+    font-family: var(--font-body), sans-serif;
     color: var(--text-main);
     font-weight: 600;
     text-align: right;
@@ -735,10 +746,11 @@ textarea.form-control {
 
 /* Badges de Estados en el Resumen */
 .state-badge {
-  padding: 3px 10px;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-brand), $font-house;
+  font-size: 1.2rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 
@@ -764,23 +776,4 @@ textarea.form-control {
 
 .text-success {
   color: #10b981 !important;
-}
-
-@media (max-width: 576px) {
-  .steps-indicator {
-    padding: 0;
-    margin-bottom: 2.5rem;
-  }
-  .step-label {
-    font-size: 0.72rem;
-  }
-  .step-num {
-    width: 34px;
-    height: 34px;
-    font-size: 0.85rem;
-  }
-  .step-line {
-    margin: 0 4px;
-    transform: translateY(-22px);
-  }
 }

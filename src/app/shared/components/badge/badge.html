@@ -1,1 +1,6 @@
-<span class="badge" [ngClass]="cssClass()">{{ label() }}</span>
+<span class="badge" [ngClass]="cssClass()">
+  @if (activeIcon()) {
+    <i class="material-icons badge-icon">{{ activeIcon() }}</i>
+  }
+  <span class="badge-text">{{ label() }}</span>
+</span>

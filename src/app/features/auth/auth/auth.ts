@@ -42,6 +42,15 @@ export class AuthComponent {
 
   error = signal('');
   successMessage = signal('');
+  copiedCode = signal(false);
+
+  copyCode(codeToCopy: string): void {
+    if (!codeToCopy) return;
+    navigator.clipboard.writeText(codeToCopy).then(() => {
+      this.copiedCode.set(true);
+      setTimeout(() => this.copiedCode.set(false), 2000);
+    });
+  }
 
   setMode(newMode: AuthMode): void {
     this.mode.set(newMode);

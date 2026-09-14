@@ -5,7 +5,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { PetService } from '../../../../core/services/pet.service';
 import { Especie, Raza, Color } from '../../../../core/models/pet.model';
 import { Select, SelectOption } from '../../../../shared/components/select/select';
-import { SelectOptionsPipe } from '../../../../shared/pipes/select-options.pipe';
+import { SelectOptionsPipe, toSelectOptions } from '../../../../shared/pipes/select-options.pipe';
 import { LabelComponent } from '../../../../shared/components/label/label';
 
 export interface FilterValues {
@@ -74,25 +74,10 @@ export class SideFilters implements OnInit, OnDestroy {
   loadingEspecies = signal<boolean>(true);
   loadingColores  = signal<boolean>(true);
 
-  colorOptions = computed<SelectOption[]>(() => {
-    return this.coloresList().map(c => ({
-      value: c.nombre,
-      label: c.nombre,
-      hex: c.hex
-    }));
-  });
 
   especieOptions = computed<SelectOption[]>(() => {
-    const list = this.especies();
-    const capitalize = (text: string) => {
-      if (!text) return '';
-      return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-    };
-    const opts: SelectOption[] = list.map(e => ({
-      value: e.id_especie,
-      label: capitalize(e.nombre)
-    }));
-    if (list.length > 0) {
+    const opts = toSelectOptions(this.especies(), { valueKey: 'id_especie', labelKey: 'nombre', capitalize: 'first' });
+    if (opts.length > 0) {
       opts.push({ value: 'otros', label: 'Otros' });
     }
     return opts;
@@ -100,13 +85,8 @@ export class SideFilters implements OnInit, OnDestroy {
 
   colorSecundarioOptions = computed<SelectOption[]>(() => {
     const primary = this.color();
-    return this.coloresList()
-      .filter(c => c.nombre !== primary)
-      .map(c => ({
-        value: c.nombre,
-        label: c.nombre,
-        hex: c.hex
-      }));
+    const filtered = this.coloresList().filter(c => c.nombre !== primary);
+    return toSelectOptions(filtered, { valueKey: 'nombre', labelKey: 'nombre', hexKey: 'hex', capitalize: 'first' });
   });
 
   // Opciones estáticas

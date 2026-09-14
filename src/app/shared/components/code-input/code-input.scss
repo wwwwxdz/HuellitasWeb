@@ -1,3 +1,6 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
 .code-inputs-wrapper {
   display: flex;
   justify-content: space-between;
@@ -10,11 +13,12 @@
   width: 48px;
   height: 58px;
   text-align: center;
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 2.2rem;
+  font-weight: 400;
+  font-family: $font-house;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  background: var(--bg-dark);
   color: var(--text-main);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
@@ -22,14 +26,14 @@
   max-width: 56px;
 
   &:hover {
-    border-color: rgba(60, 129, 138, 0.6);
-    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--primary-color);
+    background: var(--bg-card);
   }
 
   &:focus {
     border-color: var(--primary-color);
-    background: var(--bg-dark);
-    box-shadow: 0 0 12px rgba(60, 129, 138, 0.3);
+    background: var(--bg-card);
+    box-shadow: 0 0 0 4px rgba($primary-color, 0.15);
   }
 }
 
@@ -48,7 +52,7 @@ body[data-theme='light'] {
     &:focus {
       border-color: var(--primary-color);
       background: #ffffff;
-      box-shadow: 0 0 12px rgba(60, 129, 138, 0.2);
+      box-shadow: 0 0 12px rgba($primary-color, 0.2);
     }
   }
 }

@@ -119,8 +119,8 @@ export interface SelectOption {
       border-radius: 16px;
       background-color: var(--bg-card);
       color: var(--text-main);
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 1.4rem;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -135,7 +135,15 @@ export interface SelectOption {
 
       &.disabled {
         cursor: not-allowed;
-        opacity: 0.6;
+        opacity: 0.5;
+        pointer-events: none;
+        background-color: rgba(0, 0, 0, 0.25) !important;
+        border-color: var(--border-color) !important;
+        color: var(--text-muted) !important;
+
+        .dropdown-arrow {
+          opacity: 0.5;
+        }
       }
     }
 
@@ -202,7 +210,7 @@ export interface SelectOption {
         border: none;
         background: transparent;
         color: var(--text-main);
-        font-size: 0.88rem;
+        font-size: 1.4rem;
         outline: none;
 
         &:focus {
@@ -223,7 +231,7 @@ export interface SelectOption {
     .select-option {
       padding: 10px 14px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 1.4rem;
       cursor: pointer;
       transition: all 0.15s ease;
       display: flex;
@@ -244,7 +252,7 @@ export interface SelectOption {
 
       &.no-results {
         color: var(--text-muted);
-        font-size: 0.85rem;
+        font-size: 1.3rem;
         cursor: default;
         justify-content: center;
         &:hover {

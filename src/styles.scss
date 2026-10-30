@@ -1,6 +1,7 @@
 /* 🎨 Arquitectura de Estilos SASS/SCSS */
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
+@use "styles/typography" as *;
 @use "styles/base" as *;
 
 @import "leaflet/dist/leaflet.css";

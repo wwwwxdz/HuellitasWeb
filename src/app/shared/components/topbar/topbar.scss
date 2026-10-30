@@ -14,10 +14,7 @@
 }
 
 .topbar {
-  background-color: var(--primary-color);
-  color: #ffffff;
-  font-size: var(--font-sm);
-  font-family: var(--font-main);
+  background-color: $brand-30;
   width: 100%;
 }
 
@@ -49,7 +46,8 @@
       transform: translateY(-1px);
     }
 
-    img, svg {
+    img,
+    svg {
       width: 2.136rem;
       height: 2.136rem;
       display: block;
@@ -68,8 +66,7 @@
   }
 
   .topbar-link {
-    color: rgba(255, 255, 255, 0.85);
-    font-weight: var(--weight-medium);
+    @include text-body-1(#fff);
     transition: var(--theme-transition);
 
     &:hover {

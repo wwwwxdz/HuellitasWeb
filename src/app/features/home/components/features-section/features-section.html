@@ -1,69 +1,39 @@
 <section class="features-section">
   <div class="features-container container">
-    <!-- Cartel Colgante con Tiras -->
-    <div class="hanging-sign-wrapper">
-      <img src="/images/tiraIMG.svg" alt="" class="tira-rope tira-left" />
-      <img src="/images/tiraIMG.svg" alt="" class="tira-rope tira-right" />
+    <!-- Columna Izquierda: Información (Title + Desc juntos con gap, y Button en div separado) -->
+    <div class="features-info-col">
+      <!-- Título y Descripción juntos -->
+      <div class="features-text-block">
+        <h2 class="features-title">Ayudar es más fácil de lo que imaginas.</h2>
+        <p class="features-subtitle">
+          Cada situación es diferente, pero todas comienzan con un primer paso.
+        </p>
+      </div>
 
-      <!-- Marco Exterior de Madera con patronBG.jpg -->
-      <div class="hanging-sign-frame">
-        <!-- Cartel Interior Blanco -->
-        <div class="hanging-sign-inner">
-          <h2 class="features-title">Ayudar es más fácil de lo que imaginas.</h2>
-          <p class="features-subtitle">
-            Cada situación es diferente, pero todas comienzan con un primer paso. Selecciona la opción
-            que mejor describa tu caso y descubre cómo Huellitas puede ayudarte.
-          </p>
-        </div>
+      <!-- Div separado para el Botón -->
+      <div class="features-btn-wrapper">
+        <a routerLink="/pets/report" class="features-btn"> Reporta a una mascota </a>
       </div>
     </div>
 
-
-    <!-- Sub-contenedores / Pasos (Bucle for) -->
-    <div class="steps-wrapper">
-      <!-- Línea discontinua decorativa de fondo -->
-
-      <div class="steps-grid">
-        @for (step of activeTabContent().steps; track step.number) {
-          <div class="step-card">
-            <!-- Ilustración Vectorial desde public/images/Section2.svg -->
-            <div class="illustration-container">
-              <img
-                src="/images/Section2IMG.svg"
-                alt="Paso {{ step.number }}"
-                class="step-illustration"
-              />
-            </div>
-
-            <!-- Contenedor inferior: Número, Título y Descripción -->
-            <div class="step-content">
-              <div class="step-number">
-                {{ step.number }}
-              </div>
-              <div class="step-text-group">
-                <h3 class="step-title">{{ step.title }}</h3>
-                <p class="step-description">{{ step.description }}</p>
-              </div>
-            </div>
+    <!-- Columna Derecha: Tarjetas de Pasos con Person2 -->
+    <div class="features-cards-grid">
+      @for (step of steps; track $index) {
+        <div class="feature-card">
+          <div class="card-badge">{{ step.number }}</div>
+          <div class="card-text-group">
+            <h3 class="card-title">{{ step.title }}</h3>
+            <p class="card-desc">{{ step.description }}</p>
           </div>
-        }
-      </div>
-    </div>
-
-    <!-- Botón de acción inferior -->
-    <div class="features-action-btn">
-      <app-button
-        [routerLink]="activeTabContent().actionLink"
-        variant="primary"
-        size="lg"
-        shape="pill"
-      >
-        <img src="/icons/HuellaIcon.svg" alt="Huella" />
-        {{ activeTabContent().actionLabel }}
-      </app-button>
+          <div class="card-img-wrapper">
+            <img src="/images/person2.png" [alt]="step.title" class="card-img" />
+          </div>
+        </div>
+      }
     </div>
   </div>
-  <!-- Elementos Decorativos Flotantes -->
+
+  <!-- Huellitas decorativas en las esquinas -->
   <img src="/images/huelltasFull.svg" alt="" class="features-deco-paws paws-left" />
   <img src="/images/huelltasFull.svg" alt="" class="features-deco-paws paws-right" />
 </section>

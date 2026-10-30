@@ -1,0 +1,38 @@
+@use "styles/typography" as *;
+
+:host {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.4rem;
+  /* Solo top-left y top-right son rounded; bottom es plano */
+  border-radius: 0.8rem 0.8rem 0 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  @include text-caption-1-strong(#ffffff);
+  white-space: nowrap;
+  line-height: 1.15;
+  background-color: #c50f1f !important; // Fallback y estado Perdido
+  user-select: none;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+
+  /* Estado Perdido: bg C50F1F */
+  &.pet-card-badge--perdido,
+  &[data-status="perdido"] {
+    background-color: #c50f1f !important;
+  }
+
+  /* Estado Encontrado */
+  &.pet-card-badge--encontrado,
+  &[data-status="encontrado"] {
+    background-color: #3b7e14 !important;
+  }
+
+  /* Estado Adopción */
+  &.pet-card-badge--adopcion,
+  &[data-status="adopcion"] {
+    background-color: #e07a00 !important;
+  }
+}

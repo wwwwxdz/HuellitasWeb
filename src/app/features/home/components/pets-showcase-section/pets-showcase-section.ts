@@ -4,24 +4,31 @@ import {
   signal,
   computed,
   inject,
+  ElementRef,
+  viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { PetService } from '../../../../core/services/pet.service';
 import { PetReport } from '../../../../core/models/pet.model';
+import { PetCardComponent } from '../../../../shared/components/pet-card/pet-card';
 
 @Component({
   selector: 'app-pets-showcase-section',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, PetCardComponent],
   templateUrl: './pets-showcase-section.html',
   styleUrl: './pets-showcase-section.scss',
 })
 export class PetsShowcaseSectionComponent implements OnInit {
   private readonly petService = inject(PetService);
 
+  readonly cardsTrack = viewChild<ElementRef<HTMLElement>>('cardsTrack');
+
   /** Pestaña activa: 'lost' | 'found' */
   readonly activeTab = signal<'lost' | 'found'>('lost');
+
+  /** Fecha de la cinta destacada */
+  readonly bannerDate = signal<string>('21/09/2026');
 
   /** Todos los reportes cargados (perdidos) */
   readonly lostPets = signal<PetReport[]>([]);
@@ -29,54 +36,60 @@ export class PetsShowcaseSectionComponent implements OnInit {
   /** Todos los reportes cargados (encontrados) */
   readonly foundPets = signal<PetReport[]>([]);
 
-  /** Mascotas a mostrar según la pestaña activa (máx 3) */
+  /** IDs de mascotas guardadas como favoritas */
+  readonly savedPetIds = signal<Set<string>>(new Set());
+
+  /** Mascotas a mostrar según la pestaña activa */
   readonly displayedPets = computed<PetReport[]>(() => {
     const tab = this.activeTab();
-    const pets = tab === 'lost' ? this.lostPets() : this.foundPets();
-    return pets.slice(0, 3);
+    return tab === 'lost' ? this.lostPets() : this.foundPets();
   });
-
-  readonly linkTarget = computed(() =>
-    this.activeTab() === 'lost' ? '/pets/lost' : '/pets/found',
-  );
 
   async ngOnInit(): Promise<void> {
     await Promise.all([this.loadLost(), this.loadFound()]);
   }
 
   private async loadLost(): Promise<void> {
-    const result = await this.petService.getReportes({ estado: 2, limit: 3 });
+    const result = await this.petService.getReportes({ estado: 2, limit: 8 });
     this.lostPets.set(result.data);
   }
 
   private async loadFound(): Promise<void> {
-    const result = await this.petService.getReportes({ estado: 1, limit: 3 });
+    const result = await this.petService.getReportes({ estado: 1, limit: 8 });
     this.foundPets.set(result.data);
   }
 
   setTab(tab: 'lost' | 'found'): void {
     this.activeTab.set(tab);
+    // Reiniciar scroll al cambiar pestaña
+    const track = this.cardsTrack()?.nativeElement;
+    if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
   }
 
-  /** Etiqueta del estado */
-  getEstadoLabel(estado: number): string {
-    return estado === 1 ? 'Encontrado' : 'Perdido';
+  /** Navegación del carrusel */
+  scrollTrack(direction: 'prev' | 'next'): void {
+    const track = this.cardsTrack()?.nativeElement;
+    if (!track) return;
+    const scrollAmount = 305;
+    track.scrollBy({
+      left: direction === 'prev' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth',
+    });
   }
 
-  /** Código de reporte formateado */
-  getReportCode(id: string): string {
-    const num = id.replace(/\D/g, '').slice(-5).padStart(5, '0');
-    return `#PE-${num}`;
+  /** Guardar/favorito */
+  toggleSave(pet: PetReport): void {
+    const current = new Set(this.savedPetIds());
+    if (current.has(pet.id_reporte_mascota)) {
+      current.delete(pet.id_reporte_mascota);
+    } else {
+      current.add(pet.id_reporte_mascota);
+    }
+    this.savedPetIds.set(current);
   }
 
-  /** Posición de rotación para el efecto apilado */
-  getCardRotation(index: number): number {
-    const rotations = [-3, 0, 4.5];
-    return rotations[index] ?? 0;
-  }
-
-  /** Offset horizontal para el efecto apilado */
-  getCardOffset(index: number): number {
-    return 0;
+  isSaved(id: string): boolean {
+    return this.savedPetIds().has(id);
   }
 }
+

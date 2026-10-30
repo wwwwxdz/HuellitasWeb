@@ -1,0 +1,162 @@
+/* 📝 Mixins y Clases de Tipografía Globales (Figma Design System) */
+@use "styles/variables" as v;
+
+/* ───────────────────────────────────────────────────────────────────
+   MIXINS DE ESTILOS DE TEXTO
+   Se pueden usar con:
+   @use "styles/typography" as typo;
+   @include typo.text-large-title;
+   o también vía variables:
+   @use "styles/variables" as v;
+   @include v.text-large-title;
+   ─────────────────────────────────────────────────────────────────── */
+
+/* 1. Display - XL Numerics (Limited) */
+@mixin text-display($color: null) {
+  @include v.text-display($color);
+}
+
+/* 2. Large Title - Hero title */
+@mixin text-large-title($color: null) {
+  @include v.text-large-title($color);
+}
+
+/* 3. Title 1 - Greeting title */
+@mixin text-title-1($color: null) {
+  @include v.text-title-1($color);
+}
+
+/* 4. Title 2 - Page title */
+@mixin text-title-2($color: null) {
+  @include v.text-title-2($color);
+}
+
+/* 5. Title 3 - Email header */
+@mixin text-title-3($color: null) {
+  @include v.text-title-3($color);
+}
+
+/* Subtítulos, cuerpo y leyendas */
+@mixin text-subtitle-1($color: null) {
+  @include v.text-subtitle-1($color);
+}
+
+@mixin text-subtitle-2($color: null) {
+  @include v.text-subtitle-2($color);
+}
+
+@mixin text-body-1($color: null) {
+  @include v.text-body-1($color);
+}
+
+@mixin text-body-1-strong($color: null) {
+  @include v.text-body-1-strong($color);
+}
+
+@mixin text-body-1-stronger($color: null) {
+  @include v.text-body-1-stronger($color);
+}
+
+@mixin text-body-2($color: null) {
+  @include v.text-body-2($color);
+}
+
+@mixin text-body-2-strong($color: null) {
+  @include v.text-body-2-strong($color);
+}
+
+@mixin text-caption-1($color: null) {
+  @include v.text-caption-1($color);
+}
+
+@mixin text-caption-1-strong($color: null) {
+  @include v.text-caption-1-strong($color);
+}
+
+@mixin text-caption-1-stronger($color: null) {
+  @include v.text-caption-1-stronger($color);
+}
+
+@mixin text-caption-2($color: null) {
+  @include v.text-caption-2($color);
+}
+
+@mixin text-caption-2-strong($color: null) {
+  @include v.text-caption-2-strong($color);
+}
+
+/* Mixin genérico: @include text-style('large-title', #fff); */
+@mixin text-style($style, $color: null) {
+  @include v.text-style($style, $color);
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   CLASES DE UTILIDAD GLOBALES
+   ─────────────────────────────────────────────────────────────────── */
+.text-display {
+  @include text-display;
+}
+
+.text-large-title {
+  @include text-large-title;
+}
+
+.text-title-1 {
+  @include text-title-1;
+}
+
+.text-title-2 {
+  @include text-title-2;
+}
+
+.text-title-3 {
+  @include text-title-3;
+}
+
+.text-subtitle-1 {
+  @include text-subtitle-1;
+}
+
+.text-subtitle-2 {
+  @include text-subtitle-2;
+}
+
+.text-body-1 {
+  @include text-body-1;
+}
+
+.text-body-1-strong {
+  @include text-body-1-strong;
+}
+
+.text-body-1-stronger {
+  @include text-body-1-stronger;
+}
+
+.text-body-2 {
+  @include text-body-2;
+}
+
+.text-body-2-strong {
+  @include text-body-2-strong;
+}
+
+.text-caption-1 {
+  @include text-caption-1;
+}
+
+.text-caption-1-strong {
+  @include text-caption-1-strong;
+}
+
+.text-caption-1-stronger {
+  @include text-caption-1-stronger;
+}
+
+.text-caption-2 {
+  @include text-caption-2;
+}
+
+.text-caption-2-strong {
+  @include text-caption-2-strong;
+}

@@ -37,7 +37,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55));
+    background: #121500;
+    background: linear-gradient(0deg, rgba(18, 21, 0, 0.357) 40%, rgba(18, 21, 0, 0.745) 90%);
   }
 }
 
@@ -74,12 +75,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: $space-2xl; /* Espaciado entre los 3 bloques principales */
+  gap: 1.7rem;
   text-align: center;
-  max-width: 650px;
+  max-width: 45.7rem;
   width: 100%;
   margin: 0 auto;
   animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-main-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5.1rem;
+  width: 100%;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .hero-header-group {
@@ -87,40 +98,15 @@
   flex-direction: column;
   align-items: center;
   gap: $space-md;
-  width: 85%;
 }
 
 .hero-title {
-  font-family: $font-house;
-  font-size: $fs-display;
-  color: $brand-02-100;
-  line-height: 0.9;
-  letter-spacing: 3.5px;
-  margin: 0;
-  font-weight: $weight-normal;
-
-  @include tablet {
-    font-size: 4rem;
-  }
-
-  @include mobile {
-    font-size: 3.2rem;
-  }
+  @include text-large-title(#ffdd00);
 }
 
 .hero-description {
-  font-size: $fs-body-2;
-  color: rgb(255, 255, 255);
-  line-height: 1.6;
-  letter-spacing: 1;
-  max-width: 580px;
-  font-family: $font-main;
-  margin: 0;
-  font-weight: $weight-normal;
-
-  @include mobile {
-    font-size: 1.05rem;
-  }
+  @include text-body-2(#ffffff);
+  width: 100%;
 }
 
 /* --- Botones --- */
@@ -131,8 +117,7 @@
   justify-content: center;
   gap: 1.5rem;
   width: 100%;
-  font-size: $fs-body-1;
-
+  @include text-subtitle-2;
   @include mobile {
     flex-direction: column;
     gap: 1.25rem;
@@ -148,21 +133,13 @@
   }
 }
 
-/* --- Separador --- */
-.hero-divider {
-  border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  width: 100%;
-  margin: 0;
-}
-
 /* --- Estadísticas Inferiores con Iconos --- */
 .hero-stats-new {
   display: flex;
-  justify-content: center;
-  gap: 7rem;
+  justify-content: space-between;
+  gap: 1rem;
   flex-wrap: wrap;
-  width: 100%;
+  width: 90%;
   margin: 0;
 }
 
@@ -170,9 +147,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: $fs-body-1;
-  font-weight: $weight-medium;
-  color: rgb(255, 255, 255);
 
   .stat-icon {
     object-fit: contain;
@@ -182,10 +156,10 @@
     display: flex;
     flex-direction: column;
     text-align: start;
-    line-height: 1.25;
 
     span {
       display: block;
+      @include text-body-1-strong;
     }
   }
 }

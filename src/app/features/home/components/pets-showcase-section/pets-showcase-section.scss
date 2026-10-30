@@ -1,5 +1,7 @@
 @use "sass:color";
-@use "../../../../../styles/variables" as v;
+@use "styles/variables" as v;
+@use "styles/breakpoints" as bp;
+@use "styles/typography" as *;
 
 /* ===================================================================
    PETS SHOWCASE SECTION
@@ -8,35 +10,42 @@
 
 .pets-showcase-section {
   position: relative;
-  min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(10, 18, 4, 0.72) 0%,
-      rgba(v.$brand-40, 0.6) 20%,
-      rgba(v.$brand-40, 0.8) 55%,
-      rgba(v.$brand-40, 0.96) 100%
-    ),
-    url("/images/VolverACasa.png") center top / cover no-repeat;
+  background-color: v.$brand-50;
   overflow: visible;
-  padding: 8rem 0 10rem 0;
+  padding: 0 0 10rem 0;
   box-sizing: border-box;
 }
 
 /* ─────────────────────────────────────────────
-   OLA SUPERIOR CREMA DE TRANSICIÓN
+   BANNER SUPERIOR CREMA
+───────────────────────────────────────────── */
+.pss-header-banner {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f7de;
+  overflow: visible;
+  padding: 10rem 2rem 9rem 2rem;
+  box-sizing: border-box;
+}
+
+/* ─────────────────────────────────────────────
+   OLA SUPERIOR VERDE DE TRANSICIÓN
 ───────────────────────────────────────────── */
 .pss-top-wave {
   position: absolute;
-  top: 0;
+  top: -1px;
   left: 0;
   width: 100%;
-  height: 6.5rem;
-  z-index: 5;
+  height: 90px;
+  z-index: 2;
   pointer-events: none;
   line-height: 0;
 
@@ -46,13 +55,64 @@
     display: block;
   }
 
-  @media (max-width: 768px) {
-    height: 4rem;
+  @include bp.mobile {
+    height: 55px;
   }
 }
 
 /* ─────────────────────────────────────────────
-   CONTENEDOR UNIFICADO DE TODA LA SECCIÓN
+   DECORACIONES: ÁRBOLES Y LÍNEAS CORTAS (lineaShort)
+───────────────────────────────────────────── */
+.pss-deco-tree {
+  position: absolute;
+  bottom: 0;
+  height: clamp(145px, 15vw, 210px);
+  width: auto;
+  pointer-events: none;
+  z-index: 2;
+
+  &.tree-left {
+    left: -1rem;
+    bottom: -4rem;
+  }
+
+  &.tree-right {
+    right: -1rem;
+    bottom: -4rem;
+  }
+
+  @include bp.mobile {
+    height: 110px;
+    opacity: 0.8;
+  }
+}
+
+.pss-deco-line-short {
+  position: absolute;
+  bottom: clamp(0.5rem, 1.2vw, 1.6rem);
+  width: clamp(250px, 27vw, 410px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+
+  &.line-left {
+    left: 0;
+  }
+
+  &.line-right {
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  @include bp.mobile {
+    width: 175px;
+    bottom: 0;
+    opacity: 0.7;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   CONTENEDOR DE TARJETAS Y VER TODAS
 ───────────────────────────────────────────── */
 .pss-container {
   display: flex;
@@ -62,545 +122,342 @@
   gap: 4.5rem;
   width: 100%;
   max-width: 138rem;
-  margin: 0 auto;
+  margin: 1rem auto 0;
   position: relative;
   z-index: 3;
 }
 
 /* ─────────────────────────────────────────────
-   HEADER GROUP (Título + Subtítulo + Tabs)
+   TEXTO DEL HEADER (Título + Subtítulo en su Div)
 ───────────────────────────────────────────── */
-.pss-header-group {
+.pss-header-text {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.8rem;
+  gap: 1rem;
   text-align: center;
   width: 100%;
-
-  .pss-title-group {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    max-width: 100rem;
-    position: relative;
-
-    @media (max-width: 768px) {
-      gap: 1.2rem;
-    }
-  }
-
-  .pss-title-texts {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-    text-align: center;
-  }
+  position: relative;
+  z-index: 5;
+  margin: 0 auto;
 
   .pss-title {
-    font-family: v.$font-house;
-    font-size: 5.2rem;
-    color: #f5c842;
-    line-height: 1.1;
-    margin: 0;
-
-    @media (max-width: 768px) {
-      font-size: 3.4rem;
-    }
+    @include text-title-1(#415700);
   }
 
   .pss-subtitle {
-    font-family: v.$font-main;
-    font-size: 1.6rem;
-    color: rgba(255, 255, 255, 0.85);
-    margin: 0;
-    line-height: 1.5;
-
-    @media (max-width: 768px) {
-      font-size: 1.3rem;
-    }
-  }
-
-  .pss-title-exclamation {
-    width: 6.2rem;
-    height: auto;
-    object-fit: contain;
-    flex-shrink: 0;
-    align-self: center;
-
-    @media (max-width: 768px) {
-      width: 4rem;
-    }
+    @include text-body-1(#1c1b11);
   }
 }
 
 /* ─────────────────────────────────────────────
-   TABS / PILLS
+   TABS EN EL BOTTOM DEL HEADER (Con z-index)
 ───────────────────────────────────────────── */
 .pss-tabs {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  align-items: center;
-  gap: 2.4rem;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.8rem;
+  width: 100%;
+  max-width: 78rem;
+  padding: 0 1.6rem;
+  z-index: 10; /* Z-index para posicionarse encima */
+  box-sizing: border-box;
+
+  @include bp.mobile {
+    gap: 0.8rem;
+    max-width: 100%;
+  }
 }
 
 .pss-tab {
-  font-family: v.$font-main;
-  font-size: 1.5rem;
-  font-weight: v.$weight-semibold;
-  color: rgba(255, 255, 255, 0.75);
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  max-width: 38.7rem;
+  min-height: 6rem;
+  padding: 1.2rem 2.8rem;
+  border-radius: 2rem 2rem 0 0; /* Forma de pestaña en el bottom */
   border: none;
   cursor: pointer;
-  padding: 0.9rem 2.8rem;
-  border-radius: 10rem;
+  background-color: #2e3d00;
+  color: #ffffff;
+  @include text-title-3;
   transition:
-    background 0.22s,
-    color 0.22s;
-  line-height: 1;
+    background-color 0.22s ease,
+    transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  .pss-tab-text {
+    flex: 1;
+    text-align: center;
+  }
+
+  .pss-tab-icon {
+    position: absolute;
+
+    &--exclamation {
+      right: 0rem;
+      top: 0;
+      height: 5rem;
+    }
+
+    &--heart {
+      right: 2.4rem;
+      height: 5rem;
+      right: 0;
+      bottom: -0.5rem;
+      opacity: 0.1;
+    }
+  }
 
   &:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
+    background-color: #445914;
   }
 
   &--active {
-    background: v.$brand-03-100;
-    color: #fff;
-
-    &:hover {
-      background: color.adjust(#ff8400, $lightness: -6%);
-    }
-  }
-}
-
-/* ─────────────────────────────────────────────
-   MARCO EXTERIOR CON TEXTURA (patronBG.jpg)
-───────────────────────────────────────────── */
-.pss-cards-frame {
-  position: relative;
-  z-index: 2;
-  width: calc(100% - 4.8rem);
-  max-width: 130rem;
-  background-image: url("/images/patronBG.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: 40px;
-  padding: 16px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-  box-sizing: border-box;
-
-  @media (max-width: 768px) {
-    padding: 10px;
-    border-radius: 26px;
-    width: calc(100% - 2.4rem);
-  }
-}
-
-/* CONTENEDOR INTERIOR CREMA */
-.pss-cards-inner {
-  position: relative;
-  background-color: #f5f0e8;
-  border-radius: 28px;
-  padding: 4.8rem 4.4rem 4.2rem;
-  overflow: visible;
-  box-sizing: border-box;
-
-  @media (max-width: 768px) {
-    padding: 3rem 1.6rem 2rem;
-    border-radius: 18px;
+    background-color: #415700;
   }
 
-  /* Huellitas decorativas en esquina derecha */
-  &::after {
-    content: "";
-    position: absolute;
-    right: 1.8rem;
-    bottom: 1.8rem;
-    width: 9rem;
-    height: 9rem;
-    background: url("/icons/HuellaIcon.svg") center / contain no-repeat;
-    opacity: 0.08;
-    pointer-events: none;
-  }
-}
-
-.pss-deco-paws {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 11rem;
-  height: 11rem;
-  opacity: 0.06;
-  background: url("/icons/HuellaIcon.svg") center / contain no-repeat;
-  pointer-events: none;
-}
-
-/* ─────────────────────────────────────────────
-   STACK DE TARJETAS
-───────────────────────────────────────────── */
-.pss-cards-stack {
-  display: flex;
-  align-items: flex-start;
-  gap: 2.4rem;
-  justify-content: center;
-  flex-wrap: nowrap;
-  overflow: visible;
-}
-
-/* ─────────────────────────────────────────────
-   TARJETA DE MASCOTA (Estilo Polaroid con marco blanco)
-───────────────────────────────────────────── */
-.pet-card {
-  position: relative;
-  background: #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-  width: 25.5rem;
-  min-width: 22rem;
-  padding: 1.4rem 1.4rem 1.8rem 1.4rem;
-  overflow: visible;
-  flex-shrink: 0;
-  transform: rotate(var(--card-rotate, 0deg)) translateX(var(--card-offset, 0px)) translateZ(0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-  cursor: pointer;
-  text-decoration: none;
-  box-sizing: border-box;
-
-  /* La segunda tarjeta siempre tiene margin-top: 1rem */
-  &--second,
-  &:nth-of-type(2) {
-    margin-top: 1rem;
-  }
-
-  &:hover {
-    transform: rotate(0deg) translateX(0px) translateY(-6px) translateZ(0);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
-    z-index: 10 !important;
-  }
-
-  /* Pin — usa PINicon.svg flotante sobre la tarjeta */
-  &__pin {
-    position: absolute;
-    top: -1.6rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 3.6rem;
-    height: 3.6rem;
-    background: url("/icons/PINicon.svg") center / contain no-repeat;
-    z-index: 10;
-    pointer-events: none;
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
-  }
-
-  /* ── Wrapper de imagen ── */
-  &__image-wrapper {
-    position: relative;
-    width: 100%;
-    height: 19.5rem;
-    overflow: hidden;
-    background: #e8e8e8;
-    transform: translateZ(0);
-  }
-
-  &__image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    image-rendering: -webkit-optimize-contrast;
-    transform: translateZ(0);
-  }
-
-  /* Badge estado */
-  &__badge {
-    position: absolute;
-    top: 0.8rem;
-    left: 0.8rem;
-    background: #c50f1f;
-    color: #fff;
+  @include bp.mobile {
     font-size: 1.3rem;
-    font-weight: v.$weight-bold;
-    padding: 0.4rem 1rem;
-    border-radius: 0.4rem;
-    z-index: 2;
-    font-family: v.$font-main;
+    padding: 1rem 1.4rem;
+    min-height: 4.8rem;
 
-    &--found {
-      background: #2a9d8f;
-    }
-  }
+    .pss-tab-icon {
+      height: 2.4rem;
 
-  /* Código reporte */
-  &__code-tag {
-    position: absolute;
-    top: 0.8rem;
-    right: 0.8rem;
-    background: #fffdf0;
-    font-size: 1.35rem;
-    font-family: monospace;
-    color: #333;
-    padding: 0.3rem 0.6rem;
-    z-index: 2;
-    font-weight: 600;
-  }
+      &--exclamation {
+        right: 1rem;
+      }
 
-  /* ── Info inferior ── */
-  &__info {
-    padding: 1.4rem 0.2rem 0.2rem 0.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-
-  &__info-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-  }
-
-  &__title-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    min-width: 0;
-  }
-
-  &__name {
-    font-family: v.$font-house;
-    font-size: 2.6rem;
-    color: #1a1a1a;
-    margin: 0;
-    line-height: 1;
-    font-weight: 400;
-  }
-
-  &__actions {
-    display: flex;
-    gap: 0.8rem;
-  }
-
-  &__action-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0.3rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.18s;
-
-    &:hover {
-      transform: scale(1.15);
-    }
-  }
-
-  &__btn-icon {
-    width: 1.8rem;
-    height: 1.8rem;
-    object-fit: contain;
-    display: block;
-  }
-
-  &__meta {
-    display: flex;
-    align-items: center;
-    gap: 1.4rem;
-    font-size: 1.35rem;
-    color: #4c4a3e;
-    margin: 0;
-    font-family: v.$font-main;
-    font-weight: v.$weight-medium;
-
-    .pet-card__meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .pet-card__meta-icon {
-      width: 1.3rem;
-      height: 1.3rem;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-  }
-
-  &__location {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 1.35rem;
-    color: #4c4a3e;
-    margin: 0;
-    font-family: v.$font-main;
-    font-weight: v.$weight-medium;
-
-    .pet-card__location-icon {
-      width: 1.3rem;
-      height: 1.5rem;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-  }
-
-  /* ─────────────────────────────────────────────
-     TARJETA CTA
-  ───────────────────────────────────────────── */
-  &--cta {
-    background: #faf8f0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.8rem;
-    padding: 3rem 2.2rem 3.2rem;
-    height: auto;
-    min-height: 31rem;
-    text-align: center;
-    position: relative;
-    overflow: visible;
-    cursor: pointer;
-    text-decoration: none;
-
-    &:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
-    }
-
-    .pet-card__cta-pin {
-      position: absolute;
-      top: -1.6rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 3.6rem;
-      height: 3.6rem;
-      background: url("/icons/PINicon.svg") center / contain no-repeat;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .pet-card__cta-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pet-card__more-icon {
-      width: 5.6rem;
-      height: 5.6rem;
-      object-fit: contain;
-      display: block;
-    }
-
-    .pet-card__cta-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .pet-card__cta-title {
-      font-family: v.$font-house;
-      font-size: 2.2rem;
-      color: #1a1a1a;
-      margin: 0;
-      line-height: 1.2;
-    }
-
-    .pet-card__cta-sub {
-      font-family: v.$font-main;
-      font-size: 1.4rem;
-      color: #777;
-      margin: 0;
+      &--heart {
+        right: 1.2rem;
+      }
     }
   }
 }
 
 /* ─────────────────────────────────────────────
-   BOTÓN VER TODAS
+   CINTA DE FECHA DESTACADA (Ribbon)
 ───────────────────────────────────────────── */
-.pss-view-all {
+.pss-date-ribbon {
+  position: absolute;
+  bottom: -2.2rem;
+  right: clamp(1rem, 9vw, 15rem);
+  width: 24rem;
+  height: 5.6rem;
   display: flex;
-  justify-content: center;
-  position: relative;
-  z-index: 10;
-}
-
-.pss-view-all-btn {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #5a6812;
-  color: #fff;
-  font-family: v.$font-main;
-  font-size: 1.55rem;
-  font-weight: v.$weight-semibold;
-  text-decoration: none;
-  padding: 1.4rem 4rem;
-  border-radius: 10rem;
-  transition:
-    background 0.22s,
-    border-color 0.22s,
-    transform 0.18s;
+  transform: rotate(-7.5deg);
+  transform-origin: center;
+  z-index: 12;
+  pointer-events: none;
+  user-select: none;
 
-  &:hover {
-    background: rgba(50, 65, 15, 0.95);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+    @include text-title-2(#ffffff);
+    color: #ffffff;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    padding: 0 2.4rem;
+  }
+
+  @include bp.mobile {
+    width: 17rem;
+    height: 4.2rem;
+    right: 0.5rem;
+    bottom: -1.4rem;
+
+    &__text {
+      font-size: 2.2rem;
+      padding: 0 1.6rem;
+    }
   }
 }
 
 /* ─────────────────────────────────────────────
-   DECORACIONES DE FONDO (Línea puntiaguda y Huellitas)
+   CONTENEDOR DE TARJETAS Y VER TODAS
+───────────────────────────────────────────── */
+.pss-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5rem;
+  width: 100%;
+  max-width: 140rem;
+  margin: 3.5rem auto 0;
+  position: relative;
+  z-index: 5;
+  padding: 0 2rem;
+  box-sizing: border-box;
+
+  @include bp.mobile {
+    padding: 0 1.2rem;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   CARRUSEL WRAPPER Y BOTONES DE NAVEGACIÓN
+───────────────────────────────────────────── */
+.pss-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pss-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background-color: #1a2403;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+  svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  &:hover {
+    background-color: #273705;
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  &--prev {
+    left: -1.5rem;
+
+    @include bp.mobile {
+      left: 0.2rem;
+    }
+  }
+
+  &--next {
+    right: -1.5rem;
+
+    @include bp.mobile {
+      right: 0.2rem;
+    }
+  }
+
+  @include bp.mobile {
+    width: 3.6rem;
+    height: 3.6rem;
+
+    svg {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────
+   TRACK DE TARJETAS HORIZONTAL
+───────────────────────────────────────────── */
+.pss-cards-track {
+  display: flex;
+  align-items: stretch;
+  gap: 2.2rem;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  /* Espacio superior para que el badge sobresaliente no sea recortado por el scroll container */
+  padding: 3.5rem 0.8rem 2rem 0.8rem;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  box-sizing: border-box;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include bp.mobile {
+    gap: 1.4rem;
+    padding: 3rem 0.4rem 1.5rem 0.4rem;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   PAGINACIÓN (Dots)
+───────────────────────────────────────────── */
+.pss-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.pss-dot {
+  width: 3rem;
+  height: 0.8rem;
+  border-radius: 10rem;
+  background-color: v.$brand-60;
+  border: none;
+  box-shadow: none;
+  transition: all 0.25s ease;
+
+  &--active {
+    width: 3rem;
+    height: 0.8rem;
+    background-color: #FFDD00;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   DECORACIÓN DE HUELLITA EN ESQUINA INFERIOR
 ───────────────────────────────────────────── */
 .pss-decorations {
   position: absolute;
-  bottom: -4rem;
-  left: 0;
-  width: 100%;
-  height: 24rem;
+  bottom: 2rem;
+  right: 2rem;
   pointer-events: none;
-  overflow: visible;
   z-index: 2;
 
-  .pss-deco-line {
-    position: absolute;
-    bottom: 0;
-    left: 48%;
-    transform: translateX(-50%);
-    width: 85%;
-    max-width: 125rem;
+  .pss-deco-paws-corner {
+    width: clamp(6rem, 7vw, 9rem);
     height: auto;
-    pointer-events: none;
-    z-index: 2;
-
-    @media (max-width: 768px) {
-      max-width: 80rem;
-      bottom: -0.5rem;
-    }
-  }
-
-  .pss-deco-paws-trail {
-    position: absolute;
-    bottom: 2rem;
-    right: 0;
-    width: clamp(26rem, 18vw, 32rem);
-    height: auto;
-    pointer-events: none;
-    z-index: 2;
-
-    @media (max-width: 768px) {
-      width: 13rem;
-      right: 0;
-      bottom: 0;
-    }
+    opacity: 0.18;
   }
 }

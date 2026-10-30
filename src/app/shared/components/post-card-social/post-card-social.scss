@@ -1,3 +1,5 @@
+@use "styles/breakpoints" as bp;
+
 /* ==========================================================================
    Tarjeta del Post (Feed Social)
    ========================================================================== */
@@ -345,7 +347,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@include bp.mobile {
   .post-card-social {
     border-radius: 0;
     border-left: none;

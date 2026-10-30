@@ -60,7 +60,9 @@
   padding: 0.6rem 1.4rem;
   font-size: var(--font-xs, 12px);
 
-  ::ng-deep img, ::ng-deep svg, .btn-icon {
+  ::ng-deep img,
+  ::ng-deep svg,
+  .btn-icon {
     width: 14px;
     height: 14px;
   }
@@ -70,7 +72,9 @@
   padding: 0.85rem 2.2rem;
   font-size: var(--font-sm, 14px);
 
-  ::ng-deep img, ::ng-deep svg, .btn-icon {
+  ::ng-deep img,
+  ::ng-deep svg,
+  .btn-icon {
     width: 16px;
     height: 16px;
   }
@@ -81,7 +85,9 @@
   font-size: var(--fs-subtitle-2, 16px);
   font-weight: var(--weight-bold, 700);
 
-  ::ng-deep img, ::ng-deep svg, .btn-icon {
+  ::ng-deep img,
+  ::ng-deep svg,
+  .btn-icon {
     width: 18px;
     height: 18px;
   }
@@ -109,16 +115,14 @@
 /* 2. Delineado (Outline) */
 .btn-outline {
   background-color: transparent;
-  color: currentColor; // Hereda el color del texto del contenedor
-  border-color: currentColor;
-  opacity: 0.85;
+  color: #ffffff;
+  border-color: #dddbcc;
 
   &:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.1);
     border-color: #ffffff;
     color: #ffffff;
-    opacity: 1;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 
   &:active:not(:disabled) {
@@ -175,7 +179,8 @@
 }
 
 /* Elementos de Iconos e Imagenes internos */
-::ng-deep img, ::ng-deep svg {
+::ng-deep img,
+::ng-deep svg {
   display: inline-block;
   object-fit: contain;
   vertical-align: middle;

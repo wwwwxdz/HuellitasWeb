@@ -1,30 +1,30 @@
 /* 🎨 Variables y Tokens SCSS / CSS Globales */
 
 /* --- Brand Colors --- */
-$primary-color: #5f6600;
-$primary-rgb: 0, 121, 115;
-$primary-hover: #005d58;
+$primary-color: #536812;
+$primary-rgb: 83, 104, 18;
+$primary-hover: #415700;
 $secondary-color: #ad811a;
 $tertiary-color: #a66c44;
 $neutral-color: #747878;
 
 /* --- Brand Color Palette --- */
-$brand-10: #141500;
-$brand-20: #212300;
-$brand-30: #2e3100;
-$brand-40: #3c4000;
-$brand-50: #4b5000;
-$brand-60: #5f6600;
-$brand-70: #7b8217;
-$brand-80: #939b27;
-$brand-90: #949a42;
-$brand-100: #b1b757;
-$brand-110: #bcc270;
-$brand-120: #ccd279;
-$brand-130: #d4d98c;
-$brand-140: #dbdf9f;
-$brand-150: #dee0b8;
-$brand-160: #ebedd4;
+$brand-10: #101500;
+$brand-20: #1a2300;
+$brand-30: #222e00;
+$brand-40: #2e3d00;
+$brand-50: #415700;
+$brand-60: #536812;
+$brand-70: #678217;
+$brand-80: #748f24;
+$brand-90: #819640;
+$brand-100: #9db654;
+$brand-110: #adc270;
+$brand-120: #bcd279;
+$brand-130: #cdde9c;
+$brand-140: #d9e5b2;
+$brand-150: #e6f1c6;
+$brand-160: #f1f7de;
 
 /* --- Brand 02 Color Palette --- */
 $brand-02-10: #151200;
@@ -40,9 +40,9 @@ $brand-02-100: #ffdd00;
 $brand-02-110: #ffe433;
 $brand-02-120: #ffe74c;
 $brand-02-130: #f0df75;
-$brand-02-140: #e5db99;
-$brand-02-150: #e0dbb8;
-$brand-02-160: #ede9d4;
+$brand-02-140: #f2e58c;
+$brand-02-150: #f5eaa3;
+$brand-02-160: #f9f2c8;
 
 /* --- Brand 03 Color Palette --- */
 $brand-03-10: #150b00;
@@ -99,51 +99,433 @@ $font-2xl: 2.4rem; /* 24px */
 $font-3xl: 3rem; /* 30px */
 $font-4xl: 3.6rem; /* 36px */
 
-/* --- Global Typography Scale --- */
-$fs-display: 6rem; /* 60px */
-$lh-display: 5.5rem; /* 55px */
+/* --- Typography Fonts --- */
+$font-main: "Be Vietnam Pro", sans-serif;
+$font-brand: "Outfit", sans-serif;
+$font-body: "Be Vietnam Pro", sans-serif;
+$font-single-sleeve: "Single Sleeve", cursive;
+$font-house: "House Easter", cursive;
+$font-mono: "Cascadia Mono", monospace, sans-serif;
 
-$fs-large-title: 4rem; /* 40px */
-$lh-large-title: 4.4rem; /* 44px */
+/* Figma Typography Roles */
+$font-heading: $font-house; /* Typography/Font family/Heading */
+$font-subheading: $font-brand; /* Typography/Font family/Subheading */
+$font-base: $font-main; /* Typography/Font family/Base */
 
-$fs-title-1: 3.2rem; /* 32px */
-$lh-title-1: 3.6rem; /* 36px */
-
-$fs-title-2: 2.8rem; /* 28px */
-$lh-title-2: 3.2rem; /* 32px */
-
-$fs-title-3: 2rem; /* 20px */
-$lh-title-3: 2.4rem; /* 24px */
-
-$fs-subtitle-1: 1.8rem; /* 18px */
-$lh-subtitle-1: 2.2rem; /* 22px */
-
-$fs-subtitle-2: 1.6rem; /* 16px */
-$lh-subtitle-2: 1.9rem; /* 19px */
-
-$fs-body-1: 1.6rem; /* 16px */
-$lh-body-1: 1.9rem; /* 19px */
-
-$fs-body-2: 2rem; /* 20px */
-$lh-body-2: 2.2rem; /* 22px */
-
-$fs-caption-1: 1.4rem; /* 14px */
-$lh-caption-1: 1.8rem; /* 18px */
-
-$fs-caption-2: 1.2rem; /* 12px */
-$lh-caption-2: 1.6rem; /* 16px */
-
+/* --- Font Weights --- */
 $weight-normal: 400;
 $weight-medium: 500;
 $weight-semibold: 600;
 $weight-bold: 700;
 
-/* --- Typography Fonts --- */
-$font-main: "IBM Plex Sans", sans-serif;
-$font-brand: "Outfit", sans-serif;
-$font-body: "IBM Plex Sans", sans-serif;
-$font-single-sleeve: "Single Sleeve", cursive;
-$font-house: "House Easter", cursive;
+/* --- Typography Tokens: Text Styles (Figma Design System) --- */
+
+/* 1. Display - XL Numerics (Limited) */
+$font-family-display: $font-heading;
+$font-size-display: 6.8rem; /* 68px */
+$font-weight-display: $weight-normal; /* Regular 400 */
+$line-height-display: 5.5rem; /* 55px */
+$letter-spacing-display: 1px;
+
+/* 2. Large Title - Hero title */
+$font-family-large-title: $font-heading;
+$font-size-large-title: 4.8rem; /* 48px */
+$font-weight-large-title: $weight-semibold; /* Semibold 600 */
+$line-height-large-title: 4.4rem; /* 44px */
+$letter-spacing-large-title: 1px;
+
+/* 3. Title 1 - Greeting title */
+$font-family-title-1: $font-heading;
+$font-size-title-1: 4rem; /* 40px */
+$font-weight-title-1: $weight-normal; /* Regular 400 */
+$line-height-title-1: 3.6rem; /* 36px */
+$letter-spacing-title-1: 0px;
+
+/* 4. Title 2 - Page title */
+$font-family-title-2: $font-heading;
+$font-size-title-2: 3.2rem; /* 32px */
+$font-weight-title-2: $weight-semibold; /* Semibold 600 */
+$line-height-title-2: 3.2rem; /* 32px */
+$letter-spacing-title-2: 0px;
+
+/* 5. Title 3 - Email header */
+$font-family-title-3: $font-subheading;
+$font-size-title-3: 2rem; /* 20px */
+$font-weight-title-3: $weight-semibold; /* SemiBold 600 */
+$line-height-title-3: 2.4rem; /* 24px */
+$letter-spacing-title-3: 0px;
+
+/* 6. Subtitle 1 - Page header / Pane header */
+$font-family-subtitle-1: $font-subheading;
+$font-size-subtitle-1: 1.8rem; /* 18px */
+$font-weight-subtitle-1: $weight-semibold; /* SemiBold 600 */
+$line-height-subtitle-1: 2.2rem; /* 22px */
+$letter-spacing-subtitle-1: 0px;
+
+/* 7. Subtitle 2 - Subject title */
+$font-family-subtitle-2: $font-subheading;
+$font-size-subtitle-2: 1.5rem; /* 15px */
+$font-weight-subtitle-2: $weight-semibold; /* SemiBold 600 */
+$line-height-subtitle-2: 1.9rem; /* 19px */
+$letter-spacing-subtitle-2: 0px;
+
+/* 8. Body 1 - Body */
+$font-family-body-1: $font-base;
+$font-size-body-1: 1.5rem; /* 15px */
+$font-weight-body-1: $weight-normal; /* Regular 400 */
+$line-height-body-1: 1.9rem; /* 19px */
+$letter-spacing-body-1: 0px;
+
+/* 9. Body 1 Strong - Body (unread), button */
+$font-family-body-1-strong: $font-base;
+$font-size-body-1-strong: 1.5rem; /* 15px */
+$font-weight-body-1-strong: $weight-medium; /* Medium 500 */
+$line-height-body-1-strong: 1.9rem; /* 19px */
+$letter-spacing-body-1-strong: 0px;
+
+/* 10. Body 1 Stronger */
+$font-family-body-1-stronger: $font-base;
+$font-size-body-1-stronger: 1.5rem; /* 15px */
+$font-weight-body-1-stronger: $weight-semibold; /* SemiBold 600 */
+$line-height-body-1-stronger: 1.9rem; /* 19px */
+$letter-spacing-body-1-stronger: 0px;
+
+/* 11. Body 2 - Large size input, text area, and dropdown */
+$font-family-body-2: $font-base;
+$font-size-body-2: 1.8rem; /* 18px */
+$font-weight-body-2: $weight-normal; /* Regular 400 */
+$line-height-body-2: 2.2rem; /* 22px */
+$letter-spacing-body-2: 0px;
+
+/* 12. Body 2 Strong - Large size input, text area, and dropdown */
+$font-family-body-2-strong: $font-base;
+$font-size-body-2-strong: 1.8rem; /* 18px */
+$font-weight-body-2-strong: $weight-semibold; /* SemiBold 600 */
+$line-height-body-2-strong: 2.2rem; /* 22px */
+$letter-spacing-body-2-strong: 0px;
+
+/* 13. Caption 1 - Caption */
+$font-family-caption-1: $font-base;
+$font-size-caption-1: 1.35rem; /* 13.5px */
+$font-weight-caption-1: $weight-normal; /* Regular 400 */
+$line-height-caption-1: 1.6rem; /* 16px */
+$letter-spacing-caption-1: 0px;
+
+/* 14. Caption 1 Strong - Caption (unread) */
+$font-family-caption-1-strong: $font-base;
+$font-size-caption-1-strong: 1.35rem; /* 13.5px */
+$font-weight-caption-1-strong: $weight-medium; /* Medium 500 */
+$line-height-caption-1-strong: 1.6rem; /* 16px */
+$letter-spacing-caption-1-strong: 0px;
+
+/* 15. Caption 1 Stronger */
+$font-family-caption-1-stronger: $font-base;
+$font-size-caption-1-stronger: 1.35rem; /* 13.5px */
+$font-weight-caption-1-stronger: $weight-semibold; /* SemiBold 600 */
+$line-height-caption-1-stronger: 1.6rem; /* 16px */
+$letter-spacing-caption-1-stronger: 0px;
+
+/* 16. Caption 2 - Metadata (limited) */
+$font-family-caption-2: $font-base;
+$font-size-caption-2: 1.2rem; /* 12px */
+$font-weight-caption-2: $weight-medium; /* Medium 500 */
+$line-height-caption-2: 1.6rem; /* 16px */
+$letter-spacing-caption-2: 0px;
+
+/* 17. Caption 2 Strong - Metadata (limited) */
+$font-family-caption-2-strong: $font-base;
+$font-size-caption-2-strong: 1.2rem; /* 12px */
+$font-weight-caption-2-strong: $weight-semibold; /* SemiBold 600 */
+$line-height-caption-2-strong: 1.6rem; /* 16px */
+$letter-spacing-caption-2-strong: 0px;
+
+/* --- Aliases heredados para compatibilidad --- */
+$fs-display: $font-size-display;
+$lh-display: $line-height-display;
+$ls-display: $letter-spacing-display;
+$fw-display: $font-weight-display;
+
+$fs-large-title: $font-size-large-title;
+$lh-large-title: $line-height-large-title;
+$ls-large-title: $letter-spacing-large-title;
+$fw-large-title: $font-weight-large-title;
+
+$fs-title-1: $font-size-title-1;
+$lh-title-1: $line-height-title-1;
+$ls-title-1: $letter-spacing-title-1;
+$fw-title-1: $font-weight-title-1;
+
+$fs-title-2: $font-size-title-2;
+$lh-title-2: $line-height-title-2;
+$ls-title-2: $letter-spacing-title-2;
+$fw-title-2: $font-weight-title-2;
+
+$fs-title-3: $font-size-title-3;
+$lh-title-3: $line-height-title-3;
+$ls-title-3: $letter-spacing-title-3;
+$fw-title-3: $font-weight-title-3;
+
+$fs-subtitle-1: $font-size-subtitle-1;
+$lh-subtitle-1: $line-height-subtitle-1;
+$ls-subtitle-1: $letter-spacing-subtitle-1;
+$fw-subtitle-1: $font-weight-subtitle-1;
+
+$fs-subtitle-2: $font-size-subtitle-2;
+$lh-subtitle-2: $line-height-subtitle-2;
+$ls-subtitle-2: $letter-spacing-subtitle-2;
+$fw-subtitle-2: $font-weight-subtitle-2;
+
+$fs-body-1: $font-size-body-1;
+$lh-body-1: $line-height-body-1;
+$ls-body-1: $letter-spacing-body-1;
+$fw-body-1: $font-weight-body-1;
+
+$fs-body-2: $font-size-body-2;
+$lh-body-2: $line-height-body-2;
+$ls-body-2: $letter-spacing-body-2;
+$fw-body-2: $font-weight-body-2;
+
+$fs-caption-1: $font-size-caption-1;
+$lh-caption-1: $line-height-caption-1;
+$ls-caption-1: $letter-spacing-caption-1;
+$fw-caption-1: $font-weight-caption-1;
+
+$fs-caption-2: $font-size-caption-2;
+$lh-caption-2: $line-height-caption-2;
+$ls-caption-2: $letter-spacing-caption-2;
+$fw-caption-2: $font-weight-caption-2;
+
+/* ===================================================================
+   TEXT STYLES MIXINS (Figma Design System)
+   =================================================================== */
+
+@mixin text-display($color: null) {
+  font-family: $font-family-display;
+  font-size: $font-size-display;
+  font-weight: $font-weight-display;
+  line-height: $line-height-display;
+  letter-spacing: $letter-spacing-display;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-large-title($color: null) {
+  font-family: $font-family-large-title;
+  font-size: $font-size-large-title;
+  font-weight: $font-weight-large-title;
+  line-height: $line-height-large-title;
+  letter-spacing: $letter-spacing-large-title;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-title-1($color: null) {
+  font-family: $font-family-title-1;
+  font-size: $font-size-title-1;
+  font-weight: $font-weight-title-1;
+  line-height: $line-height-title-1;
+  letter-spacing: $letter-spacing-title-1;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-title-2($color: null) {
+  font-family: $font-family-title-2;
+  font-size: $font-size-title-2;
+  font-weight: $font-weight-title-2;
+  line-height: $line-height-title-2;
+  letter-spacing: $letter-spacing-title-2;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-title-3($color: null) {
+  font-family: $font-family-title-3;
+  font-size: $font-size-title-3;
+  font-weight: $font-weight-title-3;
+  line-height: $line-height-title-3;
+  letter-spacing: $letter-spacing-title-3;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-subtitle-1($color: null) {
+  font-family: $font-family-subtitle-1;
+  font-size: $font-size-subtitle-1;
+  font-weight: $font-weight-subtitle-1;
+  line-height: $line-height-subtitle-1;
+  letter-spacing: $letter-spacing-subtitle-1;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-subtitle-2($color: null) {
+  font-family: $font-family-subtitle-2;
+  font-size: $font-size-subtitle-2;
+  font-weight: $font-weight-subtitle-2;
+  line-height: $line-height-subtitle-2;
+  letter-spacing: $letter-spacing-subtitle-2;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-body-1($color: null) {
+  font-family: $font-family-body-1;
+  font-size: $font-size-body-1;
+  font-weight: $font-weight-body-1;
+  line-height: $line-height-body-1;
+  letter-spacing: $letter-spacing-body-1;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-body-1-strong($color: null) {
+  font-family: $font-family-body-1-strong;
+  font-size: $font-size-body-1-strong;
+  font-weight: $font-weight-body-1-strong;
+  line-height: $line-height-body-1-strong;
+  letter-spacing: $letter-spacing-body-1-strong;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-body-1-stronger($color: null) {
+  font-family: $font-family-body-1-stronger;
+  font-size: $font-size-body-1-stronger;
+  font-weight: $font-weight-body-1-stronger;
+  line-height: $line-height-body-1-stronger;
+  letter-spacing: $letter-spacing-body-1-stronger;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-body-2($color: null) {
+  font-family: $font-family-body-2;
+  font-size: $font-size-body-2;
+  font-weight: $font-weight-body-2;
+  line-height: $line-height-body-2;
+  letter-spacing: $letter-spacing-body-2;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-body-2-strong($color: null) {
+  font-family: $font-family-body-2-strong;
+  font-size: $font-size-body-2-strong;
+  font-weight: $font-weight-body-2-strong;
+  line-height: $line-height-body-2-strong;
+  letter-spacing: $letter-spacing-body-2-strong;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-caption-1($color: null) {
+  font-family: $font-family-caption-1;
+  font-size: $font-size-caption-1;
+  font-weight: $font-weight-caption-1;
+  line-height: $line-height-caption-1;
+  letter-spacing: $letter-spacing-caption-1;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-caption-1-strong($color: null) {
+  font-family: $font-family-caption-1-strong;
+  font-size: $font-size-caption-1-strong;
+  font-weight: $font-weight-caption-1-strong;
+  line-height: $line-height-caption-1-strong;
+  letter-spacing: $letter-spacing-caption-1-strong;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-caption-1-stronger($color: null) {
+  font-family: $font-family-caption-1-stronger;
+  font-size: $font-size-caption-1-stronger;
+  font-weight: $font-weight-caption-1-stronger;
+  line-height: $line-height-caption-1-stronger;
+  letter-spacing: $letter-spacing-caption-1-stronger;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-caption-2($color: null) {
+  font-family: $font-family-caption-2;
+  font-size: $font-size-caption-2;
+  font-weight: $font-weight-caption-2;
+  line-height: $line-height-caption-2;
+  letter-spacing: $letter-spacing-caption-2;
+  @if $color {
+    color: $color;
+  }
+}
+
+@mixin text-caption-2-strong($color: null) {
+  font-family: $font-family-caption-2-strong;
+  font-size: $font-size-caption-2-strong;
+  font-weight: $font-weight-caption-2-strong;
+  line-height: $line-height-caption-2-strong;
+  letter-spacing: $letter-spacing-caption-2-strong;
+  @if $color {
+    color: $color;
+  }
+}
+
+/* Mixin genérico: @include text-style('large-title', #fff); */
+@mixin text-style($style, $color: null) {
+  @if $style == "display" or $style == display {
+    @include text-display($color);
+  } @else if $style == "large-title" or $style == large-title {
+    @include text-large-title($color);
+  } @else if $style == "title-1" or $style == title-1 {
+    @include text-title-1($color);
+  } @else if $style == "title-2" or $style == title-2 {
+    @include text-title-2($color);
+  } @else if $style == "title-3" or $style == title-3 {
+    @include text-title-3($color);
+  } @else if $style == "subtitle-1" or $style == subtitle-1 {
+    @include text-subtitle-1($color);
+  } @else if $style == "subtitle-2" or $style == subtitle-2 {
+    @include text-subtitle-2($color);
+  } @else if $style == "body-1" or $style == body-1 {
+    @include text-body-1($color);
+  } @else if $style == "body-1-strong" or $style == body-1-strong {
+    @include text-body-1-strong($color);
+  } @else if $style == "body-1-stronger" or $style == body-1-stronger {
+    @include text-body-1-stronger($color);
+  } @else if $style == "body-2" or $style == body-2 {
+    @include text-body-2($color);
+  } @else if $style == "body-2-strong" or $style == body-2-strong {
+    @include text-body-2-strong($color);
+  } @else if $style == "caption-1" or $style == caption-1 {
+    @include text-caption-1($color);
+  } @else if $style == "caption-1-strong" or $style == caption-1-strong {
+    @include text-caption-1-strong($color);
+  } @else if $style == "caption-1-stronger" or $style == caption-1-stronger {
+    @include text-caption-1-stronger($color);
+  } @else if $style == "caption-2" or $style == caption-2 {
+    @include text-caption-2($color);
+  } @else if $style == "caption-2-strong" or $style == caption-2-strong {
+    @include text-caption-2-strong($color);
+  } @else {
+    @warn "Estilo de texto desconocido: #{$style}";
+  }
+}
 
 /* --- Theme Colors & UI Variables --- */
 $bg-dark: #09090b;
@@ -170,6 +552,7 @@ $danger-rgb: 239, 68, 68;
   --font-brand: #{$font-brand};
   --font-body: #{$font-body};
   --font-single-sleeve: #{$font-single-sleeve};
+  --font-mono: #{$font-mono};
 
   /* Brand Colors */
   --primary-color: #{$primary-color};
@@ -214,6 +597,24 @@ $danger-rgb: 239, 68, 68;
   --brand-02-140: #{$brand-02-140};
   --brand-02-150: #{$brand-02-150};
   --brand-02-160: #{$brand-02-160};
+
+  /* Brand 03 Color Palette */
+  --brand-03-10: #{$brand-03-10};
+  --brand-03-20: #{$brand-03-20};
+  --brand-03-30: #{$brand-03-30};
+  --brand-03-40: #{$brand-03-40};
+  --brand-03-50: #{$brand-03-50};
+  --brand-03-60: #{$brand-03-60};
+  --brand-03-70: #{$brand-03-70};
+  --brand-03-80: #{$brand-03-80};
+  --brand-03-90: #{$brand-03-90};
+  --brand-03-100: #{$brand-03-100};
+  --brand-03-110: #{$brand-03-110};
+  --brand-03-120: #{$brand-03-120};
+  --brand-03-130: #{$brand-03-130};
+  --brand-03-140: #{$brand-03-140};
+  --brand-03-150: #{$brand-03-150};
+  --brand-03-160: #{$brand-03-160};
 
   /* Transitions */
   --theme-transition: all 0.3s ease;
@@ -282,38 +683,93 @@ $danger-rgb: 239, 68, 68;
   --font-4xl: #{$font-4xl};
 
   /* Global Typography Scale */
+  --font-heading: #{$font-heading};
+  --font-subheading: #{$font-subheading};
+
   --fs-display: #{$fs-display};
   --lh-display: #{$lh-display};
+  --ls-display: #{$ls-display};
+  --fw-display: #{$fw-display};
 
   --fs-large-title: #{$fs-large-title};
   --lh-large-title: #{$lh-large-title};
+  --ls-large-title: #{$ls-large-title};
+  --fw-large-title: #{$fw-large-title};
 
   --fs-title-1: #{$fs-title-1};
   --lh-title-1: #{$lh-title-1};
+  --ls-title-1: #{$ls-title-1};
+  --fw-title-1: #{$fw-title-1};
 
   --fs-title-2: #{$fs-title-2};
   --lh-title-2: #{$lh-title-2};
+  --ls-title-2: #{$ls-title-2};
+  --fw-title-2: #{$fw-title-2};
 
   --fs-title-3: #{$fs-title-3};
   --lh-title-3: #{$lh-title-3};
+  --ls-title-3: #{$ls-title-3};
+  --fw-title-3: #{$fw-title-3};
 
   --fs-subtitle-1: #{$fs-subtitle-1};
   --lh-subtitle-1: #{$lh-subtitle-1};
+  --ls-subtitle-1: #{$ls-subtitle-1};
+  --fw-subtitle-1: #{$fw-subtitle-1};
 
   --fs-subtitle-2: #{$fs-subtitle-2};
   --lh-subtitle-2: #{$lh-subtitle-2};
+  --ls-subtitle-2: #{$ls-subtitle-2};
+  --fw-subtitle-2: #{$fw-subtitle-2};
 
   --fs-body-1: #{$fs-body-1};
   --lh-body-1: #{$lh-body-1};
+  --ls-body-1: #{$ls-body-1};
+  --fw-body-1: #{$fw-body-1};
+
+  --fs-body-1-strong: #{$font-size-body-1-strong};
+  --lh-body-1-strong: #{$line-height-body-1-strong};
+  --ls-body-1-strong: #{$letter-spacing-body-1-strong};
+  --fw-body-1-strong: #{$font-weight-body-1-strong};
+
+  --fs-body-1-stronger: #{$font-size-body-1-stronger};
+  --lh-body-1-stronger: #{$line-height-body-1-stronger};
+  --ls-body-1-stronger: #{$letter-spacing-body-1-stronger};
+  --fw-body-1-stronger: #{$font-weight-body-1-stronger};
 
   --fs-body-2: #{$fs-body-2};
   --lh-body-2: #{$lh-body-2};
+  --ls-body-2: #{$ls-body-2};
+  --fw-body-2: #{$fw-body-2};
+
+  --fs-body-2-strong: #{$font-size-body-2-strong};
+  --lh-body-2-strong: #{$line-height-body-2-strong};
+  --ls-body-2-strong: #{$letter-spacing-body-2-strong};
+  --fw-body-2-strong: #{$font-weight-body-2-strong};
 
   --fs-caption-1: #{$fs-caption-1};
   --lh-caption-1: #{$lh-caption-1};
+  --ls-caption-1: #{$ls-caption-1};
+  --fw-caption-1: #{$fw-caption-1};
+
+  --fs-caption-1-strong: #{$font-size-caption-1-strong};
+  --lh-caption-1-strong: #{$line-height-caption-1-strong};
+  --ls-caption-1-strong: #{$letter-spacing-caption-1-strong};
+  --fw-caption-1-strong: #{$font-weight-caption-1-strong};
+
+  --fs-caption-1-stronger: #{$font-size-caption-1-stronger};
+  --lh-caption-1-stronger: #{$line-height-caption-1-stronger};
+  --ls-caption-1-stronger: #{$letter-spacing-caption-1-stronger};
+  --fw-caption-1-stronger: #{$font-weight-caption-1-stronger};
 
   --fs-caption-2: #{$fs-caption-2};
   --lh-caption-2: #{$lh-caption-2};
+  --ls-caption-2: #{$ls-caption-2};
+  --fw-caption-2: #{$fw-caption-2};
+
+  --fs-caption-2-strong: #{$font-size-caption-2-strong};
+  --lh-caption-2-strong: #{$line-height-caption-2-strong};
+  --ls-caption-2-strong: #{$letter-spacing-caption-2-strong};
+  --fw-caption-2-strong: #{$font-weight-caption-2-strong};
 
   --weight-normal: #{$weight-normal};
   --weight-medium: #{$weight-medium};

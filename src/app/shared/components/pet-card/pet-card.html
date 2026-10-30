@@ -1,0 +1,56 @@
+<!-- Badge de estado sobresaliendo en la esquina superior izquierda (montado sobre la tarjeta) -->
+<app-pet-card-badge
+  class="pet-card__badge"
+  [status]="pet().estado"
+></app-pet-card-badge>
+
+<!-- Imagen de la mascota y código -->
+<div class="pet-card__media">
+  <span class="pet-card__code">{{ reportCode() }}</span>
+  <img
+    [src]="imageUrl()"
+    [alt]="pet().nombre"
+    class="pet-card__img"
+    loading="lazy"
+  />
+</div>
+
+<!-- Información inferior -->
+<div class="pet-card__body">
+  <div class="pet-card__header">
+    <h3 class="pet-card__name">
+      <span>{{ pet().nombre }}</span>
+      @if (genderIcon(); as icon) {
+        <img
+          [src]="icon.url"
+          [alt]="icon.alt"
+          class="pet-card__gender-icon"
+          aria-hidden="true"
+        />
+      }
+    </h3>
+
+    <button
+      type="button"
+      class="pet-card__save-btn"
+      [class.pet-card__save-btn--active]="isSaved()"
+      (click)="onToggleSave($event)"
+      [attr.aria-label]="'Guardar a ' + pet().nombre"
+    >
+      <img src="/icons/saveIcon.svg" alt="" class="pet-card__save-icon" aria-hidden="true" />
+    </button>
+  </div>
+
+  <p class="pet-card__location">
+    <img src="/icons/locateIcon.svg" alt="" class="pet-card__location-icon" aria-hidden="true" />
+    <span>{{ location() }}</span>
+  </p>
+
+  <button
+    type="button"
+    class="pet-card__share-btn"
+    (click)="onShare($event)"
+  >
+    Compartir
+  </button>
+</div>

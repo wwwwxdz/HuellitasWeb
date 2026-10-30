@@ -7,8 +7,8 @@
 
     <!-- Links principales para Escritorio -->
     <div class="nav-links-desktop">
-      <a routerLink="/pets/lost" routerLinkActive="active">Mascotas Perdidas</a>
-      <a routerLink="/pets/found" routerLinkActive="active">Mascotas Encontradas</a>
+      <!-- <a routerLink="/pets/lost" routerLinkActive="active">Mascotas Perdidas</a> -->
+      <a routerLink="/pets/found" routerLinkActive="active">Reportes</a>
       <a routerLink="/adoptions" routerLinkActive="active">Adopciones</a>
       <a routerLink="/pets/map" routerLinkActive="active">Mapa</a>
       <a routerLink="/reencuentros" routerLinkActive="active">Reencuentros</a>
@@ -16,7 +16,7 @@
 
     <!-- Botones de acción para Escritorio -->
     <div class="nav-actions-desktop">
-      <div class="nav-divider-vertical"></div>
+      <!-- <div class="nav-divider-vertical"></div> -->
 
       <app-button routerLink="/pets/report" variant="primary" size="md" shape="pill">
         <img src="/icons/HuellaIcon.svg" alt="Huella" />
@@ -168,7 +168,9 @@
 
         <app-profile-dropdown></app-profile-dropdown>
       } @else {
-        <a routerLink="/login" class="btn-iniciar-sesion"> Iniciar Sesión </a>
+        <app-button routerLink="/login" variant="outline" class="btn-login">
+          Iniciar Sesión
+        </app-button>
       }
     </div>
 

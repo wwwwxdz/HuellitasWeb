@@ -1,149 +1,121 @@
 <section class="pets-showcase-section">
-  <!-- Ola superior crema de transición -->
-  <div class="pss-top-wave">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
-      <path
-        d="M0,0 L1440,0 L1440,25 C1260,65 1150,25 1020,25 C910,25 820,68 720,68 C620,68 530,25 420,25 C290,25 180,65 0,25 Z"
-        fill="#F5F7DE"
-      />
-    </svg>
+  <!-- Banner Superior Crema (Ola de transición, Árboles, Línea punteada, Título, Subtítulo y Tabs) -->
+  <div class="pss-header-banner">
+    <!-- Ola superior verde de transición desde features -->
+    <div class="pss-top-wave" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path
+          d="M0,35 C180,25 290,68 420,68 C530,68 620,15 720,15 C820,15 910,68 1020,68 C1150,68 1260,25 1440,35 L1440,0 L0,0 Z"
+          fill="#becaa6"
+        />
+      </svg>
+    </div>
+
+    <!-- Árboles decorativos a los lados (más pequeños) -->
+    <img src="/images/Arbol.svg" alt="" class="pss-deco-tree tree-left" aria-hidden="true" />
+    <img src="/images/Arbol.svg" alt="" class="pss-deco-tree tree-right" aria-hidden="true" />
+
+    <!-- Líneas punteadas cortas en cada árbol (lineaShort) -->
+    <img src="/images/lineaShort.png" alt="" class="pss-deco-line-short line-left" aria-hidden="true" />
+    <img src="/images/lineaShort.png" alt="" class="pss-deco-line-short line-right" aria-hidden="true" />
+
+    <!-- Div con Título y Descripción -->
+    <div class="pss-header-text">
+      <h2 class="pss-title">Mascotas que buscan volver a casa</h2>
+      <p class="pss-subtitle">
+        Conoce los reportes más recientes y ayúdanos a encontrar a sus familias.
+      </p>
+    </div>
+
+    <!-- Tabs en el bottom del header con z-index e iconos -->
+    <div class="pss-tabs" role="tablist">
+      <button
+        class="pss-tab"
+        [class.pss-tab--active]="activeTab() === 'lost'"
+        (click)="setTab('lost')"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'lost'"
+      >
+        <span class="pss-tab-text">Mascotas perdidas</span>
+        <img src="/images/exclamacion.png" alt="" class="pss-tab-icon pss-tab-icon--exclamation" aria-hidden="true" />
+      </button>
+      <button
+        class="pss-tab"
+        [class.pss-tab--active]="activeTab() === 'found'"
+        (click)="setTab('found')"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'found'"
+      >
+        <span class="pss-tab-text">Mascotas encontradas</span>
+        <img src="/images/corazon.png" alt="" class="pss-tab-icon pss-tab-icon--heart" aria-hidden="true" />
+      </button>
+    </div>
+
+    <!-- Cinta de fecha destacada (Ribbon) -->
+    <div class="pss-date-ribbon" aria-label="Fecha destacada">
+      <svg class="pss-date-ribbon__bg" viewBox="0 0 240 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M14 0 H240 L226 28 L236 56 H0 L26 28 Z"
+          fill="#E57700"
+        />
+        <line x1="20" y1="7" x2="230" y2="7" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" />
+        <line x1="10" y1="49" x2="224" y2="49" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" />
+      </svg>
+      <span class="pss-date-ribbon__text">{{ bannerDate() }}</span>
+    </div>
   </div>
 
-  <!-- Contenedor Unificado de Toda la Sección -->
+  <!-- Contenedor del Carrusel de Tarjetas -->
   <div class="pss-container container">
-    <!-- Header: Título, Subtítulo y Tabs -->
-    <div class="pss-header-group">
-      <div class="pss-title-group">
-        <div class="pss-title-texts">
-          <h2 class="pss-title">Mascotas que buscan volver a casa</h2>
-          <p class="pss-subtitle">
-            Conoce los reportes más recientes y ayúdanos a encontrar a sus familias.
-          </p>
-        </div>
-        <img src="/icons/exclamacionIcon.svg" alt="!!!" class="pss-title-exclamation" />
+    <div class="pss-carousel-wrapper">
+      <!-- Botón Anterior -->
+      <button
+        type="button"
+        class="pss-nav-btn pss-nav-btn--prev"
+        (click)="scrollTrack('prev')"
+        aria-label="Ver tarjetas anteriores"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Track de Tarjetas -->
+      <div class="pss-cards-track" #cardsTrack>
+        @for (pet of displayedPets(); track pet.id_reporte_mascota) {
+          <app-pet-card
+            [pet]="pet"
+            [isSaved]="isSaved(pet.id_reporte_mascota)"
+            (save)="toggleSave($event)"
+          ></app-pet-card>
+        }
       </div>
 
-      <!-- Pills / Tabs -->
-      <div class="pss-tabs" role="tablist">
-        <button
-          class="pss-tab"
-          [class.pss-tab--active]="activeTab() === 'lost'"
-          (click)="setTab('lost')"
-          role="tab"
-          [attr.aria-selected]="activeTab() === 'lost'"
-        >
-          Mascotas perdidas
-        </button>
-        <button
-          class="pss-tab"
-          [class.pss-tab--active]="activeTab() === 'found'"
-          (click)="setTab('found')"
-          role="tab"
-          [attr.aria-selected]="activeTab() === 'found'"
-        >
-          Mascotas encontradas
-        </button>
-      </div>
+      <!-- Botón Siguiente -->
+      <button
+        type="button"
+        class="pss-nav-btn pss-nav-btn--next"
+        (click)="scrollTrack('next')"
+        aria-label="Ver tarjetas siguientes"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
     </div>
 
-    <!-- Marco Exterior con patronBG.jpg y Tarjetas -->
-    <div class="pss-cards-frame">
-      <!-- Contenedor Interior Crema -->
-      <div class="pss-cards-inner">
-        <!-- Decoración huellitas fondo -->
-        <div class="pss-deco-paws pss-deco-paws--right"></div>
-
-        <div class="pss-cards-stack">
-          <!-- Tarjetas de mascotas (máx 3 apiladas) -->
-          @for (pet of displayedPets(); track pet.id_reporte_mascota; let i = $index) {
-            <div
-              class="pet-card"
-              [class.pet-card--second]="i === 1"
-              [style.--card-rotate]="getCardRotation(i) + 'deg'"
-              [style.--card-offset]="getCardOffset(i) + 'px'"
-              [style.z-index]="i + 1"
-            >
-              <!-- Pin decorativo flotante sobre la tarjeta -->
-              <span class="pet-card__pin"></span>
-
-              <!-- Foto de la mascota -->
-              <div class="pet-card__image-wrapper">
-                <!-- Badge estado -->
-                <span class="pet-card__badge" [class.pet-card__badge--found]="pet.estado === 1">
-                  {{ getEstadoLabel(pet.estado) }}
-                </span>
-
-                <!-- Etiqueta código -->
-                <span class="pet-card__code-tag">{{ getReportCode(pet.id_reporte_mascota) }}</span>
-
-                <img
-                  [src]="pet.imagen_principal?.url || '/images/pet-placeholder.png'"
-                  [alt]="pet.nombre"
-                  class="pet-card__image"
-                />
-              </div>
-
-              <!-- Info de la mascota -->
-              <div class="pet-card__info">
-                <div class="pet-card__info-top">
-                  <div class="pet-card__title-meta">
-                    <h3 class="pet-card__name">{{ pet.nombre }}</h3>
-                    <div class="pet-card__meta">
-                      <span class="pet-card__meta-item">
-                        <img src="/icons/HuellaIcon.svg" alt="" class="pet-card__meta-icon" />
-                        {{ pet.tipo | titlecase }}
-                      </span>
-                      <span class="pet-card__meta-item">
-                        <img src="/icons/femaleIcon.svg" alt="" class="pet-card__meta-icon" />
-                        {{
-                          (pet.caracteristicas && pet.caracteristicas['sexo']) || 'Hembra'
-                            | titlecase
-                        }}
-                      </span>
-                    </div>
-                  </div>
-                  <div class="pet-card__actions">
-                    <button class="pet-card__action-btn" aria-label="Compartir">
-                      <img src="/icons/shareICon.svg" alt="Compartir" class="pet-card__btn-icon" />
-                    </button>
-                    <button class="pet-card__action-btn" aria-label="Guardar">
-                      <img src="/icons/saveIcon.svg" alt="Guardar" class="pet-card__btn-icon" />
-                    </button>
-                  </div>
-                </div>
-
-                <p class="pet-card__location">
-                  <img src="/icons/locateIcon.svg" alt="" class="pet-card__location-icon" />
-                  {{ pet.distrito || pet.ubicacion }}, {{ pet.departamento }}
-                </p>
-              </div>
-            </div>
-          }
-
-          <!-- Tarjeta CTA (siempre al final) -->
-          <a [routerLink]="['/pets/report']" class="pet-card pet-card--cta" style="z-index: 4">
-            <div class="pet-card__cta-pin"></div>
-            <div class="pet-card__cta-icon">
-              <img src="/icons/moreIcon.svg" alt="Añadir" class="pet-card__more-icon" />
-            </div>
-            <div class="pet-card__cta-text">
-              <p class="pet-card__cta-title">¿Tienes una mascota perdida?</p>
-              <p class="pet-card__cta-sub">Repórtala Aquí</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Botón ver todas -->
-    <div class="pss-view-all">
-      <a [routerLink]="linkTarget()" class="pss-view-all-btn"> Ver todas las mascotas </a>
+    <!-- Indicadores de paginación (Dots) -->
+    <div class="pss-dots" aria-hidden="true">
+      <span class="pss-dot pss-dot--active"></span>
+      <span class="pss-dot"></span>
+      <span class="pss-dot"></span>
+      <span class="pss-dot"></span>
+      <span class="pss-dot"></span>
     </div>
   </div>
 
-  <!-- Decoraciones de fondo: Línea punteada y Huellitas -->
-  <div class="pss-decorations">
-    <img src="/images/LinePuntiagudasImg.svg" alt="" class="pss-deco-line" />
-    <img src="/images/huellitasIconImg.svg" alt="" class="pss-deco-paws-trail" />
-  </div>
+    <!-- Decoración de huellita sutil en esquina inferior -->
+    <div class="pss-decorations" aria-hidden="true">
+      <img src="/images/huellitasIconImg.svg" alt="" class="pss-deco-paws-corner" />
+    </div>
 </section>

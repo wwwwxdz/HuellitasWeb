@@ -1,0 +1,5 @@
+// 🌟 Módulo centralizado de Sass para la aplicación
+// Permite acceder a todas las variables, mixins de tipografía y breakpoints
+// Uso en cualquier componente: @use "styles" as *;
+@forward "variables";
+@forward "breakpoints";

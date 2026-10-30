@@ -1,0 +1,10 @@
+// 🌟 Módulo centralizado de Sass para la aplicación
+// Permite acceder a todas las variables, mixins de tipografía y breakpoints
+// Uso: @use "styles/shared" as *; o @use "styles" as *;
+@forward "variables" hide
+  text-display, text-large-title, text-title-1, text-title-2, text-title-3,
+  text-subtitle-1, text-subtitle-2, text-body-1, text-body-1-strong, text-body-1-stronger,
+  text-body-2, text-body-2-strong, text-caption-1, text-caption-1-strong, text-caption-1-stronger,
+  text-caption-2, text-caption-2-strong, text-style;
+@forward "typography";
+@forward "breakpoints";

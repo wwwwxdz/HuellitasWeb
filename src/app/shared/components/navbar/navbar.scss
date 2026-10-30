@@ -7,11 +7,9 @@
 
   &.is-scrolled {
     .navbar {
-      background-color: var(--glass-bg, rgba(9, 9, 11, 0.85));
+      background-color: var(--glass-bg, rgba(10, 11, 9, 0.85));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-color);
-      box-shadow: 0 0.8rem 2.4rem -0.8rem rgba(0, 0, 0, 0.5);
     }
   }
 }
@@ -36,14 +34,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 70px;
+  height: 5.4rem;
 }
 
 .logo {
-  font-family: var(--font-brand);
-  font-size: var(--font-xl);
-  font-weight: var(--weight-bold);
-  color: var(--text-main);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -64,7 +58,8 @@
 .nav-links-desktop {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 4rem;
+  @include text-subtitle-2;
 
   @include mobile {
     display: none;
@@ -103,9 +98,14 @@
 }
 
 .user-name {
-  font-size: var(--font-sm);
-  font-weight: var(--weight-medium);
-  color: var(--text-main);
+}
+
+.btn-login {
+  @include text-caption-1-strong;
+}
+
+.btn-login {
+  @include text-caption-1-strong;
 }
 
 /* --- Mobile Menu Toggle --- */
@@ -827,30 +827,9 @@
 }
 
 /* --- Nuevos Estilos del Navbar (Mockup) --- */
-.nav-divider-vertical {
-  width: 1px;
-  height: 28px;
-  border-left: 1px dashed rgba(255, 255, 255, 0.45);
-  margin: 0 0.5rem;
-}
-
-.btn-iniciar-sesion {
-  background-color: transparent;
-  color: #ffffff !important;
-  font-size: var(--font-sm);
-  font-weight: var(--weight-semibold);
-  padding: 7px 22px;
-  border-radius: 50px;
-  text-align: center;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-  transition: all 0.2s ease-in-out;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: #ffffff;
-    transform: translateY(-1px);
-  }
-}
+// .nav-divider-vertical {
+//   width: 1px;
+//   height: 28px;
+//   border-left: 1px dashed rgba(255, 255, 255, 0.45);
+//   margin: 0 0.5rem;
+// }

@@ -41,11 +41,11 @@ export class PetCardComponent {
     return null;
   });
 
-  /** Información del icono SVG de género (hembra listo, macho preparado para cuando se añada) */
+  /** Información del icono SVG de género */
   readonly genderIcon = computed<{ url: string; alt: string } | null>(() => {
     const g = this.gender();
     if (g === 'hembra') {
-      return { url: '/icons/hembra.svg', alt: 'Hembra' };
+      return { url: '/icons/femaleIcon.svg', alt: 'Hembra' };
     }
     if (g === 'macho') {
       return { url: '/icons/macho.svg', alt: 'Macho' };

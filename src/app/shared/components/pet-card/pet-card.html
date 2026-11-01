@@ -12,23 +12,31 @@
     [alt]="pet().nombre"
     class="pet-card__img"
     loading="lazy"
+    draggable="false"
   />
 </div>
 
 <!-- Información inferior -->
 <div class="pet-card__body">
   <div class="pet-card__header">
-    <h3 class="pet-card__name">
-      <span>{{ pet().nombre }}</span>
-      @if (genderIcon(); as icon) {
-        <img
-          [src]="icon.url"
-          [alt]="icon.alt"
-          class="pet-card__gender-icon"
-          aria-hidden="true"
-        />
-      }
-    </h3>
+    <div class="pet-card__info-group">
+      <h3 class="pet-card__name">
+        <span>{{ pet().nombre }}</span>
+        @if (genderIcon(); as icon) {
+          <img
+            [src]="icon.url"
+            [alt]="icon.alt"
+            class="pet-card__gender-icon"
+            aria-hidden="true"
+          />
+        }
+      </h3>
+
+      <p class="pet-card__location">
+        <img src="/icons/locateIcon.svg" alt="" class="pet-card__location-icon" aria-hidden="true" />
+        <span>{{ location() }}</span>
+      </p>
+    </div>
 
     <button
       type="button"
@@ -40,11 +48,6 @@
       <img src="/icons/saveIcon.svg" alt="" class="pet-card__save-icon" aria-hidden="true" />
     </button>
   </div>
-
-  <p class="pet-card__location">
-    <img src="/icons/locateIcon.svg" alt="" class="pet-card__location-icon" aria-hidden="true" />
-    <span>{{ location() }}</span>
-  </p>
 
   <button
     type="button"

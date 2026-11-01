@@ -11,11 +11,18 @@ import { CommonModule } from '@angular/common';
 import { PetService } from '../../../../core/services/pet.service';
 import { PetReport } from '../../../../core/models/pet.model';
 import { PetCardComponent } from '../../../../shared/components/pet-card/pet-card';
+import { CarouselArrowBtnComponent } from '../../../../shared/components/carousel-arrow-btn/carousel-arrow-btn';
+import { DragScrollDirective } from '../../../../shared/directives/drag-scroll.directive';
 
 @Component({
   selector: 'app-pets-showcase-section',
   standalone: true,
-  imports: [CommonModule, PetCardComponent],
+  imports: [
+    CommonModule,
+    PetCardComponent,
+    CarouselArrowBtnComponent,
+    DragScrollDirective,
+  ],
   templateUrl: './pets-showcase-section.html',
   styleUrl: './pets-showcase-section.scss',
 })

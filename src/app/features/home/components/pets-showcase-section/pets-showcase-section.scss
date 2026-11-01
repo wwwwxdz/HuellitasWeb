@@ -15,8 +15,10 @@
   flex-direction: column;
   align-items: center;
   background-color: v.$brand-50;
+  background-image: url("/images/patrongBg.jpg");
+  background-repeat: repeat;
   overflow: visible;
-  padding: 0 0 10rem 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -31,7 +33,7 @@
   align-items: center;
   justify-content: center;
   background-color: #f5f7de;
-  overflow: visible;
+  overflow: hidden;
   padding: 10rem 2rem 9rem 2rem;
   box-sizing: border-box;
 }
@@ -73,12 +75,12 @@
 
   &.tree-left {
     left: -1rem;
-    bottom: -4rem;
+    bottom: 0;
   }
 
   &.tree-right {
     right: -1rem;
-    bottom: -4rem;
+    bottom: 0;
   }
 
   @include bp.mobile {
@@ -305,7 +307,7 @@
   justify-content: center;
   gap: 3.5rem;
   width: 100%;
-  max-width: 140rem;
+  max-width: 135rem;
   margin: 3.5rem auto 0;
   position: relative;
   z-index: 5;
@@ -320,72 +322,35 @@
 }
 
 /* ─────────────────────────────────────────────
-   CARRUSEL WRAPPER Y BOTONES DE NAVEGACIÓN
+   LAYOUT DEL CARRUSEL: FLECHAS Y CARDS EN CONTENEDORES SEPARADOS
 ───────────────────────────────────────────── */
-.pss-carousel-wrapper {
+.pss-carousel-layout {
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 1.6rem;
+  box-sizing: border-box;
+
+  @include bp.mobile {
+    gap: 0.6rem;
+  }
 }
 
-.pss-nav-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4.4rem;
-  height: 4.4rem;
-  border-radius: 50%;
-  background-color: #1a2403;
-  color: #ffffff;
-  border: none;
-  cursor: pointer;
+.pss-nav-slot {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   z-index: 10;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease,
-    opacity 0.2s ease;
+}
 
-  svg {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  &:hover {
-    background-color: #273705;
-    transform: translateY(-50%) scale(1.08);
-  }
-
-  &--prev {
-    left: -1.5rem;
-
-    @include bp.mobile {
-      left: 0.2rem;
-    }
-  }
-
-  &--next {
-    right: -1.5rem;
-
-    @include bp.mobile {
-      right: 0.2rem;
-    }
-  }
-
-  @include bp.mobile {
-    width: 3.6rem;
-    height: 3.6rem;
-
-    svg {
-      width: 1.6rem;
-      height: 1.6rem;
-    }
-  }
+.pss-cards-container {
+  flex: 1;
+  min-width: 0; /* Permite que el flex child encoja y tenga scroll horizontal */
+  position: relative;
+  overflow: hidden; /* Corta el desborde horizontal de las tarjetas */
 }
 
 /* ─────────────────────────────────────────────
@@ -405,6 +370,19 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   box-sizing: border-box;
+  cursor: grab;
+  user-select: none;
+
+  &.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+
+    * {
+      user-select: none;
+      pointer-events: none;
+    }
+  }
 
   &::-webkit-scrollbar {
     display: none;
@@ -425,6 +403,9 @@
   justify-content: center;
   gap: 0.8rem;
   margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 6;
 }
 
 .pss-dot {
@@ -439,25 +420,68 @@
   &--active {
     width: 3rem;
     height: 0.8rem;
-    background-color: #FFDD00;
+    background-color: #ffdd00;
     border: none;
     box-shadow: none;
   }
 }
 
 /* ─────────────────────────────────────────────
-   DECORACIÓN DE HUELLITA EN ESQUINA INFERIOR
+   TRANSICIÓN INFERIOR CON OLAS, LOOP Y HUELLAS
 ───────────────────────────────────────────── */
-.pss-decorations {
-  position: absolute;
-  bottom: 2rem;
-  right: 2rem;
+.pss-bottom-transition {
+  position: relative;
+  width: 100%;
+  height: 16rem;
+  margin-top: 1rem;
   pointer-events: none;
+  overflow: visible;
   z-index: 2;
 
-  .pss-deco-paws-corner {
-    width: clamp(6rem, 7vw, 9rem);
-    height: auto;
-    opacity: 0.18;
+  @include bp.mobile {
+    height: 10rem;
+  }
+}
+
+.pss-bottom-wave-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.pss-deco-line-loop {
+  position: absolute;
+  left: 0;
+  bottom: -8rem;
+  width: 119rem;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 1;
+
+  @include bp.mobile {
+    width: 140%;
+    left: -2rem;
+    bottom: 0;
+  }
+}
+
+.pss-deco-paws-wave {
+  position: absolute;
+  right: 3rem;
+  bottom: -8rem;
+  width: 30rem;
+  height: auto;
+  opacity: 1;
+  z-index: 4;
+
+  @include bp.mobile {
+    width: 13rem;
+    right: 0.5rem;
+    bottom: 0.2rem;
   }
 }

@@ -1,0 +1,16 @@
+<button
+  type="button"
+  class="carousel-arrow-btn"
+  [class.carousel-arrow-btn--prev]="direction() === 'prev'"
+  [class.carousel-arrow-btn--next]="direction() === 'next'"
+  [disabled]="disabled()"
+  [attr.aria-label]="ariaLabel() || (direction() === 'prev' ? 'Anterior' : 'Siguiente')"
+  (click)="onClick($event)"
+>
+  <img
+    src="/icons/arrow.svg"
+    alt=""
+    class="carousel-arrow-btn__icon"
+    aria-hidden="true"
+  />
+</button>

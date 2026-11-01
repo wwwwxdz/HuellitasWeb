@@ -16,8 +16,18 @@
     <img src="/images/Arbol.svg" alt="" class="pss-deco-tree tree-right" aria-hidden="true" />
 
     <!-- Líneas punteadas cortas en cada árbol (lineaShort) -->
-    <img src="/images/lineaShort.png" alt="" class="pss-deco-line-short line-left" aria-hidden="true" />
-    <img src="/images/lineaShort.png" alt="" class="pss-deco-line-short line-right" aria-hidden="true" />
+    <img
+      src="/images/lineaShort.png"
+      alt=""
+      class="pss-deco-line-short line-left"
+      aria-hidden="true"
+    />
+    <img
+      src="/images/lineaShort.png"
+      alt=""
+      class="pss-deco-line-short line-right"
+      aria-hidden="true"
+    />
 
     <!-- Div con Título y Descripción -->
     <div class="pss-header-text">
@@ -37,7 +47,12 @@
         [attr.aria-selected]="activeTab() === 'lost'"
       >
         <span class="pss-tab-text">Mascotas perdidas</span>
-        <img src="/images/exclamacion.png" alt="" class="pss-tab-icon pss-tab-icon--exclamation" aria-hidden="true" />
+        <img
+          src="/images/exclamacion.png"
+          alt=""
+          class="pss-tab-icon pss-tab-icon--exclamation"
+          aria-hidden="true"
+        />
       </button>
       <button
         class="pss-tab"
@@ -47,19 +62,42 @@
         [attr.aria-selected]="activeTab() === 'found'"
       >
         <span class="pss-tab-text">Mascotas encontradas</span>
-        <img src="/images/corazon.png" alt="" class="pss-tab-icon pss-tab-icon--heart" aria-hidden="true" />
+        <img
+          src="/images/corazon.png"
+          alt=""
+          class="pss-tab-icon pss-tab-icon--heart"
+          aria-hidden="true"
+        />
       </button>
     </div>
 
     <!-- Cinta de fecha destacada (Ribbon) -->
     <div class="pss-date-ribbon" aria-label="Fecha destacada">
-      <svg class="pss-date-ribbon__bg" viewBox="0 0 240 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M14 0 H240 L226 28 L236 56 H0 L26 28 Z"
-          fill="#E57700"
+      <svg
+        class="pss-date-ribbon__bg"
+        viewBox="0 0 240 56"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M14 0 H240 L226 28 L236 56 H0 L26 28 Z" fill="#E57700" />
+        <line
+          x1="20"
+          y1="7"
+          x2="230"
+          y2="7"
+          stroke="#ffffff"
+          stroke-width="2"
+          stroke-dasharray="6 4"
         />
-        <line x1="20" y1="7" x2="230" y2="7" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" />
-        <line x1="10" y1="49" x2="224" y2="49" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" />
+        <line
+          x1="10"
+          y1="49"
+          x2="224"
+          y2="49"
+          stroke="#ffffff"
+          stroke-width="2"
+          stroke-dasharray="6 4"
+        />
       </svg>
       <span class="pss-date-ribbon__text">{{ bannerDate() }}</span>
     </div>
@@ -67,41 +105,37 @@
 
   <!-- Contenedor del Carrusel de Tarjetas -->
   <div class="pss-container container">
-    <div class="pss-carousel-wrapper">
-      <!-- Botón Anterior -->
-      <button
-        type="button"
-        class="pss-nav-btn pss-nav-btn--prev"
-        (click)="scrollTrack('prev')"
-        aria-label="Ver tarjetas anteriores"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
-
-      <!-- Track de Tarjetas -->
-      <div class="pss-cards-track" #cardsTrack>
-        @for (pet of displayedPets(); track pet.id_reporte_mascota) {
-          <app-pet-card
-            [pet]="pet"
-            [isSaved]="isSaved(pet.id_reporte_mascota)"
-            (save)="toggleSave($event)"
-          ></app-pet-card>
-        }
+    <div class="pss-carousel-layout">
+      <!-- Contenedor separado para flecha anterior -->
+      <div class="pss-nav-slot pss-nav-slot--prev">
+        <app-carousel-arrow-btn
+          direction="prev"
+          ariaLabel="Ver mascotas anteriores"
+          (clicked)="scrollTrack('prev')"
+        ></app-carousel-arrow-btn>
       </div>
 
-      <!-- Botón Siguiente -->
-      <button
-        type="button"
-        class="pss-nav-btn pss-nav-btn--next"
-        (click)="scrollTrack('next')"
-        aria-label="Ver tarjetas siguientes"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
+      <!-- Contenedor separado para el track de tarjetas -->
+      <div class="pss-cards-container">
+        <div class="pss-cards-track" #cardsTrack appDragScroll [sensitivity]="1.3">
+          @for (pet of displayedPets(); track pet.id_reporte_mascota) {
+            <app-pet-card
+              [pet]="pet"
+              [isSaved]="isSaved(pet.id_reporte_mascota)"
+              (save)="toggleSave($event)"
+            ></app-pet-card>
+          }
+        </div>
+      </div>
+
+      <!-- Contenedor separado para flecha siguiente -->
+      <div class="pss-nav-slot pss-nav-slot--next">
+        <app-carousel-arrow-btn
+          direction="next"
+          ariaLabel="Ver mascotas siguientes"
+          (clicked)="scrollTrack('next')"
+        ></app-carousel-arrow-btn>
+      </div>
     </div>
 
     <!-- Indicadores de paginación (Dots) -->
@@ -114,8 +148,26 @@
     </div>
   </div>
 
-    <!-- Decoración de huellita sutil en esquina inferior -->
-    <div class="pss-decorations" aria-hidden="true">
-      <img src="/images/huellitasIconImg.svg" alt="" class="pss-deco-paws-corner" />
-    </div>
+  <!-- Transición inferior con Olas, Línea de loop punteada y Huellas (según diseño) -->
+  <div class="pss-bottom-transition" aria-hidden="true">
+    <!-- SVG de Ola inferior -->
+    <svg
+      class="pss-bottom-wave-svg"
+      viewBox="0 0 1440 180"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Ola inferior: empieza normal → cae → sube → cae poco → sube el doble (empujada a la derecha) → cae al final -->
+      <path
+        d="M0,90 C200,80 110,130 300,150 C440,170 500,100 620,80 C740,60 800,120 900,130 C1040,140 1140,40 1280,20 C1360,8 1410,40 1440,65 L1440,180 L0,180 Z"
+        fill="#2e3d00"
+      />
+    </svg>
+
+    <!-- Línea punteada con bucle que termina en las huellas -->
+    <img src="/images/lineasFull.png" alt="" class="pss-deco-line-loop" />
+
+    <!-- Huellitas y corazones decorativos a la derecha ascendiendo sobre la ola -->
+    <img src="/images/huellitasFull.png" alt="" class="pss-deco-paws-wave" />
+  </div>
 </section>

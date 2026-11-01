@@ -1,0 +1,66 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+:host {
+  display: inline-block;
+  line-height: 0;
+}
+
+.carousel-arrow-btn {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background-color: rgba($brand-20, 0.45);
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition:
+    background-color 0.2s ease,
+    transform 0.18s ease;
+
+  &:hover:not(:disabled) {
+    background-color: rgba($brand-20, 0.65);
+    transform: scale(1.06);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &__icon {
+    width: 0.9rem;
+    height: 1.5rem;
+    display: block;
+    object-fit: contain;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+  }
+
+  /* La flecha en /icons/arrow.svg apunta a la izquierda por defecto */
+  &--prev &__icon {
+    transform: rotate(0deg);
+  }
+
+  &--next &__icon {
+    transform: rotate(180deg);
+  }
+
+  @include mobile {
+    width: 3.4rem;
+    height: 3.4rem;
+
+    &__icon {
+      width: 0.8rem;
+      height: 1.3rem;
+    }
+  }
+}

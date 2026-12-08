@@ -1,0 +1,53 @@
+<section class="next-steps">
+  <div class="next-steps__container">
+    <!-- Cabecera -->
+    <header class="next-steps__header">
+      <h2 class="next-steps__title">Tu próximo paso empieza aquí</h2>
+      <p class="next-steps__subtitle">
+        Descubre todo lo que puedes hacer en Huellitas y encuentra la opción que buscas.
+      </p>
+    </header>
+
+    <!-- Grid de 3 tarjetas -->
+    <div class="next-steps__grid">
+      @for (card of cards; track card.id) {
+        <article class="next-step-card">
+          @if (card.hasDecoPaws) {
+            <img
+              src="/images/huellasShort.svg"
+              alt=""
+              class="next-step-card__paws"
+              aria-hidden="true"
+            />
+          }
+
+          <div class="next-step-card__content">
+            <div class="next-step-card__text-group">
+              <h3 class="next-step-card__title">{{ card.title }}</h3>
+              <p class="next-step-card__desc">{{ card.description }}</p>
+            </div>
+
+            <app-button
+              [routerLink]="card.ctaRoute"
+              variant="primary"
+              size="md"
+              shape="pill"
+              class="next-step-card__cta"
+            >
+              {{ card.ctaLabel }}
+            </app-button>
+          </div>
+
+          <div class="next-step-card__media">
+            <img
+              [src]="card.imageUrl"
+              [alt]="card.imageAlt"
+              class="next-step-card__img"
+              loading="lazy"
+            />
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

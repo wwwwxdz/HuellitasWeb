@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
   }
 })
 export class ButtonComponent {
-  variant = input<'primary' | 'outline' | 'secondary' | 'danger' | 'text' | 'success' | 'red'>('primary');
+  variant = input<'primary' | 'outline' | 'secondary' | 'danger' | 'text' | 'success' | 'red' | 'brand'>('primary');
   type = input<'button' | 'submit' | 'reset'>('button');
   disabled = input<boolean>(false);
   loading = input<boolean>(false);

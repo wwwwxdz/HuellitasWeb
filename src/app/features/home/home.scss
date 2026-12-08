@@ -1,51 +1,87 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
 
+.main-content {
+  background-color: $gray-90;
+  width: 100%;
+}
 
+.hero-wrapper {
+  padding: 0rem 2rem 0;
+  width: 100%;
+  box-sizing: border-box;
 
-
-/* Keyframes animations */
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  @include mobile {
+    padding: 0.8rem 0.8rem 0;
   }
 }
 
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
+.map-wrapper,
+.next-steps-wrapper {
+  padding: 2.5rem 2rem;
+  width: 100%;
+  box-sizing: border-box;
 
-@keyframes floatBadge {
-  0% {
-    transform: translateY(0px);
-  }
-  100% {
-    transform: translateY(-8px);
+  @include mobile {
+    padding: 1.2rem 0.8rem;
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+.next-steps-wrapper {
+  position: relative;
+  overflow: hidden;
+
+  &__wave-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    transform: rotate(180deg);
+    pointer-events: none;
+    user-select: none;
+    z-index: 6;
+    display: block;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  &__plant {
+    position: absolute;
+    bottom: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 7;
+    height: auto;
+
+    &--left {
+      left: 0;
+      width: clamp(24rem, 38vw, 61.8rem);
+      transform: scaleY(-1);
+    }
+
+    &--center {
+      left: 55%;
+      transform: translateX(-50%);
+      width: clamp(7rem, 7vw, 11rem);
+    }
+
+    &--right {
+      right: 0;
+      width: clamp(15rem, 18vw, 27rem);
+      transform: scaleY(-1);
+    }
+
+    @include mobile {
+      &--left {
+        width: 11rem;
+      }
+
+      &--center {
+        display: none;
+      }
+
+      &--right {
+        width: 10rem;
+      }
+    }
   }
 }
-
-
-
-
-

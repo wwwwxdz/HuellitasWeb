@@ -7,8 +7,8 @@ import { HeroSectionComponent } from './components/hero-section/hero-section';
 import { AdoptionSectionComponent } from './components/adoption-section/adoption-section';
 import { FeaturesSectionComponent } from './components/features-section/features-section';
 import { AlertsMapSectionComponent } from './components/alerts-map-section/alerts-map-section';
-import { MissionSectionComponent } from './components/mission-section/mission-section';
-import { TestimonialsCtaComponent } from './components/testimonials-cta/testimonials-cta';
+import { NextStepsSectionComponent } from './components/next-steps-section/next-steps-section';
+import { HelpHuellitasSectionComponent } from './components/help-huellitas-section/help-huellitas-section';
 import { PetsShowcaseSectionComponent } from './components/pets-showcase-section/pets-showcase-section';
 
 @Component({
@@ -22,8 +22,8 @@ import { PetsShowcaseSectionComponent } from './components/pets-showcase-section
     AdoptionSectionComponent,
     FeaturesSectionComponent,
     AlertsMapSectionComponent,
-    MissionSectionComponent,
-    TestimonialsCtaComponent,
+    NextStepsSectionComponent,
+    HelpHuellitasSectionComponent,
     PetsShowcaseSectionComponent,
   ],
   styleUrl: './home.scss',

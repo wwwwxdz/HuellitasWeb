@@ -35,15 +35,14 @@
   align-items: center;
 
   .social-link {
-    color: rgba(255, 255, 255, 0.85);
+    color: white;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     transition: var(--theme-transition);
 
     &:hover {
-      color: #ffffff;
-      transform: translateY(-1px);
+      color: #ffffffaa;
     }
 
     img,

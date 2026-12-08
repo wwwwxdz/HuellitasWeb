@@ -1,0 +1,215 @@
+﻿@use "styles/variables" as *;
+
+/* ===================================================================
+   GLOBAL DESIGN TOKENS (Figma Variables - Light & Dark)
+   Nombres idÃ©nticos a Figma (PascalCase + -Estado).
+   Disponibles en cualquier .scss sin importar nada vÃ­a var(--Token).
+   =================================================================== */
+
+:root {
+  /* --- Colors / Neutral --- */
+  --Colors-Neutral-White: #{$Colors-Neutral-White};
+  --Colors-Neutral-Grey-2: #{$Colors-Neutral-Grey-2};
+  --Colors-Neutral-Grey-4: #{$Colors-Neutral-Grey-4};
+  --Colors-Neutral-Grey-6: #{$Colors-Neutral-Grey-6};
+  --Colors-Neutral-Grey-8: #{$Colors-Neutral-Grey-8};
+  --Colors-Neutral-Grey-10: #{$Colors-Neutral-Grey-10};
+  --Colors-Neutral-Grey-12: #{$Colors-Neutral-Grey-12};
+  --Colors-Neutral-Grey-14: #{$Colors-Neutral-Grey-14};
+  --Colors-Neutral-Grey-16: #{$Colors-Neutral-Grey-16};
+  --Colors-Neutral-Grey-18: #{$Colors-Neutral-Grey-18};
+  --Colors-Neutral-Grey-20: #{$Colors-Neutral-Grey-20};
+  --Colors-Neutral-Grey-22: #{$Colors-Neutral-Grey-22};
+  --Colors-Neutral-Grey-24: #{$Colors-Neutral-Grey-24};
+  --Colors-Neutral-Grey-26: #{$Colors-Neutral-Grey-26};
+  --Colors-Neutral-Grey-28: #{$Colors-Neutral-Grey-28};
+  --Colors-Neutral-Grey-30: #{$Colors-Neutral-Grey-30};
+  --Colors-Neutral-Grey-32: #{$Colors-Neutral-Grey-32};
+  --Colors-Neutral-Grey-34: #{$Colors-Neutral-Grey-34};
+  --Colors-Neutral-Grey-36: #{$Colors-Neutral-Grey-36};
+  --Colors-Neutral-Grey-38: #{$Colors-Neutral-Grey-38};
+  --Colors-Neutral-Grey-40: #{$Colors-Neutral-Grey-40};
+  --Colors-Neutral-Grey-42: #{$Colors-Neutral-Grey-42};
+  --Colors-Neutral-Grey-44: #{$Colors-Neutral-Grey-44};
+  --Colors-Neutral-Grey-46: #{$Colors-Neutral-Grey-46};
+  --Colors-Neutral-Grey-48: #{$Colors-Neutral-Grey-48};
+  --Colors-Neutral-Grey-50: #{$Colors-Neutral-Grey-50};
+  --Colors-Neutral-Grey-52: #{$Colors-Neutral-Grey-52};
+  --Colors-Neutral-Grey-54: #{$Colors-Neutral-Grey-54};
+  --Colors-Neutral-Grey-56: #{$Colors-Neutral-Grey-56};
+  --Colors-Neutral-Grey-58: #{$Colors-Neutral-Grey-58};
+  --Colors-Neutral-Grey-60: #{$Colors-Neutral-Grey-60};
+  --Colors-Neutral-Grey-62: #{$Colors-Neutral-Grey-62};
+  --Colors-Neutral-Grey-64: #{$Colors-Neutral-Grey-64};
+  --Colors-Neutral-Grey-66: #{$Colors-Neutral-Grey-66};
+  --Colors-Neutral-Grey-68: #{$Colors-Neutral-Grey-68};
+  --Colors-Neutral-Grey-70: #{$Colors-Neutral-Grey-70};
+  --Colors-Neutral-Grey-72: #{$Colors-Neutral-Grey-72};
+  --Colors-Neutral-Grey-74: #{$Colors-Neutral-Grey-74};
+  --Colors-Neutral-Grey-76: #{$Colors-Neutral-Grey-76};
+  --Colors-Neutral-Grey-78: #{$Colors-Neutral-Grey-78};
+  --Colors-Neutral-Grey-80: #{$Colors-Neutral-Grey-80};
+  --Colors-Neutral-Grey-82: #{$Colors-Neutral-Grey-82};
+  --Colors-Neutral-Grey-84: #{$Colors-Neutral-Grey-84};
+  --Colors-Neutral-Grey-86: #{$Colors-Neutral-Grey-86};
+  --Colors-Neutral-Grey-88: #{$Colors-Neutral-Grey-88};
+  --Colors-Neutral-Grey-90: #{$Colors-Neutral-Grey-90};
+  --Colors-Neutral-Grey-92: #{$Colors-Neutral-Grey-92};
+  --Colors-Neutral-Grey-94: #{$Colors-Neutral-Grey-94};
+  --Colors-Neutral-Grey-96: #{$Colors-Neutral-Grey-96};
+  --Colors-Neutral-Grey-98: #{$Colors-Neutral-Grey-98};
+
+  /* --- Neutral / Foreground / 1 --- */
+  --NeutralForeground1-Rest: var(--Colors-Neutral-Grey-8);
+  --NeutralForeground1-Hover: var(--Colors-Neutral-Grey-8);
+  --NeutralForeground1-Pressed: var(--Colors-Neutral-Grey-8);
+  --NeutralForeground1-Selected: var(--Colors-Neutral-Grey-8);
+
+  /* --- Neutral / Foreground / 2 / Brand --- */
+  --NeutralForeground2Brand-Hover: #{$brand-80};
+  --NeutralForeground2Brand-Pressed: #{$brand-70};
+  --NeutralForeground2Brand-Selected: #{$brand-80};
+
+  /* --- Neutral / Foreground / 3 --- */
+  --NeutralForeground3-Rest: var(--Colors-Neutral-Grey-38);
+
+  /* --- Neutral / Foreground / 3 / Brand --- */
+  --NeutralForeground3Brand-Hover: #{$brand-80};
+  --NeutralForeground3Brand-Pressed: #{$brand-70};
+  --NeutralForeground3Brand-Selected: #{$brand-80};
+
+  /* --- Neutral / Foreground / On Brand --- */
+  --NeutralForegroundOnBrand-Rest: var(--Colors-Neutral-White);
+
+  /* --- Neutral / Stroke / Accessible --- */
+  --NeutralStrokeAccessible-Selected: #{$brand-80};
+
+  /* --- Neutral / Stroke / on Brand / 1 --- */
+  --NeutralStrokeOnBrand1-Rest: var(--Colors-Neutral-White);
+
+  /* --- Neutral / Stroke / on Brand / 2 --- */
+  --NeutralStrokeOnBrand2-Rest: var(--Colors-Neutral-White);
+  --NeutralStrokeOnBrand2-Hover: var(--Colors-Neutral-White);
+  --NeutralStrokeOnBrand2-Pressed: var(--Colors-Neutral-White);
+  --NeutralStrokeOnBrand2-Selected: var(--Colors-Neutral-White);
+
+  /* --- Brand / Background / 1 --- */
+  --BrandBackground1-Rest: #{$brand-60};
+  --BrandBackground1-Hover: #{$brand-70};
+  --BrandBackground1-Pressed: #{$brand-50};
+  --BrandBackground1-Selected: #{$brand-70};
+
+  /* --- Brand / Background / 2 --- */
+  --BrandBackground2-Rest: #{$brand-160};
+  --BrandBackground2-Hover: #{$brand-150};
+  --BrandBackground2-Pressed: #{$brand-130};
+
+  /* --- Brand / Background / 3 (Yellow - Brand 02) --- */
+  --BrandBackground3-Rest: #{$brand-02-100};
+  --BrandBackground3-Hover: #{$brand-02-110};
+  --BrandBackground3-Pressed: #{$brand-02-110};
+  --BrandBackground3-Selected: #{$brand-02-90};
+
+  /* --- Brand / Background / 4 (Orange - Brand 03) --- */
+  --BrandBackground4-Rest: #{$brand-03-90};
+  --BrandBackground4-Hover: #{$brand-03-80};
+  --BrandBackground4-Pressed: #{$brand-03-80};
+  --BrandBackground4-Selected: #{$brand-03-90};
+
+  /* --- Brand / Background / Inverted --- */
+  --BrandBackgroundInverted-Rest: var(--Colors-Neutral-White);
+  --BrandBackgroundInverted-Hover: #{$brand-160};
+  --BrandBackgroundInverted-Pressed: #{$brand-140};
+  --BrandBackgroundInverted-Selected: #{$brand-150};
+
+  /* --- Brand / Background / Compound --- */
+  --BrandBackgroundCompound-Rest: #{$brand-80};
+  --BrandBackgroundCompound-Hover: #{$brand-70};
+  --BrandBackgroundCompound-Pressed: #{$brand-60};
+
+  /* --- Brand / Background / Static --- */
+  --BrandBackgroundStatic1-Rest: #{$brand-80};
+  --BrandBackgroundStatic3-Rest: #{$brand-60};
+  --BrandBackgroundStatic4-Rest: #{$brand-40};
+
+  /* --- Brand / Foreground / 1 --- */
+  --BrandForeground1-Rest: #{$brand-80};
+  --BrandForeground1-Rest2: #{$brand-02-100};
+  --BrandForeground1-Rest3: #{$brand-03-90};
+
+  /* --- Brand / Foreground / 2 --- */
+  --BrandForeground2-Rest: #{$brand-70};
+  --BrandForeground2-Hover: #{$brand-60};
+  --BrandForeground2-Pressed: #{$brand-30};
+
+  /* --- Brand / Foreground / 3 --- */
+  --BrandForeground3-Rest: #{$brand-50};
+  --BrandForeground3-Hover: #{$brand-40};
+  --BrandForeground3-Pressed: #{$brand-30};
+
+  /* --- Brand / Foreground / Static --- */
+  --BrandForegroundStatic-Rest: #{$brand-20};
+
+  /* --- Brand / Foreground / Link --- */
+  --BrandForegroundLink-Rest: #{$brand-70};
+  --BrandForegroundLink-Hover: #{$brand-60};
+  --BrandForegroundLink-Pressed: #{$brand-40};
+  --BrandForegroundLink-Selected: #{$brand-70};
+
+  /* --- Brand / Foreground / Inverted --- */
+  --BrandForegroundInverted-Rest: #{$brand-100};
+  --BrandForegroundInverted-Hover: #{$brand-110};
+  --BrandForegroundInverted-Pressed: #{$brand-100};
+
+  /* --- Brand / Foreground / On Light --- */
+  --BrandForegroundOnLight-Rest: #{$brand-80};
+  --BrandForegroundOnLight-Hover: #{$brand-70};
+  --BrandForegroundOnLight-Pressed: #{$brand-50};
+  --BrandForegroundOnLight-Selected: #{$brand-60};
+
+  /* --- Brand / Foreground / Compound --- */
+  --BrandForegroundCompound-Rest: #{$brand-80};
+  --BrandForegroundCompound-Hover: #{$brand-70};
+  --BrandForegroundCompound-Pressed: #{$brand-60};
+
+  /* --- Brand / Stroke / 1 --- */
+  --BrandStroke1-Rest: #{$brand-80};
+
+  /* --- Brand / Stroke / 2 --- */
+  --BrandStroke2-Rest: #{$brand-140};
+  --BrandStroke2-Hover: #{$brand-120};
+  --BrandStroke2-Pressed: #{$brand-80};
+
+  /* --- Brand / Stroke / 2 / Contrast --- */
+  --BrandStroke2Contrast-Rest: #{$brand-140};
+
+  /* --- Brand / Stroke / Compound --- */
+  --BrandStrokeCompound-Rest: #{$brand-80};
+  --BrandStrokeCompound-Hover: #{$brand-70};
+  --BrandStrokeCompound-Pressed: #{$brand-60};
+
+  /* --- Shadow --- */
+  --Shadow-BrandAmbient: rgba(0, 0, 0, 0.25);
+  --Shadow-BrandKey: rgba(0, 0, 0, 0.3);
+
+  /* --- Corner Radius (Base Scale) --- */
+  --CornerRadius-None: 0;
+  --CornerRadius-20: 0.2rem;
+  --CornerRadius-40: 0.4rem;
+  --CornerRadius-60: 0.6rem;
+  --CornerRadius-80: 0.8rem;
+  --CornerRadius-120: 1.2rem;
+  --CornerRadius-160: 1.6rem;
+  --CornerRadius-240: 2.4rem;
+  --CornerRadius-320: 3.2rem;
+  --CornerRadius-400: 4rem;
+  --CornerRadius-Circular: 9999px;
+
+  /* --- Layout / Border Radius (Semantic) --- */
+  --BorderRadius-None: var(--CornerRadius-None);
+  --BorderRadius-Small: var(--CornerRadius-20);
+  --BorderRadius-Medium: var(--CornerRadius-40);
+  --BorderRadius-Large: var(--CornerRadius-60);
+  --BorderRadius-XLarge: var(--CornerRadius-80);
+  --BorderRadius-Circular: var(--CornerRadius-Circular);
+}

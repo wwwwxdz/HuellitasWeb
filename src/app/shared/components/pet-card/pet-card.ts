@@ -1,4 +1,4 @@
-import { Component, input, output, computed } from '@angular/core';
+import { Component, input, output, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PetReport } from '../../../core/models/pet.model';
 import { PetCardBadgeComponent } from '../pet-card-badge/pet-card-badge';
@@ -10,7 +10,7 @@ import { PetCardBadgeComponent } from '../pet-card-badge/pet-card-badge';
   templateUrl: './pet-card.html',
   styleUrl: './pet-card.scss',
   host: {
-    'class': 'pet-card',
+    class: 'pet-card',
   },
 })
 export class PetCardComponent {
@@ -26,31 +26,71 @@ export class PetCardComponent {
   /** Evento emitido al hacer clic en compartir */
   readonly share = output<PetReport>();
 
-  /** Código formateado `#PE-00000` */
-  readonly reportCode = computed<string>(() => {
-    const id = this.pet().id_reporte_mascota || '';
-    const num = id.replace(/\D/g, '').slice(-5).padStart(5, '0');
-    return `#PE-${num}`;
+  /** Índice activo del carrusel de fotos de la tarjeta */
+  readonly activeImageIndex = signal<number>(0);
+
+  /** Lista de imágenes disponibles (máximo 6 dots) */
+  readonly galleryImages = computed<string[]>(() => {
+    const p = this.pet();
+    const urls: string[] = [];
+    if (p.imagen_principal?.url) urls.push(p.imagen_principal.url);
+    if (p.imagenes?.length) {
+      for (const img of p.imagenes) {
+        if (img.url && !urls.includes(img.url)) urls.push(img.url);
+      }
+    }
+    return urls.length ? urls.slice(0, 6) : ['/images/pet-placeholder.png'];
   });
 
-  /** Tipo de sexo: 'hembra' | 'macho' | null */
-  readonly gender = computed<'hembra' | 'macho' | null>(() => {
+  /** Cantidad visual de dots (hasta 6) */
+  readonly dots = computed<number[]>(() => {
+    const count = Math.min(Math.max(this.galleryImages().length, 6), 6);
+    return Array.from({ length: count }, (_, i) => i);
+  });
+
+  /** Especie capitalizada (ej. "Gato", "Perro") */
+  readonly speciesLabel = computed<string>(() => {
+    const raw = (this.pet().tipo || 'Mascota').trim();
+    return raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+  });
+
+  /** Tipo de sexo: 'hembra' | 'macho' (mock 'macho' por defecto si no viene dato) */
+  readonly gender = computed<'hembra' | 'macho'>(() => {
     const raw = (this.pet().caracteristicas?.['sexo'] || '').toLowerCase();
     if (raw.includes('hembra') || raw.includes('female') || raw === 'h') return 'hembra';
-    if (raw.includes('macho') || raw.includes('male') || raw === 'm') return 'macho';
-    return null;
+    return 'macho';
   });
 
   /** Información del icono SVG de género */
-  readonly genderIcon = computed<{ url: string; alt: string } | null>(() => {
-    const g = this.gender();
-    if (g === 'hembra') {
-      return { url: '/icons/femaleIcon.svg', alt: 'Hembra' };
+  readonly genderIcon = computed<{ url: string; alt: string; label: string }>(() => {
+    if (this.gender() === 'hembra') {
+      return { url: '/icons/hembra.svg', alt: 'Hembra', label: 'Hembra' };
     }
-    if (g === 'macho') {
-      return { url: '/icons/macho.svg', alt: 'Macho' };
-    }
-    return null;
+    return { url: '/icons/machoIcon.svg', alt: 'Macho', label: 'Macho' };
+  });
+
+  /** Fecha formateada tipo "Publ. Ayer a las 4:29 pm" */
+  readonly formattedDate = computed<string>(() => {
+    const raw = this.pet().creado_en;
+    if (!raw) return 'Publ. Reciente';
+    const date = new Date(raw);
+    if (Number.isNaN(date.getTime())) return 'Publ. Reciente';
+
+    const now = new Date();
+    const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const startTarget = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+    const diffDays = Math.round((startToday - startTarget) / 86_400_000);
+
+    const timeStr = date
+      .toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', hour12: true })
+      .replace('a. m.', 'am')
+      .replace('p. m.', 'pm');
+
+    if (diffDays === 0) return `Publ. Hoy a las ${timeStr}`;
+    if (diffDays === 1) return `Publ. Ayer a las ${timeStr}`;
+
+    const dayStr = date.toLocaleDateString('es-PE', { day: 'numeric', month: 'short' });
+    return `Publ. ${dayStr}, ${timeStr}`;
   });
 
   /** Ubicación concatenada */
@@ -60,10 +100,31 @@ export class PetCardComponent {
     return parts.length ? parts.join(', ') : 'Perú';
   });
 
-  /** URL de la imagen principal */
+  /** URL de la imagen activa */
   readonly imageUrl = computed<string>(() => {
-    return this.pet().imagen_principal?.url || '/images/pet-placeholder.png';
+    const imgs = this.galleryImages();
+    const idx = this.activeImageIndex();
+    return imgs[idx] || imgs[0] || '/images/pet-placeholder.png';
   });
+
+  /** Texto de recompensa si el reporte ofrece recompensa */
+  readonly rewardText = computed<string | null>(() => {
+    const p = this.pet();
+    const hasReward =
+      Boolean(p.recompensa || p.caracteristicas?.recompensa) ||
+      (typeof p.monto_recompensa === 'number' && p.monto_recompensa > 0);
+    if (!hasReward) return null;
+    const amount = p.monto_recompensa ?? 0;
+    return `Recompensa: S/.${amount}`;
+  });
+
+  /** Seleccionar imagen desde los dots */
+  onSelectDot(index: number, event: MouseEvent): void {
+    event.stopPropagation();
+    if (index < this.galleryImages().length) {
+      this.activeImageIndex.set(index);
+    }
+  }
 
   /** Alternar estado de guardado */
   onToggleSave(event: MouseEvent): void {

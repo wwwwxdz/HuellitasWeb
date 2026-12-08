@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
 
@@ -25,6 +26,7 @@
   text-decoration: none;
   white-space: nowrap;
   outline: none;
+  @include text-body-1-strong;
 
   &:focus-visible {
     outline: 2px solid var(--primary-color);
@@ -42,11 +44,11 @@
 
 /* --- Formas --- */
 .btn-pill {
-  border-radius: 50px;
+  border-radius: var(--BorderRadius-Circular);
 }
 
 .btn-rounded {
-  border-radius: var(--border-radius-md, 12px);
+  border-radius: var(--CornerRadius-120);
 }
 
 /* --- Ancho Completo --- */
@@ -97,14 +99,12 @@
 
 /* 1. Principal (Primary) */
 .btn-primary {
-  background-color: var(--primary-color);
+  background-color: $brand-03-90;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(95, 102, 0, 0.15);
 
   &:hover:not(:disabled) {
     background-color: #926b12; // Un tono de hover consistente con el navbar
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(173, 129, 26, 0.3);
   }
 
   &:active:not(:disabled) {
@@ -115,8 +115,8 @@
 /* 2. Delineado (Outline) */
 .btn-outline {
   background-color: transparent;
-  color: #ffffff;
-  border-color: #dddbcc;
+  color: #1c1b11;
+  border: #afad9f8d 1px solid;
 
   &:hover:not(:disabled) {
     background-color: rgba(255, 255, 255, 0.1);
@@ -175,6 +175,21 @@
   &:hover:not(:disabled) {
     background-color: #059669;
     transform: translateY(-1px);
+  }
+}
+
+/* 7. Brand ($brand-60) */
+.btn-brand {
+  background-color: $brand-60;
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background-color: color.adjust($brand-60, $lightness: -6%);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
   }
 }
 

@@ -1,22 +1,28 @@
-@use "styles/typography" as *;
+@use "styles/variables" as *;
 
 :host {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 1.4rem;
-  /* Solo top-left y top-right son rounded; bottom es plano */
-  border-radius: 0.8rem 0.8rem 0 0 !important;
-  border-bottom-left-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
+  gap: 0.5rem;
+  padding: 0.45rem 1.2rem;
+  border-radius: var(--BorderRadius-None) var(--BorderRadius-None) var(--BorderRadius-Large)
+    var(--BorderRadius-Large) !important;
   @include text-caption-1-strong(#ffffff);
   white-space: nowrap;
-  line-height: 1.15;
+  line-height: 1.2;
   background-color: #c50f1f !important; // Fallback y estado Perdido
   user-select: none;
   box-sizing: border-box;
   position: relative;
   z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+  .pet-card-badge__icon {
+    width: 1.4rem;
+    height: 1.3rem;
+    flex-shrink: 0;
+  }
 
   /* Estado Perdido: bg C50F1F */
   &.pet-card-badge--perdido,
@@ -33,6 +39,6 @@
   /* Estado Adopción */
   &.pet-card-badge--adopcion,
   &[data-status="adopcion"] {
-    background-color: #e07a00 !important;
+    background-color: #0e6b74 !important;
   }
 }

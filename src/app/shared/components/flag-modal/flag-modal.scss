@@ -30,7 +30,7 @@
   padding: 12px;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
-  border-radius: 12px;
+  border-radius: var(--CornerRadius-120);
   color: var(--text-main);
   font-size: 0.85rem;
   font-weight: 600;
@@ -66,7 +66,7 @@
   padding: 12px;
   border: 1px solid var(--border-color);
   background: var(--bg-input);
-  border-radius: 12px;
+  border-radius: var(--CornerRadius-120);
   color: var(--text-main);
   font-family: inherit;
   font-size: 0.9rem;
@@ -87,7 +87,7 @@
   border: 1px solid var(--border-color);
   background: var(--bg-input);
   color: var(--text-main);
-  border-radius: 10px;
+  border-radius: var(--BorderRadius-XLarge);
   font-weight: 700;
   cursor: pointer;
   transition: var(--theme-transition);
@@ -102,7 +102,7 @@
   border: none;
   background: var(--danger);
   color: #fff;
-  border-radius: 10px;
+  border-radius: var(--BorderRadius-XLarge);
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;

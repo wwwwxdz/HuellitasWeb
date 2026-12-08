@@ -1,7 +1,7 @@
 .detail-comments-section {
   background-color: var(--bg-card, #18181b);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   padding: 2.4rem;
   display: flex;
   flex-direction: column;
@@ -20,7 +20,7 @@
     padding: 0 1.6rem;
     background-color: rgba(0, 0, 0, 0.2);
     border: 1px solid var(--border-color, #27272a);
-    border-radius: 12px;
+    border-radius: var(--CornerRadius-120);
     color: var(--text-main, #f4f4f5);
     font-size: 1.4rem;
     font-family: var(--font-body);
@@ -37,7 +37,7 @@
     .btn {
       height: 4.6rem;
       padding: 0 1.8rem;
-      border-radius: 12px;
+      border-radius: var(--CornerRadius-120);
       font-size: 1.4rem;
       font-family: var(--font-brand);
     }

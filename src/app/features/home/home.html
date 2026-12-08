@@ -4,19 +4,51 @@
 </div>
 
 <main class="main-content">
-  <app-hero-section></app-hero-section>
+  <div class="hero-wrapper">
+    <app-hero-section></app-hero-section>
+  </div>
 
   <app-features-section></app-features-section>
 
   <app-pets-showcase-section></app-pets-showcase-section>
 
-  <app-alerts-map-section></app-alerts-map-section>
-
-  <app-mission-section></app-mission-section>
+  <div class="map-wrapper">
+    <app-alerts-map-section></app-alerts-map-section>
+  </div>
 
   <app-adoption-section></app-adoption-section>
 
-  <app-testimonials-cta></app-testimonials-cta>
+  <div class="next-steps-wrapper">
+    <app-next-steps-section></app-next-steps-section>
+
+    <!-- Ola y plantas decorativas inferiores fuera de next-steps -->
+    <img
+      src="/images/wiveTop.png"
+      alt=""
+      class="next-steps-wrapper__wave-bottom"
+      aria-hidden="true"
+    />
+    <img
+      src="/images/adoptPlantasLeft.png"
+      alt=""
+      class="next-steps-wrapper__plant next-steps-wrapper__plant--left"
+      aria-hidden="true"
+    />
+    <img
+      src="/images/adoptPlantaCenter.png"
+      alt=""
+      class="next-steps-wrapper__plant next-steps-wrapper__plant--center"
+      aria-hidden="true"
+    />
+    <img
+      src="/images/adoptPlantasRight.png"
+      alt=""
+      class="next-steps-wrapper__plant next-steps-wrapper__plant--right"
+      aria-hidden="true"
+    />
+  </div>
+
+  <app-help-huellitas-section></app-help-huellitas-section>
 </main>
 
 <app-footer></app-footer>

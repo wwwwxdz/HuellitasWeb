@@ -16,7 +16,7 @@
   font-size: 2.2rem;
   font-weight: 400;
   font-family: $font-house;
-  border-radius: 12px;
+  border-radius: var(--CornerRadius-120);
   border: 1px solid var(--border-color);
   background: var(--bg-dark);
   color: var(--text-main);

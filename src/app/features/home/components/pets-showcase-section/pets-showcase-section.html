@@ -1,173 +1,107 @@
-<section class="pets-showcase-section">
-  <!-- Banner Superior Crema (Ola de transición, Árboles, Línea punteada, Título, Subtítulo y Tabs) -->
-  <div class="pss-header-banner">
-    <!-- Ola superior verde de transición desde features -->
-    <div class="pss-top-wave" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path
-          d="M0,35 C180,25 290,68 420,68 C530,68 620,15 720,15 C820,15 910,68 1020,68 C1150,68 1260,25 1440,35 L1440,0 L0,0 Z"
-          fill="#becaa6"
-        />
-      </svg>
-    </div>
-
-    <!-- Árboles decorativos a los lados (más pequeños) -->
-    <img src="/images/Arbol.svg" alt="" class="pss-deco-tree tree-left" aria-hidden="true" />
-    <img src="/images/Arbol.svg" alt="" class="pss-deco-tree tree-right" aria-hidden="true" />
-
-    <!-- Líneas punteadas cortas en cada árbol (lineaShort) -->
+<section class="pets-showcase">
+  <!-- Banner Superior Crema (Contenedor con arco ovalado, Plantas decorativas, Título, Subtítulo, Tabs y Ribbon) -->
+  <div class="pets-showcase__banner">
+    <!-- Plantas decorativas a los lados -->
     <img
-      src="/images/lineaShort.png"
+      src="/images/plantas1.svg"
       alt=""
-      class="pss-deco-line-short line-left"
+      class="pets-showcase__deco-plant pets-showcase__deco-plant--left"
       aria-hidden="true"
     />
     <img
-      src="/images/lineaShort.png"
+      src="/images/plantas2.svg"
       alt=""
-      class="pss-deco-line-short line-right"
+      class="pets-showcase__deco-plant pets-showcase__deco-plant--right"
       aria-hidden="true"
     />
 
     <!-- Div con Título y Descripción -->
-    <div class="pss-header-text">
-      <h2 class="pss-title">Mascotas que buscan volver a casa</h2>
-      <p class="pss-subtitle">
-        Conoce los reportes más recientes y ayúdanos a encontrar a sus familias.
+    <div class="pets-showcase__header-text">
+      <h2 class="pets-showcase__title">Reportes recientes: Mascotas que buscan volver a casa.</h2>
+      <p class="pets-showcase__subtitle">
+        Conoce los reportes más recientes y ayúdanos a reunir a las mascotas con sus familias.
       </p>
     </div>
 
-    <!-- Tabs en el bottom del header con z-index e iconos -->
-    <div class="pss-tabs" role="tablist">
+    <!-- Tabs en el bottom del header -->
+    <div class="pets-showcase__tabs" role="tablist">
       <button
-        class="pss-tab"
-        [class.pss-tab--active]="activeTab() === 'lost'"
+        type="button"
+        class="pets-showcase__tab"
+        [class.pets-showcase__tab--active]="activeTab() === 'lost'"
         (click)="setTab('lost')"
         role="tab"
         [attr.aria-selected]="activeTab() === 'lost'"
       >
-        <span class="pss-tab-text">Mascotas perdidas</span>
+        <span class="pets-showcase__tab-text">Mascotas perdidas</span>
         <img
           src="/images/exclamacion.png"
           alt=""
-          class="pss-tab-icon pss-tab-icon--exclamation"
+          class="pets-showcase__tab-icon pets-showcase__tab-icon--exclamation"
           aria-hidden="true"
         />
       </button>
+
       <button
-        class="pss-tab"
-        [class.pss-tab--active]="activeTab() === 'found'"
+        type="button"
+        class="pets-showcase__tab"
+        [class.pets-showcase__tab--active]="activeTab() === 'found'"
         (click)="setTab('found')"
         role="tab"
         [attr.aria-selected]="activeTab() === 'found'"
       >
-        <span class="pss-tab-text">Mascotas encontradas</span>
+        <span class="pets-showcase__tab-text">Mascotas encontradas</span>
         <img
           src="/images/corazon.png"
           alt=""
-          class="pss-tab-icon pss-tab-icon--heart"
+          class="pets-showcase__tab-icon pets-showcase__tab-icon--heart"
           aria-hidden="true"
         />
       </button>
     </div>
 
-    <!-- Cinta de fecha destacada (Ribbon) -->
-    <div class="pss-date-ribbon" aria-label="Fecha destacada">
+    <!-- Cinta destacada (Ribbon) -->
+    <div class="pets-showcase__ribbon" aria-label="Comparte y ayuda">
       <svg
-        class="pss-date-ribbon__bg"
-        viewBox="0 0 240 56"
+        class="pets-showcase__ribbon-bg"
+        viewBox="0 0 260 56"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
-        <path d="M14 0 H240 L226 28 L236 56 H0 L26 28 Z" fill="#E57700" />
+        <path d="M0 0 H260 L248 28 L260 56 H0 L12 28 Z" fill="#E57700" />
         <line
-          x1="20"
+          x1="18"
           y1="7"
-          x2="230"
+          x2="242"
           y2="7"
-          stroke="#ffffff"
+          stroke="rgba(255, 255, 255, 0.42)"
           stroke-width="2"
-          stroke-dasharray="6 4"
+          stroke-dasharray="5 5"
         />
         <line
-          x1="10"
+          x1="18"
           y1="49"
-          x2="224"
+          x2="242"
           y2="49"
-          stroke="#ffffff"
+          stroke="rgba(255, 255, 255, 0.42)"
           stroke-width="2"
-          stroke-dasharray="6 4"
+          stroke-dasharray="5 5"
         />
       </svg>
-      <span class="pss-date-ribbon__text">{{ bannerDate() }}</span>
+      <span class="pets-showcase__ribbon-text">{{ bannerDate() }}</span>
     </div>
   </div>
 
-  <!-- Contenedor del Carrusel de Tarjetas -->
-  <div class="pss-container container">
-    <div class="pss-carousel-layout">
-      <!-- Contenedor separado para flecha anterior -->
-      <div class="pss-nav-slot pss-nav-slot--prev">
-        <app-carousel-arrow-btn
-          direction="prev"
-          ariaLabel="Ver mascotas anteriores"
-          (clicked)="scrollTrack('prev')"
-        ></app-carousel-arrow-btn>
-      </div>
-
-      <!-- Contenedor separado para el track de tarjetas -->
-      <div class="pss-cards-container">
-        <div class="pss-cards-track" #cardsTrack appDragScroll [sensitivity]="1.3">
-          @for (pet of displayedPets(); track pet.id_reporte_mascota) {
-            <app-pet-card
-              [pet]="pet"
-              [isSaved]="isSaved(pet.id_reporte_mascota)"
-              (save)="toggleSave($event)"
-            ></app-pet-card>
-          }
-        </div>
-      </div>
-
-      <!-- Contenedor separado para flecha siguiente -->
-      <div class="pss-nav-slot pss-nav-slot--next">
-        <app-carousel-arrow-btn
-          direction="next"
-          ariaLabel="Ver mascotas siguientes"
-          (clicked)="scrollTrack('next')"
-        ></app-carousel-arrow-btn>
-      </div>
-    </div>
-
-    <!-- Indicadores de paginación (Dots) -->
-    <div class="pss-dots" aria-hidden="true">
-      <span class="pss-dot pss-dot--active"></span>
-      <span class="pss-dot"></span>
-      <span class="pss-dot"></span>
-      <span class="pss-dot"></span>
-      <span class="pss-dot"></span>
-    </div>
-  </div>
-
-  <!-- Transición inferior con Olas, Línea de loop punteada y Huellas (según diseño) -->
-  <div class="pss-bottom-transition" aria-hidden="true">
-    <!-- SVG de Ola inferior -->
-    <svg
-      class="pss-bottom-wave-svg"
-      viewBox="0 0 1440 180"
-      preserveAspectRatio="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <!-- Ola inferior: empieza normal → cae → sube → cae poco → sube el doble (empujada a la derecha) → cae al final -->
-      <path
-        d="M0,90 C200,80 110,130 300,150 C440,170 500,100 620,80 C740,60 800,120 900,130 C1040,140 1140,40 1280,20 C1360,8 1410,40 1440,65 L1440,180 L0,180 Z"
-        fill="#2e3d00"
-      />
-    </svg>
-
-    <!-- Línea punteada con bucle que termina en las huellas -->
-    <img src="/images/lineasFull.png" alt="" class="pss-deco-line-loop" />
-
-    <!-- Huellitas y corazones decorativos a la derecha ascendiendo sobre la ola -->
-    <img src="/images/huellitasFull.png" alt="" class="pss-deco-paws-wave" />
+  <!-- Sección Padre del Carrusel (Fondo $brand-30 de ancho completo) -->
+  <div class="pets-showcase__carousel">
+    <app-pets-carousel
+      [pets]="displayedPets()"
+      [savedIds]="savedPetIds()"
+      theme="dark"
+      ctaText="Ver Todos los Reportes"
+      ctaRoute="/pets/reports"
+      (save)="toggleSave($event)"
+    ></app-pets-carousel>
   </div>
 </section>

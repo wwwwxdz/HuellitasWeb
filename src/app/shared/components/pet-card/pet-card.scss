@@ -1,13 +1,15 @@
+@use "sass:color";
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
+
 :host {
   position: relative;
-  background-color: #ffffff;
-  border-radius: 1.2rem;
+  background-color: var(--Colors-Neutral-White);
+  border-radius: var(--CornerRadius-120);
   padding: 1rem;
-  width: 28rem;
-  min-width: 28rem;
-  max-width: 28rem;
+  width: 32.5rem;
+  min-width: 32.5rem;
+  max-width: 32.5rem;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -23,21 +25,27 @@
     min-width: 25.5rem;
     max-width: 25.5rem;
     padding: 1rem;
-    border-radius: 2rem;
+    border-radius: var(--CornerRadius-240);
   }
 }
 
-/* Badge de estado sobresaliendo arriba a la izquierda (montado sobre la tarjeta) */
+/* Badge de estado colgando desde el borde superior del contenedor padre */
 .pet-card__badge {
   position: absolute;
   top: 0;
-  transform: translateY(-100%);
   left: 2rem;
   z-index: 10;
 
   @include mobile {
+    top: 0;
     left: 1.6rem;
   }
+}
+
+/* Wrapper para permitir que la cinta de recompensa sobresalga de la foto */
+.pet-card__media-wrap {
+  position: relative;
+  width: 100%;
 }
 
 /* Imagen y código */
@@ -45,12 +53,46 @@
   position: relative;
   width: 100%;
   height: 20rem;
-  border-radius: 0.6rem;
+  border-radius: var(--BorderRadius-Large);
+  box-shadow: 0.1rem 0.1rem 0 0.2rem rgba(46, 49, 0, 0.08);
   overflow: hidden;
 
   @include mobile {
     height: 18rem;
   }
+}
+
+/* Cinta de recompensa inferior (estilo Comparte y ayuda) */
+.pet-card__reward-ribbon {
+  position: absolute;
+  bottom: -1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 18.5rem;
+  height: 3.1rem;
+  padding: 0 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pet-card__reward-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pet-card__reward-text {
+  position: relative;
+  z-index: 1;
+  @include text-body-1-strong(#ffffff);
+  white-space: nowrap;
+  line-height: 1;
 }
 
 .pet-card__img {
@@ -63,106 +105,124 @@
   pointer-events: none;
 }
 
-.pet-card__code {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background-color: #1a2300;
-  color: #e6f1c6;
-  font-family: $font-mono;
-  font-size: 1.35rem;
-  font-weight: 500;
-  padding: 0.35rem 0.85rem;
-  letter-spacing: 0;
-  z-index: 2;
-  line-height: 1.6rem;
-}
-
 /* Contenido textual */
 .pet-card__body {
   display: flex;
   flex-direction: column;
-  padding: 1.4rem 0.6rem 0.4rem 0.6rem;
+  padding: 1.6rem 0.4rem 0.2rem;
+  gap: 1.8rem;
+}
+
+.pet-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  min-width: 0;
+}
+
+.pet-card__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.8rem;
 }
 
-.pet-card__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.8rem;
+.pet-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  @include text-caption-1($NeutralForeground3-Rest);
+  min-width: 0;
+}
+
+.pet-card__species-icon {
+  display: inline-block;
+  width: 1.23rem;
+  height: 1.076rem;
+  flex-shrink: 0;
+  background-color: $NeutralForeground3-Rest;
+  -webkit-mask: url("/icons/HuellaIcon.svg") no-repeat center / contain;
+  mask: url("/icons/HuellaIcon.svg") no-repeat center / contain;
+}
+
+.pet-card__gender-icon {
+  display: inline-block;
+  width: 1.23rem;
+  height: 1.076rem;
+  flex-shrink: 0;
+  background-color: $NeutralForeground3-Rest;
+  -webkit-mask-image: var(--gender-icon);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: var(--gender-icon);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.pet-card__species,
+.pet-card__gender {
+  white-space: nowrap;
+}
+
+.pet-card__meta-sep {
+  opacity: 0.7;
+}
+
+/* Dots de galería (7x7px) */
+.pet-card__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.pet-card__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: var(--BorderRadius-Circular);
+  background-color: var(--Colors-Neutral-Grey-80);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &--active {
+    background-color: $BrandForeground1-Rest3;
+  }
 }
 
 .pet-card__info-group {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.2rem;
   min-width: 0;
-  flex: 1;
 }
 
 .pet-card__name {
-  color: #1a2403;
-  @include text-title-1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
+  @include text-title-3($BrandForegroundStatic-Rest);
+  margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
-.pet-card__gender-icon {
-  width: 1.6rem;
-  height: 1.6rem;
-  object-fit: contain;
-  flex-shrink: 0;
-  display: inline-block;
-  vertical-align: middle;
-}
-
-.pet-card__save-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.18s ease;
-
-  &:hover {
-    transform: scale(1.15);
-  }
-
-  &--active {
-    filter: drop-shadow(0 0 3px rgba(220, 160, 0, 0.8));
-  }
-}
-
-.pet-card__save-icon {
-  width: 1.4rem;
-  height: 1.8rem;
-  object-fit: contain;
+.pet-card__date {
+  @include text-caption-1($NeutralForeground3-Rest);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pet-card__location {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  color: #555e3e;
-  font-family: $font-main, sans-serif;
-  font-size: 1.35rem;
+  gap: 0.5rem;
+  @include text-caption-1-strong($NeutralForeground3-Rest);
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .pet-card__location-icon {
@@ -173,29 +233,70 @@
   opacity: 0.85;
 }
 
-/* Botón Compartir */
+.pet-card__location-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Fila inferior de botones */
+.pet-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
 .pet-card__share-btn {
-  background-color: #F2F0E1;
-  color: #222a07;
+  flex: 1;
+  background-color: $BrandBackground1-Rest;
+  color: var(--NeutralForegroundOnBrand-Rest);
   border: none;
-  border-radius: 10rem;
+  border-radius: var(--BorderRadius-Circular);
   padding: 1rem 1.6rem;
-  font-family: $font-main, sans-serif;
-  font-size: 1.45rem;
-  font-weight: $weight-semibold;
+  @include text-body-1-strong;
   cursor: pointer;
-  width: 100%;
-  margin-top: 0.6rem;
   transition:
     background-color 0.2s ease,
     transform 0.18s ease;
 
   &:hover {
-    background-color: #e5e2cd;
+    background-color: color.adjust($brand-60, $lightness: -6%);
     transform: translateY(-1px);
   }
 
   &:active {
     transform: translateY(0);
   }
+}
+
+.pet-card__save-btn {
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--BorderRadius-Circular);
+  background-color: var(--Colors-Neutral-Grey-90);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    transform 0.18s ease;
+
+  &:hover {
+    background-color: var(--Colors-Neutral-Grey-86);
+    transform: scale(1.06);
+  }
+
+  &--active {
+    filter: drop-shadow(0 0 3px rgba(220, 160, 0, 0.8));
+  }
+}
+
+.pet-card__save-icon {
+  width: 1.3rem;
+  height: 1.7rem;
+  object-fit: contain;
 }

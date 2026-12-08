@@ -10,13 +10,13 @@
   border-left: none;
   border-right: none;
   border-bottom: none;
-  border-radius: 0;
+  border-radius: var(--BorderRadius-None);
   flex-shrink: 0;
   z-index: 10;
   
   @media (min-width: 768px) {
     margin: 0 1.6rem 1.6rem;
-    border-radius: 24px;
+    border-radius: var(--CornerRadius-240);
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 20px rgba(0,0,0,0.15);
     backdrop-filter: blur(10px);
@@ -27,7 +27,7 @@
   flex: 1;
   background: var(--bg-input);
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--BorderRadius-Circular);
   padding: 1.2rem 1.8rem;
   color: var(--text-main);
   font-family: var(--font-body), sans-serif;

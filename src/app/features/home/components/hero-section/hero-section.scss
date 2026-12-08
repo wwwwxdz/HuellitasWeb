@@ -1,57 +1,267 @@
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
 
-/* --- Hero Section (Mockup con Polaroid y Fondo Bosque) --- */
 .hero {
   position: relative;
-  min-height: 90vh;
-  padding: 8rem 1.5rem 5rem;
+  min-height: 77.412rem;
   display: flex;
+
+  @include tablet {
+    min-height: auto;
+  }
   align-items: center;
   justify-content: center;
   overflow: hidden;
   font-family: var(--font-main), sans-serif;
-  color: #ffffff;
+  color: var(--NeutralForegroundOnBrand-Rest);
   z-index: 10;
-}
+  background-image: url("/images/heroSection.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  border-radius: var(--CornerRadius-160) var(--CornerRadius-160) var(--BorderRadius-None) var(--BorderRadius-None);
 
-/* --- Video de Fondo con Overlay --- */
-.hero-video-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  overflow: hidden;
-
-  .hero-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .hero-video-overlay {
+  /* Overlay suave para asegurar máxima legibilidad de los textos */
+  &__overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: #121500;
-    background: linear-gradient(0deg, rgba(18, 21, 0, 0.357) 40%, rgba(18, 21, 0, 0.745) 90%);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, rgba(177, 165, 62, 0) 26%);
+    z-index: 1;
+    pointer-events: none;
   }
-}
 
-/* Curva sutil de transición hero → siguiente sección */
-.hero-wave {
-  position: absolute;
-  bottom: -1px; /* -1px para evitar línea blanca entre sección y ola */
-  left: 0;
-  width: 100%;
-  line-height: 0;
-  z-index: 15;
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 136rem;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+    gap: 2rem;
 
-  svg {
+    @include tablet {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4rem;
+    }
+  }
+
+  /* Columna Izquierda: Información Principal */
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 48rem;
+    width: 100%;
+    gap: 3rem;
+    animation: fadeInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    @include tablet {
+      align-items: center;
+      text-align: center;
+      max-width: 58rem;
+    }
+  }
+
+  &__main-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4rem;
+    width: 100%;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #ffffff3e;
+
+    @include tablet {
+      align-items: center;
+    }
+  }
+
+  &__header-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    @include tablet {
+      align-items: center;
+    }
+  }
+
+  &__title {
+    @include text-large-title($brand-02-100);
+    margin: 0;
+  }
+
+  &__description {
+    @include text-body-2(var(--NeutralForegroundOnBrand-Rest));
+  }
+
+  /* Botones de Acción */
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    width: 100%;
+
+    @include mobile {
+      flex-direction: column;
+      gap: 1.25rem;
+
+      app-button {
+        width: 100%;
+        display: block;
+
+        ::ng-deep .btn {
+          width: 100%;
+        }
+      }
+    }
+
+    @include tablet {
+      justify-content: center;
+    }
+  }
+
+  &__btn {
+    &--report ::ng-deep .btn {
+      background-color: var(--BrandBackground4-Rest);
+      border-color: var(--BrandBackground4-Rest);
+      color: var(--NeutralForegroundOnBrand-Rest);
+      font-weight: 700;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+
+      &:hover {
+        background-color: var(--BrandBackground4-Hover);
+        border-color: var(--BrandBackground4-Hover);
+        transform: translateY(-1px);
+      }
+    }
+
+    &--map ::ng-deep .btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background-color: rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(4px);
+      color: var(--NeutralForegroundOnBrand-Rest);
+      font-weight: 700;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.18);
+        border-color: var(--NeutralStrokeOnBrand2-Hover);
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  /* Estadísticas / Items Inferiores */
+  &__stats {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 2rem;
+
+    @include tablet {
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    @include mobile {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  &__stat-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__stat-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__stat-text {
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+
+    span {
+      @include text-body-1-strong;
+    }
+  }
+
+  /* Columna Derecha: Imagen Polaroid */
+  &__media {
+    flex-shrink: 0;
+    max-width: 94rem;
+    width: 40%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    animation: fadeInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    position: relative;
+    z-index: 5;
+
+    @include tablet {
+      width: 75%;
+      max-width: 34rem;
+      justify-content: center;
+    }
+
+    @include mobile {
+      width: 90%;
+      max-width: 30rem;
+      margin-top: 1rem;
+    }
+  }
+
+  &__right-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    pointer-events: auto;
+    user-select: none;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover {
+      transform: scale(1.03) rotate(1deg);
+    }
+  }
+
+  /* Curva de Transición Inferior */
+  &__wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  &__wave-svg {
     display: block;
     width: 100%;
     height: 90px;
@@ -62,181 +272,25 @@
   }
 }
 
-.hero-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  position: relative;
-  z-index: 10;
-}
-
-.hero-center-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.7rem;
-  text-align: center;
-  max-width: 45.7rem;
-  width: 100%;
-  margin: 0 auto;
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.hero-main-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5.1rem;
-  width: 100%;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.hero-header-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $space-md;
-}
-
-.hero-title {
-  @include text-large-title(#ffdd00);
-}
-
-.hero-description {
-  @include text-body-2(#ffffff);
-  width: 100%;
-}
-
-/* --- Botones --- */
-.hero-actions-new {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  width: 100%;
-  @include text-subtitle-2;
-  @include mobile {
-    flex-direction: column;
-    gap: 1.25rem;
-
-    app-button {
-      width: 100%;
-      display: block;
-
-      ::ng-deep .btn {
-        width: 100%;
-      }
-    }
-  }
-}
-
-/* --- Estadísticas Inferiores con Iconos --- */
-.hero-stats-new {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  width: 90%;
-  margin: 0;
-}
-
-.stat-item-new {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  .stat-icon {
-    object-fit: contain;
-  }
-
-  .stat-text {
-    display: flex;
-    flex-direction: column;
-    text-align: start;
-
-    span {
-      display: block;
-      @include text-body-1-strong;
-    }
-  }
-}
-
-/* --- Polaroids Flotantes (Hero 1 y Hero 2) --- */
-.hero-polaroid {
-  position: absolute;
-  display: block;
-  z-index: 5;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  background-color: transparent;
-  padding: 0;
-  box-shadow: none;
-  border-radius: 0;
-  cursor: pointer;
-
-  @include tablet {
-    display: none;
-  }
-
-  @include mobile {
-    display: none;
-  }
-
-  img {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: transparent;
-    box-shadow: none;
-  }
-}
-
-/* Polaroid Izquierda (Hero 1) */
-.polaroid-left {
-  left: 3%;
-  top: 25%;
-  width: 36.4rem;
-  transform: rotate(-8deg);
-
-  &:hover {
-    transform: rotate(-5deg) scale(1.06) translateY(-8px);
-    z-index: 12;
-  }
-
-  @include tablet {
-    width: 230px;
-    left: 2%;
-  }
-}
-
-/* Polaroid Derecha (Hero 2) */
-.polaroid-right {
-  right: 5%;
-  top: 22%;
-  width: 37rem;
-  transform: rotate(6deg);
-
-  &:hover {
-    transform: rotate(3deg) scale(1.06) translateY(-8px);
-    z-index: 12;
-  }
-
-  @include tablet {
-    width: 240px;
-    right: 2%;
-  }
-}
-
-/* --- Animaciones --- */
-@keyframes fadeInUp {
+/* Animaciones */
+@keyframes fadeInLeft {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateX(-24px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

@@ -1,39 +1,47 @@
 <section class="features-section">
-  <div class="features-container container">
-    <!-- Columna Izquierda: Información (Title + Desc juntos con gap, y Button en div separado) -->
-    <div class="features-info-col">
-      <!-- Título y Descripción juntos -->
-      <div class="features-text-block">
-        <h2 class="features-title">Ayudar es más fácil de lo que imaginas.</h2>
-        <p class="features-subtitle">
-          Cada situación es diferente, pero todas comienzan con un primer paso.
-        </p>
-      </div>
+  <!-- Huellitas decorativas en las esquinas superiores -->
+  <img
+    src="/images/huelltasFull.svg"
+    alt=""
+    class="features-section__deco-paws features-section__deco-paws--left"
+    aria-hidden="true"
+  />
+  <img
+    src="/images/huelltasFull.svg"
+    alt=""
+    class="features-section__deco-paws features-section__deco-paws--right"
+    aria-hidden="true"
+  />
 
-      <!-- Div separado para el Botón -->
-      <div class="features-btn-wrapper">
-        <a routerLink="/pets/report" class="features-btn"> Reporta a una mascota </a>
-      </div>
-    </div>
+  <div class="features-section__container container">
+    <!-- Encabezado Centrado -->
+    <header class="features-section__header">
+      <h2 class="features-section__title">Ayudar es más fácil de lo que imaginas.</h2>
+      <p class="features-section__subtitle">
+        Cada situación es diferente, pero todas comienzan con un primer paso.
+      </p>
+    </header>
 
-    <!-- Columna Derecha: Tarjetas de Pasos con Person2 -->
-    <div class="features-cards-grid">
+    <!-- Cuadrícula de 4 Tarjetas de Pasos -->
+    <div class="features-section__grid">
       @for (step of steps; track $index) {
-        <div class="feature-card">
-          <div class="card-badge">{{ step.number }}</div>
-          <div class="card-text-group">
-            <h3 class="card-title">{{ step.title }}</h3>
-            <p class="card-desc">{{ step.description }}</p>
+        <article class="feature-card">
+          <!-- Badge con el número de paso -->
+          <div class="feature-card__badge">{{ step.number }}</div>
+
+          <!-- Imagen de fondo de la persona con volantes -->
+          <img src="/images/cuentanosImg.jpg" alt="Paso informativo" class="feature-card__bg" />
+
+          <!-- Overlay degradado para asegurar máximo contraste y legibilidad -->
+          <div class="feature-card__overlay" aria-hidden="true"></div>
+
+          <!-- Contenido textual accesible y semántico -->
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">{{ step.title }}</h3>
+            <p class="feature-card__desc">{{ step.description }}</p>
           </div>
-          <div class="card-img-wrapper">
-            <img src="/images/person2.png" [alt]="step.title" class="card-img" />
-          </div>
-        </div>
+        </article>
       }
     </div>
   </div>
-
-  <!-- Huellitas decorativas en las esquinas -->
-  <img src="/images/huelltasFull.svg" alt="" class="features-deco-paws paws-left" />
-  <img src="/images/huelltasFull.svg" alt="" class="features-deco-paws paws-right" />
 </section>

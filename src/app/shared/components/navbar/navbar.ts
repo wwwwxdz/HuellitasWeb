@@ -1,4 +1,4 @@
-import { Component, inject, signal, HostListener, ElementRef } from '@angular/core';
+import { Component, inject, signal, HostListener } from '@angular/core';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { take } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -19,9 +19,6 @@ import { ButtonComponent } from '../button/button';
   imports: [RouterLink, RouterLinkActive, ProfileDropdown, NotificationItemComponent, TimeAgoPipe, AuthModalComponent, ButtonComponent],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
-  host: {
-    '[class.is-scrolled]': 'isScrolled()',
-  }
 })
 export class Navbar {
   protected readonly auth = inject(AuthService);
@@ -29,19 +26,10 @@ export class Navbar {
   protected readonly notificationService = inject(NotificationService);
   protected readonly chatService = inject(ChatService);
   private readonly router = inject(Router);
-  private readonly elementRef = inject(ElementRef);
 
   isMobileMenuOpen = signal<boolean>(false);
   showNotifications = signal<boolean>(false);
   showChats = signal<boolean>(false);
-  isScrolled = signal<boolean>(false);
-
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    if (typeof window !== 'undefined') {
-      this.isScrolled.set(window.scrollY > 5);
-    }
-  }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {

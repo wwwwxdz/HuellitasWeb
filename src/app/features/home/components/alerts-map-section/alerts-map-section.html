@@ -1,40 +1,25 @@
 <section class="alerts-map-section">
-  <!-- Silueta decorativa de fondo -->
-  <!-- <div class="map-bg-skyline">
-    <img src="/images/BottomSection2.svg" alt="" class="skyline-img" />
-  </div> -->
+  <!-- Línea decorativa punteada superior -->
+  <img src="/images/Lineas.svg" alt="" class="map-deco-lines" aria-hidden="true" />
 
-  <div class="map-section-container container">
-    <!-- Columna Izquierda: Información -->
+  <div class="map-section-container">
+    <!-- Columna Izquierda: Información y Características -->
     <div class="map-info-col">
-      <!-- Banner Título con efecto costura -->
-      <div class="map-title-banner">
-        <h2 class="map-title">Explora nuestro mapa</h2>
+      <div class="map-header-block">
+        <div class="map-title-wrap">
+          <img src="/images/tresLineas.svg" alt="" class="map-title-deco" aria-hidden="true" />
+          <h2 class="map-title">Explora nuestro mapa</h2>
+        </div>
+        <p class="map-subtitle">
+          Descubre lo que ocurre cerca de ti. Explora mascotas perdidas y
+          encontradas en tu zona y ayuda a que vuelvan a casa.
+        </p>
       </div>
 
-      <p class="map-subtitle">
-        Descubre lo que ocurre cerca de ti. Explora mascotas perdidas y encontradas en tu zona y
-        ayuda a que vuelvan a casa.
-      </p>
-
-      <!-- Lista de Características -->
+      <!-- Lista de Características (iconos lineales sin fondo circular) -->
       <div class="map-features-list">
         <div class="map-feature-item">
-          <div class="feature-icon-circle">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-          </div>
+          <img src="/icons/ubicacionIcon.svg" alt="" class="feature-icon" aria-hidden="true" />
           <div class="feature-text">
             <h3 class="feature-title">Ubicación en tiempo real</h3>
             <p class="feature-desc">Encuentra reportes actualizados al instante en tu área.</p>
@@ -42,21 +27,7 @@
         </div>
 
         <div class="map-feature-item">
-          <div class="feature-icon-circle">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </div>
+          <img src="/icons/lupaIcon.svg" alt="" class="feature-icon" aria-hidden="true" />
           <div class="feature-text">
             <h3 class="feature-title">Búsqueda por zonas</h3>
             <p class="feature-desc">Filtra resultados específicos por colonias o parques.</p>
@@ -64,93 +35,40 @@
         </div>
 
         <div class="map-feature-item">
-          <div class="feature-icon-circle">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-          </div>
+          <img src="/icons/fechaIcon.svg" alt="" class="feature-icon" aria-hidden="true" />
           <div class="feature-text">
             <h3 class="feature-title">Filtros por fecha</h3>
-            <p class="feature-desc">
-              Rastrea reportes desde días específicos para mayor precisión.
-            </p>
+            <p class="feature-desc">Rastrea reportes desde días específicos para mayor precisión.</p>
           </div>
         </div>
       </div>
 
-      <!-- Botón Ver Mapa Completo -->
+      <!-- Botón Ver Mapa Completo (Variante Primary sin icono de huella) -->
       <a routerLink="/pets/map" class="btn-map-complete">
-        <img src="/icons/HuellaIcon.svg" alt="" class="btn-paw-icon" />
-        <span>Ver mapa completo</span>
+        Ver mapa completo
       </a>
     </div>
 
-    <!-- Columna Derecha: Mapa con marco de patrón y Floating Badges -->
+    <!-- Columna Derecha: Mapa central con tarjeta Polaroid -->
     <div class="map-preview-col">
-      <div class="map-frame-outer">
-        <div class="map-frame-inner">
-          <img
-            src="/images/alerts-map.png"
-            alt="Mapa de alertas en tiempo real"
-            class="map-base-img"
-          />
+      <div class="map-center-wrapper">
+        <img
+          src="/images/mapCenter.jpg"
+          alt="Mapa interactivo de mascotas reportadas"
+          class="map-center-img"
+        />
 
-          <!-- Floating Badge 1: Nueva mascota reportada -->
-          <div class="map-floating-badge badge-top-left">
-            <div class="badge-icon badge-icon--red">
-              <img src="/icons/HuellaIcon.svg" alt="" />
-            </div>
-            <div class="badge-content">
-              <span class="badge-title">Nueva mascota reportada</span>
-              <span class="badge-sub">Hace 2 min · Cerca de ti</span>
-            </div>
+        <!-- Tarjeta Polaroid superpuesta -->
+        <div class="map-polaroid-card">
+          <img src="/images/pingImg.png" alt="" class="polaroid-pin" aria-hidden="true" />
+
+          <div class="polaroid-icon-wrap">
+            <img src="/images/addImg.svg" alt="" class="polaroid-add-img" />
           </div>
 
-          <!-- Floating Badge 2: Alerta reciente -->
-          <div class="map-floating-badge badge-top-right">
-            <div class="badge-icon badge-icon--orange">
-              <img src="/icons/HuellaIcon.svg" alt="" />
-            </div>
-            <div class="badge-content">
-              <span class="badge-title badge-title--caps">ALERTA RECIENTE</span>
-              <span class="badge-sub">A 2 km de ti</span>
-            </div>
-          </div>
-
-          <!-- Floating Badge 3: Coincidencia / Mascota encontrada -->
-          <div class="map-floating-badge badge-bottom-left">
-            <div class="badge-icon badge-icon--green">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
-              </svg>
-            </div>
-            <div class="badge-content">
-              <span class="badge-title badge-title--caps">COINCIDENCIA</span>
-              <span class="badge-sub">Mascota encontrada</span>
-            </div>
-          </div>
-
-          <!-- Pins de mascotas sobre el mapa -->
-          <div class="map-pet-pin pin-1">
-            <img src="/images/pet-max.png" alt="Mascota" />
-          </div>
-          <div class="map-pet-pin pin-2">
-            <img src="/images/pet-cat.png" alt="Mascota" />
-          </div>
-          <div class="map-pet-pin pin-3">
-            <img src="/images/pet-toby.png" alt="Mascota" />
+          <div class="polaroid-content">
+            <h4 class="polaroid-title">¿Tienes una<br />mascota perdida?</h4>
+            <a routerLink="/pets/report" class="polaroid-link">Repórtala Aquí</a>
           </div>
         </div>
       </div>

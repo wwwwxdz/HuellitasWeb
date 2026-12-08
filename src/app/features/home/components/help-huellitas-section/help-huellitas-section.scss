@@ -1,0 +1,75 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+.help-huellitas {
+  position: relative;
+  width: 100%;
+  min-height: 49rem;
+  background-image: url("/images/helpHuellitas.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 2rem;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  @include tablet {
+    min-height: 42rem;
+    padding: 6.5rem 2rem;
+  }
+
+  @include mobile {
+    min-height: 36rem;
+    padding: 5rem 1.6rem;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 21, 0, 0.25);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+    max-width: 62rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  &__title {
+    @include text-title-1($brand-02-100);
+    max-width: 56rem;
+    margin: 0;
+  }
+
+  &__description {
+    @include text-body-1(var(--NeutralForegroundOnBrand-Rest));
+    max-width: 60rem;
+    margin: 0;
+  }
+
+  &__cta {
+    margin-top: 1rem;
+
+    ::ng-deep .btn {
+      background-color: var(--BrandBackground4-Rest);
+      border-color: var(--BrandBackground4-Rest);
+
+      &:hover:not(:disabled) {
+        background-color: var(--BrandBackground4-Hover);
+        border-color: var(--BrandBackground4-Hover);
+      }
+    }
+  }
+}

@@ -1,54 +1,64 @@
-/* 📱 Mixins y Variables para Breakpoints y Responsividad */
+@use "sass:map";
 
-// Breakpoints de la aplicación
-$breakpoint-xs: 480px;
-$breakpoint-sm: 768px;
-$breakpoint-md: 992px;
-$breakpoint-lg: 1200px;
-$breakpoint-xl: 1400px;
+/* 📱 Breakpoints y Mixins de Responsividad */
 
-// Mixin para pantallas móviles (menos de 768px)
+// Puntos de corte del diseño
+$bp-mobile: 393px;
+$bp-tablet: 900px;
+$bp-pc-medium: 1600px;
+$bp-pc-large: 1980px;
+
+$breakpoints: (
+  mobile: $bp-mobile,
+  tablet: $bp-tablet,
+  pc-medium: $bp-pc-medium,
+  pc-large: $bp-pc-large,
+);
+
+// Mobile (hasta 393px)
 @mixin mobile {
-  @media (max-width: #{$breakpoint-sm - 1px}) {
+  @media (max-width: $bp-mobile) {
     @content;
   }
 }
 
-// Mixin para tablets (hasta 992px)
+// Tablet (hasta 900px)
 @mixin tablet {
-  @media (max-width: #{$breakpoint-md}) {
+  @media (max-width: $bp-tablet) {
     @content;
   }
 }
 
-// Mixin para pantallas de escritorio (992px o más)
+// PC Medium (hasta 1600px)
+@mixin pc-medium {
+  @media (max-width: $bp-pc-medium) {
+    @content;
+  }
+}
+
+// PC Large (hasta 1980px)
+@mixin pc-large {
+  @media (max-width: $bp-pc-large) {
+    @content;
+  }
+}
+
+// Desktop (desde 901px en adelante)
 @mixin desktop {
-  @media (min-width: #{$breakpoint-md}) {
+  @media (min-width: #{$bp-tablet + 1px}) {
     @content;
   }
 }
 
-// Mixin genérico respond-to para breakpoints específicos
+// Mixin genérico: @include respond-to(mobile | tablet | pc-medium | pc-large)
 @mixin respond-to($breakpoint) {
-  @if $breakpoint == xs {
-    @media (max-width: $breakpoint-xs) {
+  $value: map.get($breakpoints, $breakpoint);
+
+  @if $value != null {
+    @media (max-width: $value) {
       @content;
     }
-  } @else if $breakpoint == sm {
-    @media (max-width: $breakpoint-sm) {
-      @content;
-    }
-  } @else if $breakpoint == md {
-    @media (max-width: $breakpoint-md) {
-      @content;
-    }
-  } @else if $breakpoint == lg {
-    @media (max-width: $breakpoint-lg) {
-      @content;
-    }
-  } @else if $breakpoint == xl {
-    @media (max-width: $breakpoint-xl) {
-      @content;
-    }
+  } @else {
+    @warn "Breakpoint desconocido: #{$breakpoint}. Usa: mobile, tablet, pc-medium, pc-large.";
   }
 }

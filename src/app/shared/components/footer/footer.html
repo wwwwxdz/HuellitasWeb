@@ -1,77 +1,61 @@
 <footer class="footer">
-  <div class="footer-inner container">
-    <!-- Columna 1: Branding + descripción + redes sociales -->
-    <div class="footer-brand">
-      <a routerLink="/" class="footer-logo">
-        <img src="/icons/Logo.svg" alt="Huellitas" class="footer-logo-img" />
-        <span>Huellitas al Rescate</span>
+  <div class="footer__inner">
+    <!-- Columna 1: Branding y descripción -->
+    <div class="footer__brand">
+      <a routerLink="/" class="footer__logo">
+        <img src="/images/newLogo.png" alt="Huellitas al rescate" class="footer__logo-img" />
       </a>
-      <p class="footer-description">
-        Nuestra misión es utilizar la tecnología para unir a la comunidad y asegurar que ninguna mascota permanezca perdida. Una huella a la vez.
+      <p class="footer__tagline">Cada huellita merece volver a casa.</p>
+      <p class="footer__description">
+        Una comunidad que une corazones para ayudar a las mascotas a reencontrarse con sus familias o
+        encontrar un hogar donde sean felices.
       </p>
+    </div>
 
-      <!-- Iconos Sociales -->
-      <div class="footer-socials">
-        <a
-          href="https://instagram.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram de Huellitas al Rescate"
-          class="social-btn"
-        >
-          <i class="material-icons">photo_camera</i>
-        </a>
-        <a
-          href="https://twitter.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Twitter/X de Huellitas al Rescate"
-          class="social-btn"
-        >
-          <i class="material-icons">share</i>
-        </a>
-        <a
-          href="mailto:hola@huellitas.app"
-          aria-label="Correo electrónico de Huellitas al Rescate"
-          class="social-btn"
-        >
-          <i class="material-icons">mail_outline</i>
-        </a>
+    <!-- Columnas de navegación -->
+    <div class="footer__columns">
+      <!-- Columna: Explora -->
+      <div class="footer__col">
+        <h4 class="footer__col-title">Explora</h4>
+        <nav class="footer__nav" aria-label="Explora">
+          <a routerLink="/" class="footer__link">Inicio</a>
+          <a routerLink="/pets/reports" class="footer__link">Reportes</a>
+          <a routerLink="/adoptions" class="footer__link">Adopciones</a>
+          <a routerLink="/pets/map" class="footer__link">Mapa interactivo</a>
+          <a routerLink="/reencuentros" class="footer__link">Reencuentros</a>
+        </nav>
+      </div>
+
+      <!-- Columna: Sobre Huellitas -->
+      <div class="footer__col">
+        <h4 class="footer__col-title">Sobre Huellitas</h4>
+        <nav class="footer__nav" aria-label="Sobre Huellitas">
+          <a routerLink="/about" class="footer__link">Quiénes somos</a>
+          <a routerLink="/blog" class="footer__link">Blog</a>
+          <a routerLink="/donate" class="footer__link">Donar</a>
+          <a routerLink="/resources" class="footer__link">Recursos para adopción</a>
+        </nav>
+      </div>
+
+      <!-- Columna: Accesos rápidos -->
+      <div class="footer__col">
+        <h4 class="footer__col-title">Accesos rápidos</h4>
+        <nav class="footer__nav" aria-label="Accesos rápidos">
+          <a routerLink="/pets/report" class="footer__link">Reportar mascota</a>
+          <a routerLink="/pets/report" class="footer__link">Dar en adopción</a>
+          <a routerLink="/adoptions" class="footer__link">Adoptar mascota</a>
+        </nav>
+      </div>
+
+      <!-- Columna: Contacto -->
+      <div class="footer__col">
+        <h4 class="footer__col-title">Contacto</h4>
+        <nav class="footer__nav" aria-label="Contacto">
+          <a routerLink="/contact" class="footer__link">Contáctanos</a>
+          <a routerLink="/help" class="footer__link">Ayuda</a>
+          <a routerLink="/social" class="footer__link">Redes sociales</a>
+        </nav>
       </div>
     </div>
-
-    <!-- Columna 2: Plataforma -->
-    <div class="footer-col">
-      <h4>Plataforma</h4>
-      <nav>
-        <a routerLink="/">Inicio</a>
-        <a routerLink="/pets/lost">Mascotas</a>
-        <a routerLink="/pets/map">Mapa</a>
-      </nav>
-    </div>
-
-    <!-- Columna 3: Compañía -->
-    <div class="footer-col">
-      <h4>Compañía</h4>
-      <nav>
-        <a routerLink="/about">Nosotros</a>
-        <a routerLink="/contact">Contacto</a>
-        <a routerLink="/volunteer">Voluntariado</a>
-      </nav>
-    </div>
-
-    <!-- Columna 4: Legal -->
-    <div class="footer-col">
-      <h4>Legal</h4>
-      <nav>
-        <a routerLink="/privacy">Privacidad</a>
-        <a routerLink="/terms">Términos</a>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Barra inferior de copyright -->
-  <div class="footer-bottom container">
-    <p>© {{ currentYear }} Huellitas al Rescate. Uniendo familias, una huella a la vez.</p>
   </div>
 </footer>

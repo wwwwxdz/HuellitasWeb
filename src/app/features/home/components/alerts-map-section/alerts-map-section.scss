@@ -1,5 +1,5 @@
-@use "styles/variables" as v;
-@use "styles/breakpoints" as bp;
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
 
 /* ===================================================================
    ALERTS MAP SECTION ("Explora nuestro mapa")
@@ -7,67 +7,61 @@
 
 .alerts-map-section {
   position: relative;
-  min-height: 60vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: v.$brand-40;
-  background-image: url("/images/explorarBG.jpg");
+  width: 100%;
+  background-image: url("/images/mapBackground.jpg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  padding: 0rem 0 12rem 0;
+  border-radius: var(--CornerRadius-240);
   overflow: visible;
+  padding: 6.5rem 5.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #ffffff;
   box-sizing: border-box;
+  height: 65vh;
 
-  @include bp.tablet {
-    min-height: auto;
-    padding: 6rem 1.5rem 8rem;
+  @include mobile {
+    border-radius: var(--CornerRadius-160);
+    padding: 3.5rem 1.6rem 4rem;
   }
 }
 
-// /* Silueta de edificios decorativa en la parte inferior con $brand-50 */
-// .map-bg-skyline {
-//   position: absolute;
-//   bottom: 0;
-//   left: 0;
-//   width: 100%;
-//   height: 28rem;
-//   background-color: v.$brand-50;
-//   -webkit-mask: url("/images/BottomSection2.svg") bottom center / cover no-repeat;
-//   mask: url("/images/BottomSection2.svg") bottom center / cover no-repeat;
-//   pointer-events: none;
-//   z-index: 1;
-
-//   .skyline-img {
-//     display: none;
-//   }
-// }
+/* Línea decorativa punteada superior (80% del ancho y sobresale un poco arriba) */
+.map-deco-lines {
+  position: absolute;
+  top: -2.5rem;
+  left: 0;
+  width: 70%;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  object-fit: cover;
+  object-position: top center;
+}
 
 .map-section-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 5rem;
+  gap: 4.5rem;
   width: 100%;
-  max-width: 136rem;
+  max-width: 132rem;
   margin: 0 auto;
-  padding: 0 2.4rem;
   position: relative;
-  z-index: 3;
+  z-index: 2;
   box-sizing: border-box;
 
-  @include bp.tablet {
+  @include tablet {
     flex-direction: column;
-    gap: 4rem;
-    text-align: center;
+    gap: 4.5rem;
+    align-items: center;
   }
 }
 
 /* ─────────────────────────────────────────────
-   COLUMNA IZQUIERDA: INFORMACIÓN
+   COLUMNA IZQUIERDA: INFORMACIÓN Y CARACTERÍSTICAS
 ───────────────────────────────────────────── */
 .map-info-col {
   flex: 1;
@@ -76,60 +70,57 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 2.2rem;
+  gap: 2.8rem;
 
-  @include bp.tablet {
+  @include tablet {
     max-width: 100%;
   }
 }
 
-/* Banner de Título (Cinta Amarilla con costura blanca centrada) */
-.map-title-banner {
-  position: relative;
-  display: inline-flex;
+.map-header-block {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background-color: #ffd814;
-  padding: 1rem 4.2rem;
-  clip-path: polygon(0% 0%, 100% 0%, calc(100% - 1.6rem) 50%, 100% 100%, 0% 100%, 1.6rem 50%);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  margin: 0 auto;
+  text-align: center;
+  gap: 0.8rem;
+}
 
-  /* Borde de costura punteado blanco */
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0.5rem;
-    bottom: 0.5rem;
-    left: 1.4rem;
-    right: 1.4rem;
-    border-top: 2px dashed #ffffff;
-    border-bottom: 2px dashed #ffffff;
-    pointer-events: none;
+.map-title-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.map-title-deco {
+  position: absolute;
+  top: -2.6rem;
+  left: -1.8rem;
+  width: 4.2rem;
+  height: auto;
+  pointer-events: none;
+
+  @include mobile {
+    top: -2rem;
+    left: -1.2rem;
+    width: 3.4rem;
   }
 }
 
 .map-title {
-  font-family: v.$font-house, cursive;
-  font-size: 3.8rem;
-  font-weight: v.$weight-normal;
-  color: #2b3000;
+  font-family: $font-house, cursive;
+  font-size: clamp(3.2rem, 3.8vw, 4.4rem);
+  font-weight: $weight-normal;
+  color: #ffd000;
   margin: 0;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: 0.5px;
   text-align: center;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
-
-  @include bp.mobile {
-    font-size: 2.8rem;
-  }
 }
 
 .map-subtitle {
-  font-family: v.$font-main, sans-serif;
-  font-size: v.$fs-body-1;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  font-family: $font-main, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.55;
+  color: #ffffff;
   margin: 0;
   text-align: center;
   max-width: 48rem;
@@ -139,290 +130,192 @@
 .map-features-list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.2rem;
   width: 100%;
-  max-width: 44rem;
-  margin: 0.5rem auto 0;
+  max-width: 48rem;
+  margin: 0 auto;
 }
 
 .map-feature-item {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.8rem;
   text-align: left;
+
+  @include tablet {
+    justify-content: flex-start;
+  }
 }
 
-.feature-icon-circle {
-  width: 4.4rem;
-  height: 4.4rem;
-  border-radius: 50%;
-  background: rgba(85, 108, 20, 0.6);
-  color: #ffd814;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.feature-icon {
+  width: 3.2rem;
+  height: 3.4rem;
+  object-fit: contain;
   flex-shrink: 0;
-
-  svg {
-    width: 2rem;
-    height: 2rem;
-  }
 }
 
 .feature-text {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.25rem;
 }
 
 .feature-title {
-  font-family: v.$font-main, sans-serif;
-  font-size: v.$fs-subtitle-1;
-  font-weight: v.$weight-bold;
+  font-family: $font-main, sans-serif;
+  font-size: 1.7rem;
+  font-weight: $weight-bold;
   color: #ffffff;
   margin: 0;
+  line-height: 1.25;
 }
 
 .feature-desc {
-  font-family: v.$font-main, sans-serif;
-  font-size: v.$fs-caption-1;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.75);
+  font-family: $font-main, sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
   margin: 0;
 }
 
-/* Botón Ver Mapa Completo */
+/* Botón Ver Mapa Completo (Variante Primary centrado) */
 .btn-map-complete {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  background-color: #556816;
+  align-self: center;
+  background-color: $brand-03-90;
   color: #ffffff;
-  font-family: v.$font-main, sans-serif;
-  font-size: v.$fs-body-1;
-  font-weight: v.$weight-semibold;
+  font-family: $font-main, sans-serif;
+  font-size: 1.6rem;
+  font-weight: $weight-semibold;
   text-decoration: none;
   padding: 1.2rem 3.4rem;
-  border-radius: 10rem;
-  margin: 1rem auto 0;
-  align-self: center;
+  border-radius: var(--BorderRadius-Circular);
+  margin: 0.6rem auto 0;
   transition:
     background-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.2s ease;
 
   &:hover {
-    background-color: #687f1b;
+    background-color: $brand-03-80;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   }
 
-  .btn-paw-icon {
-    width: 1.6rem;
-    height: 1.6rem;
-    filter: brightness(0) invert(1);
+  &:active {
+    transform: translateY(0);
   }
 }
 
 /* ─────────────────────────────────────────────
-   COLUMNA DERECHA: MAPA PREVIEW CON MARCO DE PATRÓN
+   COLUMNA DERECHA: MAPA CENTRAL Y TARJETA POLAROID
 ───────────────────────────────────────────── */
 .map-preview-col {
-  flex: 1.1;
+  flex: 1.15;
   width: 100%;
-  max-width: 60rem;
+  max-width: 66rem;
   display: flex;
   justify-content: center;
+  position: relative;
 }
 
-.map-frame-outer {
+.map-center-wrapper {
   position: relative;
   width: 100%;
-  background-image: url("/images/patronBG.jpg");
-  background-repeat: repeat;
-  background-size: auto;
-  border-radius: 32px;
-  padding: 14px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.map-center-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--CornerRadius-160);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Tarjeta Polaroid con dimensiones exactas de Figma */
+.map-polaroid-card {
+  position: absolute;
+  bottom: -5.8rem;
+  right: -2rem;
+  width: 27.26rem;
+  height: 34.52rem;
+  background-color: #ffffff;
+  border-radius: var(--BorderRadius-None); /* Sin border-radius */
+  padding: 1.2rem;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: rotate(4deg);
+  z-index: 10;
   box-sizing: border-box;
 
-  @include bp.mobile {
-    padding: 10px;
-    border-radius: 24px;
+  @include mobile {
+    position: relative;
+    bottom: 0;
+    right: 0;
+    margin-top: 2rem;
+    transform: rotate(0);
+    width: 100%;
+    max-width: 27.26rem;
+    height: auto;
   }
 }
 
-.map-frame-inner {
-  position: relative;
-  width: 100%;
-  height: 38rem;
-  border-radius: 22px;
-  overflow: hidden;
-  background-color: #e5e9ec;
-
-  @include bp.mobile {
-    height: 30rem;
-    border-radius: 16px;
-  }
-}
-
-.map-base-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* ── Floating Badges sobre el Mapa ── */
-.map-floating-badge {
+.polaroid-pin {
   position: absolute;
-  background: #ffffff;
-  border-radius: 1.2rem;
-  padding: 0.8rem 1.4rem;
+  top: -1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6rem; /* Pin de 60px */
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.polaroid-icon-wrap {
+  width: 24.86rem;
+  height: 22.42rem;
+  background-color: #f7f7ee;
+  border-radius: var(--BorderRadius-None); /* Sin border-radius */
   display: flex;
   align-items: center;
-  gap: 1rem;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-  z-index: 5;
-  animation: floatSubtle 4s ease-in-out infinite alternate;
-
-  .badge-icon {
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    flex-shrink: 0;
-
-    img {
-      width: 1.4rem;
-      height: 1.4rem;
-      filter: brightness(0) invert(1);
-    }
-
-    &--red {
-      background-color: #e63946;
-    }
-
-    &--orange {
-      background-color: #ff8400;
-    }
-
-    &--green {
-      background-color: #557c2a;
-    }
-  }
-
-  .badge-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    text-align: left;
-  }
-
-  .badge-title {
-    font-family: v.$font-main, sans-serif;
-    font-size: 1.2rem;
-    font-weight: v.$weight-bold;
-    color: #1a1a1a;
-    line-height: 1.2;
-
-    &--caps {
-      font-size: 1.1rem;
-      letter-spacing: 0.5px;
-    }
-  }
-
-  .badge-sub {
-    font-family: v.$font-main, sans-serif;
-    font-size: 1.1rem;
-    color: #666666;
-    line-height: 1.2;
-  }
-
-  &.badge-top-left {
-    top: 2rem;
-    left: 2rem;
-  }
-
-  &.badge-top-right {
-    top: 2rem;
-    right: 2rem;
-    animation-delay: -2s;
-  }
-
-  &.badge-bottom-left {
-    bottom: 2rem;
-    left: 2rem;
-    animation-delay: -1s;
-  }
-
-  @include bp.mobile {
-    padding: 0.6rem 1rem;
-
-    .badge-icon {
-      width: 2.4rem;
-      height: 2.4rem;
-    }
-    .badge-title {
-      font-size: 1rem;
-    }
-    .badge-sub {
-      font-size: 0.9rem;
-    }
-  }
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
-/* ── Pins de Mascotas sobre el Mapa ── */
-.map-pet-pin {
-  position: absolute;
-  width: 4.4rem;
-  height: 4.4rem;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  z-index: 4;
-  cursor: pointer;
-  transition: transform 0.2s ease;
+.polaroid-add-img {
+  width: 4.49rem; /* Icono de 44.94px */
+  height: 4.49rem;
+  object-fit: contain;
+}
+
+.polaroid-content {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.polaroid-title {
+  @include text-title-2(#1c2300);
+  margin: 0;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.polaroid-link {
+  @include text-body-1-strong(#7b796c);
+  text-decoration: none;
+  margin: 0;
+  text-align: center;
+  transition: color 0.2s ease;
 
   &:hover {
-    transform: scale(1.18);
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  &.pin-1 {
-    top: 28%;
-    left: 32%;
-    border: 3px solid #e63946;
-  }
-
-  &.pin-2 {
-    top: 48%;
-    right: 28%;
-    border: 3px solid #2a9d8f;
-  }
-
-  &.pin-3 {
-    bottom: 30%;
-    left: 48%;
-    border: 3px solid #ff8400;
-  }
-}
-
-@keyframes floatSubtle {
-  0% {
-    transform: translateY(0px);
-  }
-  100% {
-    transform: translateY(-4px);
+    color: #1c2300;
+    text-decoration: underline;
   }
 }

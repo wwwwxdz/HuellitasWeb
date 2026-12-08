@@ -1,0 +1,55 @@
+<div class="pets-carousel" [class.pets-carousel--light]="theme() === 'light'">
+  <div class="pets-carousel__layout">
+    <!-- Flecha anterior -->
+    <div class="pets-carousel__nav-slot pets-carousel__nav-slot--prev">
+      <app-carousel-arrow-btn
+        direction="prev"
+        ariaLabel="Ver mascotas anteriores"
+        (clicked)="scrollTrack('prev')"
+      ></app-carousel-arrow-btn>
+    </div>
+
+    <!-- Track de tarjetas -->
+    <div class="pets-carousel__cards-container">
+      <div class="pets-carousel__cards-track" #cardsTrack appDragScroll [sensitivity]="1.3">
+        @for (pet of pets(); track pet.id_reporte_mascota) {
+          <app-pet-card
+            [pet]="pet"
+            [isSaved]="isSaved(pet.id_reporte_mascota)"
+            (save)="save.emit($event)"
+            (share)="share.emit($event)"
+          ></app-pet-card>
+        }
+      </div>
+    </div>
+
+    <!-- Flecha siguiente -->
+    <div class="pets-carousel__nav-slot pets-carousel__nav-slot--next">
+      <app-carousel-arrow-btn
+        direction="next"
+        ariaLabel="Ver mascotas siguientes"
+        (clicked)="scrollTrack('next')"
+      ></app-carousel-arrow-btn>
+    </div>
+  </div>
+
+  <!-- Footer: Dots a la izquierda y botón a la derecha -->
+  <div class="pets-carousel__footer">
+    <div class="pets-carousel__dots" aria-hidden="true">
+      <span class="pets-carousel__dot pets-carousel__dot--active"></span>
+      <span class="pets-carousel__dot"></span>
+      <span class="pets-carousel__dot"></span>
+      <span class="pets-carousel__dot"></span>
+    </div>
+
+    <app-button
+      [routerLink]="ctaRoute()"
+      variant="primary"
+      size="lg"
+      shape="pill"
+      class="pets-carousel__cta"
+    >
+      {{ ctaText() }}
+    </app-button>
+  </div>
+</div>

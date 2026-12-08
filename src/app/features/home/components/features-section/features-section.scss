@@ -1,267 +1,193 @@
-@use "styles/variables" as v;
-@use "styles/breakpoints" as bp;
-@use "styles/typography" as *;
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
 
 :host {
   display: block;
   position: relative;
-  z-index: 20; /* Superior a .hero (z-index: 10) y .hero-wave (z-index: 15) */
+  z-index: 20;
 }
 
 .features-section {
   position: relative;
-  background-color: #becaa6;
-  overflow: visible; /* Permite que las huellitas se extiendan sobre la ola sin recortarse */
+  background-color: $gray-90;
+  overflow: visible;
   width: 100%;
   box-sizing: border-box;
-}
 
-/* ─────────────────────────────────────────────
-   CONTENEDOR PRINCIPAL
-───────────────────────────────────────────── */
-.features-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4.5rem;
-  width: 100%;
-  max-width: 136rem;
-  margin: 0 auto;
-  padding: 4rem 2rem;
-  position: relative;
-  z-index: 5;
-  box-sizing: border-box;
+  /* Huellitas decorativas en las esquinas */
+  &__deco-paws {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    width: clamp(260px, 24vw, 366px);
 
-  @include bp.respond-to(lg) {
+    &--left {
+      top: -5.5rem;
+      left: 0;
+    }
+
+    &--right {
+      top: -5.5rem;
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    @include mobile {
+      width: 160px;
+      top: -3.5rem;
+      opacity: 0.6;
+    }
+  }
+
+  /* Contenedor principal */
+  &__container {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4rem;
-    padding: 0 2rem;
-  }
-}
-
-/* ─────────────────────────────────────────────
-   COLUMNA IZQUIERDA: INFORMACIÓN
-───────────────────────────────────────────── */
-.features-info-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  max-width: 34rem;
-  width: 100%;
-  gap: 4.5rem;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.features-text-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-}
-
-.features-title {
-  @include text-title-1(#3e4f10);
-  margin: 0;
-  text-align: center;
-}
-
-.features-subtitle {
-  font-family: v.$font-main, sans-serif;
-  @include text-body-1(#2b3310);
-  margin: 0;
-  text-align: center;
-}
-
-.features-btn-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.features-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #556816;
-  @include text-subtitle-2;
-  text-decoration: none;
-  padding: 1.3rem 3.4rem;
-  border-radius: 10rem;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-
-  &:hover {
-    background-color: #637a1a;
-    transform: translateY(-2px);
-  }
-
-  @include bp.mobile {
-    font-size: 1.45rem;
-    padding: 1.2rem 2.8rem;
-  }
-}
-
-/* ─────────────────────────────────────────────
-   COLUMNA DERECHA: TARJETAS CON PERSON2
-───────────────────────────────────────────── */
-.features-cards-grid {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2.4rem;
-  flex: 1;
-  width: 100%;
-
-  @include bp.respond-to(lg) {
-    justify-content: flex-start;
-    overflow-x: auto;
-    overflow-y: visible;
-    padding: 1.5rem 2rem 8.5rem 2rem;
+    width: 100%;
+    max-width: 136rem;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+    box-sizing: border-box;
     gap: 2rem;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    padding: 10rem 0rem 8rem 0rem;
+  }
 
-    &::-webkit-scrollbar {
-      display: none;
+  /* Encabezado centrado */
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 72rem;
+  }
+
+  &__title {
+    @include text-title-1($BrandBackgroundStatic4-Rest);
+  }
+
+  &__subtitle {
+    @include text-body-2($NeutralForeground1-Rest);
+  }
+
+  /* Cuadrícula de tarjetas */
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    width: 100%;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.2rem 2.4rem;
+      max-width: 72rem;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 3.6rem;
+      max-width: 34rem;
     }
   }
 }
 
+/* ─────────────────────────────────────────────
+   BLOQUE: TARJETA INDIVIDUAL
+   ───────────────────────────────────────────── */
 .feature-card {
-  background-color: #ffffff;
-  border-radius: 4rem;
-  padding: 3.5rem 2.2rem 0 2.2rem;
+  position: relative;
+  width: 32.317rem;
+  height: 39.6rem;
+  border-radius: var(--CornerRadius-160);
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  min-width: 27.7rem;
-  min-height: 30.3rem;
-  position: relative;
   box-sizing: border-box;
-  flex-shrink: 0;
-  overflow: visible;
-  margin-top: 2.2rem; /* Espacio para que el badge sobresalga arriba */
-  margin-bottom: 3.2rem; /* Espacio proporcionado para la persona */
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-
-  @include bp.respond-to(lg) {
-    scroll-snap-align: center;
-    width: 26rem;
-    min-width: 26rem;
-    min-height: 36rem;
-    margin-top: 2.2rem;
-    margin-bottom: 4rem;
-  }
-
-  @include bp.mobile {
-    width: 24rem;
-    min-width: 24rem;
-    min-height: 34rem;
-    padding: 3rem 1.8rem 0 1.8rem;
-    border-radius: 32px;
-  }
+  transition: transform 0.25s ease;
+  user-select: none;
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+    transform: translateY(-4px);
   }
-}
 
-.card-badge {
-  position: absolute;
-  top: -2.1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4.2rem;
-  height: 4.2rem;
-  border-radius: 50%;
-  background-color: #cdbb31;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  @include v.text-title-3;
-}
-
-.card-text-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.8rem;
-  width: 100%;
-  max-width: 21.8rem;
-}
-
-.card-title {
-  @include v.text-title-3(#1a2300);
-  margin: 0;
-}
-
-.card-desc {
-  @include v.text-caption-1(#404924);
-  margin: 0;
-}
-
-.card-img-wrapper {
-  margin-top: 3.5rem;
-  width: 100%;
-  max-width: 20rem;
-  margin-bottom: -2.8rem; /* Asoma de forma proporcionada por la base de la card */
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  pointer-events: none;
-  position: relative;
-  z-index: 5;
-}
-
-.card-img {
-  width: 100%;
-  max-width: 20rem;
-  height: auto;
-  object-fit: contain;
-  display: block;
-
-  @include bp.mobile {
-    max-width: 17rem;
+  &__badge {
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    background-color: var(--BrandBackground1-Rest);
+    color: var(--NeutralForegroundOnBrand-Rest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-body), sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    z-index: 10;
   }
-}
 
-/* ─────────────────────────────────────────────
-   HUELLITAS DECORATIVAS EN LAS ESQUINAS
-───────────────────────────────────────────── */
-.features-deco-paws {
-  position: absolute;
-  z-index: 0; /* Siempre por encima del fondo y de la ola */
-  pointer-events: none;
-  width: clamp(260px, 24vw, 366px);
-
-  &.paws-left {
-    top: -5.5rem;
+  &__bg {
+    position: absolute;
+    top: 0;
     left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    border-radius: var(--CornerRadius-160);
+    z-index: 1;
+    display: block;
+    background-color: black;
   }
 
-  &.paws-right {
-    top: -5.5rem;
-    right: 0;
-    transform: scaleX(-1);
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.52) 41%, rgba(0, 0, 0, 0) 100%);
+    border-radius: var(--CornerRadius-240) var(--CornerRadius-240) var(--BorderRadius-None) var(--BorderRadius-None);
+    z-index: 2;
+    pointer-events: none;
   }
 
-  @include bp.mobile {
-    width: 160px;
-    top: -3.5rem;
-    opacity: 0.6;
+  &__content {
+    position: relative;
+    z-index: 3;
+    padding: 6rem 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  &__title {
+    font-family: var(--font-body), sans-serif;
+    font-size: clamp(1.7rem, 1.4vw, 2rem);
+    font-weight: 700;
+    color: var(--BrandForeground1-Rest2);
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  &__desc {
+    font-family: var(--font-body), sans-serif;
+    font-size: clamp(1.3rem, 1vw, 1.45rem);
+    font-weight: 400;
+    color: var(--NeutralForegroundOnBrand-Rest);
+    margin: 0;
+    line-height: 1.4;
+    max-width: 26rem;
   }
 }

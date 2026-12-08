@@ -1,42 +1,102 @@
-<!-- Badge de estado sobresaliendo en la esquina superior izquierda (montado sobre la tarjeta) -->
+<!-- Badge de estado colgando desde el borde superior del contenedor padre -->
 <app-pet-card-badge
   class="pet-card__badge"
   [status]="pet().estado"
 ></app-pet-card-badge>
 
-<!-- Imagen de la mascota y código -->
-<div class="pet-card__media">
-  <span class="pet-card__code">{{ reportCode() }}</span>
-  <img
-    [src]="imageUrl()"
-    [alt]="pet().nombre"
-    class="pet-card__img"
-    loading="lazy"
-    draggable="false"
-  />
+<!-- Imagen de la mascota y cinta de recompensa -->
+<div class="pet-card__media-wrap">
+  <div class="pet-card__media">
+    <img
+      [src]="imageUrl()"
+      [alt]="pet().nombre"
+      class="pet-card__img"
+      loading="lazy"
+      draggable="false"
+    />
+  </div>
+
+  @if (rewardText(); as reward) {
+    <div class="pet-card__reward-ribbon" [attr.aria-label]="reward">
+      <svg
+        class="pet-card__reward-bg"
+        viewBox="0 0 220 40"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path d="M0 0 H220 L210 20 L220 40 H0 L10 20 Z" fill="#C50F1F" />
+        <line
+          x1="14"
+          y1="5"
+          x2="206"
+          y2="5"
+          stroke="rgba(255, 255, 255, 0.42)"
+          stroke-width="1.6"
+          stroke-dasharray="5 4"
+        />
+        <line
+          x1="14"
+          y1="35"
+          x2="206"
+          y2="35"
+          stroke="rgba(255, 255, 255, 0.42)"
+          stroke-width="1.6"
+          stroke-dasharray="5 4"
+        />
+      </svg>
+      <span class="pet-card__reward-text">{{ reward }}</span>
+    </div>
+  }
 </div>
 
 <!-- Información inferior -->
 <div class="pet-card__body">
-  <div class="pet-card__header">
+  <!-- Contenedor 1: Información textual (meta + nombre + fecha) y ubicación -->
+  <div class="pet-card__details">
     <div class="pet-card__info-group">
-      <h3 class="pet-card__name">
-        <span>{{ pet().nombre }}</span>
-        @if (genderIcon(); as icon) {
-          <img
-            [src]="icon.url"
-            [alt]="icon.alt"
+      <!-- Fila superior: Especie + Sexo + Dots -->
+      <div class="pet-card__top-row">
+        <div class="pet-card__meta">
+          <span class="pet-card__species-icon" aria-hidden="true"></span>
+          <span class="pet-card__species">{{ speciesLabel() }}</span>
+          <span class="pet-card__meta-sep" aria-hidden="true">•</span>
+          <span
             class="pet-card__gender-icon"
+            [style.--gender-icon]="'url(' + genderIcon().url + ')'"
             aria-hidden="true"
-          />
-        }
-      </h3>
+          ></span>
+          <span class="pet-card__gender">{{ genderIcon().label }}</span>
+        </div>
 
-      <p class="pet-card__location">
-        <img src="/icons/locateIcon.svg" alt="" class="pet-card__location-icon" aria-hidden="true" />
-        <span>{{ location() }}</span>
-      </p>
+        <div class="pet-card__dots" aria-hidden="true">
+          @for (dot of dots(); track dot) {
+            <button
+              type="button"
+              class="pet-card__dot"
+              [class.pet-card__dot--active]="activeImageIndex() === dot"
+              (click)="onSelectDot(dot, $event)"
+              tabindex="-1"
+            ></button>
+          }
+        </div>
+      </div>
+
+      <h3 class="pet-card__name">{{ pet().nombre }}</h3>
+      <p class="pet-card__date">{{ formattedDate() }}</p>
     </div>
+
+    <div class="pet-card__location">
+      <img src="/icons/locateIcon.svg" alt="" class="pet-card__location-icon" aria-hidden="true" />
+      <span class="pet-card__location-text">{{ location() }}</span>
+    </div>
+  </div>
+
+  <!-- Contenedor 2: Botones inferiores (Compartir + Guardar) -->
+  <div class="pet-card__actions">
+    <button type="button" class="pet-card__share-btn" (click)="onShare($event)">
+      Compartir
+    </button>
 
     <button
       type="button"
@@ -48,12 +108,4 @@
       <img src="/icons/saveIcon.svg" alt="" class="pet-card__save-icon" aria-hidden="true" />
     </button>
   </div>
-
-  <button
-    type="button"
-    class="pet-card__share-btn"
-    (click)="onShare($event)"
-  >
-    Compartir
-  </button>
 </div>

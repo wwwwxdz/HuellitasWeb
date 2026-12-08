@@ -1,160 +1,121 @@
-@use "../../../../styles/breakpoints" as *;
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
 
 .footer {
-  background-color: var(--bg-card);
-  color: var(--text-muted);
-  padding: 4.8rem 2rem 0;
-  border-top: 1px solid var(--border-color);
+  background-color: $brand-20;
+  color: var(--NeutralForegroundOnBrand-Rest);
+  padding: 6.5rem 5rem 7.5rem;
   margin-top: auto;
-  transition: var(--theme-transition);
-  font-family: var(--font-body);
-}
-
-.footer-inner {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 4rem;
-  padding-bottom: 4rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
 
   @include tablet {
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    padding: 5rem 2.4rem;
   }
 
   @include mobile {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-}
-
-/* --- Columna 1: Branding --- */
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-}
-
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  font-family: var(--font-brand);
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--primary-color);
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-
-  .footer-logo-img {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
+    padding: 4rem 1.6rem;
   }
 
-  &:hover {
-    opacity: 0.85;
-  }
-}
+  &__inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 5rem;
+    max-width: 136rem;
+    margin: 0 auto;
+    width: 100%;
 
-.footer-description {
-  font-family: var(--font-body);
-  font-size: 1.4rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-  max-width: 360px;
-  margin: 0;
-}
-
-/* Social icons */
-.footer-socials {
-  display: flex;
-  gap: 1.2rem;
-  margin-top: 0.4rem;
-}
-
-.social-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-dark);
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: all 0.2s ease;
-
-  i {
-    font-size: 2rem;
+    @include tablet {
+      flex-direction: column;
+      gap: 4rem;
+    }
   }
 
-  &:hover {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-    background-color: rgba(var(--primary-rgb, 16, 96, 99), 0.1);
-    transform: translateY(-2px);
-  }
-}
-
-/* --- Columnas de Links --- */
-.footer-col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-
-  h4 {
-    font-family: var(--font-brand);
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin: 0 0 1.4rem 0;
-    letter-spacing: 0.02em;
-  }
-
-  nav {
+  /* Columna 1: Branding */
+  &__brand {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    align-items: flex-start;
+    gap: 1.6rem;
+    max-width: 42rem;
+    flex-shrink: 0;
+
+    @include tablet {
+      max-width: 100%;
+    }
   }
 
-  a {
-    font-family: var(--font-body);
-    font-size: 1.4rem;
-    color: var(--text-muted);
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  &__logo-img {
+    height: 6.8rem;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    filter: brightness(1.35) saturate(1.1);
+  }
+
+  &__tagline,
+  &__description {
+    @include text-body-1(var(--NeutralForegroundOnBrand-Rest));
+    margin: 0;
+  }
+
+  /* Columnas de enlaces */
+  &__columns {
+    display: flex;
+    align-items: flex-start;
+    gap: 5.5rem;
+    flex-wrap: wrap;
+    flex: 1;
+
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.2rem 2.4rem;
+      width: 100%;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 2.8rem;
+    }
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 13rem;
+  }
+
+  &__col-title {
+    @include text-subtitle-1(var(--NeutralForegroundOnBrand-Rest));
+    margin: 0;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+
+  &__link {
+    @include text-body-1(var(--Colors-Neutral-Grey-90));
     text-decoration: none;
     transition: color 0.2s ease;
 
     &:hover {
-      color: var(--primary-color);
+      color: $brand-100;
     }
-  }
-}
-
-/* --- Barra inferior de copyright --- */
-.footer-bottom {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 2.2rem 0;
-  border-top: 1px solid var(--border-color);
-  font-family: var(--font-body);
-  font-size: 1.3rem;
-  color: var(--text-muted);
-  max-width: 1200px;
-  margin: 0 auto;
-
-  p {
-    margin: 0;
-  }
-
-  @include mobile {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.8rem;
   }
 }

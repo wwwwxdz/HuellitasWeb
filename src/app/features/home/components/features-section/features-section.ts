@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 
 export interface FeatureStep {
   number: number;
@@ -11,7 +10,7 @@ export interface FeatureStep {
 @Component({
   selector: 'app-features-section',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './features-section.html',
   styleUrl: './features-section.scss',
 })
@@ -19,21 +18,27 @@ export class FeaturesSectionComponent {
   readonly steps: FeatureStep[] = [
     {
       number: 1,
-      title: 'Publica tu reporte',
+      title: 'Cuéntanos qué sucede',
       description:
-        'Completa la información de tu mascota, agrega fotografías y señala el lugar donde fue vista por última vez.',
+        'Indica si perdiste una mascota, encontraste una o buscas darla en adopción.',
     },
     {
       number: 1,
-      title: 'Publica tu reporte',
+      title: 'Cuéntanos qué sucede',
       description:
-        'Completa la información de tu mascota, agrega fotografías y señala el lugar donde fue vista por última vez.',
+        'Indica si perdiste una mascota, encontraste una o buscas darla en adopción.',
     },
     {
       number: 1,
-      title: 'Publica tu reporte',
+      title: 'Cuéntanos qué sucede',
       description:
-        'Completa la información de tu mascota, agrega fotografías y señala el lugar donde fue vista por última vez.',
+        'Indica si perdiste una mascota, encontraste una o buscas darla en adopción.',
+    },
+    {
+      number: 1,
+      title: 'Cuéntanos qué sucede',
+      description:
+        'Indica si perdiste una mascota, encontraste una o buscas darla en adopción.',
     },
   ];
 }

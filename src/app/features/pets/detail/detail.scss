@@ -57,7 +57,7 @@
   grid-area: hero;
   background-color: var(--bg-card, #18181b);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   padding: 2.4rem;
   display: flex;
   flex-direction: column;
@@ -74,7 +74,7 @@
   grid-area: specs;
   background-color: var(--bg-card, #18181b);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   padding: 2.4rem;
   display: flex;
   flex-direction: column;
@@ -86,7 +86,7 @@
   grid-area: map;
   background-color: var(--bg-card, #18181b);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   padding: 2.4rem;
   display: flex;
   flex-direction: column;
@@ -97,7 +97,7 @@
   grid-area: sightings;
   background-color: var(--bg-card, #18181b);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   padding: 2.4rem;
   display: flex;
   flex-direction: column;
@@ -108,7 +108,7 @@
   grid-area: author;
   background-color: var(--bg-card, #18181b);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   padding: 2rem 2.4rem;
   position: relative;
   z-index: 10;
@@ -118,7 +118,7 @@
   grid-area: history;
   background-color: var(--bg-card, #18181b);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   padding: 1.8rem 2.4rem;
 }
 
@@ -148,7 +148,7 @@
   color: var(--text-muted, #a1a1aa);
   background-color: rgba(255, 255, 255, 0.05);
   padding: 0.4rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--BorderRadius-XLarge);
 }
 
 .pet-detail-name {
@@ -202,7 +202,7 @@
       font-weight: 800;
       font-family: var(--font-brand);
       font-size: 1.4rem;
-      border-radius: 12px;
+      border-radius: var(--CornerRadius-120);
     }
   }
 }
@@ -224,7 +224,7 @@
 .media-card-box {
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   overflow: hidden;
   border: 1px solid var(--border-color, #27272a);
   background-color: #000;
@@ -256,7 +256,7 @@
 .spec-card {
   background-color: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 14px;
+  border-radius: var(--CornerRadius-120);
   padding: 1.2rem 1.6rem;
   display: flex;
   flex-direction: column;
@@ -288,7 +288,7 @@
 .specs-description-box {
   background-color: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 14px;
+  border-radius: var(--CornerRadius-120);
   padding: 1.6rem;
   display: flex;
   flex-direction: column;
@@ -313,7 +313,7 @@
 
 .map-render-container {
   height: 360px;
-  border-radius: 20px;
+  border-radius: var(--CornerRadius-240);
   overflow: hidden;
   border: 1px solid var(--border-color, #27272a);
 }
@@ -337,7 +337,7 @@
 .sighting-card-modern {
   background-color: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--border-color, #27272a);
-  border-radius: 16px;
+  border-radius: var(--CornerRadius-160);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -371,7 +371,7 @@
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: var(--CornerRadius-240);
   font-size: 1.1rem;
   font-weight: 700;
   font-family: var(--font-brand);
@@ -433,7 +433,7 @@
       ::ng-deep {
         .carousel-container {
           height: 100% !important;
-          border-radius: 0 !important;
+          border-radius: var(--BorderRadius-None) !important;
         }
         .carousel-slide img {
           height: 160px !important;
@@ -539,7 +539,7 @@
   gap: 0.8rem;
   background-color: rgba(0, 0, 0, 0.2);
   padding: 0.8rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--BorderRadius-XLarge);
   border: 1px solid rgba(255, 255, 255, 0.01);
   box-sizing: border-box;
 
@@ -594,7 +594,7 @@
     font-weight: 700;
     font-family: var(--font-brand);
     height: 3.6rem;
-    border-radius: 8px;
+    border-radius: var(--BorderRadius-XLarge);
     transition: all 0.2s;
     box-sizing: border-box;
 
@@ -628,7 +628,7 @@
         font-weight: 700;
         font-family: var(--font-brand);
         font-size: 1.3rem;
-        border-radius: 8px;
+        border-radius: var(--BorderRadius-XLarge);
         justify-content: center;
       }
     }
@@ -732,7 +732,7 @@
   width: 280px;
   background-color: #121212;
   border: 1px solid #262626;
-  border-radius: 16px;
+  border-radius: var(--CornerRadius-160);
   padding: 1.6rem;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
   pointer-events: auto;
@@ -855,7 +855,7 @@
       background-color: var(--primary-color);
       color: #ffffff;
       border: none;
-      border-radius: 8px;
+      border-radius: var(--BorderRadius-XLarge);
       padding: 0.8rem 1.2rem;
       font-size: 1.3rem;
       font-weight: 700;
@@ -1001,7 +1001,7 @@
     color: var(--text-muted, #a1a1aa);
     background-color: rgba(6, 182, 212, 0.04);
     border: 1px solid rgba(6, 182, 212, 0.15);
-    border-radius: 10px;
+    border-radius: var(--BorderRadius-XLarge);
     padding: 1rem 1.2rem;
     margin: 0;
 
@@ -1037,7 +1037,7 @@
     padding: 1rem 1.4rem;
     background: rgba(0, 0, 0, 0.3);
     border: 1px solid var(--border-color, #27272a);
-    border-radius: 10px;
+    border-radius: var(--BorderRadius-XLarge);
     color: var(--text-main, #f4f4f5);
     font-family: var(--font-body);
     font-size: 1.4rem;
@@ -1075,7 +1075,7 @@
     gap: 0.6rem;
     padding: 2rem;
     border: 2px dashed var(--border-color, #27272a);
-    border-radius: 12px;
+    border-radius: var(--CornerRadius-120);
     cursor: pointer;
     transition: all 0.2s;
     color: var(--text-muted, #a1a1aa);
@@ -1096,14 +1096,14 @@
 
     .sm-image-preview {
       max-height: 100px;
-      border-radius: 6px;
+      border-radius: var(--BorderRadius-Large);
       object-fit: cover;
     }
     .sm-file-change-label {
       font-size: 1.1rem;
       background: rgba(0, 0, 0, 0.5);
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: var(--BorderRadius-Medium);
     }
   }
 

@@ -18,7 +18,7 @@
   overflow: hidden;
   background: var(--bg-card, #18181b);
   border: none;
-  border-radius: 0;
+  border-radius: var(--BorderRadius-None);
   width: 100%;
   max-width: var(--container-md, 1200px);
   margin: 0 auto;

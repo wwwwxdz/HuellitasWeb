@@ -3,7 +3,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--CornerRadius-120);
   cursor: pointer;
   transition: background 0.18s ease;
   position: relative;
@@ -18,7 +18,7 @@
     top: 8px;
     bottom: 8px;
     width: 3px;
-    border-radius: 2px;
+    border-radius: var(--BorderRadius-Small);
     background: transparent;
     transition: background 0.18s;
   }

@@ -24,7 +24,7 @@
   max-width: 75%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 18px 18px 18px 4px;
+  border-radius: var(--CornerRadius-160) var(--CornerRadius-160) var(--CornerRadius-160) var(--BorderRadius-Medium);
   padding: 12px 16px 8px;
   display: flex;
   flex-direction: column;
@@ -42,7 +42,7 @@
   &.mine {
     background: var(--primary-color);
     border: none;
-    border-radius: 18px 18px 4px 18px;
+    border-radius: var(--CornerRadius-160) var(--CornerRadius-160) var(--BorderRadius-Medium) var(--CornerRadius-160);
 
     p { color: #fff; }
     .msg-time { color: rgba(255, 255, 255, 0.75); }
@@ -75,7 +75,7 @@
 .reporte-card {
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
+  border-radius: var(--CornerRadius-120);
   overflow: hidden;
   border: 1px solid rgba(255,255,255,0.12);
   text-decoration: none;
@@ -118,7 +118,7 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
     padding: 3px 10px;
-    border-radius: 999px;
+    border-radius: var(--BorderRadius-Circular);
     width: fit-content;
 
     &.perdido    { background: rgba(239,68,68,0.2);   color: #ef4444; }
@@ -160,7 +160,7 @@
   justify-content: center;
   padding: 16px;
   background: rgba(0,0,0,0.1);
-  border-radius: 14px;
+  border-radius: var(--CornerRadius-120);
   border: 1px dashed var(--border-color);
   min-width: 220px;
   min-height: 180px;

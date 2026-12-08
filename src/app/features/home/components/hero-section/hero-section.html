@@ -1,76 +1,87 @@
 <section class="hero">
-  <!-- Video de fondo con overlay oscuro -->
-  <div class="hero-video-wrapper">
-    <video autoplay muted loop playsinline poster="/images/videoHero.png" class="hero-video">
-      <source src="/images/hero/Hero-video.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-video-overlay"></div>
-  </div>
+  <!-- Overlay oscuro sutil para garantizar contraste y legibilidad impecable -->
+  <div class="hero__overlay" aria-hidden="true"></div>
 
-  <!-- Polaroid Izquierda (Flotante) -->
-  <div class="hero-polaroid polaroid-left">
-    <img src="/images/hero/Hero 1.png" alt="Mascota con su dueña" />
-  </div>
-
-  <div class="hero-container container">
-    <div class="hero-center-content">
-      <div class="hero-main-group">
-        <div class="hero-header-group">
-          <h1 class="hero-title">Cada huellita merece volver a casa</h1>
-          <p class="hero-description">
+  <div class="hero__container container">
+    <!-- Columna Izquierda: Información Principal -->
+    <div class="hero__content">
+      <!-- Bloque superior: Título, subtítulo y botones agrupados -->
+      <div class="hero__main-group">
+        <header class="hero__header">
+          <h1 class="hero__title">
+            Cada huellita merece<br />volver a casa
+          </h1>
+          <p class="hero__description">
             Somos una comunidad que une corazones para ayudar a mascotas a reencontrarse con sus
             familias o encontrar un hogar donde sean felices.
           </p>
-        </div>
+        </header>
 
-        <div class="hero-actions-new">
-          <app-button routerLink="/pets/report" variant="primary" size="lg" shape="pill">
-            <!-- <img src="/icons/HuellaIcon.svg" alt="Huella" /> -->
+        <!-- Botones de acción -->
+        <div class="hero__actions">
+          <app-button
+            routerLink="/pets/report"
+            variant="primary"
+            size="lg"
+            shape="pill"
+            class="hero__btn hero__btn--report"
+          >
             Reportar Mascota
           </app-button>
-          <app-button routerLink="/pets/map" variant="outline" size="lg" shape="pill">
+          <app-button
+            routerLink="/pets/map"
+            variant="outline"
+            size="lg"
+            shape="pill"
+            class="hero__btn hero__btn--map"
+          >
             Explorar el mapa
           </app-button>
         </div>
       </div>
 
-      <div class="hero-stats-new">
-        <div class="stat-item-new">
-          <img src="/icons/MapIcon.svg" alt="Mapa" class="stat-icon" />
-          <div class="stat-text">
+      <!-- Indicadores inferiores -->
+      <div class="hero__stats">
+        <div class="hero__stat-item">
+          <img src="/icons/MapIcon.svg" alt="Mapa" class="hero__stat-icon" />
+          <div class="hero__stat-text">
             <span>Mapa</span>
             <span>interactivo</span>
           </div>
         </div>
-        <div class="stat-item-new">
-          <img src="/icons/CampanaIcon.svg" alt="Campana" class="stat-icon" />
-          <div class="stat-text">
+        <div class="hero__stat-item">
+          <img src="/icons/CampanaIcon.svg" alt="Campana" class="hero__stat-icon" />
+          <div class="hero__stat-text">
             <span>Alertas</span>
             <span>cercanas</span>
           </div>
         </div>
-        <div class="stat-item-new">
-          <img src="/icons/ApoyoIcon.svg" alt="Apoyo" class="stat-icon" />
-          <div class="stat-text">
+        <div class="hero__stat-item">
+          <img src="/icons/ApoyoIcon.svg" alt="Apoyo" class="hero__stat-icon" />
+          <div class="hero__stat-text">
             <span>Apoyo</span>
             <span>comunitario</span>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Polaroid Derecha (Flotante) -->
-  <div class="hero-polaroid polaroid-right">
-    <img src="/images/hero/hero 2.png" alt="Mascotas rescatadas" />
+    <!-- Columna Derecha: Imagen decorativa Polaroid con post-it -->
+    <div class="hero__media">
+      <img
+        src="/images/rightImg.png"
+        alt="Cada huellita merece volver a casa"
+        class="hero__right-img"
+      />
+    </div>
   </div>
 
   <!-- Curva de transición al final del hero -->
-  <div class="hero-wave">
+  <div class="hero__wave" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
       <path
         d="M0,35 C180,25 290,68 420,68 C530,68 620,15 720,15 C820,15 910,68 1020,68 C1150,68 1260,25 1440,35 L1440,100 L0,100 Z"
-        fill="#BECAA6"
+        fill="#F2F0E1"
       />
     </svg>
   </div>

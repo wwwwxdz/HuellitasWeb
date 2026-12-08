@@ -1,116 +1,185 @@
-import { Component, signal, computed } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { ModalComponent } from '../../../../shared/components/modal/modal';
-import { ButtonComponent } from '../../../../shared/components/button/button';
-
-export interface PetTag {
-  label: string;
-  iconUrl: string;
-}
-
-export interface AdoptPet {
-  id: string;
-  nombre: string;
-  edad: string;
-  categoria: 'perros' | 'gatos' | 'cachorros';
-  ubicacion: string;
-  imagen: string;
-  hasPeachAccent?: boolean;
-  tags: PetTag[];
-  descripcion: string;
-  contacto: string;
-}
+import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PetReport } from '../../../../core/models/pet.model';
+import { PetsCarouselComponent } from '../../../../shared/components/pets-carousel/pets-carousel';
 
 @Component({
   selector: 'app-adoption-section',
   standalone: true,
-  imports: [RouterLink, ModalComponent, ButtonComponent],
+  imports: [CommonModule, PetsCarouselComponent],
   templateUrl: './adoption-section.html',
-  styleUrl: './adoption-section.scss'
+  styleUrl: './adoption-section.scss',
 })
 export class AdoptionSectionComponent {
-  activeTab = signal<'todos' | 'perros' | 'gatos' | 'cachorros'>('todos');
-
-  pets = signal<AdoptPet[]>([
+  /** Mascotas en adopción para el carrusel (estado 5 = En adopción) */
+  readonly adoptionPets = signal<PetReport[]>([
     {
-      id: 'max',
+      id_reporte_mascota: 'adopt-1',
+      nombre: 'Genaro',
+      tipo: 'gato',
+      raza: 'Mestizo',
+      estado: 5,
+      ubicacion: 'Nvo. Chimbote.',
+      departamento: '',
+      provincia: 'Santa',
+      distrito: 'Nvo. Chimbote.',
+      latitud: -9.124,
+      longitud: -78.532,
+      creado_en: new Date(Date.now() - 86_400_000).toISOString(),
+      imagen_principal: {
+        id_imagen_mascota: 'adopt-img-1',
+        id_reporte_mascota: 'adopt-1',
+        url: '/images/pet-cat.png',
+        es_principal: true,
+        creado_en: new Date().toISOString(),
+      },
+      usuario: { id_usuario: 'usr-a1', nombre: 'Refugio Huellitas', foto_perfil: '/images/avatar-maria.png' },
+      caracteristicas: { sexo: 'Macho' },
+      total_likes: 18,
+      total_comentarios: 4,
+      liked_por_usuario: false,
+    },
+    {
+      id_reporte_mascota: 'adopt-2',
+      nombre: 'Mascota en adopción',
+      tipo: 'gato',
+      raza: 'Mestizo',
+      estado: 5,
+      ubicacion: 'Nvo. Chimbote.',
+      departamento: '',
+      provincia: 'Santa',
+      distrito: 'Nvo. Chimbote.',
+      latitud: -9.125,
+      longitud: -78.529,
+      creado_en: new Date(Date.now() - 86_400_000).toISOString(),
+      imagen_principal: {
+        id_imagen_mascota: 'adopt-img-2',
+        id_reporte_mascota: 'adopt-2',
+        url: '/images/lost-luna.png',
+        es_principal: true,
+        creado_en: new Date().toISOString(),
+      },
+      usuario: { id_usuario: 'usr-a2', nombre: 'Lucía Gómez', foto_perfil: '/images/avatar-lucia.png' },
+      caracteristicas: { sexo: 'Macho' },
+      total_likes: 12,
+      total_comentarios: 2,
+      liked_por_usuario: false,
+    },
+    {
+      id_reporte_mascota: 'adopt-3',
+      nombre: '3 mascotas en adopción',
+      tipo: 'gato',
+      raza: 'Mestizo',
+      estado: 5,
+      ubicacion: 'Nvo. Chimbote.',
+      departamento: '',
+      provincia: 'Santa',
+      distrito: 'Nvo. Chimbote.',
+      latitud: -9.128,
+      longitud: -78.526,
+      creado_en: new Date(Date.now() - 86_400_000).toISOString(),
+      imagen_principal: {
+        id_imagen_mascota: 'adopt-img-3',
+        id_reporte_mascota: 'adopt-3',
+        url: '/images/lost-mia.png',
+        es_principal: true,
+        creado_en: new Date().toISOString(),
+      },
+      usuario: { id_usuario: 'usr-a3', nombre: 'Hogar Temporal', foto_perfil: '/images/avatar-carlos.png' },
+      caracteristicas: { sexo: 'Macho' },
+      total_likes: 22,
+      total_comentarios: 6,
+      liked_por_usuario: false,
+    },
+    {
+      id_reporte_mascota: 'adopt-4',
+      nombre: 'Genaro',
+      tipo: 'gato',
+      raza: 'Mestizo',
+      estado: 5,
+      ubicacion: 'Nvo. Chimbote.',
+      departamento: '',
+      provincia: 'Santa',
+      distrito: 'Nvo. Chimbote.',
+      latitud: -9.13,
+      longitud: -78.53,
+      creado_en: new Date(Date.now() - 86_400_000).toISOString(),
+      imagen_principal: {
+        id_imagen_mascota: 'adopt-img-4',
+        id_reporte_mascota: 'adopt-4',
+        url: '/images/luna-cat.png',
+        es_principal: true,
+        creado_en: new Date().toISOString(),
+      },
+      usuario: { id_usuario: 'usr-a1', nombre: 'Refugio Huellitas', foto_perfil: '/images/avatar-maria.png' },
+      caracteristicas: { sexo: 'Macho' },
+      total_likes: 15,
+      total_comentarios: 3,
+      liked_por_usuario: false,
+    },
+    {
+      id_reporte_mascota: 'adopt-5',
       nombre: 'Max',
-      edad: '2 años',
-      categoria: 'perros',
-      ubicacion: 'Refugio Central',
-      imagen: '/images/adopt/golden.png',
-      hasPeachAccent: true,
-      tags: [
-        { label: 'Juguetón', iconUrl: '/icons/adopt/JuguetonIcon.svg' },
-        { label: 'Vacunado', iconUrl: '/icons/adopt/VacunaIcon.svg' },
-        { label: 'Ideal Familias', iconUrl: '/icons/adopt/IdealFamiliaIcon.svg' }
-      ],
-      descripcion: 'Max es un Golden Retriever súper cariñoso, obediente y juguetón. Le encanta compartir momentos al aire libre y sociabilizar con familias y niños.',
-      contacto: '987 654 321'
+      tipo: 'perro',
+      raza: 'Golden Retriever',
+      estado: 5,
+      ubicacion: 'Nvo. Chimbote.',
+      departamento: '',
+      provincia: 'Santa',
+      distrito: 'Nvo. Chimbote.',
+      latitud: -9.126,
+      longitud: -78.524,
+      creado_en: new Date(Date.now() - 86_400_000).toISOString(),
+      imagen_principal: {
+        id_imagen_mascota: 'adopt-img-5',
+        id_reporte_mascota: 'adopt-5',
+        url: '/images/adopt/golden.png',
+        es_principal: true,
+        creado_en: new Date().toISOString(),
+      },
+      usuario: { id_usuario: 'usr-a2', nombre: 'Refugio Central', foto_perfil: '/images/avatar-lucia.png' },
+      caracteristicas: { sexo: 'Macho' },
+      total_likes: 27,
+      total_comentarios: 5,
+      liked_por_usuario: false,
     },
     {
-      id: 'luna',
-      nombre: 'Luna',
-      edad: '4 meses',
-      categoria: 'cachorros',
-      ubicacion: 'Hogar de Tránsito',
-      imagen: '/images/adopt/luna.png',
-      hasPeachAccent: false,
-      tags: [
-        { label: 'Tranquila', iconUrl: '/icons/adopt/TranquilaICon.svg' },
-        { label: 'Desparasitada', iconUrl: '/icons/adopt/desparacitadoICon.svg' },
-        { label: 'Amigable c/ perros', iconUrl: '/icons/adopt/amigableIcon.svg' }
-      ],
-      descripcion: 'Luna es una gatita adorable, curiosa y sumamente tranquila. Le fascina jugar con lazos y acurrucarse junto a ti.',
-      contacto: '987 654 321'
-    },
-    {
-      id: 'bruno',
+      id_reporte_mascota: 'adopt-6',
       nombre: 'Bruno',
-      edad: '8 años',
-      categoria: 'perros',
-      ubicacion: 'Refugio Norte',
-      imagen: '/images/adopt/bruno.png',
-      hasPeachAccent: false,
-      tags: [
-        { label: 'Muy cariñoso', iconUrl: '/icons/adopt/carinosoIcon.svg' },
-        { label: 'Castrado', iconUrl: '/icons/adopt/castradoIcon.svg' },
-        { label: 'Ideal Depto', iconUrl: '/icons/adopt/idealDepaIcon.svg' }
-      ],
-      descripcion: 'Bruno es un perrito adulto leal, educado y lleno de amor. Se adapta maravillosamente a departamentos y busca una familia tranquila.',
-      contacto: '987 654 321'
-    }
+      tipo: 'perro',
+      raza: 'Mestizo',
+      estado: 5,
+      ubicacion: 'Nvo. Chimbote.',
+      departamento: '',
+      provincia: 'Santa',
+      distrito: 'Nvo. Chimbote.',
+      latitud: -9.129,
+      longitud: -78.521,
+      creado_en: new Date(Date.now() - 86_400_000).toISOString(),
+      imagen_principal: {
+        id_imagen_mascota: 'adopt-img-6',
+        id_reporte_mascota: 'adopt-6',
+        url: '/images/adopt/bruno.png',
+        es_principal: true,
+        creado_en: new Date().toISOString(),
+      },
+      usuario: { id_usuario: 'usr-a3', nombre: 'Refugio Norte', foto_perfil: '/images/avatar-carlos.png' },
+      caracteristicas: { sexo: 'Macho' },
+      total_likes: 19,
+      total_comentarios: 2,
+      liked_por_usuario: false,
+    },
   ]);
 
-  filteredPets = computed(() => {
-    const tab = this.activeTab();
-    if (tab === 'todos') {
-      return this.pets();
+  readonly savedPetIds = signal<Set<string>>(new Set());
+
+  toggleSave(pet: PetReport): void {
+    const current = new Set(this.savedPetIds());
+    if (current.has(pet.id_reporte_mascota)) {
+      current.delete(pet.id_reporte_mascota);
+    } else {
+      current.add(pet.id_reporte_mascota);
     }
-    return this.pets().filter(pet => pet.categoria === tab);
-  });
-
-  setTab(tab: 'todos' | 'perros' | 'gatos' | 'cachorros'): void {
-    this.activeTab.set(tab);
-  }
-
-  // Modal de Adopción interactivo
-  selectedAdoptPet = signal<AdoptPet | null>(null);
-  isAdoptModalOpen = signal<boolean>(false);
-
-  openAdoptDetails(pet: AdoptPet): void {
-    this.selectedAdoptPet.set(pet);
-    this.isAdoptModalOpen.set(true);
-  }
-
-  closeAdoptModal(): void {
-    this.isAdoptModalOpen.set(false);
-    this.selectedAdoptPet.set(null);
-  }
-
-  contactOwner(): void {
-    if (this.selectedAdoptPet()) {
-      alert(`Contactando para la adopción de ${this.selectedAdoptPet()?.nombre} al teléfono ${this.selectedAdoptPet()?.contacto}`);
-    }
+    this.savedPetIds.set(current);
   }
 }

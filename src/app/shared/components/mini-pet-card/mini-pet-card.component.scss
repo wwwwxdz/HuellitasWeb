@@ -6,7 +6,7 @@
   padding: 14px;
   background-color: var(--bg-input, rgba(255, 255, 255, 0.02));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
-  border-radius: 18px;
+  border-radius: var(--CornerRadius-160);
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
@@ -140,7 +140,7 @@
   font-size: 1.1rem;
   font-weight: 800;
   padding: 3px 8px;
-  border-radius: 20px;
+  border-radius: var(--CornerRadius-240);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -204,7 +204,7 @@
   padding: 4px 10px;
   background-color: rgba(249, 115, 22, 0.06);
   border: 1px solid rgba(249, 115, 22, 0.15);
-  border-radius: 8px;
+  border-radius: var(--BorderRadius-XLarge);
   align-self: flex-start;
 
   i {

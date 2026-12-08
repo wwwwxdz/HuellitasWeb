@@ -42,7 +42,7 @@ export class PetCardBadgeComponent {
       case 'encontrado':
         return 'Encontrado';
       case 'adopcion':
-        return 'Adopción';
+        return 'En adopción';
       case 'perdido':
       default:
         return 'Perdido';

@@ -20,7 +20,7 @@
   background-color: var(--glass-bg, rgba(24, 24, 27, 0.7));
   backdrop-filter: blur(var(--glass-blur, 12px));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 24px;
+  border-radius: var(--CornerRadius-240);
   padding: 3.6rem;
   box-shadow: var(--shadow-main);
   transition: var(--theme-transition);
@@ -28,7 +28,7 @@
 
   @include mobile {
     padding: 1.8rem 1.2rem;
-    border-radius: 16px;
+    border-radius: var(--CornerRadius-160);
   }
 }
 
@@ -123,7 +123,7 @@
 .form-control {
   width: 100%;
   padding: 1.2rem 1.8rem;
-  border-radius: 999px;
+  border-radius: var(--BorderRadius-Circular);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   background-color: var(--bg-input, rgba(255, 255, 255, 0.03));
   color: var(--text-main, #f8fafc);
@@ -146,7 +146,7 @@
 }
 
 textarea.form-control {
-  border-radius: 16px;
+  border-radius: var(--CornerRadius-160);
   resize: vertical;
   min-height: 120px;
   line-height: 1.5;
@@ -156,7 +156,7 @@ textarea.form-control {
 .photo-dropzone {
   border: 2px dashed rgba(var(--primary-rgb, 60, 129, 138), 0.3);
   background-color: var(--bg-input, rgba(255, 255, 255, 0.03));
-  border-radius: 20px;
+  border-radius: var(--CornerRadius-240);
   padding: 3rem 1.5rem;
   text-align: center;
   cursor: pointer;
@@ -209,7 +209,7 @@ textarea.form-control {
 .preview-item {
   position: relative;
   aspect-ratio: 1;
-  border-radius: 14px;
+  border-radius: var(--CornerRadius-120);
   overflow: hidden;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
@@ -252,7 +252,7 @@ textarea.form-control {
 /* --- Map Selection Step 2 --- */
 .map-selection-container {
   height: 340px;
-  border-radius: 20px;
+  border-radius: var(--CornerRadius-240);
   overflow: hidden;
   border: 1px solid var(--border-color);
   margin-bottom: 1.5rem;
@@ -273,7 +273,7 @@ textarea.form-control {
   justify-content: center;
   gap: 8px;
   padding: 1.2rem 2.8rem;
-  border-radius: 999px;
+  border-radius: var(--BorderRadius-Circular);
   font-family: var(--font-brand), $font-house;
   font-weight: 700;
   font-size: 1.5rem;
@@ -344,7 +344,7 @@ textarea.form-control {
 .tags-input-container {
   width: 100%;
   padding: 10px 16px;
-  border-radius: 16px;
+  border-radius: var(--CornerRadius-160);
   border: 1px solid var(--border-color);
   background-color: var(--bg-dark);
   min-height: 54px;
@@ -372,7 +372,7 @@ textarea.form-control {
   background: var(--primary-color);
   color: white;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--BorderRadius-Circular);
   font-family: var(--font-brand), $font-house;
   font-size: 1.3rem;
   font-weight: 700;
@@ -484,7 +484,7 @@ textarea.form-control {
   padding: 8px 16px;
   font-size: 1.3rem;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: var(--BorderRadius-Circular);
   border: 1px solid rgba(var(--primary-rgb, 60, 129, 138), 0.3);
   background-color: rgba(var(--primary-rgb, 60, 129, 138), 0.08);
   color: var(--primary-color, #3c818a);
@@ -677,7 +677,7 @@ textarea.form-control {
 .report-summary-card {
   background-color: rgba(255, 255, 255, 0.015);
   border: 1px dashed var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--CornerRadius-240);
   padding: 1.8rem;
   box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
 
@@ -747,7 +747,7 @@ textarea.form-control {
 /* Badges de Estados en el Resumen */
 .state-badge {
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--BorderRadius-Circular);
   font-family: var(--font-brand), $font-house;
   font-size: 1.2rem;
   font-weight: 800;

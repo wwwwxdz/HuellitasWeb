@@ -1,148 +1,55 @@
 <section class="adoption-section">
-  <div class="container">
-    <!-- Header de la sección -->
-    <div class="adoption-header">
-      <div class="title-wrapper">
-        <h2 class="section-title">
-          ENCUENTRA A TU MEJOR AMIGO
-          <span class="heart-ornament">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#E57A27"/>
-            </svg>
-          </span>
-        </h2>
-      </div>
-      <p class="section-subtitle">
-        Dale una segunda oportunidad a estos peluditos. Cada adopción salva una vida y llena un hogar de alegría.
+  <!-- Ola decorativa superior detrás de las plantas -->
+  <img src="/images/wiveTop.png" alt="" class="adoption-section__wave-top" aria-hidden="true" />
+
+  <!-- Plantas decorativas superiores -->
+  <img
+    src="/images/adoptPlantasLeft.png"
+    alt=""
+    class="adoption-section__plant adoption-section__plant--left"
+    aria-hidden="true"
+  />
+  <img
+    src="/images/adoptPlantaCenter.png"
+    alt=""
+    class="adoption-section__plant adoption-section__plant--center"
+    aria-hidden="true"
+  />
+  <img
+    src="/images/adoptPlantasRight.png"
+    alt=""
+    class="adoption-section__plant adoption-section__plant--right"
+    aria-hidden="true"
+  />
+
+  <!-- Contenedor de Título y Descripción -->
+  <div class="adoption-section__header-wrap">
+    <header class="adoption-section__header">
+      <h2 class="adoption-section__title">
+        Adopciones recientes: Mascotas que esperan una familia.
+      </h2>
+      <p class="adoption-section__subtitle">
+        Cada una tiene una historia y está esperando comenzar una nueva. Conoce las últimas mascotas
+        que buscan una familia
       </p>
-
-      <!-- Tabs de Filtrado -->
-      <div class="tabs-bar">
-        <div class="tabs-group">
-          <button 
-            class="tab-btn" 
-            [class.active]="activeTab() === 'todos'" 
-            (click)="setTab('todos')">
-            Todos
-          </button>
-          <button 
-            class="tab-btn" 
-            [class.active]="activeTab() === 'perros'" 
-            (click)="setTab('perros')">
-            Perros
-          </button>
-          <button 
-            class="tab-btn" 
-            [class.active]="activeTab() === 'gatos'" 
-            (click)="setTab('gatos')">
-            Gatos
-          </button>
-          <button 
-            class="tab-btn" 
-            [class.active]="activeTab() === 'cachorros'" 
-            (click)="setTab('cachorros')">
-            Cachorros
-          </button>
-        </div>
-
-        <a routerLink="/pets/reports" [queryParams]="{ estado: 'adopcion' }" class="ver-todos-link">
-          <span>Ver todos</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- Grid de Tarjetas de Adopción -->
-    <div class="adoption-grid">
-      @for (pet of filteredPets(); track pet.id) {
-        <div class="adoption-card">
-          <!-- Wrapper de la Foto con Fondo Decorativo si aplica -->
-          <div class="card-image-outer">
-            @if (pet.hasPeachAccent) {
-              <div class="peach-accent-backdrop"></div>
-            }
-            <div class="card-image-frame">
-              <img [src]="pet.imagen" [alt]="pet.nombre" />
-            </div>
-          </div>
-
-          <!-- Detalles de la Mascota -->
-          <div class="card-details">
-            <!-- Grupo de Encabezado: Nombre, Badge de Edad y Ubicación agrupados -->
-            <div class="card-header-group">
-              <div class="card-title-row">
-                <h3 class="pet-name">{{ pet.nombre }}</h3>
-                <span class="age-badge">{{ pet.edad }}</span>
-              </div>
-
-              <div class="location-row">
-                <img src="/icons/adopt/LocateIcon.svg" alt="Ubicación" class="location-icon" />
-                <span>{{ pet.ubicacion }}</span>
-              </div>
-            </div>
-
-            <!-- Lista de Etiquetas / Tags -->
-            <div class="tags-row">
-              @for (tag of pet.tags; track tag.label) {
-                <div class="tag-pill">
-                  <img [src]="tag.iconUrl" [alt]="tag.label" class="tag-icon" />
-                  <span>{{ tag.label }}</span>
-                </div>
-              }
-            </div>
-
-            <!-- Botón Conocer a... -->
-            <button class="btn-conocer" (click)="openAdoptDetails(pet)">
-              Conocer a {{ pet.nombre }}
-            </button>
-          </div>
-        </div>
-      }
-    </div>
+    </header>
   </div>
+
+  <!-- Carrusel reutilizable -->
+  <app-pets-carousel
+    [pets]="adoptionPets()"
+    [savedIds]="savedPetIds()"
+    theme="light"
+    ctaText="Ver Todos los Reportes"
+    ctaRoute="/adoptions"
+    (save)="toggleSave($event)"
+  ></app-pets-carousel>
+
+  <!-- Huellitas decorativas en la esquina inferior izquierda -->
+  <img
+    src="/images/huellasShort.svg"
+    alt=""
+    class="adoption-section__paws-bottom"
+    aria-hidden="true"
+  />
 </section>
-
-<!-- Modal de detalles de adopción -->
-<app-modal
-  [isOpen]="isAdoptModalOpen()"
-  (closed)="closeAdoptModal()"
-  [showFooter]="false"
-  size="md"
-  title="Conoce a tu futuro mejor amigo"
->
-  @if (selectedAdoptPet()) {
-    <div class="adopt-modal-content">
-      <div class="adopt-modal-media">
-        <img [src]="selectedAdoptPet()?.imagen" [alt]="selectedAdoptPet()?.nombre" />
-      </div>
-      <div class="adopt-modal-body">
-        <h3 class="adopt-title">{{ selectedAdoptPet()?.nombre }}</h3>
-        <span class="adopt-meta-badge">{{ selectedAdoptPet()?.ubicacion }} • {{ selectedAdoptPet()?.edad }}</span>
-        
-        <p class="adopt-description">
-          {{ selectedAdoptPet()?.descripcion }}
-        </p>
-
-        <div class="adopt-modal-actions">
-          <app-button
-            variant="primary"
-            (btnClick)="contactOwner()"
-            class="w-full"
-          >
-            Contactar para adoptar
-          </app-button>
-          <app-button
-            variant="outline"
-            (btnClick)="closeAdoptModal()"
-            class="w-full"
-          >
-            Cancelar
-          </app-button>
-        </div>
-      </div>
-    </div>
-  }
-</app-modal>

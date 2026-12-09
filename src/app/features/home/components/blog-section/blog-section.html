@@ -1,0 +1,78 @@
+<section class="blog-section">
+  <div class="blog-section__container">
+    <!-- Cabecera: Contenedor de texto + Contenedor de botón -->
+    <header class="blog-section__header">
+      <div class="blog-section__header-info">
+        <h2 class="blog-section__title">Blog: Ladridos y maullidos</h2>
+        <p class="blog-section__subtitle">
+          Consejos, historias y novedades para quienes comparten el amor por los animales.
+        </p>
+      </div>
+
+      <div class="blog-section__header-action">
+        <app-button
+          variant="primary"
+          size="lg"
+          shape="pill"
+          class="blog-section__btn"
+        >
+          Ver todos los artículos
+        </app-button>
+      </div>
+    </header>
+
+    <!-- Grid de 4 tarjetas -->
+    <div class="blog-section__grid">
+      @for (article of articles; track article.id) {
+        <article class="blog-card">
+          <div class="blog-card__media">
+            <app-pet-card-badge
+              status="blog"
+              [customLabel]="article.category"
+              class="blog-card__badge"
+            ></app-pet-card-badge>
+            <img [src]="article.image" [alt]="article.title" class="blog-card__img" />
+          </div>
+
+          <div class="blog-card__body">
+            <div class="blog-card__main">
+              <div class="blog-card__meta">
+                <span class="blog-card__meta-item">
+                  <span class="blog-card__meta-icon blog-card__meta-icon--date" aria-hidden="true"></span>
+                  <span>{{ article.date }}</span>
+                </span>
+                <span class="blog-card__meta-item">
+                  <svg
+                    class="blog-card__meta-svg"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.3" />
+                    <path
+                      d="M8 4.75V8L10.25 9.5"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>{{ article.readTime }}</span>
+                </span>
+              </div>
+
+              <div class="blog-card__title-wrap">
+                <h3 class="blog-card__title">{{ article.title }}</h3>
+              </div>
+            </div>
+
+            <div class="blog-card__footer">
+              <a href="#" class="blog-card__link">Leer artículo</a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

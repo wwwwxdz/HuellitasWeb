@@ -27,8 +27,20 @@
   }
 }
 
-.next-steps-wrapper {
+.newsletter-wrapper {
+  background-color: $brand-20;
+  padding: 2.5rem 2rem 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  @include mobile {
+    padding: 1.6rem 0.8rem 0;
+  }
+}
+
+.blog-wrapper {
   position: relative;
+  width: 100%;
   overflow: hidden;
 
   &__wave-bottom {

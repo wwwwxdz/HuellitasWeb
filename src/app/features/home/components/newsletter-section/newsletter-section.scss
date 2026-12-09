@@ -1,0 +1,115 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+.newsletter {
+  position: relative;
+  width: 100%;
+  height: 31.7rem;
+  background-image: url("/images/michanchaNewsletter.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  border-radius: var(--CornerRadius-240);
+  display: flex;
+  align-items: center;
+  padding: 4rem 5rem;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  @include tablet {
+    height: auto;
+    min-height: 31.7rem;
+    padding: 4rem 2.4rem;
+  }
+
+  @include mobile {
+    border-radius: var(--CornerRadius-160);
+    padding: 3.5rem 1.6rem;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      270deg,
+      rgba(18, 21, 0, 0.07) 0%,
+      rgba(18, 21, 0, 0.8) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 136rem;
+    margin: 0 auto;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3.7rem;
+    max-width: 56rem;
+    width: 100%;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  &__title {
+    @include text-title-1($brand-02-100);
+    margin: 0;
+  }
+
+  &__subtitle {
+    @include text-body-1(var(--NeutralForegroundOnBrand-Rest));
+    margin: 0;
+  }
+
+  &__form {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.2rem;
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__btn {
+    flex-shrink: 0;
+
+    ::ng-deep .btn {
+      background-color: var(--BrandBackground4-Rest);
+      border-color: var(--BrandBackground4-Rest);
+
+      &:hover:not(:disabled) {
+        background-color: var(--BrandBackground4-Hover);
+        border-color: var(--BrandBackground4-Hover);
+      }
+    }
+
+    @include mobile {
+      width: 100%;
+
+      ::ng-deep .btn {
+        width: 100%;
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<div
+  class="pet-species-filter"
+  [class.pet-species-filter--light]="theme() === 'light'"
+  role="tablist"
+  aria-label="Filtrar mascotas por especie"
+>
+  @for (option of options; track option.id) {
+    <button
+      type="button"
+      class="pet-species-filter__btn"
+      [class.pet-species-filter__btn--active]="activeFilter() === option.id"
+      role="tab"
+      [attr.aria-selected]="activeFilter() === option.id"
+      (click)="selectFilter(option.id)"
+    >
+      @if (option.icon) {
+        <span
+          class="pet-species-filter__icon"
+          [style.--icon-url]="'url(' + option.icon + ')'"
+          aria-hidden="true"
+        ></span>
+      }
+      <span class="pet-species-filter__label">{{ option.label }}</span>
+    </button>
+  }
+</div>

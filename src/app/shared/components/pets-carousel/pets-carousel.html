@@ -1,4 +1,13 @@
 <div class="pets-carousel" [class.pets-carousel--light]="theme() === 'light'">
+  @if (showSpeciesFilter()) {
+    <app-pet-species-filter
+      class="pets-carousel__filters"
+      [activeFilter]="activeSpecies()"
+      [theme]="theme()"
+      (filterChange)="onSpeciesFilterChange($event)"
+    ></app-pet-species-filter>
+  }
+
   <div class="pets-carousel__layout">
     <!-- Flecha anterior -->
     <div class="pets-carousel__nav-slot pets-carousel__nav-slot--prev">
@@ -11,16 +20,20 @@
 
     <!-- Track de tarjetas -->
     <div class="pets-carousel__cards-container">
-      <div class="pets-carousel__cards-track" #cardsTrack appDragScroll [sensitivity]="1.3">
-        @for (pet of pets(); track pet.id_reporte_mascota) {
-          <app-pet-card
-            [pet]="pet"
-            [isSaved]="isSaved(pet.id_reporte_mascota)"
-            (save)="save.emit($event)"
-            (share)="share.emit($event)"
-          ></app-pet-card>
-        }
-      </div>
+      @if (filteredPets().length > 0) {
+        <div class="pets-carousel__cards-track" #cardsTrack appDragScroll [sensitivity]="1.3">
+          @for (pet of filteredPets(); track pet.id_reporte_mascota) {
+            <app-pet-card
+              [pet]="pet"
+              [isSaved]="isSaved(pet.id_reporte_mascota)"
+              (save)="save.emit($event)"
+              (share)="share.emit($event)"
+            ></app-pet-card>
+          }
+        </div>
+      } @else {
+        <p class="pets-carousel__empty">No hay reportes para esta categoría por el momento.</p>
+      }
     </div>
 
     <!-- Flecha siguiente -->

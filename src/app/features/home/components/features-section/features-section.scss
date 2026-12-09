@@ -13,6 +13,7 @@
   overflow: visible;
   width: 100%;
   box-sizing: border-box;
+  height: 68.1rem;
 
   /* Huellitas decorativas en las esquinas */
   &__deco-paws {
@@ -22,14 +23,13 @@
     width: clamp(260px, 24vw, 366px);
 
     &--left {
-      top: -5.5rem;
+      top: -5rem;
       left: 0;
     }
 
     &--right {
-      top: -5.5rem;
+      top: -5rem;
       right: 0;
-      transform: scaleX(-1);
     }
 
     @include mobile {
@@ -50,7 +50,7 @@
     position: relative;
     z-index: 5;
     box-sizing: border-box;
-    gap: 2rem;
+    gap: 5.2rem;
     padding: 10rem 0rem 8rem 0rem;
   }
 
@@ -60,7 +60,6 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.5rem;
     width: 100%;
     max-width: 72rem;
   }

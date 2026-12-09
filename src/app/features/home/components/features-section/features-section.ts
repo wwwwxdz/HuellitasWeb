@@ -23,22 +23,22 @@ export class FeaturesSectionComponent {
         'Indica si perdiste una mascota, encontraste una o buscas darla en adopción.',
     },
     {
-      number: 1,
-      title: 'Cuéntanos qué sucede',
+      number: 2,
+      title: 'Comparte su información',
       description:
-        'Indica si perdiste una mascota, encontraste una o buscas darla en adopción.',
+        'Añade una fotografía y los detalles necesarios para que puedan identificarla.',
     },
     {
-      number: 1,
-      title: 'Cuéntanos qué sucede',
+      number: 3,
+      title: 'Haz visible tu publicación',
       description:
-        'Indica si perdiste una mascota, encontraste una o buscas darla en adopción.',
+        'Comparte el reporte para que más personas puedan verlo y ayudarte.',
     },
     {
-      number: 1,
-      title: 'Cuéntanos qué sucede',
+      number: 4,
+      title: 'Conecta con quien pueda ayudar',
       description:
-        'Indica si perdiste una mascota, encontraste una o buscas darla en adopción.',
+        'Recibe información, contacta con otras personas y acércate a un final feliz.',
     },
   ];
 }

@@ -11,7 +11,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
+  gap: 3rem;
   width: 100%;
   max-width: 100%;
   padding: 0 5rem;
@@ -22,6 +22,19 @@
   @include mobile {
     padding: 0 1.2rem;
     gap: 2.5rem;
+  }
+
+  &__filters {
+    width: 100%;
+    max-width: 136rem;
+    margin-top: 1rem;
+  }
+
+  &__empty {
+    @include text-body-1($NeutralForegroundOnBrand-Rest);
+    text-align: center;
+    padding: 6rem 2rem;
+    opacity: 0.85;
   }
 
   &__layout {
@@ -62,7 +75,6 @@
     width: 100%;
     overflow-x: auto;
     overflow-y: visible;
-    padding: 3.5rem 0 2rem;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
@@ -141,6 +153,10 @@
   }
 
   &--light {
+    .pets-carousel__empty {
+      color: $NeutralForeground1-Rest;
+    }
+
     .pets-carousel__dot {
       background-color: rgba(28, 35, 0, 0.22);
 

@@ -1,0 +1,86 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.pet-species-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  width: 100%;
+
+  @include mobile {
+    gap: 0.8rem;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    height: 3.8rem;
+    padding: 0rem 2rem;
+    box-sizing: border-box;
+    border: none;
+    border-radius: var(--CornerRadius-120);
+    background-color: $BrandBackgroundStatic4-Rest;
+    @include text-body-1-strong($NeutralForegroundOnBrand-Rest);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.15s ease;
+
+    &:hover:not(.pet-species-filter__btn--active) {
+      background-color: $BrandBackground1-Hover;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &--active {
+      background-color: $NeutralBackground6-Rest;
+      color: $NeutralForeground1-Rest;
+    }
+
+    @include mobile {
+      padding: 0.6rem 1.4rem;
+    }
+  }
+
+  &__icon {
+    display: inline-block;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--icon-url) no-repeat center / contain;
+    mask: var(--icon-url) no-repeat center / contain;
+  }
+
+  &__label {
+    white-space: nowrap;
+  }
+
+  &--light {
+    .pet-species-filter__btn {
+      background-color: var(--Colors-Neutral-White);
+      color: $BrandForegroundStatic-Rest;
+
+      &:hover:not(.pet-species-filter__btn--active) {
+        background-color: var(--Colors-Neutral-Grey-98);
+      }
+
+      &--active {
+        background-color: $BrandBackground1-Rest;
+        color: $NeutralForegroundOnBrand-Rest;
+      }
+    }
+  }
+}

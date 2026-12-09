@@ -1,0 +1,37 @@
+<section class="newsletter">
+  <div class="newsletter__overlay" aria-hidden="true"></div>
+
+  <div class="newsletter__container">
+    <div class="newsletter__content">
+      <div class="newsletter__header">
+        <h2 class="newsletter__title">Suscríbete al newsletter</h2>
+        <p class="newsletter__subtitle">
+          Únete a nuestra manada. Recibe historias de éxito, alertas, formas de ayudar y mucho más.
+        </p>
+      </div>
+
+      <form class="newsletter__form" (ngSubmit)="onSubmit()">
+        <app-input
+          class="newsletter__input"
+          type="email"
+          placeholder="Tu correo electrónico"
+          ariaLabel="Tu correo electrónico"
+          variant="neutral"
+          shape="pill"
+          [(value)]="email"
+          [required]="true"
+        ></app-input>
+
+        <app-button
+          type="submit"
+          variant="primary"
+          size="lg"
+          shape="pill"
+          class="newsletter__btn"
+        >
+          Suscribirse
+        </app-button>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+<div
+  class="ui-input"
+  [class.ui-input--neutral]="variant() === 'neutral'"
+  [class.ui-input--pill]="shape() === 'pill'"
+>
+  <input
+    class="ui-input__control"
+    [type]="type()"
+    [placeholder]="placeholder()"
+    [attr.aria-label]="ariaLabel() || placeholder()"
+    [disabled]="disabled()"
+    [required]="required()"
+    [(ngModel)]="value"
+  />
+</div>

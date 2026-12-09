@@ -2,47 +2,112 @@
 @use "styles/breakpoints" as *;
 
 .footer {
+  position: relative;
   background-color: $brand-20;
   color: var(--NeutralForegroundOnBrand-Rest);
-  padding: 6.5rem 5rem 7.5rem;
+  padding: 6.5rem 5rem 4rem;
   margin-top: auto;
   width: 100%;
   box-sizing: border-box;
+  overflow: hidden;
 
   @include tablet {
-    padding: 5rem 2.4rem;
+    padding: 5rem 2.4rem 3.5rem;
   }
 
   @include mobile {
-    padding: 4rem 1.6rem;
+    padding: 4rem 1.6rem 3rem;
+  }
+
+  &__plant {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    height: auto;
+    z-index: 1;
+
+    &--left {
+      left: 0;
+      bottom: 2.8rem;
+      width: 8rem;
+    }
+
+    &--right {
+      right: 0;
+      bottom: 2.6rem;
+      width: 15.2rem;
+    }
+
+    @include tablet {
+      &--left {
+        display: none;
+      }
+
+      &--right {
+        bottom: 2.8rem;
+        width: 13rem;
+      }
+    }
+
+    @include mobile {
+      &--right {
+        display: none;
+      }
+    }
+  }
+
+  &__container {
+    position: relative;
+    z-index: 2;
+    max-width: 136rem;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3.6rem;
   }
 
   &__inner {
     display: flex;
     align-items: flex-start;
+    justify-content: space-between;
     gap: 5rem;
-    max-width: 136rem;
-    margin: 0 auto;
     width: 100%;
+    min-height: 25.8rem;
 
     @include tablet {
       flex-direction: column;
+      min-height: auto;
       gap: 4rem;
     }
   }
 
-  /* Columna 1: Branding */
+  /* Contenedor 1: Branding + Botones sociales */
   &__brand {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.6rem;
-    max-width: 42rem;
+    gap: 3.2rem;
+    max-width: 40rem;
     flex-shrink: 0;
 
     @include tablet {
       max-width: 100%;
     }
+  }
+
+  &__brand-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.4rem;
+  }
+
+  &__brand-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
   }
 
   &__logo {
@@ -64,30 +129,75 @@
     filter: brightness(1.35) saturate(1.1);
   }
 
-  &__tagline,
+  &__tagline {
+    @include text-body-1-stronger(var(--NeutralForegroundOnBrand-Rest));
+    margin: 0;
+  }
+
   &__description {
     @include text-body-1(var(--NeutralForegroundOnBrand-Rest));
     margin: 0;
   }
 
-  /* Columnas de enlaces */
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: 1.9rem;
+  }
+
+  &__social-btn {
+    width: 3.8rem;
+    height: 3.8rem;
+    border-radius: var(--CornerRadius-Circular);
+    background-color: var(--BrandBackground4-Rest);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background-color 0.2s ease,
+      transform 0.15s ease;
+
+    &:hover {
+      background-color: var(--BrandBackground4-Hover);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__social-icon {
+    display: block;
+    object-fit: contain;
+
+    &--fb {
+      width: 0.9rem;
+      height: 1.7rem;
+    }
+
+    &--ig {
+      width: 1.8rem;
+      height: 1.8rem;
+    }
+  }
+
+  /* Contenedor 2: Columnas de enlaces */
   &__columns {
     display: flex;
     align-items: flex-start;
-    gap: 5.5rem;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2.5rem;
+    max-width: 87.8rem;
+    width: 100%;
     flex: 1;
 
     @include tablet {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 3.2rem 2.4rem;
-      width: 100%;
+      max-width: 100%;
+      gap: 3.2rem 2.5rem;
     }
 
     @include mobile {
       grid-template-columns: 1fr;
-      gap: 2.8rem;
+      gap: 2.5rem;
     }
   }
 
@@ -116,6 +226,45 @@
 
     &:hover {
       color: $brand-100;
+    }
+  }
+
+  /* Contenedor inferior */
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    width: 100%;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+  }
+
+  &__copyright {
+    @include text-caption-1(var(--Colors-Neutral-Grey-90));
+    margin: 0;
+  }
+
+  &__legal {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+    flex-wrap: wrap;
+  }
+
+  &__legal-link {
+    @include text-caption-1(var(--Colors-Neutral-Grey-90));
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--NeutralForegroundOnBrand-Rest);
     }
   }
 }

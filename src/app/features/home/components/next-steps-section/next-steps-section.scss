@@ -9,17 +9,17 @@
   background-repeat: repeat;
   background-size: 31.4rem auto;
   border-radius: var(--CornerRadius-240);
-  padding: 6.5rem 5rem 15rem;
+  padding: 6.5rem 5rem 6.5rem;
   box-sizing: border-box;
   overflow: hidden;
 
   @include tablet {
-    padding: 5rem 2.4rem 12rem;
+    padding: 5rem 2.4rem 5rem;
   }
 
   @include mobile {
     border-radius: var(--CornerRadius-160);
-    padding: 4rem 1.6rem 9rem;
+    padding: 4rem 1.6rem 4rem;
   }
 
   &__container {

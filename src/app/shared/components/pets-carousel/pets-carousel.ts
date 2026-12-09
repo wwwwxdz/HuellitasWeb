@@ -2,6 +2,8 @@ import {
   Component,
   input,
   output,
+  signal,
+  computed,
   ElementRef,
   viewChild,
 } from '@angular/core';
@@ -12,6 +14,10 @@ import { PetCardComponent } from '../pet-card/pet-card';
 import { CarouselArrowBtnComponent } from '../carousel-arrow-btn/carousel-arrow-btn';
 import { ButtonComponent } from '../button/button';
 import { DragScrollDirective } from '../../directives/drag-scroll.directive';
+import {
+  PetSpeciesFilterComponent,
+  PetSpeciesFilter,
+} from '../pet-species-filter/pet-species-filter';
 
 @Component({
   selector: 'app-pets-carousel',
@@ -23,6 +29,7 @@ import { DragScrollDirective } from '../../directives/drag-scroll.directive';
     CarouselArrowBtnComponent,
     ButtonComponent,
     DragScrollDirective,
+    PetSpeciesFilterComponent,
   ],
   templateUrl: './pets-carousel.html',
   styleUrl: './pets-carousel.scss',
@@ -45,9 +52,34 @@ export class PetsCarouselComponent {
   /** Variante visual según el fondo de la sección padre */
   readonly theme = input<'dark' | 'light'>('dark');
 
+  /** Muestra u oculta los filtros por especie encima del carrusel */
+  readonly showSpeciesFilter = input<boolean>(true);
+
+  /** Filtro de especie activo dentro del carrusel */
+  readonly activeSpecies = signal<PetSpeciesFilter>('todos');
+
+  /** Mascotas filtradas según la especie seleccionada */
+  readonly filteredPets = computed<PetReport[]>(() => {
+    const list = this.pets();
+    const species = this.activeSpecies();
+    if (species === 'todos') return list;
+
+    return list.filter((pet) => {
+      const tipo = (pet.tipo ?? '').toLowerCase();
+      if (species === 'perro') return tipo.includes('perro');
+      if (species === 'gato') return tipo.includes('gato');
+      return !tipo.includes('perro') && !tipo.includes('gato');
+    });
+  });
+
   /** Eventos hacia el componente padre */
   readonly save = output<PetReport>();
   readonly share = output<PetReport>();
+
+  onSpeciesFilterChange(species: PetSpeciesFilter): void {
+    this.activeSpecies.set(species);
+    this.resetScroll();
+  }
 
   isSaved(id: string): boolean {
     return this.savedIds().has(id);

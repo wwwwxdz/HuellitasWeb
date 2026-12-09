@@ -81,8 +81,17 @@
   /* --- Neutral / Foreground / On Brand --- */
   --NeutralForegroundOnBrand-Rest: var(--Colors-Neutral-White);
 
+  /* --- Neutral / Background / 2 --- */
+  --NeutralBackground2-Rest: var(--Colors-Neutral-Grey-98);
+
+  /* --- Neutral / Background / 6 --- */
+  --NeutralBackground6-Rest: var(--Colors-Neutral-Grey-90);
+
   /* --- Neutral / Stroke / Accessible --- */
   --NeutralStrokeAccessible-Selected: #{$brand-80};
+
+  /* --- Neutral / Stroke / 2 --- */
+  --NeutralStroke2-Rest: var(--Colors-Neutral-Grey-88);
 
   /* --- Neutral / Stroke / on Brand / 1 --- */
   --NeutralStrokeOnBrand1-Rest: var(--Colors-Neutral-White);

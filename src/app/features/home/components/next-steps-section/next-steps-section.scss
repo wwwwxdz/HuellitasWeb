@@ -2,59 +2,14 @@
 @use "styles/breakpoints" as *;
 
 .next-steps {
-  position: relative;
   width: 100%;
-  background-color: $brand-02-30;
-  background-image: url("/images/patronDoodle.png");
-  background-repeat: repeat;
-  background-size: 31.4rem auto;
-  border-radius: var(--CornerRadius-240);
-  padding: 6.5rem 5rem 6.5rem;
-  box-sizing: border-box;
-  overflow: hidden;
-
-  @include tablet {
-    padding: 5rem 2.4rem 5rem;
-  }
-
-  @include mobile {
-    border-radius: var(--CornerRadius-160);
-    padding: 4rem 1.6rem 4rem;
-  }
-
-  &__container {
-    position: relative;
-    z-index: 5;
-    width: 100%;
-    max-width: 136rem;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 3.6rem;
-  }
-
-  &__header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
-  }
-
-  &__title {
-    @include text-title-1($brand-02-100);
-    margin: 0;
-  }
-
-  &__subtitle {
-    @include text-body-1(var(--NeutralForegroundOnBrand-Rest));
-    margin: 0;
-  }
+  max-width: 136rem;
+  margin: 0 auto;
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 42.533rem));
-    justify-content: space-between;
-    gap: 2.4rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
     width: 100%;
 
     @include tablet {
@@ -65,71 +20,96 @@
   }
 }
 
-/* ─────────────────────────────────────────────
-   BLOQUE: TARJETA DE PASO (425.33px x 519px)
-   ───────────────────────────────────────────── */
 .next-step-card {
   position: relative;
   width: 100%;
-  max-width: 42.533rem;
-  background-color: var(--Colors-Neutral-White);
+  background-color: $brand-30;
+  background-image: url("/images/videoHero.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-radius: var(--CornerRadius-160);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  box-shadow: 0 1rem 3rem var(--Shadow-BrandAmbient);
+  box-sizing: border-box;
   transition: transform 0.25s ease;
 
   @include tablet {
     height: auto;
-    max-width: 100%;
+    min-height: 52rem;
   }
 
   &:hover {
     transform: translateY(-4px);
   }
 
-  &__paws {
+  &__overlay {
     position: absolute;
-    right: -2rem;
-    top: 42%;
-    width: 14rem;
-    height: auto;
-    opacity: 0.45;
+    inset: 0;
+    background: linear-gradient(to top, rgba(49, 42, 0, 0.8) 0%, #312a00 72%);
     pointer-events: none;
-    user-select: none;
     z-index: 1;
   }
 
   &__content {
     position: relative;
-    padding: 4rem 2.5rem 0rem;
+    z-index: 3;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1.8rem;
-    flex: 1;
+    gap: 2.4rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  &__ribbon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+    min-width: 15.6rem;
+    height: 3.6rem;
+    padding: 0 2.4rem;
+    box-sizing: border-box;
+    color: #005b70;
+  }
+
+  &__ribbon-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &__ribbon-text {
+    position: relative;
+    z-index: 2;
+    @include text-subtitle-1($BrandBackgroundInverted-Rest);
+    white-space: nowrap;
   }
 
   &__text-group {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.2rem;
+    gap: 1.6rem;
   }
 
   &__title {
-    @include text-title-2($BrandBackgroundStatic4-Rest);
+    @include text-title-2(var(--NeutralForegroundOnBrand-Rest));
     margin: 0;
+    font-weight: 400;
   }
 
   &__desc {
-    @include text-body-1($NeutralForeground1-Rest);
+    @include text-body-1(var(--NeutralForegroundOnBrand-Rest));
     margin: 0;
-    max-width: 32rem;
   }
 
   &__cta {
@@ -161,5 +141,28 @@
     object-fit: contain;
     object-position: center bottom;
     display: block;
+  }
+
+  &--report {
+    .next-step-card__ribbon {
+      color: #c43501;
+    }
+
+    .next-step-card__cta ::ng-deep .btn {
+      background-color: #c43501;
+      border-color: #c43501;
+
+      &:hover:not(:disabled) {
+        background-color: #a82d00;
+        border-color: #a82d00;
+      }
+    }
+  }
+
+  &--adopt,
+  &--quiz {
+    .next-step-card__ribbon {
+      color: #005b70;
+    }
   }
 }

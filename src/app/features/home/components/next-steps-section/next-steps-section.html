@@ -1,53 +1,68 @@
 <section class="next-steps">
-  <div class="next-steps__container">
-    <!-- Cabecera -->
-    <header class="next-steps__header">
-      <h2 class="next-steps__title">Tu próximo paso empieza aquí</h2>
-      <p class="next-steps__subtitle">
-        Descubre todo lo que puedes hacer en Huellitas y encuentra la opción que buscas.
-      </p>
-    </header>
+  <div class="next-steps__grid">
+    @for (card of cards; track card.id) {
+      <article class="next-step-card" [class]="'next-step-card--' + card.id">
+        <div class="next-step-card__overlay" aria-hidden="true"></div>
 
-    <!-- Grid de 3 tarjetas -->
-    <div class="next-steps__grid">
-      @for (card of cards; track card.id) {
-        <article class="next-step-card">
-          @if (card.hasDecoPaws) {
-            <img
-              src="/images/huellasShort.svg"
-              alt=""
-              class="next-step-card__paws"
+        <div class="next-step-card__content">
+          <!-- Ribbon / Badge superior -->
+          <div class="next-step-card__ribbon">
+            <svg
+              class="next-step-card__ribbon-bg"
+              viewBox="0 0 180 38"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-            />
-          }
-
-          <div class="next-step-card__content">
-            <div class="next-step-card__text-group">
-              <h3 class="next-step-card__title">{{ card.title }}</h3>
-              <p class="next-step-card__desc">{{ card.description }}</p>
-            </div>
-
-            <app-button
-              [routerLink]="card.ctaRoute"
-              variant="primary"
-              size="md"
-              shape="pill"
-              class="next-step-card__cta"
             >
-              {{ card.ctaLabel }}
-            </app-button>
+              <path d="M0 0 H180 L170 19 L180 38 H0 L10 19 Z" fill="currentColor" />
+              <line
+                x1="16"
+                y1="5"
+                x2="164"
+                y2="5"
+                stroke="rgba(255, 255, 255, 0.45)"
+                stroke-width="2.5"
+                stroke-dasharray="3 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 3"
+              />
+              <line
+                x1="16"
+                y1="33"
+                x2="164"
+                y2="33"
+                stroke="rgba(255, 255, 255, 0.45)"
+                stroke-width="2.5"
+                stroke-dasharray="3 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 8 5.6 3"
+              />
+            </svg>
+            <span class="next-step-card__ribbon-text">{{ card.badgeLabel }}</span>
           </div>
 
-          <div class="next-step-card__media">
-            <img
-              [src]="card.imageUrl"
-              [alt]="card.imageAlt"
-              class="next-step-card__img"
-              loading="lazy"
-            />
+          <!-- Título y descripción (gap 1.6rem) -->
+          <div class="next-step-card__text-group">
+            <h3 class="next-step-card__title">{{ card.title }}</h3>
+            <p class="next-step-card__desc">{{ card.description }}</p>
           </div>
-        </article>
-      }
-    </div>
+
+          <app-button
+            [routerLink]="card.ctaRoute"
+            variant="primary"
+            size="lg"
+            shape="pill"
+            class="next-step-card__cta"
+          >
+            {{ card.ctaLabel }}
+          </app-button>
+        </div>
+
+        <div class="next-step-card__media">
+          <img
+            [src]="card.imageUrl"
+            [alt]="card.imageAlt"
+            class="next-step-card__img"
+            loading="lazy"
+          />
+        </div>
+      </article>
+    }
   </div>
 </section>

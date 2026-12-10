@@ -12,7 +12,7 @@ $primary-hover: #415700;
 /* Brand 01 (Olive / Green) */
 $brand-10: #111500;
 $brand-20: #1c2300;
-$brand-30: #252e00;
+$brand-30: #312a00;
 $brand-40: #313d00;
 $brand-50: #455700;
 $brand-60: #576812;
@@ -430,71 +430,190 @@ $letter-spacing-caption-2-strong: 0px;
 }
 
 @mixin text-display($color: null) {
-  @include _text-style-props($font-family-display, $font-size-display, $font-weight-display, $line-height-display, $letter-spacing-display, $color);
+  @include _text-style-props(
+    $font-family-display,
+    $font-size-display,
+    $font-weight-display,
+    $line-height-display,
+    $letter-spacing-display,
+    $color
+  );
 }
 
 @mixin text-large-title($color: null) {
-  @include _text-style-props($font-family-large-title, $font-size-large-title, $font-weight-large-title, $line-height-large-title, $letter-spacing-large-title, $color);
+  @include _text-style-props(
+    $font-family-large-title,
+    $font-size-large-title,
+    $font-weight-large-title,
+    $line-height-large-title,
+    $letter-spacing-large-title,
+    $color
+  );
 }
 
 @mixin text-title-1($color: null) {
-  @include _text-style-props($font-family-title-1, $font-size-title-1, $font-weight-title-1, $line-height-title-1, $letter-spacing-title-1, $color);
+  @include _text-style-props(
+    $font-family-title-1,
+    $font-size-title-1,
+    $font-weight-title-1,
+    $line-height-title-1,
+    $letter-spacing-title-1,
+    $color
+  );
 }
 
 @mixin text-title-2($color: null) {
-  @include _text-style-props($font-family-title-2, $font-size-title-2, $font-weight-title-2, $line-height-title-2, $letter-spacing-title-2, $color);
+  @include _text-style-props(
+    $font-family-title-2,
+    $font-size-title-2,
+    $font-weight-title-2,
+    $line-height-title-2,
+    $letter-spacing-title-2,
+    $color
+  );
 }
 
 @mixin text-title-3($color: null) {
-  @include _text-style-props($font-family-title-3, $font-size-title-3, $font-weight-title-3, $line-height-title-3, $letter-spacing-title-3, $color);
+  @include _text-style-props(
+    $font-family-title-3,
+    $font-size-title-3,
+    $font-weight-title-3,
+    $line-height-title-3,
+    $letter-spacing-title-3,
+    $color
+  );
 }
 
 @mixin text-subtitle-1($color: null) {
-  @include _text-style-props($font-family-subtitle-1, $font-size-subtitle-1, $font-weight-subtitle-1, $line-height-subtitle-1, $letter-spacing-subtitle-1, $color);
+  @include _text-style-props(
+    $font-family-subtitle-1,
+    $font-size-subtitle-1,
+    $font-weight-subtitle-1,
+    $line-height-subtitle-1,
+    $letter-spacing-subtitle-1,
+    $color
+  );
 }
 
 @mixin text-subtitle-2($color: null) {
-  @include _text-style-props($font-family-subtitle-2, $font-size-subtitle-2, $font-weight-subtitle-2, $line-height-subtitle-2, $letter-spacing-subtitle-2, $color);
+  @include _text-style-props(
+    $font-family-subtitle-2,
+    $font-size-subtitle-2,
+    $font-weight-subtitle-2,
+    $line-height-subtitle-2,
+    $letter-spacing-subtitle-2,
+    $color
+  );
 }
 
 @mixin text-body-1($color: null) {
-  @include _text-style-props($font-family-body-1, $font-size-body-1, $font-weight-body-1, $line-height-body-1, $letter-spacing-body-1, $color);
+  @include _text-style-props(
+    $font-family-body-1,
+    $font-size-body-1,
+    $font-weight-body-1,
+    $line-height-body-1,
+    $letter-spacing-body-1,
+    $color
+  );
 }
 
 @mixin text-body-1-strong($color: null) {
-  @include _text-style-props($font-family-body-1-strong, $font-size-body-1-strong, $font-weight-body-1-strong, $line-height-body-1-strong, $letter-spacing-body-1-strong, $color);
+  @include _text-style-props(
+    $font-family-body-1-strong,
+    $font-size-body-1-strong,
+    $font-weight-body-1-strong,
+    $line-height-body-1-strong,
+    $letter-spacing-body-1-strong,
+    $color
+  );
 }
 
 @mixin text-body-1-stronger($color: null) {
-  @include _text-style-props($font-family-body-1-stronger, $font-size-body-1-stronger, $font-weight-body-1-stronger, $line-height-body-1-stronger, $letter-spacing-body-1-stronger, $color);
+  @include _text-style-props(
+    $font-family-body-1-stronger,
+    $font-size-body-1-stronger,
+    $font-weight-body-1-stronger,
+    $line-height-body-1-stronger,
+    $letter-spacing-body-1-stronger,
+    $color
+  );
 }
 
 @mixin text-body-2($color: null) {
-  @include _text-style-props($font-family-body-2, $font-size-body-2, $font-weight-body-2, $line-height-body-2, $letter-spacing-body-2, $color);
+  @include _text-style-props(
+    $font-family-body-2,
+    $font-size-body-2,
+    $font-weight-body-2,
+    $line-height-body-2,
+    $letter-spacing-body-2,
+    $color
+  );
 }
 
 @mixin text-body-2-strong($color: null) {
-  @include _text-style-props($font-family-body-2-strong, $font-size-body-2-strong, $font-weight-body-2-strong, $line-height-body-2-strong, $letter-spacing-body-2-strong, $color);
+  @include _text-style-props(
+    $font-family-body-2-strong,
+    $font-size-body-2-strong,
+    $font-weight-body-2-strong,
+    $line-height-body-2-strong,
+    $letter-spacing-body-2-strong,
+    $color
+  );
 }
 
 @mixin text-caption-1($color: null) {
-  @include _text-style-props($font-family-caption-1, $font-size-caption-1, $font-weight-caption-1, $line-height-caption-1, $letter-spacing-caption-1, $color);
+  @include _text-style-props(
+    $font-family-caption-1,
+    $font-size-caption-1,
+    $font-weight-caption-1,
+    $line-height-caption-1,
+    $letter-spacing-caption-1,
+    $color
+  );
 }
 
 @mixin text-caption-1-strong($color: null) {
-  @include _text-style-props($font-family-caption-1-strong, $font-size-caption-1-strong, $font-weight-caption-1-strong, $line-height-caption-1-strong, $letter-spacing-caption-1-strong, $color);
+  @include _text-style-props(
+    $font-family-caption-1-strong,
+    $font-size-caption-1-strong,
+    $font-weight-caption-1-strong,
+    $line-height-caption-1-strong,
+    $letter-spacing-caption-1-strong,
+    $color
+  );
 }
 
 @mixin text-caption-1-stronger($color: null) {
-  @include _text-style-props($font-family-caption-1-stronger, $font-size-caption-1-stronger, $font-weight-caption-1-stronger, $line-height-caption-1-stronger, $letter-spacing-caption-1-stronger, $color);
+  @include _text-style-props(
+    $font-family-caption-1-stronger,
+    $font-size-caption-1-stronger,
+    $font-weight-caption-1-stronger,
+    $line-height-caption-1-stronger,
+    $letter-spacing-caption-1-stronger,
+    $color
+  );
 }
 
 @mixin text-caption-2($color: null) {
-  @include _text-style-props($font-family-caption-2, $font-size-caption-2, $font-weight-caption-2, $line-height-caption-2, $letter-spacing-caption-2, $color);
+  @include _text-style-props(
+    $font-family-caption-2,
+    $font-size-caption-2,
+    $font-weight-caption-2,
+    $line-height-caption-2,
+    $letter-spacing-caption-2,
+    $color
+  );
 }
 
 @mixin text-caption-2-strong($color: null) {
-  @include _text-style-props($font-family-caption-2-strong, $font-size-caption-2-strong, $font-weight-caption-2-strong, $line-height-caption-2-strong, $letter-spacing-caption-2-strong, $color);
+  @include _text-style-props(
+    $font-family-caption-2-strong,
+    $font-size-caption-2-strong,
+    $font-weight-caption-2-strong,
+    $line-height-caption-2-strong,
+    $letter-spacing-caption-2-strong,
+    $color
+  );
 }
 
 @mixin text-style($style, $color: null) {

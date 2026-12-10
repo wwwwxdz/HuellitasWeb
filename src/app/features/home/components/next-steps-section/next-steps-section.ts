@@ -4,14 +4,14 @@ import { RouterLink } from '@angular/router';
 import { ButtonComponent } from '../../../../shared/components/button/button';
 
 export interface NextStepCard {
-  id: string;
+  id: 'report' | 'adopt' | 'quiz';
+  badgeLabel: string;
   title: string;
   description: string;
   ctaLabel: string;
   ctaRoute: string;
   imageUrl: string;
   imageAlt: string;
-  hasDecoPaws?: boolean;
 }
 
 @Component({
@@ -24,36 +24,37 @@ export interface NextStepCard {
 export class NextStepsSectionComponent {
   readonly cards: NextStepCard[] = [
     {
-      id: 'quiz',
-      title: '¿Aún no sabes qué mascota elegir?',
-      description:
-        'Responde unas breves preguntas y te ayudaremos a encontrar a tu compañero perfecto.',
-      ctaLabel: 'Realizar quizz',
-      ctaRoute: '/adoptions',
-      imageUrl: '/images/step1.jpg',
-      imageAlt: 'Perro y gato juntos',
-    },
-    {
       id: 'report',
-      title: '¿Perdiste o encontraste una mascota?',
+      badgeLabel: 'Reporte',
+      title: '¿Necesitas reportar una mascota?',
       description:
-        'Sube un reporte rápidamente para que podamos ayudarte a que vuelva a casa',
+        'Ya sea que hayas perdido, encontrado o quieras dar en adopción a una mascota, puedes publicar su caso aquí.',
       ctaLabel: 'Crear un reporte',
       ctaRoute: '/pets/report',
-      imageUrl: '/images/step2.jpg',
-      imageAlt: 'Cachorro junto a cartel de mascota perdida',
-      hasDecoPaws: true,
+      imageUrl: '/images/step1.jpg',
+      imageAlt: 'Gatitos en caja de cartón',
     },
     {
       id: 'adopt',
+      badgeLabel: 'Adopción',
       title: '¿Listo para dar amor? Explora adopciones',
       description:
         'Responde unas breves preguntas y te ayudaremos a encontrar a tu compañero perfecto.',
       ctaLabel: 'Ver Mascotas',
       ctaRoute: '/adoptions',
+      imageUrl: '/images/step2.jpg',
+      imageAlt: 'Persona sosteniendo un perro en adopción',
+    },
+    {
+      id: 'quiz',
+      badgeLabel: 'Quizz',
+      title: '¿Aún no sabes qué mascota elegir?',
+      description:
+        'Responde unas breves preguntas y te ayudaremos a encontrar a tu compañero perfecto.',
+      ctaLabel: 'Realizar quizz',
+      ctaRoute: '/adoptions',
       imageUrl: '/images/step3.jpg',
-      imageAlt: 'Persona sosteniendo gatitos en adopción',
-      hasDecoPaws: true,
+      imageAlt: 'Perro y gato juntos',
     },
   ];
 }

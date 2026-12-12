@@ -7,11 +7,12 @@ import {
   ShowcaseTabsComponent,
   ShowcaseTabItem,
 } from '../../../../shared/components/showcase-tabs/showcase-tabs';
+import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-pets-showcase-section',
   standalone: true,
-  imports: [CommonModule, PetsCarouselComponent, ShowcaseTabsComponent],
+  imports: [CommonModule, PetsCarouselComponent, ShowcaseTabsComponent, ScrollRevealDirective],
   templateUrl: './pets-showcase-section.html',
   styleUrl: './pets-showcase-section.scss',
 })

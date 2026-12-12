@@ -23,7 +23,7 @@
   />
 
   <!-- Contenedor de Título y Descripción -->
-  <div class="adoption-section__header-wrap">
+  <div class="adoption-section__header-wrap" appScrollReveal>
     <header class="adoption-section__header">
       <h2 class="adoption-section__title">
         Adopciones recientes: Mascotas que esperan una familia.
@@ -37,6 +37,8 @@
 
   <!-- Carrusel reutilizable -->
   <app-pets-carousel
+    appScrollReveal
+    [delay]="200"
     [pets]="adoptionPets()"
     [savedIds]="savedPetIds()"
     theme="light"

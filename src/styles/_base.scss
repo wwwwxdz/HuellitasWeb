@@ -308,17 +308,44 @@ img {
   }
 }
 
+/* Variante para elementos dentro de un track horizontal (solo fade, sin desplazamiento) */
+.scroll-reveal--card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Variantes de delay para stagger effect */
 .scroll-reveal[data-reveal-delay="100"] {
   transition-delay: 0.1s;
+}
+
+.scroll-reveal[data-reveal-delay="150"] {
+  transition-delay: 0.15s;
 }
 
 .scroll-reveal[data-reveal-delay="200"] {
   transition-delay: 0.2s;
 }
 
+.scroll-reveal[data-reveal-delay="250"] {
+  transition-delay: 0.25s;
+}
+
 .scroll-reveal[data-reveal-delay="300"] {
   transition-delay: 0.3s;
+}
+
+.scroll-reveal[data-reveal-delay="350"] {
+  transition-delay: 0.35s;
 }
 
 .scroll-reveal[data-reveal-delay="400"] {

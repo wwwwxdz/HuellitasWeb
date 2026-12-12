@@ -6,6 +6,8 @@ import {
   computed,
   ElementRef,
   viewChild,
+  AfterViewInit,
+  OnDestroy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -34,7 +36,7 @@ import {
   templateUrl: './pets-carousel.html',
   styleUrl: './pets-carousel.scss',
 })
-export class PetsCarouselComponent {
+export class PetsCarouselComponent implements AfterViewInit, OnDestroy {
   readonly cardsTrack = viewChild<ElementRef<HTMLElement>>('cardsTrack');
 
   /** Lista de reportes de mascotas a mostrar en el carrusel */
@@ -76,9 +78,49 @@ export class PetsCarouselComponent {
   readonly save = output<PetReport>();
   readonly share = output<PetReport>();
 
+  private hostObserver?: MutationObserver;
+
+  constructor(private el: ElementRef<HTMLElement>) {}
+
+  ngAfterViewInit(): void {
+    // Observa cuándo el host entra en viewport y dispara la animación de cards
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          this.revealCards();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(this.el.nativeElement);
+  }
+
+  private revealCards(): void {
+    const tryReveal = (attemptsLeft: number) => {
+      const track = this.cardsTrack()?.nativeElement;
+      if (track) {
+        setTimeout(() => track.classList.add('cards-revealed'), 150);
+      } else if (attemptsLeft > 0) {
+        setTimeout(() => tryReveal(attemptsLeft - 1), 100);
+      }
+    };
+    tryReveal(10);
+  }
+
+  ngOnDestroy(): void {
+    this.hostObserver?.disconnect();
+  }
+
   onSpeciesFilterChange(species: PetSpeciesFilter): void {
     this.activeSpecies.set(species);
     this.resetScroll();
+    // Re-animar cards al cambiar filtro
+    const track = this.cardsTrack()?.nativeElement;
+    if (track) {
+      track.classList.remove('cards-revealed');
+      setTimeout(() => track.classList.add('cards-revealed'), 50);
+    }
   }
 
   isSaved(id: string): boolean {

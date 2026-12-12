@@ -4,7 +4,8 @@ import { Directive, ElementRef, OnInit, OnDestroy, input } from '@angular/core';
   selector: '[appScrollReveal]',
   standalone: true,
   host: {
-    '[class.scroll-reveal]': 'true',
+    '[class.scroll-reveal]': 'variant() !== "card"',
+    '[class.scroll-reveal--card]': 'variant() === "card"',
     '[attr.data-reveal-delay]': 'delay()',
   },
 })
@@ -15,33 +16,38 @@ export class ScrollRevealDirective implements OnInit, OnDestroy {
   /** Umbral para activar (0 a 1). Default 0.1 = 10% del elemento visible */
   readonly threshold = input<number>(0.1);
 
+  /**
+   * Variante visual:
+   *  - 'default': sube desde abajo (translateY 40px) + fade
+   *  - 'card':    sube poco (20px) + ligero scale + fade. Para elementos
+   *               dentro de tracks horizontales donde un translateY grande
+   *               rompería el layout.
+   */
+  readonly variant = input<'default' | 'card'>('default');
+
   private observer?: IntersectionObserver;
 
   constructor(private el: ElementRef<HTMLElement>) {}
 
   ngOnInit(): void {
-    // Configurar el observer
     this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Cuando el elemento entra en viewport
             setTimeout(() => {
               this.el.nativeElement.classList.add('is-visible');
             }, this.delay());
 
-            // Opcional: dejar de observar después de revelar (animación solo una vez)
             this.observer?.unobserve(entry.target);
           }
         });
       },
       {
         threshold: this.threshold(),
-        rootMargin: '0px 0px -50px 0px', // Trigger un poco antes de que llegue al borde inferior
+        rootMargin: '0px 0px -50px 0px',
       }
     );
 
-    // Empezar a observar el elemento
     this.observer.observe(this.el.nativeElement);
   }
 

@@ -21,8 +21,9 @@
   <div class="pets-carousel__cards-container">
     @if (filteredPets().length > 0) {
       <div class="pets-carousel__cards-track" #cardsTrack appDragScroll [sensitivity]="1.3">
-        @for (pet of filteredPets(); track pet.id_reporte_mascota) {
+        @for (pet of filteredPets(); track pet.id_reporte_mascota; let i = $index) {
           <app-pet-card
+            [style.--card-index]="i"
             [pet]="pet"
             [isSaved]="isSaved(pet.id_reporte_mascota)"
             (save)="save.emit($event)"

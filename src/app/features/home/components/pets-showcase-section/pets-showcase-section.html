@@ -16,7 +16,7 @@
     />
 
     <!-- Div con Título y Descripción -->
-    <div class="pets-showcase__header-text">
+    <div class="pets-showcase__header-text" appScrollReveal>
       <h2 class="pets-showcase__title">Reportes recientes: Mascotas que buscan volver a casa.</h2>
       <p class="pets-showcase__subtitle">
         Conoce los reportes más recientes y ayúdanos a reunir a las mascotas con sus familias.
@@ -29,10 +29,12 @@
       [tabs]="tabs"
       [activeTab]="activeTab()"
       (tabChange)="setTab($event)"
+      appScrollReveal
+      [delay]="150"
     ></app-showcase-tabs>
 
     <!-- Cinta destacada (Ribbon) -->
-    <div class="pets-showcase__ribbon" aria-label="Comparte y ayuda">
+    <div class="pets-showcase__ribbon" aria-label="Comparte y ayuda" appScrollReveal [delay]="250">
       <svg
         class="pets-showcase__ribbon-bg"
         viewBox="0 0 260 56"
@@ -65,7 +67,7 @@
   </div>
 
   <!-- Sección Padre del Carrusel (Fondo $brand-30 de ancho completo) -->
-  <div class="pets-showcase__carousel">
+  <div class="pets-showcase__carousel" appScrollReveal [delay]="350">
     <app-pets-carousel
       [pets]="displayedPets()"
       [savedIds]="savedPetIds()"

@@ -99,6 +99,19 @@
     cursor: grab;
     user-select: none;
 
+    // Cards: por defecto ocultas, se revelan cuando el contenedor padre
+    // recibe .is-visible (añadido por appScrollReveal en __carousel del showcase)
+    app-pet-card {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      // La transición no se activa hasta que se añade .cards-revealed al track
+    }
+
+    &.cards-revealed app-pet-card {
+      animation: cardReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--card-index, 0) * 90ms);
+    }
+
     &.is-dragging {
       cursor: grabbing;
       scroll-snap-type: none;
@@ -195,5 +208,16 @@
         border-color: var(--BrandBackground4-Hover);
       }
     }
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }

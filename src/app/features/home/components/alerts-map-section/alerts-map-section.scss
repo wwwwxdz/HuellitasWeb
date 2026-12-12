@@ -2,12 +2,12 @@
 @use "styles/breakpoints" as *;
 
 /* ===================================================================
-   ALERTS MAP SECTION ("Explora nuestro mapa")
+   BLOQUE: .alerts-map ("Explora nuestro mapa")
    =================================================================== */
-
-.alerts-map-section {
+.alerts-map {
   position: relative;
   width: 100%;
+  height: 100%;
   background-image: url("/images/mapBackground.jpg");
   background-repeat: no-repeat;
   background-position: center;
@@ -20,302 +20,326 @@
   justify-content: center;
   color: #ffffff;
   box-sizing: border-box;
-  height: 65vh;
 
   @include mobile {
     border-radius: var(--CornerRadius-160);
     padding: 3.5rem 1.6rem 4rem;
   }
-}
 
-/* Línea decorativa punteada superior (80% del ancho y sobresale un poco arriba) */
-.map-deco-lines {
-  position: absolute;
-  top: -2.5rem;
-  left: 0;
-  width: 70%;
-  height: auto;
-  pointer-events: none;
-  z-index: 1;
-  object-fit: cover;
-  object-position: top center;
-}
+  &__deco-lines {
+    position: absolute;
+    top: -2.5rem;
+    left: 0;
+    width: 70%;
+    height: auto;
+    pointer-events: none;
+    z-index: 1;
+    object-fit: cover;
+    object-position: top center;
+  }
 
-.map-section-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4.5rem;
-  width: 100%;
-  max-width: 132rem;
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
-  box-sizing: border-box;
-
-  @include tablet {
-    flex-direction: column;
-    gap: 4.5rem;
+  &__container {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 4.5rem;
+    width: 100%;
+    max-width: 132rem;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+
+    @include tablet {
+      flex-direction: column;
+      gap: 4.5rem;
+      align-items: center;
+    }
   }
-}
 
-/* ─────────────────────────────────────────────
-   COLUMNA IZQUIERDA: INFORMACIÓN Y CARACTERÍSTICAS
-───────────────────────────────────────────── */
-.map-info-col {
-  flex: 1;
-  max-width: 52rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 2.8rem;
-
-  @include tablet {
-    max-width: 100%;
-  }
-}
-
-.map-header-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.8rem;
-}
-
-.map-title-wrap {
-  position: relative;
-  display: inline-block;
-}
-
-.map-title-deco {
-  position: absolute;
-  top: -2.6rem;
-  left: -1.8rem;
-  width: 4.2rem;
-  height: auto;
-  pointer-events: none;
-
-  @include mobile {
+  /* ── Notificación flotante sobre el mapa ── */
+  &__notification {
+    position: absolute;
     top: -2rem;
-    left: -1.2rem;
-    width: 3.4rem;
+    right: 0;
+    left: auto;
+    z-index: 10;
+
+    @include tablet {
+      position: relative;
+      top: auto;
+      right: auto;
+      width: 100%;
+      max-width: 51.1rem;
+    }
+
+    @include mobile {
+      max-width: 100%;
+    }
+  }
+
+  /* ── Columna Izquierda ── */
+  &__info {
+    flex: 1;
+    max-width: 52rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2.8rem;
+
+    @include tablet {
+      max-width: 100%;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.8rem;
+  }
+
+  &__title-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  &__title-deco {
+    position: absolute;
+    top: -2.6rem;
+    left: -1.8rem;
+    width: 4.2rem;
+    height: auto;
+    pointer-events: none;
+
+    @include mobile {
+      top: -2rem;
+      left: -1.2rem;
+      width: 3.4rem;
+    }
+  }
+
+  &__title {
+    font-family: $font-house, cursive;
+    font-size: clamp(3.2rem, 3.8vw, 4.4rem);
+    font-weight: $weight-normal;
+    color: #ffd000;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  &__subtitle {
+    font-family: $font-main, sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.55;
+    color: #ffffff;
+    margin: 0;
+    text-align: center;
+    max-width: 48rem;
+  }
+
+  /* ── Lista de Características ── */
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    text-align: left;
+
+    @include tablet {
+      justify-content: flex-start;
+    }
+  }
+
+  &__feature-icon {
+    width: 3.2rem;
+    height: 3.4rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__feature-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__feature-title {
+    font-family: $font-main, sans-serif;
+    font-size: 1.7rem;
+    font-weight: $weight-bold;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  &__feature-desc {
+    font-family: $font-main, sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+  }
+
+  /* ── Botón Principal ── */
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    background-color: $brand-03-90;
+    color: #ffffff;
+    font-family: $font-main, sans-serif;
+    font-size: 1.6rem;
+    font-weight: $weight-semibold;
+    text-decoration: none;
+    padding: 1.2rem 3.4rem;
+    border-radius: var(--BorderRadius-Circular);
+    margin: 0.6rem auto 0;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: $brand-03-80;
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  /* ── Columna Derecha ── */
+  &__preview {
+    flex: 1.15;
+    width: 100%;
+    max-width: 66rem;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  &__center-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  &__center-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--CornerRadius-160);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Posicionamiento de la polaroid dentro de .alerts-map */
+  &__polaroid {
+    position: absolute;
+    bottom: -5.8rem;
+    right: -2rem;
+    transform: rotate(4deg);
+    z-index: 10;
+
+    @include mobile {
+      position: relative;
+      bottom: 0;
+      right: 0;
+      margin-top: 2rem;
+      transform: rotate(0);
+    }
   }
 }
 
-.map-title {
-  font-family: $font-house, cursive;
-  font-size: clamp(3.2rem, 3.8vw, 4.4rem);
-  font-weight: $weight-normal;
-  color: #ffd000;
-  margin: 0;
-  line-height: 1.1;
-  letter-spacing: 0.5px;
-  text-align: center;
-}
-
-.map-subtitle {
-  font-family: $font-main, sans-serif;
-  font-size: 1.5rem;
-  line-height: 1.55;
-  color: #ffffff;
-  margin: 0;
-  text-align: center;
-  max-width: 48rem;
-}
-
-/* Lista de Características */
-.map-features-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2.2rem;
-  width: 100%;
-  max-width: 48rem;
-  margin: 0 auto;
-}
-
-.map-feature-item {
-  display: flex;
-  align-items: center;
-  gap: 1.8rem;
-  text-align: left;
-
-  @include tablet {
-    justify-content: flex-start;
-  }
-}
-
-.feature-icon {
-  width: 3.2rem;
-  height: 3.4rem;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.feature-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.feature-title {
-  font-family: $font-main, sans-serif;
-  font-size: 1.7rem;
-  font-weight: $weight-bold;
-  color: #ffffff;
-  margin: 0;
-  line-height: 1.25;
-}
-
-.feature-desc {
-  font-family: $font-main, sans-serif;
-  font-size: 1.35rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.85);
-  margin: 0;
-}
-
-/* Botón Ver Mapa Completo (Variante Primary centrado) */
-.btn-map-complete {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  background-color: $brand-03-90;
-  color: #ffffff;
-  font-family: $font-main, sans-serif;
-  font-size: 1.6rem;
-  font-weight: $weight-semibold;
-  text-decoration: none;
-  padding: 1.2rem 3.4rem;
-  border-radius: var(--BorderRadius-Circular);
-  margin: 0.6rem auto 0;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-
-  &:hover {
-    background-color: $brand-03-80;
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
-}
-
-/* ─────────────────────────────────────────────
-   COLUMNA DERECHA: MAPA CENTRAL Y TARJETA POLAROID
-───────────────────────────────────────────── */
-.map-preview-col {
-  flex: 1.15;
-  width: 100%;
-  max-width: 66rem;
-  display: flex;
-  justify-content: center;
-  position: relative;
-}
-
-.map-center-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.map-center-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: var(--CornerRadius-160);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
-}
-
-/* Tarjeta Polaroid con dimensiones exactas de Figma */
-.map-polaroid-card {
-  position: absolute;
-  bottom: -5.8rem;
-  right: -2rem;
+/* ===================================================================
+   BLOQUE INDEPENDIENTE (MIX): .polaroid-card
+   =================================================================== */
+.polaroid-card {
   width: 27.26rem;
   height: 34.52rem;
   background-color: #ffffff;
-  border-radius: var(--BorderRadius-None); /* Sin border-radius */
+  border-radius: var(--BorderRadius-None);
   padding: 1.2rem;
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transform: rotate(4deg);
-  z-index: 10;
   box-sizing: border-box;
 
   @include mobile {
-    position: relative;
-    bottom: 0;
-    right: 0;
-    margin-top: 2rem;
-    transform: rotate(0);
     width: 100%;
     max-width: 27.26rem;
     height: auto;
   }
-}
 
-.polaroid-pin {
-  position: absolute;
-  top: -1.8rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6rem; /* Pin de 60px */
-  height: auto;
-  z-index: 2;
-  pointer-events: none;
-}
+  &__pin {
+    position: absolute;
+    top: -1.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6rem;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+  }
 
-.polaroid-icon-wrap {
-  width: 24.86rem;
-  height: 22.42rem;
-  background-color: #f7f7ee;
-  border-radius: var(--BorderRadius-None); /* Sin border-radius */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  flex-shrink: 0;
-}
+  &__icon-wrap {
+    width: 24.86rem;
+    height: 22.42rem;
+    background-color: #f7f7ee;
+    border-radius: var(--BorderRadius-None);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
 
-.polaroid-add-img {
-  width: 4.49rem; /* Icono de 44.94px */
-  height: 4.49rem;
-  object-fit: contain;
-}
+  &__add-img {
+    width: 4.49rem;
+    height: 4.49rem;
+    object-fit: contain;
+  }
 
-.polaroid-content {
-  margin-top: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  width: 100%;
-}
+  &__content {
+    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+  }
 
-.polaroid-title {
-  @include text-title-2(#1c2300);
-  margin: 0;
-  line-height: 1.15;
-  text-align: center;
-}
+  &__title {
+    @include text-title-2(#1c2300);
+    margin: 0;
+    line-height: 1.15;
+    text-align: center;
+  }
 
-.polaroid-link {
-  @include text-body-1-strong(#7b796c);
-  text-decoration: none;
-  margin: 0;
-  text-align: center;
-  transition: color 0.2s ease;
+  &__link {
+    @include text-body-1-strong(#7b796c);
+    text-decoration: none;
+    margin: 0;
+    text-align: center;
+    transition: color 0.2s ease;
 
-  &:hover {
-    color: #1c2300;
-    text-decoration: underline;
+    &:hover {
+      color: #1c2300;
+      text-decoration: underline;
+    }
   }
 }

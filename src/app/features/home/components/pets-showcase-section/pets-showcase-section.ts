@@ -3,11 +3,15 @@ import { CommonModule } from '@angular/common';
 import { PetService } from '../../../../core/services/pet.service';
 import { PetReport } from '../../../../core/models/pet.model';
 import { PetsCarouselComponent } from '../../../../shared/components/pets-carousel/pets-carousel';
+import {
+  ShowcaseTabsComponent,
+  ShowcaseTabItem,
+} from '../../../../shared/components/showcase-tabs/showcase-tabs';
 
 @Component({
   selector: 'app-pets-showcase-section',
   standalone: true,
-  imports: [CommonModule, PetsCarouselComponent],
+  imports: [CommonModule, PetsCarouselComponent, ShowcaseTabsComponent],
   templateUrl: './pets-showcase-section.html',
   styleUrl: './pets-showcase-section.scss',
 })
@@ -18,6 +22,21 @@ export class PetsShowcaseSectionComponent implements OnInit {
 
   /** Pestaña activa: 'lost' | 'found' */
   readonly activeTab = signal<'lost' | 'found'>('lost');
+
+  readonly tabs: ShowcaseTabItem[] = [
+    {
+      id: 'lost',
+      label: 'Mascotas perdidas',
+      iconSrc: '/images/exclamacion.png',
+      iconVariant: 'exclamation',
+    },
+    {
+      id: 'found',
+      label: 'Mascotas encontradas',
+      iconSrc: '/images/corazon.png',
+      iconVariant: 'heart',
+    },
+  ];
 
   /** Fecha de la cinta destacada */
   readonly bannerDate = signal<string>('Comparte y ayuda');
@@ -177,7 +196,8 @@ export class PetsShowcaseSectionComponent implements OnInit {
     this.foundPets.set(result.data);
   }
 
-  setTab(tab: 'lost' | 'found'): void {
+  setTab(tab: string): void {
+    if (tab !== 'lost' && tab !== 'found') return;
     this.activeTab.set(tab);
     this.carousel()?.resetScroll();
   }

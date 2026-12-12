@@ -37,7 +37,7 @@
       transform 0.15s ease;
 
     &:hover:not(.pet-species-filter__btn--active) {
-      background-color: $BrandBackground1-Hover;
+      background-color: $BrandBackground1-Rest;
     }
 
     &:active {
@@ -45,7 +45,7 @@
     }
 
     &--active {
-      background-color: $NeutralBackground6-Rest;
+      background-color: $NeutralBackground4-Rest;
       color: $NeutralForeground1-Rest;
     }
 
@@ -68,17 +68,18 @@
     white-space: nowrap;
   }
 
-  &--light {
+  &--filled-light {
     .pet-species-filter__btn {
-      background-color: var(--Colors-Neutral-White);
+      background-color: $NeutralBackground2-Rest;
       color: $BrandForegroundStatic-Rest;
 
       &:hover:not(.pet-species-filter__btn--active) {
-        background-color: var(--Colors-Neutral-Grey-98);
+        background-color: $BrandBackground1-Rest;
+        color: $NeutralForegroundOnBrand-Rest;
       }
 
       &--active {
-        background-color: $BrandBackground1-Rest;
+        background-color: $BrandBackgroundStatic4-Rest;
         color: $NeutralForegroundOnBrand-Rest;
       }
     }

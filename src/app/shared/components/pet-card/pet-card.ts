@@ -2,11 +2,11 @@ import { Component, input, output, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PetReport } from '../../../core/models/pet.model';
 import { PetCardBadgeComponent } from '../pet-card-badge/pet-card-badge';
+import { ButtonComponent } from '../button/button';
 
 @Component({
   selector: 'app-pet-card',
-  standalone: true,
-  imports: [CommonModule, PetCardBadgeComponent],
+  imports: [CommonModule, PetCardBadgeComponent, ButtonComponent],
   templateUrl: './pet-card.html',
   styleUrl: './pet-card.scss',
   host: {
@@ -59,6 +59,14 @@ export class PetCardComponent {
     const raw = (this.pet().caracteristicas?.['sexo'] || '').toLowerCase();
     if (raw.includes('hembra') || raw.includes('female') || raw === 'h') return 'hembra';
     return 'macho';
+  });
+
+  /** URL del icono SVG de especie (gato o perro) */
+  readonly speciesIcon = computed<string>(() => {
+    const tipo = (this.pet().tipo || '').toLowerCase();
+    if (tipo.includes('gato') || tipo.includes('cat')) return '/icons/gatoIcon.svg';
+    if (tipo.includes('perro') || tipo.includes('dog')) return '/icons/perroIcon.svg';
+    return '/icons/HuellaIcon.svg';
   });
 
   /** Información del icono SVG de género */

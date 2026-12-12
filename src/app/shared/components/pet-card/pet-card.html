@@ -1,23 +1,20 @@
 <!-- Badge de estado colgando desde el borde superior del contenedor padre -->
-<app-pet-card-badge
-  class="pet-card__badge"
-  [status]="pet().estado"
-></app-pet-card-badge>
+<app-pet-card-badge class="pet-card__badge" [status]="pet().estado"></app-pet-card-badge>
 
 <!-- Imagen de la mascota y cinta de recompensa -->
-<div class="pet-card__media-wrap">
-  <div class="pet-card__media">
+<div class="pet-card__media">
+  <div class="pet-card__image-frame">
     <img
       [src]="imageUrl()"
       [alt]="pet().nombre"
-      class="pet-card__img"
+      class="pet-card__image"
       loading="lazy"
       draggable="false"
     />
   </div>
 
   @if (rewardText(); as reward) {
-    <div class="pet-card__reward-ribbon" [attr.aria-label]="reward">
+    <div class="pet-card__reward" [attr.aria-label]="reward">
       <svg
         class="pet-card__reward-bg"
         viewBox="0 0 220 40"
@@ -54,19 +51,27 @@
 <div class="pet-card__body">
   <!-- Contenedor 1: Información textual (meta + nombre + fecha) y ubicación -->
   <div class="pet-card__details">
-    <div class="pet-card__info-group">
+    <div class="pet-card__info">
       <!-- Fila superior: Especie + Sexo + Dots -->
-      <div class="pet-card__top-row">
+      <div class="pet-card__header">
         <div class="pet-card__meta">
-          <span class="pet-card__species-icon" aria-hidden="true"></span>
-          <span class="pet-card__species">{{ speciesLabel() }}</span>
-          <span class="pet-card__meta-sep" aria-hidden="true">•</span>
-          <span
-            class="pet-card__gender-icon"
-            [style.--gender-icon]="'url(' + genderIcon().url + ')'"
-            aria-hidden="true"
-          ></span>
-          <span class="pet-card__gender">{{ genderIcon().label }}</span>
+          <div class="pet-card__meta-group">
+            <span
+              class="pet-card__meta-icon pet-card__meta-icon--species"
+              [style.--species-icon]="'url(' + speciesIcon() + ')'"
+              aria-hidden="true"
+            ></span>
+            <span class="pet-card__species">{{ speciesLabel() }}</span>
+          </div>
+          <span class="pet-card__meta-separator" aria-hidden="true">•</span>
+          <div class="pet-card__meta-group">
+            <span
+              class="pet-card__meta-icon pet-card__meta-icon--gender"
+              [style.--gender-icon]="'url(' + genderIcon().url + ')'"
+              aria-hidden="true"
+            ></span>
+            <span class="pet-card__gender">{{ genderIcon().label }}</span>
+          </div>
         </div>
 
         <div class="pet-card__dots" aria-hidden="true">
@@ -94,9 +99,15 @@
 
   <!-- Contenedor 2: Botones inferiores (Compartir + Guardar) -->
   <div class="pet-card__actions">
-    <button type="button" class="pet-card__share-btn" (click)="onShare($event)">
+    <app-button
+      variant="secondary"
+      shape="pill"
+      [fullWidth]="true"
+      class="pet-card__share-btn"
+      (btnClick)="onShare($event)"
+    >
       Compartir
-    </button>
+    </app-button>
 
     <button
       type="button"
@@ -105,7 +116,12 @@
       (click)="onToggleSave($event)"
       [attr.aria-label]="'Guardar a ' + pet().nombre"
     >
-      <img src="/icons/saveIcon.svg" alt="" class="pet-card__save-icon" aria-hidden="true" />
+      <img
+        [src]="isSaved() ? '/icons/bookMakerSolidICon.svg' : '/icons/bookMakerIcon.svg'"
+        alt=""
+        class="pet-card__save-icon"
+        aria-hidden="true"
+      />
     </button>
   </div>
 </div>

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TopbarComponent } from '../../shared/components/topbar/topbar';
 import { Navbar } from '../../shared/components/navbar/navbar';
 import { Footer } from '../../shared/components/footer/footer';
@@ -9,9 +9,9 @@ import { FeaturesSectionComponent } from './components/features-section/features
 import { AlertsMapSectionComponent } from './components/alerts-map-section/alerts-map-section';
 import { NextStepsSectionComponent } from './components/next-steps-section/next-steps-section';
 import { BlogSectionComponent } from './components/blog-section/blog-section';
-import { HelpHuellitasSectionComponent } from './components/help-huellitas-section/help-huellitas-section';
 import { NewsletterSectionComponent } from './components/newsletter-section/newsletter-section';
 import { PetsShowcaseSectionComponent } from './components/pets-showcase-section/pets-showcase-section';
+import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-home',
@@ -26,23 +26,13 @@ import { PetsShowcaseSectionComponent } from './components/pets-showcase-section
     AlertsMapSectionComponent,
     NextStepsSectionComponent,
     BlogSectionComponent,
-    HelpHuellitasSectionComponent,
     NewsletterSectionComponent,
     PetsShowcaseSectionComponent,
+    ScrollRevealDirective,
   ],
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent {
   protected readonly auth = inject(AuthService);
-
-  ngOnInit(): void {
-    // Inicializar efectos de reveal on scroll
-    if (typeof window !== 'undefined') {
-      setTimeout(() => {
-        const reveals = document.querySelectorAll('.scroll-reveal');
-        reveals.forEach((el) => el.classList.add('revealed'));
-      }, 100);
-    }
-  }
 }

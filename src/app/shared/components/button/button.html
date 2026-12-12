@@ -1,26 +1,43 @@
 <button
   [type]="type()"
   [disabled]="disabled() || loading()"
-  [class]="'btn btn-' + variant() + ' btn-' + size() + ' btn-' + shape() + (fullWidth() ? ' btn-block' : '')"
+  [ngClass]="buttonClasses()"
   (click)="onClick($event)"
 >
   @if (loading()) {
-    <span class="spinner"></span>
+    <span class="btn__spinner" aria-hidden="true"></span>
   } @else {
+    <!-- Icono izquierdo proyectado (<img icon-left>, <svg>, etc.) -->
     <ng-content select="[icon-left], img, svg"></ng-content>
+
+    <!-- Icono izquierdo por propiedad [icon] -->
     @if (icon() && iconPosition() === 'left') {
-      <span class="material-icons btn-icon">{{ icon() }}</span>
+      @if (isImageIcon()) {
+        <img [src]="icon()" alt="" class="btn__icon" aria-hidden="true" />
+      } @else {
+        <span class="material-icons btn__icon" aria-hidden="true">{{ icon() }}</span>
+      }
     }
   }
 
-  <span class="btn-content">
-    <ng-content></ng-content>
-  </span>
+  <!-- Contenido / Texto (oculto visualmente si es circular y solo lleva icono, pero soporta texto corto si se pasa) -->
+  @if (!loading() || shape() !== 'circle') {
+    <span class="btn__content">
+      <ng-content></ng-content>
+    </span>
+  }
 
   @if (!loading()) {
+    <!-- Icono derecho proyectado -->
     <ng-content select="[icon-right]"></ng-content>
+
+    <!-- Icono derecho por propiedad [icon] -->
     @if (icon() && iconPosition() === 'right') {
-      <span class="material-icons btn-icon">{{ icon() }}</span>
+      @if (isImageIcon()) {
+        <img [src]="icon()" alt="" class="btn__icon" aria-hidden="true" />
+      } @else {
+        <span class="material-icons btn__icon" aria-hidden="true">{{ icon() }}</span>
+      }
     }
   }
 </button>

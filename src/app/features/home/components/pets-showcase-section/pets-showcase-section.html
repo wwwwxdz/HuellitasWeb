@@ -24,41 +24,12 @@
     </div>
 
     <!-- Tabs en el bottom del header -->
-    <div class="pets-showcase__tabs" role="tablist">
-      <button
-        type="button"
-        class="pets-showcase__tab"
-        [class.pets-showcase__tab--active]="activeTab() === 'lost'"
-        (click)="setTab('lost')"
-        role="tab"
-        [attr.aria-selected]="activeTab() === 'lost'"
-      >
-        <span class="pets-showcase__tab-text">Mascotas perdidas</span>
-        <img
-          src="/images/exclamacion.png"
-          alt=""
-          class="pets-showcase__tab-icon pets-showcase__tab-icon--exclamation"
-          aria-hidden="true"
-        />
-      </button>
-
-      <button
-        type="button"
-        class="pets-showcase__tab"
-        [class.pets-showcase__tab--active]="activeTab() === 'found'"
-        (click)="setTab('found')"
-        role="tab"
-        [attr.aria-selected]="activeTab() === 'found'"
-      >
-        <span class="pets-showcase__tab-text">Mascotas encontradas</span>
-        <img
-          src="/images/corazon.png"
-          alt=""
-          class="pets-showcase__tab-icon pets-showcase__tab-icon--heart"
-          aria-hidden="true"
-        />
-      </button>
-    </div>
+    <app-showcase-tabs
+      class="pets-showcase__tabs"
+      [tabs]="tabs"
+      [activeTab]="activeTab()"
+      (tabChange)="setTab($event)"
+    ></app-showcase-tabs>
 
     <!-- Cinta destacada (Ribbon) -->
     <div class="pets-showcase__ribbon" aria-label="Comparte y ayuda">

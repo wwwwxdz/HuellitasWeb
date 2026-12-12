@@ -1,22 +1,27 @@
 @use "styles/variables" as *;
 
+$badge-colors: (
+  "brand": $brand-20,
+  "danger": #c43501,
+  "warning": #e67e00,
+  "blue": #005b70,
+  "gray": $Colors-Neutral-Grey-14
+);
+
 :host {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.45rem 1.2rem;
-  border-radius: var(--BorderRadius-None) var(--BorderRadius-None) var(--BorderRadius-Large)
-    var(--BorderRadius-Large) !important;
+  padding: 0rem 1.2rem;
+  border-radius: var(--BorderRadius-None) var(--BorderRadius-None) var(--BorderRadius-Large) var(--BorderRadius-Large) !important;
+  height: 2.8rem;
   @include text-caption-1-strong(#ffffff);
   white-space: nowrap;
-  line-height: 1.2;
-  background-color: #c50f1f !important; // Fallback y estado Perdido
   user-select: none;
   box-sizing: border-box;
   position: relative;
   z-index: 10;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 
   .pet-card-badge__icon {
     width: 1.4rem;
@@ -24,27 +29,20 @@
     flex-shrink: 0;
   }
 
-  /* Estado Perdido: bg C50F1F */
-  &.pet-card-badge--perdido,
-  &[data-status="perdido"] {
-    background-color: #c50f1f !important;
-  }
+  // Genera automáticamente las combinaciones para Filled y Tint
+  @each $name, $hex in $badge-colors {
+    &[data-color="#{$name}"] {
+      // Variante Filled (por defecto)
+      &:not([data-variant="tint"]) {
+        background-color: $hex !important;
+        color: #ffffff !important;
+      }
 
-  /* Estado Encontrado */
-  &.pet-card-badge--encontrado,
-  &[data-status="encontrado"] {
-    background-color: #3b7e14 !important;
-  }
-
-  /* Estado Adopción */
-  &.pet-card-badge--adopcion,
-  &[data-status="adopcion"] {
-    background-color: #0e6b74 !important;
-  }
-
-  /* Estado Blog */
-  &.pet-card-badge--blog,
-  &[data-status="blog"] {
-    background-color: $brand-20 !important;
+      // Variante Tint
+      &[data-variant="tint"] {
+        background-color: $NeutralBackground4-Rest !important;
+        color: $hex !important;
+      }
+    }
   }
 }

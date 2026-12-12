@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
 
 export type PetSpeciesFilter = 'todos' | 'perro' | 'gato' | 'otro';
+export type PetSpeciesFilterVariant = 'filled' | 'filled-light';
 
 export interface PetSpeciesOption {
   id: PetSpeciesFilter;
@@ -19,8 +20,8 @@ export class PetSpeciesFilterComponent {
   /** Filtro de especie activo */
   readonly activeFilter = input<PetSpeciesFilter>('todos');
 
-  /** Variante visual según el fondo del carrusel padre */
-  readonly theme = input<'dark' | 'light'>('dark');
+  /** Variante visual del filtro */
+  readonly variant = input<PetSpeciesFilterVariant>('filled');
 
   /** Emite la especie seleccionada al padre */
   readonly filterChange = output<PetSpeciesFilter>();

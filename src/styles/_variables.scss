@@ -12,7 +12,7 @@ $primary-hover: #415700;
 /* Brand 01 (Olive / Green) */
 $brand-10: #111500;
 $brand-20: #1c2300;
-$brand-30: #312a00;
+$brand-30: #252e00;
 $brand-40: #313d00;
 $brand-50: #455700;
 $brand-60: #576812;
@@ -127,16 +127,50 @@ $NeutralForeground2Brand-Hover: var(--NeutralForeground2Brand-Hover);
 $NeutralForeground2Brand-Pressed: var(--NeutralForeground2Brand-Pressed);
 $NeutralForeground2Brand-Selected: var(--NeutralForeground2Brand-Selected);
 
-$NeutralForeground3-Rest: var(--NeutralForeground3-Rest);
+$NeutralBackground1-Rest: var(--NeutralBackground1-Rest);
+$NeutralBackground1-Hover: var(--NeutralBackground1-Hover);
+$NeutralBackground1-Pressed: var(--NeutralBackground1-Pressed);
+$NeutralBackground1-Selected: var(--NeutralBackground1-Selected);
+
+$NeutralForeground2-Rest: var(--NeutralForeground2-Rest);
+$NeutralForeground2-Hover: var(--NeutralForeground2-Hover);
+$NeutralForeground2-Pressed: var(--NeutralForeground2-Pressed);
+$NeutralForeground2-Selected: var(--NeutralForeground2-Selected);
+
+$NeutralBackground3-Rest: var(--NeutralBackground3-Rest);
+$NeutralBackground3-Hover: var(--NeutralBackground3-Hover);
+$NeutralBackground3-Pressed: var(--NeutralBackground3-Pressed);
+$NeutralBackground3-Selected: var(--NeutralBackground3-Selected);
+
+$NeutralBackground4-Rest: var(--NeutralBackground4-Rest);
+$NeutralBackground5-Rest: var(--NeutralBackground5-Rest);
 
 $NeutralForeground3Brand-Hover: var(--NeutralForeground3Brand-Hover);
 $NeutralForeground3Brand-Pressed: var(--NeutralForeground3Brand-Pressed);
 $NeutralForeground3Brand-Selected: var(--NeutralForeground3Brand-Selected);
 
 $NeutralForegroundOnBrand-Rest: var(--NeutralForegroundOnBrand-Rest);
+$NeutralForegroundDisabled-Rest: var(--NeutralForegroundDisabled-Rest);
+
+$NeutralForegroundInverted1-Rest: var(--NeutralForegroundInverted1-Rest);
+$NeutralForegroundInverted2-Rest: var(--NeutralForegroundInverted2-Rest);
+$NeutralForegroundInvertedDisabled-Rest: var(--NeutralForegroundInvertedDisabled-Rest);
+
 $NeutralBackground2-Rest: var(--NeutralBackground2-Rest);
+$NeutralBackground4-Rest: var(--NeutralBackground4-Rest);
+$NeutralBackground4-Hover: var(--NeutralBackground4-Hover);
+$NeutralBackground4-Pressed: var(--NeutralBackground4-Pressed);
+$NeutralBackground4-Selected: var(--NeutralBackground4-Selected);
+
+$NeutralBackground5-Rest: var(--NeutralBackground5-Rest);
 $NeutralBackground6-Rest: var(--NeutralBackground6-Rest);
+$NeutralStroke1-Rest: var(--NeutralStroke1-Rest);
+$NeutralStroke1-Hover: var(--NeutralStroke1-Hover);
+$NeutralStroke1-Pressed: var(--NeutralStroke1-Pressed);
+$NeutralStroke1-Selected: var(--NeutralStroke1-Selected);
+
 $NeutralStroke2-Rest: var(--NeutralStroke2-Rest);
+$NeutralStroke3-Rest: var(--NeutralStroke3-Rest);
 $NeutralStrokeAccessible-Selected: var(--NeutralStrokeAccessible-Selected);
 $NeutralStrokeOnBrand1-Rest: var(--NeutralStrokeOnBrand1-Rest);
 
@@ -417,6 +451,19 @@ $font-weight-caption-2-strong: $weight-semibold;
 $line-height-caption-2-strong: 1.6rem;
 $letter-spacing-caption-2-strong: 0px;
 
+/* Action text styles (Figma: Typography/Font family/Subheading) */
+$font-family-action-1: $font-subheading;
+$font-size-action-1: 1.4rem;
+$font-weight-action-1: $weight-semibold;
+$line-height-action-1: 1.9rem;
+$letter-spacing-action-1: 0px;
+
+$font-family-action-2: $font-subheading;
+$font-size-action-2: 1.6rem;
+$font-weight-action-2: $weight-semibold;
+$line-height-action-2: 1.9rem;
+$letter-spacing-action-2: 0px;
+
 /* Text Style Mixins */
 @mixin _text-style-props($family, $size, $weight, $line-height, $letter-spacing, $color: null) {
   font-family: $family;
@@ -616,6 +663,28 @@ $letter-spacing-caption-2-strong: 0px;
   );
 }
 
+@mixin text-action-1($color: null) {
+  @include _text-style-props(
+    $font-family-action-1,
+    $font-size-action-1,
+    $font-weight-action-1,
+    $line-height-action-1,
+    $letter-spacing-action-1,
+    $color
+  );
+}
+
+@mixin text-action-2($color: null) {
+  @include _text-style-props(
+    $font-family-action-2,
+    $font-size-action-2,
+    $font-weight-action-2,
+    $line-height-action-2,
+    $letter-spacing-action-2,
+    $color
+  );
+}
+
 @mixin text-style($style, $color: null) {
   @if $style == "display" or $style == display {
     @include text-display($color);
@@ -651,6 +720,10 @@ $letter-spacing-caption-2-strong: 0px;
     @include text-caption-2($color);
   } @else if $style == "caption-2-strong" or $style == caption-2-strong {
     @include text-caption-2-strong($color);
+  } @else if $style == "action-1" or $style == action-1 {
+    @include text-action-1($color);
+  } @else if $style == "action-2" or $style == action-2 {
+    @include text-action-2($color);
   } @else {
     @warn "Estilo de texto desconocido: #{$style}";
   }

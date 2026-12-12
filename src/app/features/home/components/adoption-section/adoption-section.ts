@@ -18,7 +18,7 @@ export class AdoptionSectionComponent {
       nombre: 'Genaro',
       tipo: 'gato',
       raza: 'Mestizo',
-      estado: 5,
+      estado: 1,
       ubicacion: 'Nvo. Chimbote.',
       departamento: '',
       provincia: 'Santa',
@@ -119,7 +119,7 @@ export class AdoptionSectionComponent {
     },
     {
       id_reporte_mascota: 'adopt-5',
-      nombre: 'Max',
+      nombre: 'Manchas',
       tipo: 'perro',
       raza: 'Golden Retriever',
       estado: 5,

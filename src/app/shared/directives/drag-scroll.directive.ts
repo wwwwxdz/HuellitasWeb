@@ -90,8 +90,6 @@ export class DragScrollDirective implements OnInit, OnDestroy {
     this.startX = e.pageX;
     this.scrollLeftStart = target.scrollLeft;
 
-    target.setPointerCapture?.(e.pointerId);
-
     // Adjuntar listeners globales de movimiento y soltado
     const onPointerMove = (ev: PointerEvent) => this.handlePointerMove(ev);
     const onPointerUp = (ev: PointerEvent) => this.handlePointerUp(ev);
@@ -116,6 +114,9 @@ export class DragScrollDirective implements OnInit, OnDestroy {
     if (this.draggedDistance > this.threshold()) {
       e.preventDefault();
       const target = this.el.nativeElement;
+      if (!target.hasPointerCapture?.(e.pointerId)) {
+        target.setPointerCapture?.(e.pointerId);
+      }
       target.scrollLeft = this.scrollLeftStart - deltaX;
     }
   }
@@ -125,7 +126,9 @@ export class DragScrollDirective implements OnInit, OnDestroy {
 
     this.isDragging = false;
     const target = this.el.nativeElement;
-    target.releasePointerCapture?.(e.pointerId);
+    if (target.hasPointerCapture?.(e.pointerId)) {
+      target.releasePointerCapture?.(e.pointerId);
+    }
 
     const didDrag = this.draggedDistance > this.threshold();
 

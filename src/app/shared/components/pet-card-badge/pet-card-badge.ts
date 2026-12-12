@@ -2,6 +2,8 @@ import { Component, input, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type PetCardBadgeStatus = 'perdido' | 'encontrado' | 'adopcion' | 'blog' | string | number;
+export type BadgeColor = 'brand' | 'danger' | 'warning' | 'blue' | 'gray';
+export type BadgeVariant = 'filled' | 'tint';
 
 @Component({
   selector: 'app-pet-card-badge',
@@ -11,38 +13,52 @@ export type PetCardBadgeStatus = 'perdido' | 'encontrado' | 'adopcion' | 'blog' 
   styleUrl: './pet-card-badge.scss',
   host: {
     'class': 'pet-card-badge',
-    '[class.pet-card-badge--perdido]': 'normalizedStatus() === "perdido"',
-    '[class.pet-card-badge--encontrado]': 'normalizedStatus() === "encontrado"',
-    '[class.pet-card-badge--adopcion]': 'normalizedStatus() === "adopcion"',
-    '[class.pet-card-badge--blog]': 'normalizedStatus() === "blog"',
     '[attr.data-status]': 'normalizedStatus()',
+    '[attr.data-color]': 'resolvedColor()',
+    '[attr.data-variant]': 'variant()',
   },
 })
 export class PetCardBadgeComponent {
-  /**
-   * Estado de la mascota:
-   * Acepta 'perdido' | 'encontrado' | 'adopcion' | 'blog' (o valores numéricos de backend: 2=perdido, 1=encontrado, 5=adopcion)
-   */
-  readonly status = input.required<PetCardBadgeStatus>();
+  /** Estado opcional (retrocompatible con 2=perdido, 1=encontrado, 5=adopcion) */
+  readonly status = input<PetCardBadgeStatus | null>(null);
 
-  /** Etiqueta personalizada opcional (por ejemplo, categoría en tarjetas de blog) */
+  /** Color explícito opcional (anula el color por defecto del status) */
+  readonly color = input<BadgeColor | null>(null);
+
+  /** Variante visual: 'filled' (fondo sólido) | 'tint' (fondo neutro con texto de color) */
+  readonly variant = input<BadgeVariant>('filled');
+
+  /** Etiqueta personalizada opcional */
   readonly customLabel = input<string | null>(null);
 
-  /** Normaliza a uno de los tipos soportados */
-  readonly normalizedStatus = computed<'perdido' | 'encontrado' | 'adopcion' | 'blog'>(() => {
-    const raw = String(this.status() ?? '').toLowerCase().trim();
-    if (raw === 'blog') {
-      return 'blog';
-    }
-    if (raw === '1' || raw === 'encontrado' || raw === 'encontrada') {
-      return 'encontrado';
-    }
-    if (raw === '5' || raw === 'adopcion' || raw === 'adopción' || raw === 'adopt') {
-      return 'adopcion';
-    }
+  /** Normaliza el estado si se pasa */
+  readonly normalizedStatus = computed<'perdido' | 'encontrado' | 'adopcion' | 'blog' | null>(() => {
+    if (this.status() === null || this.status() === undefined) return null;
+    
+    const raw = String(this.status()).toLowerCase().trim();
+    if (raw === 'blog') return 'blog';
+    if (raw === '1' || raw === 'encontrado' || raw === 'encontrada') return 'encontrado';
+    if (raw === '5' || raw === 'adopcion' || raw === 'adopción' || raw === 'adopt') return 'adopcion';
     return 'perdido';
   });
 
+  /** Resuelve el color final (prioriza input [color] y usa [status] como fallback) */
+readonly resolvedColor = computed<BadgeColor>(() => {
+    const explicitColor = this.color();
+    if (explicitColor) return explicitColor;
+
+    switch (this.normalizedStatus()) {
+      case 'encontrado':
+        return 'warning'; 
+      case 'blog':
+        return 'brand';
+      case 'adopcion':
+        return 'blue';
+      case 'perdido':
+      default:
+        return 'danger';
+    }
+  });
   /** Etiqueta de texto */
   readonly label = computed<string>(() => {
     const custom = this.customLabel();
@@ -56,9 +72,9 @@ export class PetCardBadgeComponent {
       case 'blog':
         return 'Blog';
       case 'perdido':
-      default:
         return 'Perdido';
+      default:
+        return '';
     }
   });
 }
-

@@ -1,4 +1,4 @@
-@use "styles/variables" as *;
+﻿@use "styles/variables" as *;
 @use "styles/breakpoints" as *;
 
 .next-steps {
@@ -23,15 +23,15 @@
 .next-step-card {
   position: relative;
   width: 100%;
+  height: 59.7rem;
   background-color: $brand-30;
-  background-image: url("/images/videoHero.png");
-  background-size: cover;
+  background-image: url("/images/helpHuellitas.png");
+  background-size: 120%;
   background-position: center;
   background-repeat: no-repeat;
   border-radius: var(--CornerRadius-160);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   overflow: hidden;
   box-sizing: border-box;
   transition: transform 0.25s ease;
@@ -45,18 +45,21 @@
     transform: translateY(-4px);
   }
 
-  &__overlay {
+  /* Gradiente cubre toda la card */
+  &::before {
+    content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(49, 42, 0, 0.8) 0%, #312a00 72%);
-    pointer-events: none;
+    background: linear-gradient(to bottom, $brand-02-30 0%, #312a0098 72%);
     z-index: 1;
   }
 
+  /* Contenido textual encima del gradiente */
   &__content {
     position: relative;
-    z-index: 3;
-    padding: 2rem;
+    z-index: 2;
+    flex: 0 0 auto;
+    padding: 2.4rem 2rem 2rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -65,6 +68,30 @@
     width: 100%;
     box-sizing: border-box;
   }
+
+  /* Imagen encima de todo */
+  &__media {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    height: 55%;
+    pointer-events: none;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    display: block;
+  }
+
+  /* Personalización de tamaño de imagen por card */
+  &--report &__media  { height: 55%; }
+  &--adopt  &__media  { height: 55%; }
+  &--quiz   &__media  { height: 55%; }
 
   &__ribbon {
     position: relative;
@@ -98,7 +125,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.6rem;
+    gap: 1rem;
   }
 
   &__title {
@@ -124,23 +151,6 @@
         border-color: var(--BrandBackground4-Hover);
       }
     }
-  }
-
-  &__media {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 25.5rem;
-    flex-shrink: 0;
-    overflow: hidden;
-  }
-
-  &__img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center bottom;
-    display: block;
   }
 
   &--report {

@@ -1,4 +1,3 @@
-@use "sass:color";
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
 
@@ -6,10 +5,10 @@
   position: relative;
   background-color: var(--Colors-Neutral-White);
   border-radius: var(--CornerRadius-120);
-  padding: 1rem;
-  width: 32.5rem;
-  min-width: 32.5rem;
-  max-width: 32.5rem;
+  padding: 1rem 1rem 1.6rem 1rem;
+  width: 30rem;
+  min-width: 30rem;
+  max-width: 30rem;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -25,278 +24,267 @@
     min-width: 25.5rem;
     max-width: 25.5rem;
     padding: 1rem;
-    border-radius: var(--CornerRadius-240);
+    border-radius: var($CornerRadius-120);
   }
 }
 
-/* Badge de estado colgando desde el borde superior del contenedor padre */
-.pet-card__badge {
-  position: absolute;
-  top: 0;
-  left: 2rem;
-  z-index: 10;
-
-  @include mobile {
+.pet-card {
+  /* Badge de estado colgando desde el borde superior del contenedor padre */
+  &__badge {
+    position: absolute;
     top: 0;
-    left: 1.6rem;
-  }
-}
+    left: 2rem;
+    z-index: 10;
 
-/* Wrapper para permitir que la cinta de recompensa sobresalga de la foto */
-.pet-card__media-wrap {
-  position: relative;
-  width: 100%;
-}
-
-/* Imagen y código */
-.pet-card__media {
-  position: relative;
-  width: 100%;
-  height: 20rem;
-  border-radius: var(--BorderRadius-Large);
-  box-shadow: 0.1rem 0.1rem 0 0.2rem rgba(46, 49, 0, 0.08);
-  overflow: hidden;
-
-  @include mobile {
-    height: 18rem;
-  }
-}
-
-/* Cinta de recompensa inferior (estilo Comparte y ayuda) */
-.pet-card__reward-ribbon {
-  position: absolute;
-  bottom: -1.1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 18.5rem;
-  height: 3.1rem;
-  padding: 0 2.2rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-  pointer-events: none;
-  user-select: none;
-}
-
-.pet-card__reward-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.pet-card__reward-text {
-  position: relative;
-  z-index: 1;
-  @include text-body-1-strong(#ffffff);
-  white-space: nowrap;
-  line-height: 1;
-}
-
-.pet-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-  pointer-events: none;
-}
-
-/* Contenido textual */
-.pet-card__body {
-  display: flex;
-  flex-direction: column;
-  padding: 1.6rem 0.4rem 0.2rem;
-  gap: 1.8rem;
-}
-
-.pet-card__details {
-  display: flex;
-  flex-direction: column;
-  gap: 1.8rem;
-  min-width: 0;
-}
-
-.pet-card__top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-}
-
-.pet-card__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  @include text-caption-1($NeutralForeground3-Rest);
-  min-width: 0;
-}
-
-.pet-card__species-icon {
-  display: inline-block;
-  width: 1.23rem;
-  height: 1.076rem;
-  flex-shrink: 0;
-  background-color: $NeutralForeground3-Rest;
-  -webkit-mask: url("/icons/HuellaIcon.svg") no-repeat center / contain;
-  mask: url("/icons/HuellaIcon.svg") no-repeat center / contain;
-}
-
-.pet-card__gender-icon {
-  display: inline-block;
-  width: 1.23rem;
-  height: 1.076rem;
-  flex-shrink: 0;
-  background-color: $NeutralForeground3-Rest;
-  -webkit-mask-image: var(--gender-icon);
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-  mask-image: var(--gender-icon);
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-}
-
-.pet-card__species,
-.pet-card__gender {
-  white-space: nowrap;
-}
-
-.pet-card__meta-sep {
-  opacity: 0.7;
-}
-
-/* Dots de galería (7x7px) */
-.pet-card__dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
-}
-
-.pet-card__dot {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border: none;
-  border-radius: var(--BorderRadius-Circular);
-  background-color: var(--Colors-Neutral-Grey-80);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-
-  &--active {
-    background-color: $BrandForeground1-Rest3;
-  }
-}
-
-.pet-card__info-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.pet-card__name {
-  @include text-title-3($BrandForegroundStatic-Rest);
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pet-card__date {
-  @include text-caption-1($NeutralForeground3-Rest);
-  margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pet-card__location {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  @include text-caption-1-strong($NeutralForeground3-Rest);
-  margin: 0;
-  min-width: 0;
-}
-
-.pet-card__location-icon {
-  width: 1.1rem;
-  height: 1.4rem;
-  object-fit: contain;
-  flex-shrink: 0;
-  opacity: 0.85;
-}
-
-.pet-card__location-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Fila inferior de botones */
-.pet-card__actions {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.pet-card__share-btn {
-  flex: 1;
-  background-color: $BrandBackground1-Rest;
-  color: var(--NeutralForegroundOnBrand-Rest);
-  border: none;
-  border-radius: var(--BorderRadius-Circular);
-  padding: 1rem 1.6rem;
-  @include text-body-1-strong;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.18s ease;
-
-  &:hover {
-    background-color: color.adjust($brand-60, $lightness: -6%);
-    transform: translateY(-1px);
+    @include mobile {
+      top: 0;
+      left: 1.6rem;
+    }
   }
 
-  &:active {
-    transform: translateY(0);
-  }
-}
-
-.pet-card__save-btn {
-  width: 4rem;
-  height: 4rem;
-  border-radius: var(--BorderRadius-Circular);
-  background-color: var(--Colors-Neutral-Grey-90);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition:
-    background-color 0.2s ease,
-    transform 0.18s ease;
-
-  &:hover {
-    background-color: var(--Colors-Neutral-Grey-86);
-    transform: scale(1.06);
+  /* Wrapper para permitir que la cinta de recompensa sobresalga de la foto */
+  &__media {
+    position: relative;
+    width: 100%;
   }
 
-  &--active {
-    filter: drop-shadow(0 0 3px rgba(220, 160, 0, 0.8));
-  }
-}
+  &__image-frame {
+    position: relative;
+    width: 100%;
+    height: 20rem;
+    border-radius: var(--BorderRadius-Large);
+    box-shadow: 0.1rem 0.1rem 0 0.2rem rgba(46, 49, 0, 0.08);
+    overflow: hidden;
 
-.pet-card__save-icon {
-  width: 1.3rem;
-  height: 1.7rem;
-  object-fit: contain;
+    @include mobile {
+      height: 18rem;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+
+  /* Cinta de recompensa inferior (estilo Comparte y ayuda) */
+  &__reward {
+    position: absolute;
+    bottom: -1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 18.5rem;
+    height: 3.1rem;
+    padding: 0 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &__reward-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  &__reward-text {
+    position: relative;
+    z-index: 1;
+    @include text-body-1-strong(#ffffff);
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* Contenido textual */
+  &__body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 0.4rem 0.2rem;
+    gap: 1.8rem;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    min-width: 0;
+    padding: 0 1rem;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    @include text-caption-1($NeutralForeground2-Rest);
+    min-width: 0;
+  }
+
+  &__meta-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  &__meta-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    background-color: $NeutralForeground2-Rest;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+
+    &--species {
+      width: 1.4rem;
+      height: 1.4rem;
+      -webkit-mask-image: var(--species-icon);
+      mask-image: var(--species-icon);
+    }
+
+    &--gender {
+      width: 1.2rem; // Ajusta aquí el ancho del género
+      height: 1.1rem; // Ajusta aquí el alto del género
+      -webkit-mask-image: var(--gender-icon);
+      mask-image: var(--gender-icon);
+    }
+  }
+
+  &__species,
+  &__gender {
+    white-space: nowrap;
+    @include text-caption-1-strong($NeutralForeground2-Selected);
+  }
+
+  &__meta-separator {
+    opacity: 0.7;
+  }
+
+  /* Dots de galería (7x7px) */
+  &__dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  &__dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: var(--BorderRadius-Circular);
+    background-color: var(--Colors-Neutral-Grey-80);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &--active {
+      background-color: $BrandForeground1-Rest3;
+    }
+  }
+
+  &__name {
+    @include text-title-3($BrandForegroundStatic-Rest);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__date {
+    @include text-caption-1($NeutralForeground2-Rest);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    @include text-caption-1-strong($NeutralForeground2-Rest);
+    margin: 0;
+    min-width: 0;
+  }
+
+  &__location-icon {
+    width: 1.1rem;
+    height: 1.4rem;
+    object-fit: contain;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  &__location-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Fila inferior de botones */
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__share-btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__save-btn {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--BorderRadius-Circular);
+    background-color: var(--Colors-Neutral-Grey-90);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition:
+      background-color 0.2s ease,
+      transform 0.18s ease;
+
+    &:hover {
+      background-color: var(--Colors-Neutral-Grey-86);
+      transform: scale(1.06);
+    }
+
+    &--active {
+    }
+  }
+
+  &__save-icon {
+    width: 1.3rem;
+    height: 1.7rem;
+    object-fit: contain;
+  }
 }

@@ -9,12 +9,10 @@
 .pets-carousel {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: 3rem;
   width: 100%;
-  max-width: 100%;
-  padding: 0 5rem;
+  max-width: 136rem;
+  margin: 0 auto;
   box-sizing: border-box;
   position: relative;
   z-index: 5;
@@ -24,10 +22,21 @@
     gap: 2.5rem;
   }
 
-  &__filters {
+  &__filters,
+  &__footer {
     width: 100%;
-    max-width: 136rem;
+    min-width: 0;
+  }
+
+  &__cards-container {
+    min-width: 0;
+  }
+
+  &__filters {
     margin-top: 1rem;
+    max-width: 126rem;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   &__empty {
@@ -37,42 +46,49 @@
     opacity: 0.85;
   }
 
-  &__layout {
-    position: relative;
-    width: 100%;
+  /* Botones flotando por fuera con z-index */
+  &__nav-slot {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 3rem;
-    box-sizing: border-box;
+    z-index: 20;
+
+    &--prev {
+      left: -5rem; // Ajusta qué tan afuera del contenedor de 136rem los quieres
+    }
+
+    &--next {
+      right: -5rem;
+    }
+
+
 
     @include mobile {
-      gap: 0.6rem;
+      &--prev {
+        left: 0.4rem;
+      }
+
+      &--next {
+        right: 0.4rem;
+      }
     }
   }
 
-  &__nav-slot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    z-index: 10;
-  }
-
   &__cards-container {
-    flex: 1;
-    width: 100%;
-    max-width: 136rem;
-    min-width: 0;
     position: relative;
     overflow: hidden;
+    // 4 cards × 30rem + 3 gaps × 2rem = 126rem exacto
+    max-width: 126rem;
+    margin: 0 auto;
   }
 
   &__cards-track {
     display: flex;
     align-items: stretch;
     gap: 2rem;
-    width: 100%;
     overflow-x: auto;
     overflow-y: visible;
     scroll-snap-type: x mandatory;
@@ -108,10 +124,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    max-width: 136rem;
+    max-width: 126rem;
     margin-top: 0.5rem;
     margin-bottom: 1rem;
+    margin-left: auto;
+    margin-right: auto;
     position: relative;
     z-index: 6;
     gap: 2rem;

@@ -1,0 +1,128 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+.map-alert-notif {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 51.1rem;
+  min-height: 16.7rem;
+  background-color: var(--Colors-Neutral-Grey-96);
+  border-radius: 2.5rem;
+  box-shadow: 0 8px 28px var(--Shadow-BrandAmbient);
+  overflow: hidden;
+  box-sizing: border-box;
+  gap: 0;
+
+  /* ── Doodle decorativo: z-index 0, abajo derecha ── */
+  &__doodle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 13rem;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  /* ── Imagen de mascota ── */
+  &__img-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 15.1rem;
+    height: 16.7rem;
+    overflow: hidden;
+    border-radius: var(--CornerRadius-160) 0 0 var(--CornerRadius-160);
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0;
+    left: 1.4rem;
+    z-index: 2;
+  }
+
+  &__img {
+    padding: 1rem;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 2.5rem;
+  }
+
+  /* ── Cuerpo (todo lo de la derecha) ── */
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.4rem 1.6rem 1.4rem 1.6rem;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+
+  /* ── Subcontenedor A: título + tiempo ── */
+  &__title-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  &__title {
+    @include text-subtitle-1(#1c2300);
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__time {
+    @include text-caption-1(#1c2300);
+    flex-shrink: 0;
+    opacity: 0.55;
+    margin-top: 0.2rem;
+  }
+
+  /* ── Subcontenedor B: nombre + ubicación ── */
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: -1rem; // compensa el gap de 2rem del body para mantener 1rem entre title y meta
+  }
+
+  &__name {
+    @include text-caption-1(#3c3a2f);
+    margin: 0;
+  }
+
+  &__location {
+    @include text-caption-1($NeutralForeground2-Rest);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  &__loc-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  /* ── Botones ── */
+  &__actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    flex-shrink: 0;
+  }
+}

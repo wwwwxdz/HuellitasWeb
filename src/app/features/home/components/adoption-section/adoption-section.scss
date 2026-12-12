@@ -5,7 +5,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  gap: 3.5rem;
   width: 100%;
   background-color: $gray-90;
   padding: 13rem 0 6rem;
@@ -36,7 +36,7 @@
   /* Huellitas decorativas en la esquina inferior izquierda */
   &__paws-bottom {
     position: absolute;
-    bottom: 9rem;
+    bottom: 14rem;
     left: 0;
     width: clamp(18rem, 22vw, 31rem);
     height: auto;
@@ -108,14 +108,9 @@
   /* Contenedor alineado al ancho del carrusel */
   &__header-wrap {
     width: 100%;
-    padding: 0 5rem;
     box-sizing: border-box;
     position: relative;
     z-index: 5;
-
-    @include mobile {
-      padding: 0 1.6rem;
-    }
   }
 
   &__header {
@@ -126,6 +121,10 @@
     width: 100%;
     max-width: 136rem;
     margin: 0 auto;
+
+    @include mobile {
+      padding: 0 1.2rem;
+    }
   }
 
   &__title {

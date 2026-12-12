@@ -69,7 +69,7 @@
   }
 
   &__subtitle {
-    @include text-body-1(var(--NeutralForegroundOnBrand-Rest));
+    @include text-body-2($NeutralForegroundInverted2-Rest);
     margin: 0;
   }
 

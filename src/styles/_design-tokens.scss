@@ -70,6 +70,12 @@
   --NeutralForeground2Brand-Pressed: #{$brand-70};
   --NeutralForeground2Brand-Selected: #{$brand-80};
 
+  /* --- Neutral / Foreground / 2 --- */
+  --NeutralForeground2-Rest: var(--Colors-Neutral-Grey-24);
+  --NeutralForeground2-Hover: var(--Colors-Neutral-Grey-28);
+  --NeutralForeground2-Pressed: var(--Colors-Neutral-Grey-24);
+  --NeutralForeground2-Selected: var(--Colors-Neutral-Grey-24);
+
   /* --- Neutral / Foreground / 3 --- */
   --NeutralForeground3-Rest: var(--Colors-Neutral-Grey-38);
 
@@ -78,11 +84,47 @@
   --NeutralForeground3Brand-Pressed: #{$brand-70};
   --NeutralForeground3Brand-Selected: #{$brand-80};
 
+  /* --- Neutral / Foreground / Disabled --- */
+  --NeutralForegroundDisabled-Rest: var(--Colors-Neutral-Grey-62);
+
   /* --- Neutral / Foreground / On Brand --- */
   --NeutralForegroundOnBrand-Rest: var(--Colors-Neutral-White);
 
-  /* --- Neutral / Background / 2 --- */
-  --NeutralBackground2-Rest: var(--Colors-Neutral-Grey-98);
+
+  /* --- Neutral / Foreground / Inverted / 1 --- */
+  --NeutralForegroundInverted1-Rest: var(--Colors-Neutral-White);
+
+  /* --- Neutral / Foreground / Inverted / 2 --- */
+  --NeutralForegroundInverted2-Rest: var(--Colors-Neutral-Grey-90);
+
+  /* --- Neutral / Foreground / Inverted / Disabled --- */
+  --NeutralForegroundInvertedDisabled-Rest: rgba(255, 255, 255, 0.4);
+  
+/* --- Neutral / Background / 1 --- */
+  --NeutralBackground1-Rest: var(--Colors-Neutral-White);
+  --NeutralBackground1-Hover: var(--Colors-Neutral-Grey-98);
+  --NeutralBackground1-Pressed: var(--Colors-Neutral-Grey-94);
+  --NeutralBackground1-Selected: var(--Colors-Neutral-Grey-94);
+/* --- Neutral / Background / 2 --- */
+  --NeutralBackground2-Rest: var(--Colors-Neutral-Grey-96);
+  --NeutralBackground2-Hover: var(--Colors-Neutral-Grey-98);
+  --NeutralBackground2-Pressed: var(--Colors-Neutral-Grey-92);
+  --NeutralBackground2-Selected: var(--Colors-Neutral-Grey-92);
+
+  /* --- Neutral / Background / 3 --- */
+  --NeutralBackground3-Rest: var(--Colors-Neutral-Grey-90);
+  --NeutralBackground3-Hover: var(--Colors-Neutral-Grey-92);
+  --NeutralBackground3-Pressed: var(--Colors-Neutral-Grey-88);
+  --NeutralBackground3-Selected: var(--Colors-Neutral-Grey-88);
+  
+
+  /* --- Neutral / Background / 4 --- */
+  --NeutralBackground4-Rest: var(--Colors-Neutral-Grey-90);
+  --NeutralBackground4-Hover: var(--Colors-Neutral-Grey-92);
+  --NeutralBackground4-Pressed: var(--Colors-Neutral-Grey-88);
+  --NeutralBackground4-Selected: var(--Colors-Neutral-Grey-88);
+/* --- Neutral / Background / 5 --- */
+  --NeutralBackground5-Rest: var(--Colors-Neutral-Grey-82);
 
   /* --- Neutral / Background / 6 --- */
   --NeutralBackground6-Rest: var(--Colors-Neutral-Grey-90);
@@ -102,6 +144,14 @@
   --NeutralStrokeOnBrand2-Pressed: var(--Colors-Neutral-White);
   --NeutralStrokeOnBrand2-Selected: var(--Colors-Neutral-White);
 
+  /* --- Neutral / Stroke / 1 --- */
+  --NeutralStroke1-Rest: var(--Colors-Neutral-Grey-82);
+  --NeutralStroke1-Hover: var(--Colors-Neutral-Grey-78);
+  --NeutralStroke1-Pressed: var(--Colors-Neutral-Grey-70);
+  --NeutralStroke1-Selected: var(--Colors-Neutral-Grey-74);
+
+  /* --- Neutral / Stroke / 2 --- */
+  --NeutralStroke2-Rest: var(--Colors-Neutral-Grey-78);
   /* --- Brand / Background / 1 --- */
   --BrandBackground1-Rest: #{$brand-60};
   --BrandBackground1-Hover: #{$brand-70};

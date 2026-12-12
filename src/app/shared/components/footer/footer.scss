@@ -130,12 +130,12 @@
   }
 
   &__tagline {
-    @include text-body-1-stronger(var(--NeutralForegroundOnBrand-Rest));
+    @include text-body-2($NeutralForegroundInverted2-Rest);
     margin: 0;
   }
 
   &__description {
-    @include text-body-1(var(--NeutralForegroundOnBrand-Rest));
+    @include text-body-1($NeutralForegroundInverted2-Rest);
     margin: 0;
   }
 
@@ -209,7 +209,7 @@
   }
 
   &__col-title {
-    @include text-subtitle-1(var(--NeutralForegroundOnBrand-Rest));
+    @include text-subtitle-2($NeutralForegroundInverted2-Rest);
     margin: 0;
   }
 
@@ -220,7 +220,7 @@
   }
 
   &__link {
-    @include text-body-1(var(--Colors-Neutral-Grey-90));
+    @include text-body-1($NeutralForegroundInverted2-Rest);
     text-decoration: none;
     transition: color 0.2s ease;
 
@@ -247,7 +247,7 @@
   }
 
   &__copyright {
-    @include text-caption-1(var(--Colors-Neutral-Grey-90));
+    @include text-body-1($NeutralForegroundInverted2-Rest);
     margin: 0;
   }
 
@@ -259,7 +259,7 @@
   }
 
   &__legal-link {
-    @include text-caption-1(var(--Colors-Neutral-Grey-90));
+    @include text-body-1($NeutralForegroundInverted2-Rest);
     text-decoration: none;
     transition: color 0.2s ease;
 

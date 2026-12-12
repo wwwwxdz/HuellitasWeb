@@ -93,7 +93,7 @@ export class PetService {
       const mockReports: PetReport[] = [
         {
           id_reporte_mascota: '1',
-          nombre: 'Max',
+          nombre: 'Manchas',
           tipo: 'perro',
           raza: 'Golden Retriever',
           estado: 2, // perdido

@@ -1,0 +1,90 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.showcase-tabs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 78.4rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  @include mobile {
+    gap: 0.8rem;
+    max-width: 100%;
+  }
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    max-width: 38.7rem;
+    min-height: 6.2rem;
+    border-radius: 1.8rem 1.8rem 0rem 0;
+    border: none;
+    cursor: pointer;
+    background-color: $brand-20;
+    @include text-title-3($Colors-Neutral-White);
+    transition:
+      background-color 0.22s ease,
+      transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      background-color: $brand-40;
+    }
+
+    &--active {
+      background-color: $brand-30;
+    }
+
+    @include mobile {
+      font-size: 1.3rem;
+      padding: 1rem 1.4rem;
+      min-height: 4.8rem;
+    }
+  }
+
+  &__tab-text {
+    flex: 1;
+    text-align: center;
+  }
+
+  &__tab-icon {
+    position: absolute;
+
+    &--exclamation {
+      right: 0;
+      top: 0;
+      height: 5rem;
+    }
+
+    &--heart {
+      right: 0;
+      bottom: -0.5rem;
+      height: 5rem;
+      opacity: 0.1;
+    }
+
+    @include mobile {
+      height: 2.4rem;
+
+      &--exclamation {
+        right: 1rem;
+      }
+
+      &--heart {
+        right: 1.2rem;
+      }
+    }
+  }
+}

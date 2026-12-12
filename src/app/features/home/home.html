@@ -8,21 +8,21 @@
     <app-hero-section></app-hero-section>
   </div>
 
-  <app-features-section></app-features-section>
+  <app-features-section appScrollReveal></app-features-section>
 
-  <app-pets-showcase-section></app-pets-showcase-section>
+  <app-pets-showcase-section appScrollReveal [delay]="100"></app-pets-showcase-section>
 
-  <div class="map-wrapper">
+  <div class="map-wrapper" appScrollReveal [delay]="100">
     <app-alerts-map-section></app-alerts-map-section>
   </div>
 
-  <app-adoption-section></app-adoption-section>
+  <app-adoption-section appScrollReveal [delay]="100"></app-adoption-section>
 
-  <div class="next-steps-wrapper">
+  <div class="next-steps-wrapper" appScrollReveal [delay]="100">
     <app-next-steps-section></app-next-steps-section>
   </div>
 
-  <div class="blog-wrapper">
+  <div class="blog-wrapper" appScrollReveal [delay]="100">
     <app-blog-section></app-blog-section>
 
     <!-- Ola y plantas decorativas inferiores -->
@@ -52,9 +52,9 @@
     />
   </div>
 
-  <app-help-huellitas-section></app-help-huellitas-section>
+  <!-- <app-help-huellitas-section></app-help-huellitas-section> -->
 
-  <div class="newsletter-wrapper">
+  <div class="newsletter-wrapper" appScrollReveal [delay]="100">
     <app-newsletter-section></app-newsletter-section>
   </div>
 </main>

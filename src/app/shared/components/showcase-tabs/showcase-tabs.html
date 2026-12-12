@@ -1,0 +1,24 @@
+<div class="showcase-tabs" role="tablist">
+  @for (tab of tabs(); track tab.id) {
+    <button
+      type="button"
+      class="showcase-tabs__tab"
+      [class.showcase-tabs__tab--active]="activeTab() === tab.id"
+      (click)="selectTab(tab.id)"
+      role="tab"
+      [attr.aria-selected]="activeTab() === tab.id"
+    >
+      <span class="showcase-tabs__tab-text">{{ tab.label }}</span>
+      @if (tab.iconSrc) {
+        <img
+          [src]="tab.iconSrc"
+          alt=""
+          class="showcase-tabs__tab-icon"
+          [class.showcase-tabs__tab-icon--exclamation]="tab.iconVariant === 'exclamation'"
+          [class.showcase-tabs__tab-icon--heart]="tab.iconVariant === 'heart'"
+          aria-hidden="true"
+        />
+      }
+    </button>
+  }
+</div>

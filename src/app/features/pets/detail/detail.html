@@ -390,7 +390,7 @@
                       @if (isOwnReport() && s.estado === 2 && s.id_avistamiento) {
                         <div class="sighting-moderation-actions">
                           <app-button
-                            variant="success"
+                            variant="primary"
                             icon="check"
                             [loading]="resolvingSightings().has(s.id_avistamiento)"
                             [disabled]="resolvingSightings().has(s.id_avistamiento)"
@@ -399,7 +399,7 @@
                             Aceptar
                           </app-button>
                           <app-button
-                            variant="danger"
+                            variant="secondary"
                             icon="close"
                             [loading]="resolvingSightings().has(s.id_avistamiento)"
                             [disabled]="resolvingSightings().has(s.id_avistamiento)"
@@ -962,7 +962,7 @@
                 @if (isOwnReport() && s.estado === 2 && s.id_avistamiento) {
                   <div class="sighting-moderation-actions">
                     <app-button
-                      variant="success"
+                      variant="primary"
                       icon="check"
                       [loading]="resolvingSightings().has(s.id_avistamiento)"
                       [disabled]="resolvingSightings().has(s.id_avistamiento)"
@@ -971,7 +971,7 @@
                       Aceptar
                     </app-button>
                     <app-button
-                      variant="danger"
+                      variant="secondary"
                       icon="close"
                       [loading]="resolvingSightings().has(s.id_avistamiento)"
                       [disabled]="resolvingSightings().has(s.id_avistamiento)"

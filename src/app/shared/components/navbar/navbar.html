@@ -7,7 +7,7 @@
 
     <!-- Links principales para Escritorio -->
     <div class="nav-links-desktop">
-      <a routerLink="/pets/found" routerLinkActive="active">Reportes</a>
+      <a routerLink="/pets" routerLinkActive="active">Reportes</a>
       <a routerLink="/adoptions" routerLinkActive="active">Adopciones</a>
       <a routerLink="/pets/map" routerLinkActive="active">Mapa</a>
       <a routerLink="/reencuentros" routerLinkActive="active">Reencuentros</a>
@@ -186,12 +186,7 @@
   <!-- Menú Desplegable Móvil -->
   <div class="mobile-menu" [class.mobile-menu-open]="isMobileMenuOpen()">
     <div class="mobile-links">
-      <a routerLink="/pets/lost" routerLinkActive="active" (click)="closeMobileMenu()"
-        >Mascotas Perdidas</a
-      >
-      <a routerLink="/pets/found" routerLinkActive="active" (click)="closeMobileMenu()"
-        >Mascotas Encontradas</a
-      >
+      <a routerLink="/pets" routerLinkActive="active" (click)="closeMobileMenu()">Reportes</a>
       <a routerLink="/adoptions" routerLinkActive="active" (click)="closeMobileMenu()"
         >Adopciones</a
       >

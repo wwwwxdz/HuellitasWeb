@@ -7,12 +7,8 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home').then((m) => m.HomeComponent),
   },
   {
-    path: 'pets/lost',
-    loadComponent: () => import('./features/pets/lost/lost').then((m) => m.LostComponent),
-  },
-  {
-    path: 'pets/found',
-    loadComponent: () => import('./features/pets/found/found').then((m) => m.FoundComponent),
+    path: 'pets',
+    loadComponent: () => import('./features/pets/list/pets-list').then((m) => m.PetsListComponent),
   },
   {
     path: 'pets/map',

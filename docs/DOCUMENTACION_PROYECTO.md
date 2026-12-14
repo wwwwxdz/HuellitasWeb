@@ -48,9 +48,8 @@ Todas las vistas principales usan carga diferida (`loadComponent`):
 
 | Ruta | Componente | Guard | Descripción |
 | :--- | :--- | :--- | :--- |
-| `/` | `HomeComponent` | Público | Landing principal con secciones de hero, pasos, vitrina, mapa, adopciones, próximos pasos y CTA. |
-| `/pets/lost` | `LostComponent` | Público | Listado y filtros de mascotas perdidas. |
-| `/pets/found` | `FoundComponent` | Público | Listado y filtros de mascotas encontradas. |
+| `/` | `HomeComponent` | Público | Landing principal con secciones de hero, pasos, vitrina, mapa, adopciones, próximos pasos, blog, CTA y newsletter. |
+| `/pets` | `PetsListComponent` | Público | Listado unificado de mascotas perdidas y encontradas (`?estado=perdidos|encontrados`) con filtros rápidos, sidebar avanzado y mapa geográfico. |
 | `/pets/reports` | `ReportsComponent` | Público | Explorador general de todos los reportes. |
 | `/pets/map` | `MapComponent` | Público | Mapa interactivo completo con puntos geolocalizados (`Leaflet`). |
 | `/pets/reports/detail/:id` | `PetDetailComponent` | Público | Ficha detallada de una mascota, galería, ubicación y comentarios. |
@@ -59,7 +58,8 @@ Todas las vistas principales usan carga diferida (`loadComponent`):
 | `/register` | *Redirige a `/login`* | — | Alias de registro. |
 | `/recover` | `RecoverComponent` | `publicGuard` | Recuperación de contraseña con código de verificación. |
 | `/banned` | `BannedComponent` | `onlyBannedGuard` | Pantalla informativa para cuentas suspendidas. |
-| `/perfil` y `/perfil/:id` | `PerfilComponent` | `authGuard` | Perfil propio o de otro usuario (reportes creados, likes, compartidos). |
+| `/perfil` y `/perfil/:id` | `PerfilComponent` | `authGuard` | Perfil propio (con sidebar de navegación a Guardado, Mensajes, Notificaciones y Ajustes) o de otro usuario. |
+| `/colecciones` | `CollectionsComponent` | `authGuard` | Elementos guardados y gestión de colecciones personales (accesible desde el sidebar de `/perfil`). |
 | `/ajustes` | `AjustesComponent` | `authGuard` | Configuración de cuenta, ubicación (`ubigeo-peru`) y contraseña. |
 | `/chats` (`/mensajes` redirige aquí) | `ChatCenterComponent` | `authGuard` | Centro de mensajería en tiempo real con vista previa del reporte. |
 | `/notifications` | `NotificationsCenterComponent` | `authGuard` | Centro de notificaciones de actividad y alertas. |
@@ -105,9 +105,11 @@ La página principal (`home.html`) sigue este orden vertical:
 4. `app-pets-showcase-section`: "Reportes recientes: Mascotas que buscan volver a casa" con tabs (*Mascotas perdidas* / *Mascotas encontradas*), cinta `"Comparte y ayuda"` y `<app-pets-carousel theme="dark">`.
 5. `<div class="map-wrapper">` -> `app-alerts-map-section`: "Explora nuestro mapa" con vista previa `mapCenter.jpg` y tarjeta Polaroid para reportar.
 6. `app-adoption-section`: "Adopciones recientes: Mascotas que esperan una familia" con decoraciones `wiveTop.png`, `adoptPlantas*`, `huellasShort.svg` y `<app-pets-carousel theme="light">`.
-7. `<div class="next-steps-wrapper">` -> `app-next-steps-section`: "Tu próximo paso empieza aquí" (3 tarjetas `step1.jpg`, `step2.jpg`, `step3.jpg` y plantas/ola en el wrapper).
-8. `app-help-huellitas-section`: "Cada pequeña ayuda puede cambiar una historia" (`min-height: 49rem`, fondo `helpHuellitas.png`).
-9. `app-footer`: Footer oscuro (`$brand-20`) con logo, descripción y 4 columnas (*Explora*, *Sobre Huellitas*, *Accesos rápidos*, *Contacto*).
+7. `<div class="next-steps-wrapper">` -> `app-next-steps-section`: 3 tarjetas de acción (*Reporte*, *Adopción*, *Quizz*) con fondo `videoHero.png`, gradiente vertical, ribbons superiores y fotos (`step1.jpg`, `step2.jpg`, `step3.jpg`).
+8. `<div class="blog-wrapper">` -> `app-blog-section`: "Blog: Ladridos y maullidos" (`min-height: 72.1rem`, tarjetas `blogImg.jpg`) con ola `wiveTop.png` y plantas decorativas inferiores.
+9. `app-help-huellitas-section`: "Cada pequeña ayuda puede cambiar una historia" (`min-height: 49rem`, fondo `helpHuellitas.png`).
+10. `<div class="newsletter-wrapper">` -> `app-newsletter-section`: "Suscríbete al newsletter" (`height: 31.7rem`, fondo `michanchaNewsletter.jpg` y `<app-input variant="neutral">`).
+11. `app-footer`: Footer oscuro (`$brand-20`) con logo, descripción, botones sociales circulares, 4 columnas (*Explora*, *Sobre Huellitas*, *Accesos rápidos*, *Contacto*), barra legal inferior y plantas decorativas (`hojaImg.svg`, `plantas1.svg`).
 
 ---
 
@@ -119,10 +121,10 @@ La página principal (`home.html`) sigue este orden vertical:
 * `core/interceptors/token.interceptor.ts`: Adjunta el token de autorización en las peticiones HTTP.
 
 ### Modelos (`core/models/`)
-* `auth.model.ts`, `user.model.ts`, `pet.model.ts` (`PetReport`, `PetImage`, `PetCaracteristicas`, `ReporteMascotaPuntoMapa`, `Especie`, `Raza`, `Color`, `GetReportesFilters`), `chat.model.ts`, `comment.model.ts`, `flag.model.ts`, `notification.model.ts`.
+* `auth.model.ts`, `user.model.ts`, `pet.model.ts` (`PetReport`, `PetCardModel`, `CondicionEncontrado`, `PetImage`, `PetCaracteristicas`, `ReporteMascotaPuntoMapa`, `Especie`, `Raza`, `Color`, `GetReportesFilters`), `chat.model.ts`, `comment.model.ts`, `flag.model.ts`, `notification.model.ts`.
 
 ### Servicios (`core/services/`)
-* **Mascotas y Catálogos:** `pet.service.ts` (reportes REST con fallback de mocks locales cuando el backend no está disponible, puntos de mapa, especies, razas, colores, reportes por usuario).
+* **Mascotas y Catálogos:** `pet.service.ts` (reportes REST completos y vista ligera `getReportesCards` con `view=card`, puntos de mapa, especies, razas, colores, reportes por usuario).
 * **Ubicación:** `location.service.ts` (apoyo con datos geográficos y `ubigeo-peru`).
 * **Tiempo Real (WebSockets + REST):**
   * `chat.service.ts` y `chat-ws.service.ts`
@@ -138,9 +140,9 @@ La página principal (`home.html`) sigue este orden vertical:
 ## 7. Capa Shared (`src/app/shared/`)
 
 ### Componentes Reutilizables (`shared/components/`)
-* **Navegación y Layout:** `topbar`, `navbar`, `footer`, `profile-dropdown`, `options-dropdown`, `tabs`, `separator`.
-* **Tarjetas y Carruseles:** `pets-carousel` (carrusel reutilizable con `theme="dark" | "light"`), `pet-card`, `pet-card-badge` (`Perdido`, `Encontrado`, `En adopción`), `mini-pet-card`, `post-card-social`, `carousel-arrow-btn`.
-* **Formularios y Controles:** `button`, `checkbox`, `select`, `label`, `code-input`, `date-picker`, `time-picker`.
+* **Navegación y Layout:** `topbar`, `navbar`, `footer`, `profile-dropdown`, `options-dropdown`, `tabs`, `showcase-tabs`, `separator`.
+* **Tarjetas y Carruseles:** `pets-carousel` (carrusel reutilizable con `theme="dark" | "light"`), `pet-species-filter` (variantes `filled` y `filled-light`), `pet-card` (usa `PetCardModel` y badge `condicion_encontrado`), `pet-card-badge` (variantes `filled` y `tint`), `mini-pet-card`, `post-card-social`, `carousel-arrow-btn`.
+* **Formularios y Controles:** `button` (4 variantes: `primary`, `outline`, `secondary`, `subtle`), `input` (variantes `default` y `neutral`), `checkbox`, `select`, `label`, `code-input`, `date-picker`, `time-picker`.
 * **Modales y Overlays:** `modal`, `auth-modal`, `location-filter-modal`, `flag-modal`, `image-viewer`, `image-carousel`, `mention-overlay`, `toast-container`.
 * **Otros:** `avatar`, `badge`, `comment-item`, `notification-item`.
 

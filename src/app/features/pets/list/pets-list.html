@@ -1,27 +1,46 @@
 <app-navbar></app-navbar>
 
-<main class="lost-page">
+<main class="pets-list-page">
   <div class="container">
-    <!-- Título -->
+    <!-- Cabecera -->
     <div class="page-header">
       <div>
-        <h1>Mascotas Perdidas</h1>
-        <p>Explora los reportes más recientes y ayuda a reunirlos con sus familias.</p>
+        <h1>{{ config().title }}</h1>
+        <p>{{ config().description }}</p>
       </div>
       @if (!loading()) {
         <span class="results-count">
-          {{ totalResults() }} resultado{{ totalResults() !== 1 ? 's' : '' }} encontrado{{ totalResults() !== 1 ? 's' : '' }}
+          {{ totalResults() }} resultado{{ totalResults() !== 1 ? 's' : '' }}
+          encontrado{{ totalResults() !== 1 ? 's' : '' }}
         </span>
       }
     </div>
 
+    <!-- Selector Perdidos / Encontrados -->
+    <div class="pets-list-page__tabs" role="tablist" aria-label="Tipo de reporte">
+      @for (tab of tabs; track tab.id) {
+        <app-button
+          variant="subtle"
+          size="md"
+          shape="pill"
+          role="tab"
+          [selected]="activeTab() === tab.id"
+          [attr.aria-selected]="activeTab() === tab.id"
+          (btnClick)="selectTab(tab.id)"
+        >
+          {{ tab.label }}
+        </app-button>
+      }
+    </div>
+
     <!-- Barra de filtros rápidos -->
-    <app-filter-bar 
-      [especies]="especies()" 
+    <app-filter-bar
+      [especies]="especies()"
       [(selectedEspecieId)]="selectedEspecieId"
       [(selectedOrder)]="selectedOrder"
       [(radio)]="radioFilter"
       [(withReward)]="withRewardFilter"
+      [showRewardOption]="config().showReward"
       [geoActive]="geoFilterActive()"
       (openMap)="openMapFilter()"
       (clearGeo)="handleClearGeoFilter()"
@@ -29,13 +48,13 @@
 
     <!-- Layout principal -->
     <div class="main-layout">
-      <app-side-filters 
-        [currentFilters]="advancedFilters()" 
+      <app-side-filters
+        [currentFilters]="advancedFilters()"
         (applyFilters)="handleFiltersApply($event)"
       ></app-side-filters>
 
       <section class="content-area">
-        <!-- Banner Mini Mapa para búsqueda geográfica -->
+        <!-- Mini mapa para búsqueda geográfica -->
         <div class="mini-map-banner" (click)="openMapFilter()">
           <app-map-component
             [reports]="reports()"
@@ -44,7 +63,6 @@
             [radiusKm]="geoFilter().active ? geoFilter().radio : 0"
             [showControls]="false"
           />
-          <!-- Overlay para bloquear interacción del mapa y capturar el click del usuario -->
           <div class="map-overlay-clickable"></div>
           <button class="expand-map-btn" type="button">
             <i class="material-icons">my_location</i>
@@ -56,7 +74,6 @@
           </button>
         </div>
 
-        <!-- Error Banner -->
         @if (error()) {
           <div class="error-banner">
             <i class="material-icons">error_outline</i>
@@ -65,25 +82,23 @@
           </div>
         }
 
-        <!-- Grid de Mascotas -->
+        <!-- Grid de mascotas -->
         <div class="pets-grid">
           @if (loading()) {
-            <!-- Skeleton cards -->
             @for (i of [1, 2, 3, 4]; track i) {
               <div class="skeleton-card">
                 <div class="skeleton-img"></div>
                 <div class="skeleton-body">
-                  <div class="skeleton-line" style="width: 60%;"></div>
-                  <div class="skeleton-line" style="width: 80%;"></div>
-                  <div class="skeleton-line" style="width: 40%;"></div>
+                  <div class="skeleton-line" style="width: 60%"></div>
+                  <div class="skeleton-line" style="width: 80%"></div>
+                  <div class="skeleton-line" style="width: 40%"></div>
                 </div>
               </div>
             }
           } @else if (reports().length === 0 && !error()) {
-            <!-- Estado vacío -->
             <div class="empty-state">
               <i class="material-icons">search_off</i>
-              <p>No se encontraron reportes con los filtros aplicados.</p>
+              <p>{{ config().emptyText }}</p>
             </div>
           } @else {
             @for (r of reports(); track r.id_reporte_mascota) {
@@ -94,9 +109,9 @@
                 [status]="getStatusLabel(r.estado)"
                 [timeAgo]="getTimeAgo(r.creado_en)"
                 [createdAt]="r.creado_en"
-                [location]="r.ubicacion || (r.distrito + ', ' + r.departamento)"
+                [location]="r.ubicacion || r.distrito + ', ' + r.departamento"
                 [tags]="getTags(r)"
-                [hasReward]="r.recompensa || !!(r.caracteristicas?.recompensa || r.descripcion?.toLowerCase()?.includes('recompensa'))"
+                [hasReward]="tieneRecompensa(r)"
                 [montoRecompensa]="r.monto_recompensa || 0"
                 [likesCount]="r.total_likes || 0"
                 [liked]="r.liked_por_usuario || false"
@@ -105,14 +120,9 @@
           }
         </div>
 
-        <!-- Paginación -->
         @if (hasMore() && !loading()) {
           <div class="load-more-container">
-            <button 
-              (click)="handleLoadMore()" 
-              class="load-more-btn"
-              [disabled]="loadingMore()"
-            >
+            <button (click)="handleLoadMore()" class="load-more-btn" [disabled]="loadingMore()">
               {{ loadingMore() ? 'Cargando más...' : 'Cargar más mascotas' }}
             </button>
           </div>
@@ -131,3 +141,5 @@
   (closeModal)="closeMapFilter()"
   (applyFilters)="handleMapFilterApply($event)"
 ></app-location-filter-modal>
+
+<app-footer></app-footer>

@@ -1,13 +1,20 @@
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
 
-.found-page,
-.lost-page {
+.pets-list-page {
   min-height: 100vh;
   padding: 2rem 0 5rem;
   background-color: var(--bg-dark);
   transition: var(--theme-transition);
   font-family: var(--font-body), sans-serif;
+
+  &__tabs {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
 }
 
 .page-header {

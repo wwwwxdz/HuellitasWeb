@@ -84,10 +84,14 @@ Necesario cuando usas mixins de tipografía, breakpoints o funciones SCSS (`colo
 * **Neutral Foreground:**
   * `NeutralForeground1-Rest` / `Hover` / `Pressed` / `Selected` (`Grey-8`)
   * `NeutralForeground2Brand-Hover` / `Pressed` / `Selected`
-  * `NeutralForeground3-Rest` (`Grey-38`)
+  * `NeutralForeground3-Rest` (`Grey-38`, usar vía `var(--NeutralForeground3-Rest)`)
   * `NeutralForeground3Brand-Hover` / `Pressed` / `Selected`
+  * `NeutralForegroundDisabled-Rest` (`Grey-62`)
   * `NeutralForegroundOnBrand-Rest` (`White`)
+* **Neutral Background:**
+  * `NeutralBackground2-Rest` (`Grey-98`), `NeutralBackground4-Rest` (`Grey-94`), `NeutralBackground5-Rest` (`Grey-92`), `NeutralBackground6-Rest` (`Grey-90`)
 * **Neutral Stroke:**
+  * `NeutralStroke2-Rest` (`Grey-88`), `NeutralStroke3-Rest` (`Grey-64`)
   * `NeutralStrokeAccessible-Selected`
   * `NeutralStrokeOnBrand1-Rest`, `NeutralStrokeOnBrand2-Rest` / `Hover` / `Pressed` / `Selected`
 * **Brand Background:**

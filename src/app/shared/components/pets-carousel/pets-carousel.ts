@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { PetReport } from '../../../core/models/pet.model';
+import { PetCardModel } from '../../../core/models/pet.model';
 import { PetCardComponent } from '../pet-card/pet-card';
 import { CarouselArrowBtnComponent } from '../carousel-arrow-btn/carousel-arrow-btn';
 import { ButtonComponent } from '../button/button';
@@ -39,8 +39,8 @@ import {
 export class PetsCarouselComponent implements AfterViewInit, OnDestroy {
   readonly cardsTrack = viewChild<ElementRef<HTMLElement>>('cardsTrack');
 
-  /** Lista de reportes de mascotas a mostrar en el carrusel */
-  readonly pets = input.required<PetReport[]>();
+  /** Lista de reportes de mascotas en formato ligero a mostrar en el carrusel */
+  readonly pets = input.required<PetCardModel[]>();
 
   /** Conjunto de IDs guardados como favoritos */
   readonly savedIds = input<Set<string>>(new Set());
@@ -64,7 +64,7 @@ export class PetsCarouselComponent implements AfterViewInit, OnDestroy {
   readonly cardsRevealed = signal<boolean>(false);
 
   /** Mascotas filtradas según la especie seleccionada */
-  readonly filteredPets = computed<PetReport[]>(() => {
+  readonly filteredPets = computed<PetCardModel[]>(() => {
     const list = this.pets();
     const species = this.activeSpecies();
     if (species === 'todos') return list;
@@ -78,8 +78,8 @@ export class PetsCarouselComponent implements AfterViewInit, OnDestroy {
   });
 
   /** Eventos hacia el componente padre */
-  readonly save = output<PetReport>();
-  readonly share = output<PetReport>();
+  readonly save = output<PetCardModel>();
+  readonly share = output<PetCardModel>();
 
   private intersectionObserver?: IntersectionObserver;
 

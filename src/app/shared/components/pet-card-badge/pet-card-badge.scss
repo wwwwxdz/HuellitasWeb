@@ -29,6 +29,11 @@ $badge-colors: (
     flex-shrink: 0;
   }
 
+  // Bordes totalmente redondeados (0.6rem) para la variante Tint
+  &[data-variant="tint"] {
+    border-radius: 0.6rem !important;
+  }
+
   // Genera automáticamente las combinaciones para Filled y Tint
   @each $name, $hex in $badge-colors {
     &[data-color="#{$name}"] {

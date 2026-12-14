@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { ConfigService } from './config.service';
 import {
   PetReport,
+  PetCardModel,
   ReporteMascotaPuntoMapa,
   Especie,
   Raza,
@@ -22,6 +23,61 @@ export class PetService {
 
   private get apiUrl(): string {
     return this.configService.apiUrl();
+  }
+
+  /**
+   * Lista reportes en formato ligero para tarjetas/carrusel.
+   * Endpoint: GET /api/v1/reportes?view=card
+   */
+  async getReportesCards(
+    filters: GetReportesFilters = {},
+  ): Promise<{ data: PetCardModel[]; hasMore: boolean; total: number }> {
+    let params = new HttpParams().set('view', 'card');
+
+    if (filters.search) params = params.set('search', filters.search);
+    if (filters.estado) params = params.set('estado', String(filters.estado));
+    if (filters.ubicacion) params = params.set('ubicacion', filters.ubicacion);
+    if (filters.start_date) params = params.set('start_date', filters.start_date);
+    if (filters.end_date) params = params.set('end_date', filters.end_date);
+    if (filters.lat) params = params.set('lat', String(filters.lat));
+    if (filters.lng) params = params.set('lng', String(filters.lng));
+    if (filters.radio) params = params.set('radio', String(filters.radio));
+    if (filters.id_especie) params = params.set('id_especie', filters.id_especie);
+    if (filters.id_raza) params = params.set('id_raza', filters.id_raza);
+    if (filters.order) params = params.set('order', filters.order);
+    if (filters.page) params = params.set('page', String(filters.page));
+    if (filters.limit) params = params.set('limit', String(filters.limit));
+
+    interface PaginatedCardResponse {
+      data: PetCardModel[];
+      total: number;
+      page: number;
+      limit: number;
+      has_more: boolean;
+    }
+
+    try {
+      const response = await firstValueFrom(
+        this.http.get<PaginatedCardResponse>(`${this.apiUrl}/reportes`, { params }),
+      );
+      const data = response.data || [];
+
+      const seen = new Set<string>();
+      const deduplicated = data.filter((r) => {
+        if (seen.has(r.id_reporte_mascota)) return false;
+        seen.add(r.id_reporte_mascota);
+        return true;
+      });
+
+      return {
+        data: deduplicated,
+        hasMore: response.has_more ?? false,
+        total: response.total ?? 0,
+      };
+    } catch (error) {
+      console.error('[PET SERVICE] Error en getReportesCards:', error);
+      return { data: [], hasMore: false, total: 0 };
+    }
   }
 
   /**

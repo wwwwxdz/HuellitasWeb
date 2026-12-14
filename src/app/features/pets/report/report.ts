@@ -66,6 +66,13 @@ export class ReportComponent implements OnInit {
     { value: '3', label: 'La Avisté' },
   ];
 
+  readonly condicionEncontradoOptions: SelectOption[] = [
+    { value: 'deambulando', label: 'Deambulando' },
+    { value: 'abandonado', label: 'Abandonado' },
+    { value: 'en_riesgo', label: 'En riesgo' },
+    { value: 'no_identificado', label: 'No identificado' },
+  ];
+
   // Listas de catálogo
   especies = signal<Especie[]>([]);
   razas = signal<Raza[]>([]);
@@ -108,6 +115,7 @@ export class ReportComponent implements OnInit {
   selectedRazaId = signal<string>('');
   nombre = signal<string>('');
   estado = signal<number>(2); // 2 = Perdido (defecto), 1 = Encontrado, 3 = Avistado
+  condicionEncontrado = signal<string>('');
   sexo = signal<string>('');
   color = signal<string>('');
   colorSecundario = signal<string>('');
@@ -267,6 +275,16 @@ export class ReportComponent implements OnInit {
     }
   }
 
+  onEstadoChange(nuevoEstado: number): void {
+    this.estado.set(nuevoEstado);
+    if (nuevoEstado === 1) {
+      this.recompensa.set(false);
+      this.montoRecompensa.set(0);
+    } else {
+      this.condicionEncontrado.set('');
+    }
+  }
+
   // Navegación del Asistente
   nextStep(): void {
     if (this.currentStep() === 1) {
@@ -370,6 +388,10 @@ export class ReportComponent implements OnInit {
       return;
     }
 
+    const isEncontrado = this.estado() === 1;
+    const recompensaFinal = isEncontrado ? false : this.recompensa();
+    const montoRecompensaFinal = isEncontrado ? 0 : (this.recompensa() ? Number(this.montoRecompensa()) : 0);
+
     // Generar características extendidas
     const caracteristicas = {
       color: this.color(),
@@ -381,8 +403,11 @@ export class ReportComponent implements OnInit {
       collar: this.collar(),
       collar_color: this.collar() ? this.collarColor() : '',
       referencia: this.referencia().trim() || undefined,
-      recompensa: this.recompensa(),
-      monto_recompensa: this.recompensa() ? Number(this.montoRecompensa()) : 0,
+      recompensa: recompensaFinal,
+      monto_recompensa: montoRecompensaFinal,
+      ...(isEncontrado && this.condicionEncontrado()
+        ? { condicion_encontrado: this.condicionEncontrado() }
+        : {}),
     };
 
     let desc = this.descripcion().trim();
@@ -413,8 +438,8 @@ export class ReportComponent implements OnInit {
       imagenes: imageUrls,
       collar: this.collar(),
       collar_color: this.collar() ? this.collarColor().trim() : '',
-      recompensa: this.recompensa(),
-      monto_recompensa: this.recompensa() ? Number(this.montoRecompensa()) : 0,
+      recompensa: recompensaFinal,
+      monto_recompensa: montoRecompensaFinal,
     };
 
     try {

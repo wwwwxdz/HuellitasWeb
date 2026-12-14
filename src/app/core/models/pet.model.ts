@@ -14,6 +14,31 @@ export interface PetUser {
   email?: string;
 }
 
+export type CondicionEncontrado =
+  | 'deambulando'
+  | 'abandonado'
+  | 'en_riesgo'
+  | 'no_identificado';
+
+export interface PetCardModel {
+  id_reporte_mascota: string;
+  nombre: string;
+  tipo: string;
+  estado: number;
+  sexo?: string;
+  creado_en: string;
+  ubicacion: string;
+  distrito: string;
+  departamento: string;
+  recompensa: boolean | null;
+  monto_recompensa: number;
+  imagenes: string[]; // hasta 6 URLs; imagenes[0] es la principal
+  condicion_encontrado?: CondicionEncontrado | string | null;
+  caracteristicas?: {
+    condicion_encontrado?: CondicionEncontrado | string | null;
+  };
+}
+
 export interface PetReport {
   id_reporte_mascota: string;
   nombre: string;
@@ -60,6 +85,7 @@ export interface PetCaracteristicas {
   recompensa?: boolean;
   sexo?: string;
   edad?: string;
+  condicion_encontrado?: CondicionEncontrado | string | null;
 }
 
 export interface ReporteMascotaPuntoMapa {

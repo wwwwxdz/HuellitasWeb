@@ -87,7 +87,7 @@
                   <app-tabs
                     [options]="estadoOptions"
                     [value]="estado()"
-                    (valueChange)="estado.set($event)"
+                    (valueChange)="onEstadoChange($event)"
                     variant="full-width"
                   ></app-tabs>
                 </div>
@@ -98,11 +98,24 @@
                     id="estadoSelect"
                     [options]="estadoSelectOptions"
                     [value]="estado().toString()"
-                    (valueChange)="estado.set(+$event)"
+                    (valueChange)="onEstadoChange(+$event)"
                     placeholder="Seleccionar Estado..."
                   ></app-select>
                 </div>
               </div>
+
+              @if (estado() === 1) {
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                  <app-label forId="condicionEncontrado">Condición al encontrarla</app-label>
+                  <app-select
+                    id="condicionEncontrado"
+                    [options]="condicionEncontradoOptions"
+                    [value]="condicionEncontrado()"
+                    (valueChange)="condicionEncontrado.set($event)"
+                    placeholder="Seleccionar condición..."
+                  ></app-select>
+                </div>
+              }
 
               <!-- Especie y Raza -->
               <div class="form-row">
@@ -273,27 +286,29 @@
                   }
                 </div>
 
-                <div class="form-group">
-                  <app-checkbox
-                    [value]="recompensa()"
-                    (valueChange)="recompensa.set($event)"
-                  >
-                    ¿Ofreces recompensa económica?
-                  </app-checkbox>
-                  @if (recompensa()) {
-                    <div style="margin-top: 0.75rem;">
-                      <app-label forId="montoRecompensa">Monto de la recompensa (S/.)</app-label>
-                      <input 
-                        type="number" 
-                        id="montoRecompensa" 
-                        class="form-control" 
-                        placeholder="Ej: 200, 500"
-                        [ngModel]="montoRecompensa()"
-                        (ngModelChange)="montoRecompensa.set($event)"
-                      />
-                    </div>
-                  }
-                </div>
+                @if (estado() !== 1) {
+                  <div class="form-group">
+                    <app-checkbox
+                      [value]="recompensa()"
+                      (valueChange)="recompensa.set($event)"
+                    >
+                      ¿Ofreces recompensa económica?
+                    </app-checkbox>
+                    @if (recompensa()) {
+                      <div style="margin-top: 0.75rem;">
+                        <app-label forId="montoRecompensa">Monto de la recompensa (S/.)</app-label>
+                        <input 
+                          type="number" 
+                          id="montoRecompensa" 
+                          class="form-control" 
+                          placeholder="Ej: 200, 500"
+                          [ngModel]="montoRecompensa()"
+                          (ngModelChange)="montoRecompensa.set($event)"
+                        />
+                      </div>
+                    }
+                  </div>
+                }
               </div>
             </div>
           }

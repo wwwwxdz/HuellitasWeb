@@ -1,7 +1,7 @@
 import { Component, OnInit, signal, computed, inject, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PetService } from '../../../../core/services/pet.service';
-import { PetReport } from '../../../../core/models/pet.model';
+import { PetCardModel } from '../../../../core/models/pet.model';
 import { PetsCarouselComponent } from '../../../../shared/components/pets-carousel/pets-carousel';
 import {
   ShowcaseTabsComponent,
@@ -43,16 +43,16 @@ export class PetsShowcaseSectionComponent implements OnInit {
   readonly bannerDate = signal<string>('Comparte y ayuda');
 
   /** Todos los reportes cargados (perdidos) */
-  readonly lostPets = signal<PetReport[]>([]);
+  readonly lostPets = signal<PetCardModel[]>([]);
 
   /** Todos los reportes cargados (encontrados) */
-  readonly foundPets = signal<PetReport[]>([]);
+  readonly foundPets = signal<PetCardModel[]>([]);
 
   /** IDs de mascotas guardadas como favoritas */
   readonly savedPetIds = signal<Set<string>>(new Set());
 
   /** Mascotas a mostrar según la pestaña activa */
-  readonly displayedPets = computed<PetReport[]>(() => {
+  readonly displayedPets = computed<PetCardModel[]>(() => {
     const tab = this.activeTab();
     return tab === 'lost' ? this.lostPets() : this.foundPets();
   });
@@ -62,114 +62,66 @@ export class PetsShowcaseSectionComponent implements OnInit {
   }
 
   private async loadLost(): Promise<void> {
-    const result = await this.petService.getReportes({ estado: 2, limit: 8 });
+    const result = await this.petService.getReportesCards({ estado: 2, limit: 8 });
     const list = [...result.data];
 
     // Completar con cards de relleno si el backend devuelve menos de 6 para el carrusel
-    const extraMocks: PetReport[] = [
+    const extraMocks: PetCardModel[] = [
       {
         id_reporte_mascota: 'demo-4',
         nombre: 'Luna',
         tipo: 'gato',
-        raza: 'Mestizo',
         estado: 2,
+        sexo: 'hembra',
         ubicacion: 'Av. Argentina',
         departamento: 'Ancash',
-        provincia: 'Santa',
         distrito: 'Nuevo Chimbote',
-        latitud: -9.124,
-        longitud: -78.532,
         creado_en: new Date(Date.now() - 3600000 * 24).toISOString(),
-        imagen_principal: {
-          id_imagen_mascota: 'demo-img-4',
-          id_reporte_mascota: 'demo-4',
-          url: '/images/lost-luna.png',
-          es_principal: true,
-          creado_en: new Date().toISOString(),
-        },
-        usuario: { id_usuario: 'usr1', nombre: 'Juan Pérez', foto_perfil: '/images/avatar-maria.png' },
-        caracteristicas: { sexo: 'Hembra' },
-        total_likes: 9,
-        total_comentarios: 2,
-        liked_por_usuario: false,
+        recompensa: false,
+        monto_recompensa: 0,
+        imagenes: ['/images/lost-luna.png'],
       },
       {
         id_reporte_mascota: 'demo-5',
         nombre: 'Rocky',
         tipo: 'perro',
-        raza: 'Pitbull',
         estado: 2,
+        sexo: 'macho',
         ubicacion: 'Urb. Buenos Aires',
         departamento: 'Ancash',
-        provincia: 'Santa',
         distrito: 'Nuevo Chimbote',
-        latitud: -9.128,
-        longitud: -78.526,
         creado_en: new Date(Date.now() - 3600000 * 30).toISOString(),
-        imagen_principal: {
-          id_imagen_mascota: 'demo-img-5',
-          id_reporte_mascota: 'demo-5',
-          url: '/images/lost-rocky.png',
-          es_principal: true,
-          creado_en: new Date().toISOString(),
-        },
-        usuario: { id_usuario: 'usr3', nombre: 'Carlos Soto', foto_perfil: '/images/avatar-carlos.png' },
-        caracteristicas: { sexo: 'Macho' },
-        total_likes: 14,
-        total_comentarios: 4,
-        liked_por_usuario: false,
+        recompensa: false,
+        monto_recompensa: 0,
+        imagenes: ['/images/lost-rocky.png'],
       },
       {
         id_reporte_mascota: 'demo-6',
         nombre: 'Mía',
         tipo: 'gato',
-        raza: 'Siamés',
         estado: 2,
+        sexo: 'hembra',
         ubicacion: 'Av. Pacífico',
         departamento: 'Ancash',
-        provincia: 'Santa',
         distrito: 'Nuevo Chimbote',
-        latitud: -9.132,
-        longitud: -78.529,
         creado_en: new Date(Date.now() - 3600000 * 48).toISOString(),
-        imagen_principal: {
-          id_imagen_mascota: 'demo-img-6',
-          id_reporte_mascota: 'demo-6',
-          url: '/images/lost-mia.png',
-          es_principal: true,
-          creado_en: new Date().toISOString(),
-        },
-        usuario: { id_usuario: 'usr2', nombre: 'Lucía Gómez', foto_perfil: '/images/avatar-lucia.png' },
-        caracteristicas: { sexo: 'Hembra' },
-        total_likes: 11,
-        total_comentarios: 2,
-        liked_por_usuario: false,
+        recompensa: false,
+        monto_recompensa: 0,
+        imagenes: ['/images/lost-mia.png'],
       },
       {
         id_reporte_mascota: 'demo-7',
         nombre: 'Mallo',
         tipo: 'perro',
-        raza: 'Mestizo',
         estado: 2,
+        sexo: 'macho',
         ubicacion: 'Av. Anchoveta',
         departamento: 'Ancash',
-        provincia: 'Santa',
         distrito: 'Nuevo Chimbote',
-        latitud: -9.126,
-        longitud: -78.522,
         creado_en: new Date(Date.now() - 3600000 * 24).toISOString(),
-        imagen_principal: {
-          id_imagen_mascota: 'demo-img-7',
-          id_reporte_mascota: 'demo-7',
-          url: '/images/lost-max.png',
-          es_principal: true,
-          creado_en: new Date().toISOString(),
-        },
-        usuario: { id_usuario: 'usr1', nombre: 'Juan Pérez', foto_perfil: '/images/avatar-maria.png' },
-        caracteristicas: { sexo: 'Macho' },
-        total_likes: 17,
-        total_comentarios: 5,
-        liked_por_usuario: false,
+        recompensa: false,
+        monto_recompensa: 0,
+        imagenes: ['/images/lost-max.png'],
       },
     ];
 
@@ -193,7 +145,7 @@ export class PetsShowcaseSectionComponent implements OnInit {
   }
 
   private async loadFound(): Promise<void> {
-    const result = await this.petService.getReportes({ estado: 1, limit: 8 });
+    const result = await this.petService.getReportesCards({ estado: 1, limit: 8 });
     this.foundPets.set(result.data);
   }
 
@@ -204,7 +156,7 @@ export class PetsShowcaseSectionComponent implements OnInit {
   }
 
   /** Guardar/favorito */
-  toggleSave(pet: PetReport): void {
+  toggleSave(pet: PetCardModel): void {
     const current = new Set(this.savedPetIds());
     if (current.has(pet.id_reporte_mascota)) {
       current.delete(pet.id_reporte_mascota);
@@ -214,4 +166,3 @@ export class PetsShowcaseSectionComponent implements OnInit {
     this.savedPetIds.set(current);
   }
 }
-

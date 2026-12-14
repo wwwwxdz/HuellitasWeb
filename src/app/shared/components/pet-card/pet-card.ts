@@ -1,7 +1,7 @@
 import { Component, input, output, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PetReport } from '../../../core/models/pet.model';
-import { PetCardBadgeComponent } from '../pet-card-badge/pet-card-badge';
+import { PetCardModel } from '../../../core/models/pet.model';
+import { PetCardBadgeComponent, BadgeColor } from '../pet-card-badge/pet-card-badge';
 import { ButtonComponent } from '../button/button';
 
 @Component({
@@ -14,31 +14,24 @@ import { ButtonComponent } from '../button/button';
   },
 })
 export class PetCardComponent {
-  /** Mascota reportada con sus datos completos */
-  readonly pet = input.required<PetReport>();
+  /** Mascota reportada en formato ligero (view=card) */
+  readonly pet = input.required<PetCardModel>();
 
   /** Si la mascota se encuentra guardada en favoritos */
   readonly isSaved = input<boolean>(false);
 
   /** Evento emitido al hacer clic en guardar/favorito */
-  readonly save = output<PetReport>();
+  readonly save = output<PetCardModel>();
 
   /** Evento emitido al hacer clic en compartir */
-  readonly share = output<PetReport>();
+  readonly share = output<PetCardModel>();
 
   /** Índice activo del carrusel de fotos de la tarjeta */
   readonly activeImageIndex = signal<number>(0);
 
   /** Lista de imágenes disponibles (máximo 6 dots) */
   readonly galleryImages = computed<string[]>(() => {
-    const p = this.pet();
-    const urls: string[] = [];
-    if (p.imagen_principal?.url) urls.push(p.imagen_principal.url);
-    if (p.imagenes?.length) {
-      for (const img of p.imagenes) {
-        if (img.url && !urls.includes(img.url)) urls.push(img.url);
-      }
-    }
+    const urls = (this.pet().imagenes || []).filter(Boolean);
     return urls.length ? urls.slice(0, 6) : ['/images/pet-placeholder.png'];
   });
 
@@ -56,7 +49,7 @@ export class PetCardComponent {
 
   /** Tipo de sexo: 'hembra' | 'macho' (mock 'macho' por defecto si no viene dato) */
   readonly gender = computed<'hembra' | 'macho'>(() => {
-    const raw = (this.pet().caracteristicas?.['sexo'] || '').toLowerCase();
+    const raw = (this.pet().sexo || '').toLowerCase();
     if (raw.includes('hembra') || raw.includes('female') || raw === 'h') return 'hembra';
     return 'macho';
   });
@@ -115,15 +108,39 @@ export class PetCardComponent {
     return imgs[idx] || imgs[0] || '/images/pet-placeholder.png';
   });
 
-  /** Texto de recompensa si el reporte ofrece recompensa */
+  /** Texto de recompensa si el reporte ofrece recompensa (no aplica en encontrados) */
   readonly rewardText = computed<string | null>(() => {
     const p = this.pet();
+    if (p.estado === 1) return null;
     const hasReward =
-      Boolean(p.recompensa || p.caracteristicas?.recompensa) ||
+      Boolean(p.recompensa) ||
       (typeof p.monto_recompensa === 'number' && p.monto_recompensa > 0);
     if (!hasReward) return null;
     const amount = p.monto_recompensa ?? 0;
     return `Recompensa: S/.${amount}`;
+  });
+
+  /** Badge de condición para mascotas encontradas (estado === 1) */
+  readonly condicionBadge = computed<{ label: string; color: BadgeColor } | null>(() => {
+    const p = this.pet();
+    if (p.estado !== 1) return null;
+
+    const raw = (p.condicion_encontrado ?? p.caracteristicas?.condicion_encontrado ?? '')
+      .toLowerCase()
+      .trim();
+
+    switch (raw) {
+      case 'deambulando':
+        return { label: 'Deambulando', color: 'blue' };
+      case 'abandonado':
+        return { label: 'Abandonado', color: 'warning' };
+      case 'en_riesgo':
+        return { label: 'En riesgo', color: 'danger' };
+      case 'no_identificado':
+        return { label: 'No identificado', color: 'gray' };
+      default:
+        return null;
+    }
   });
 
   /** Seleccionar imagen desde los dots */

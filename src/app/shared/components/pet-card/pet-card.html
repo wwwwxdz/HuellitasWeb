@@ -10,6 +10,15 @@
       class="pet-card__image"
       draggable="false"
     />
+
+    @if (condicionBadge(); as cond) {
+      <app-pet-card-badge
+        class="pet-card__condition-badge"
+        variant="tint"
+        [color]="cond.color"
+        [customLabel]="cond.label"
+      ></app-pet-card-badge>
+    }
   </div>
 
   @if (rewardText(); as reward) {

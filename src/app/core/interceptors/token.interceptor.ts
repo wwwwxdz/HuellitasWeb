@@ -4,19 +4,22 @@ import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { catchError, throwError, EMPTY } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
+import { ConfigService } from '../services/config.service';
 
 export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const authService = inject(AuthService);
+  const configService = inject(ConfigService);
   const platformId = inject(PLATFORM_ID);
   const isBrowser = isPlatformBrowser(platformId);
 
   // No agregar token a peticiones externas (Cloudinary, Facebook, CDNs, etc.)
+  const activeApiUrl = configService.apiUrl();
   const isExternalApi =
     req.url.startsWith('http') &&
+    !req.url.startsWith(activeApiUrl) &&
     !req.url.includes('localhost') &&
-    !req.url.includes('127.0.0.1') &&
-    !req.url.includes('sslip.io');
+    !req.url.includes('127.0.0.1');
 
   if (isExternalApi) {
     return next(req);

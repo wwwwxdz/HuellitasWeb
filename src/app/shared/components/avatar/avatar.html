@@ -1,22 +1,9 @@
-<div 
-  class="avatar-container" 
-  [style.width.px]="size()" 
-  [style.height.px]="size()"
->
+<div class="avatar" [style.width.px]="size()" [style.height.px]="size()">
   @if (showFallback()) {
-    <div 
-      class="avatar-fallback"
-      [style.font-size.px]="size() * 0.4"
-      [style]="backgroundStyle()"
-    >
+    <div class="avatar__fallback" [style.font-size.px]="size() * 0.4" [style]="backgroundStyle()">
       {{ initials() }}
     </div>
   } @else {
-    <img 
-      [src]="src()" 
-      [alt]="name()" 
-      class="avatar-img"
-      (error)="onImageError()"
-    />
+    <img [src]="src()" [alt]="name()" class="avatar__img" (error)="onImageError()" />
   }
 </div>

@@ -1,5 +1,5 @@
-@use "../../../styles/variables" as *;
-@use "../../../styles/breakpoints" as *;
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
 
 .perfil-page {
   min-height: calc(100vh - 70px);
@@ -8,9 +8,95 @@
   transition: var(--theme-transition);
 }
 
-.perfil-container {
-  max-width: 720px;
+.perfil-layout {
+  max-width: 108rem;
   margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.8rem;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+}
+
+.perfil-sidebar {
+  width: 26rem;
+  flex-shrink: 0;
+  background: var(--Colors-Neutral-White);
+  border: 1px solid $NeutralStroke2-Rest;
+  border-radius: var(--CornerRadius-160);
+  padding: 2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  position: sticky;
+  top: 9rem;
+  box-sizing: border-box;
+
+  @include tablet {
+    width: 100%;
+    position: static;
+    padding: 1.6rem;
+  }
+
+  &__title {
+    @include text-subtitle-2($BrandForegroundStatic-Rest);
+    margin: 0;
+    padding: 0 1rem;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    @include tablet {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--CornerRadius-120);
+    @include text-body-1-strong($NeutralForeground1-Rest);
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background-color: $NeutralBackground4-Rest;
+    }
+
+    &--active {
+      background-color: $NeutralBackground5-Rest;
+      color: $BrandForegroundStatic-Rest;
+
+      .perfil-sidebar__icon {
+        color: $BrandBackground1-Rest;
+      }
+    }
+  }
+
+  &__icon {
+    font-size: 2rem;
+    color: var(--NeutralForeground3-Rest);
+  }
+}
+
+.perfil-container {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -34,7 +120,7 @@
   position: relative;
   border-top-left-radius: 23px;
   border-top-right-radius: 23px;
-  
+
   @include mobile {
     height: 150px;
   }
@@ -76,7 +162,9 @@
   position: relative;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   @include mobile {
     width: 100px;
@@ -159,8 +247,12 @@
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Botones de acción estilo Twitter/X */
@@ -254,7 +346,7 @@
       transition: all 0.2s ease;
 
       i {
-        font-size: 2.0rem;
+        font-size: 2rem;
       }
 
       &:hover {
@@ -424,7 +516,7 @@
 
   h3 {
     font-family: var(--font-brand), $font-house;
-    font-size: 2.0rem;
+    font-size: 2rem;
     font-weight: 700;
     color: var(--text-main, #f4f4f5);
     margin: 0;

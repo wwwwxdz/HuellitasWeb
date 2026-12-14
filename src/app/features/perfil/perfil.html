@@ -1,7 +1,41 @@
 <app-navbar></app-navbar>
 
 <div class="perfil-page">
-  <div class="perfil-container">
+  <div class="perfil-layout" [class.perfil-layout--with-sidebar]="esPerfilPropio()">
+    @if (esPerfilPropio()) {
+      <aside class="perfil-sidebar" aria-label="Menú de perfil">
+        <h2 class="perfil-sidebar__title">Mi cuenta</h2>
+
+        <nav class="perfil-sidebar__nav">
+          <a routerLink="/perfil" class="perfil-sidebar__item perfil-sidebar__item--active">
+            <span class="material-icons perfil-sidebar__icon" aria-hidden="true">person</span>
+            <span>Mi Perfil</span>
+          </a>
+
+          <a routerLink="/colecciones" class="perfil-sidebar__item">
+            <span class="material-icons perfil-sidebar__icon" aria-hidden="true">bookmarks</span>
+            <span>Guardado</span>
+          </a>
+
+          <a routerLink="/chats" class="perfil-sidebar__item">
+            <span class="material-icons perfil-sidebar__icon" aria-hidden="true">chat</span>
+            <span>Mensajes</span>
+          </a>
+
+          <a routerLink="/notifications" class="perfil-sidebar__item">
+            <span class="material-icons perfil-sidebar__icon" aria-hidden="true">notifications</span>
+            <span>Notificaciones</span>
+          </a>
+
+          <a routerLink="/ajustes" class="perfil-sidebar__item">
+            <span class="material-icons perfil-sidebar__icon" aria-hidden="true">manage_accounts</span>
+            <span>Ajustes</span>
+          </a>
+        </nav>
+      </aside>
+    }
+
+    <div class="perfil-container">
     
     <!-- ══ HEADER PRINCIPAL DE PERFIL (Estilo Twitter/X) ══════════════════════════ -->
     @if (perfilUsuario(); as user) {
@@ -197,6 +231,7 @@
       </main>
     }
 
+    </div>
   </div>
 </div>
 

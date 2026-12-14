@@ -67,6 +67,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: 'colecciones',
+    loadComponent: () =>
+      import('./features/collections/collections').then((m) => m.CollectionsComponent),
+    canActivate: [authGuard],
+  },
+  {
     path: 'chats',
     loadComponent: () =>
       import('./features/chats/chat-center.component').then((m) => m.ChatCenterComponent),

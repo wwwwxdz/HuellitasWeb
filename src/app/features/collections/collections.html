@@ -1,0 +1,235 @@
+<app-navbar></app-navbar>
+
+<div class="collections-page">
+  <div class="collections-layout">
+    <!-- Sidebar izquierdo -->
+    <aside class="collections-sidebar">
+      <div class="collections-sidebar__header">
+        <h1 class="collections-sidebar__title">Guardado</h1>
+        <a
+          routerLink="/ajustes"
+          class="collections-sidebar__settings-btn"
+          aria-label="Configuración"
+        >
+          <span class="material-icons" aria-hidden="true">settings</span>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="collections-sidebar__item"
+        [class.collections-sidebar__item--active]="activeCollectionId() === 'all'"
+        (click)="selectCollection('all')"
+      >
+        <span class="collections-sidebar__item-icon-wrap">
+          <span class="material-icons" aria-hidden="true">bookmarks</span>
+        </span>
+        <span class="collections-sidebar__item-label">Elementos guardados</span>
+      </button>
+
+      <div class="collections-sidebar__divider" role="separator"></div>
+
+      <div class="collections-sidebar__section">
+        <h2 class="collections-sidebar__section-title">Mis colecciones</h2>
+
+        <div class="collections-sidebar__list">
+          @for (col of collections(); track col.id) {
+            <button
+              type="button"
+              class="collections-sidebar__col-item"
+              [class.collections-sidebar__col-item--active]="activeCollectionId() === col.id"
+              (click)="selectCollection(col.id)"
+            >
+              <div class="collections-sidebar__col-thumb">
+                @if (col.coverUrl) {
+                  <img [src]="col.coverUrl" [alt]="col.name" class="collections-sidebar__col-img" />
+                } @else {
+                  <span class="material-icons collections-sidebar__col-placeholder" aria-hidden="true">
+                    folder
+                  </span>
+                }
+              </div>
+
+              <div class="collections-sidebar__col-info">
+                <span class="collections-sidebar__col-name">{{ col.name }}</span>
+                <span class="collections-sidebar__col-meta">
+                  <span class="material-icons collections-sidebar__col-lock" aria-hidden="true">
+                    lock
+                  </span>
+                  <span>{{ col.visibility }} • {{ getCollectionCount(col.id) }}</span>
+                </span>
+              </div>
+            </button>
+          }
+        </div>
+      </div>
+
+      <app-button
+        variant="secondary"
+        shape="rounded"
+        [fullWidth]="true"
+        icon="add"
+        class="collections-sidebar__create-btn"
+        (btnClick)="openCreateModal()"
+      >
+        Crear colección
+      </app-button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="collections-main">
+      <div class="collections-main__header">
+        <h2 class="collections-main__title">{{ activeTitle() }}</h2>
+        <span class="collections-main__count">{{ displayedItems().length }} elementos</span>
+      </div>
+
+      <div class="collections-main__list">
+        @for (item of displayedItems(); track item.id) {
+          <article class="saved-card">
+            <a
+              [routerLink]="['/pets/reports/detail', item.reportId]"
+              class="saved-card__media"
+              aria-label="Ver detalle del reporte"
+            >
+              <app-pet-card-badge
+                class="saved-card__badge"
+                [status]="item.status"
+              ></app-pet-card-badge>
+              <img [src]="item.imageUrl" [alt]="item.title" class="saved-card__img" />
+            </a>
+
+            <div class="saved-card__body">
+              <div class="saved-card__info">
+                <a [routerLink]="['/pets/reports/detail', item.reportId]" class="saved-card__title">
+                  {{ item.title }}
+                </a>
+
+                <p class="saved-card__meta">
+                  <span>{{ item.category }}</span>
+                  @if (getCollectionNames(item)) {
+                    <span>•</span>
+                    <span>Guardado en <strong>{{ getCollectionNames(item) }}</strong></span>
+                  }
+                </p>
+
+                <div class="saved-card__source">
+                  <app-avatar
+                    [src]="item.authorAvatar"
+                    [name]="item.authorName"
+                    [size]="24"
+                  ></app-avatar>
+                  <span class="saved-card__source-text">
+                    Se guardó desde la publicación de <strong>{{ item.authorName }}</strong>
+                  </span>
+                </div>
+              </div>
+
+              <div class="saved-card__actions">
+                <app-button
+                  variant="secondary"
+                  size="sm"
+                  shape="rounded"
+                  (btnClick)="openAssignModal(item)"
+                >
+                  Agregar a colección
+                </app-button>
+
+                <button
+                  type="button"
+                  class="saved-card__icon-btn"
+                  aria-label="Compartir publicación"
+                  (click)="shareItem(item)"
+                >
+                  <span class="material-icons" aria-hidden="true">reply</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="saved-card__icon-btn saved-card__icon-btn--danger"
+                  aria-label="Quitar de guardados"
+                  (click)="removeItem(item.id)"
+                >
+                  <span class="material-icons" aria-hidden="true">bookmark_remove</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="collections-empty">
+            <span class="material-icons collections-empty__icon" aria-hidden="true">
+              bookmarks
+            </span>
+            <h3 class="collections-empty__title">No hay elementos en esta colección</h3>
+            <p class="collections-empty__desc">
+              Guarda reportes de mascotas o agrega elementos desde la vista de Todos.
+            </p>
+          </div>
+        }
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Modal: Crear colección -->
+<app-modal
+  [(isOpen)]="showCreateModal"
+  title="Crear colección"
+  size="sm"
+  [showFooter]="false"
+  (closed)="closeCreateModal()"
+>
+  <form class="collections-modal" (ngSubmit)="createCollection()">
+    <app-input
+      placeholder="Nombre de la colección"
+      ariaLabel="Nombre de la colección"
+      variant="neutral"
+      [(value)]="newCollectionName"
+      [required]="true"
+    ></app-input>
+
+    <div class="collections-modal__actions">
+      <app-button variant="outline" shape="rounded" (btnClick)="closeCreateModal()">
+        Cancelar
+      </app-button>
+      <app-button
+        type="submit"
+        variant="primary"
+        shape="rounded"
+        [disabled]="!newCollectionName().trim()"
+      >
+        Crear
+      </app-button>
+    </div>
+  </form>
+</app-modal>
+
+<!-- Modal: Asignar a colección -->
+<app-modal
+  [(isOpen)]="showAssignModal"
+  title="Agregar a colección"
+  size="sm"
+  [showFooter]="false"
+  (closed)="closeAssignModal()"
+>
+  <div class="collections-assign">
+    @for (col of collections(); track col.id) {
+      <button
+        type="button"
+        class="collections-assign__item"
+        [class.collections-assign__item--selected]="isItemInCollection(col.id)"
+        (click)="toggleItemInCollection(col.id)"
+      >
+        <span class="collections-assign__name">{{ col.name }}</span>
+        <span class="material-icons collections-assign__check" aria-hidden="true">
+          {{ isItemInCollection(col.id) ? 'check_circle' : 'radio_button_unchecked' }}
+        </span>
+      </button>
+    }
+
+    <div class="collections-modal__actions">
+      <app-button variant="primary" shape="rounded" (btnClick)="closeAssignModal()">
+        Listo
+      </app-button>
+    </div>
+  </div>
+</app-modal>

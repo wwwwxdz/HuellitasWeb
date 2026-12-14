@@ -1,0 +1,462 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+.collections-page {
+  min-height: calc(100vh - 7rem);
+  background-color: $gray-90;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.collections-layout {
+  display: grid;
+  grid-template-columns: 32rem minmax(0, 1fr);
+  min-height: calc(100vh - 7rem);
+  max-width: 160rem;
+  margin: 0 auto;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   SIDEBAR IZQUIERDO
+───────────────────────────────────────────── */
+.collections-sidebar {
+  background-color: var(--Colors-Neutral-White);
+  border-right: 1px solid $NeutralStroke2-Rest;
+  padding: 2.4rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  box-sizing: border-box;
+
+  @include tablet {
+    border-right: none;
+    border-bottom: 1px solid $NeutralStroke2-Rest;
+    padding: 2rem 1.6rem;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.6rem;
+  }
+
+  &__title {
+    @include text-title-2($BrandForegroundStatic-Rest);
+    margin: 0;
+  }
+
+  &__settings-btn {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: var(--CornerRadius-Circular);
+    background-color: $NeutralBackground4-Rest;
+    color: $NeutralForeground1-Rest;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $NeutralBackground5-Rest;
+    }
+
+    .material-icons {
+      font-size: 2rem;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border-radius: var(--CornerRadius-120);
+    background-color: transparent;
+    color: $NeutralForeground1-Rest;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $NeutralBackground4-Rest;
+    }
+
+    &--active {
+      background-color: $NeutralBackground5-Rest;
+    }
+  }
+
+  &__item-icon-wrap {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: var(--CornerRadius-Circular);
+    background-color: $BrandBackground1-Rest;
+    color: $NeutralForegroundOnBrand-Rest;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    .material-icons {
+      font-size: 2rem;
+    }
+  }
+
+  &__item-label {
+    @include text-body-1-strong($NeutralForeground1-Rest);
+  }
+
+  &__divider {
+    height: 1px;
+    background-color: $NeutralStroke2-Rest;
+    margin: 0.4rem 0;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__section-title {
+    @include text-subtitle-2($BrandForegroundStatic-Rest);
+    padding: 0 0.6rem;
+    margin: 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  &__col-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: var(--CornerRadius-120);
+    background-color: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $NeutralBackground4-Rest;
+    }
+
+    &--active {
+      background-color: $NeutralBackground5-Rest;
+    }
+  }
+
+  &__col-thumb {
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: var(--CornerRadius-80);
+    background-color: $NeutralBackground4-Rest;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__col-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__col-placeholder {
+    color: var(--NeutralForeground3-Rest);
+    font-size: 2.2rem;
+  }
+
+  &__col-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  &__col-name {
+    @include text-body-1-strong($NeutralForeground1-Rest);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__col-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    @include text-caption-1(var(--NeutralForeground3-Rest));
+  }
+
+  &__col-lock {
+    font-size: 1.3rem;
+  }
+
+  &__create-btn {
+    margin-top: 0.4rem;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   CONTENIDO PRINCIPAL
+───────────────────────────────────────────── */
+.collections-main {
+  padding: 2.8rem 3.6rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  @include tablet {
+    padding: 2.4rem 2rem;
+  }
+
+  @include mobile {
+    padding: 2rem 1.2rem;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+  }
+
+  &__title {
+    @include text-subtitle-1($BrandForegroundStatic-Rest);
+    margin: 0;
+  }
+
+  &__count {
+    @include text-caption-1(var(--NeutralForeground3-Rest));
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   TARJETA HORIZONTAL DE GUARDADO
+───────────────────────────────────────────── */
+.saved-card {
+  display: flex;
+  align-items: stretch;
+  gap: 1.8rem;
+  background-color: var(--Colors-Neutral-White);
+  border: 1px solid $NeutralStroke2-Rest;
+  border-radius: var(--CornerRadius-160);
+  padding: 1.4rem;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  }
+
+  @include mobile {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  &__media {
+    position: relative;
+    width: 14rem;
+    min-width: 14rem;
+    height: 14rem;
+    border-radius: var(--CornerRadius-120);
+    overflow: hidden;
+    flex-shrink: 0;
+
+    @include mobile {
+      width: 100%;
+      height: 18rem;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    z-index: 2;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  &__title {
+    @include text-subtitle-2($BrandForegroundStatic-Rest);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__meta {
+    @include text-caption-1(var(--NeutralForeground3-Rest));
+    margin: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  &__source {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.2rem;
+  }
+
+  &__source-text {
+    @include text-caption-1(var(--NeutralForeground3-Rest));
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  &__icon-btn {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: var(--CornerRadius-80);
+    background-color: $NeutralBackground4-Rest;
+    color: $NeutralForeground1-Rest;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: $NeutralBackground5-Rest;
+    }
+
+    &--danger:hover {
+      color: #c50f1f;
+    }
+
+    .material-icons {
+      font-size: 1.9rem;
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────
+   ESTADO VACÍO Y MODALES
+───────────────────────────────────────────── */
+.collections-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.8rem;
+  padding: 6rem 2rem;
+  background-color: var(--Colors-Neutral-White);
+  border: 1px solid $NeutralStroke2-Rest;
+  border-radius: var(--CornerRadius-160);
+
+  &__icon {
+    font-size: 4.8rem;
+    color: var(--NeutralForeground3-Rest);
+  }
+
+  &__title {
+    @include text-subtitle-2($BrandForegroundStatic-Rest);
+    margin: 0;
+  }
+
+  &__desc {
+    @include text-body-1(var(--NeutralForeground3-Rest));
+    margin: 0;
+  }
+}
+
+.collections-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 0.4rem;
+  }
+}
+
+.collections-assign {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.4rem;
+    border-radius: var(--CornerRadius-120);
+    border: 1px solid $NeutralStroke2-Rest;
+    background-color: $NeutralBackground2-Rest;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background-color: $NeutralBackground4-Rest;
+    }
+
+    &--selected {
+      background-color: $NeutralBackground5-Rest;
+      border-color: $NeutralStroke3-Rest;
+    }
+  }
+
+  &__name {
+    @include text-body-1-strong($NeutralForeground1-Rest);
+  }
+
+  &__check {
+    color: $BrandBackground1-Rest;
+    font-size: 2rem;
+  }
+}

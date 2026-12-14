@@ -60,6 +60,9 @@ export class PetsCarouselComponent implements AfterViewInit, OnDestroy {
   /** Filtro de especie activo dentro del carrusel */
   readonly activeSpecies = signal<PetSpeciesFilter>('todos');
 
+  /** Controla la revelación animada de las tarjetas */
+  readonly cardsRevealed = signal<boolean>(false);
+
   /** Mascotas filtradas según la especie seleccionada */
   readonly filteredPets = computed<PetReport[]>(() => {
     const list = this.pets();
@@ -78,49 +81,35 @@ export class PetsCarouselComponent implements AfterViewInit, OnDestroy {
   readonly save = output<PetReport>();
   readonly share = output<PetReport>();
 
-  private hostObserver?: MutationObserver;
+  private intersectionObserver?: IntersectionObserver;
 
   constructor(private el: ElementRef<HTMLElement>) {}
 
   ngAfterViewInit(): void {
     // Observa cuándo el host entra en viewport y dispara la animación de cards
-    const io = new IntersectionObserver(
+    this.intersectionObserver = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          this.revealCards();
-          io.disconnect();
+          this.cardsRevealed.set(true);
+          this.intersectionObserver?.disconnect();
+          this.intersectionObserver = undefined;
         }
       },
       { threshold: 0.05 }
     );
-    io.observe(this.el.nativeElement);
-  }
-
-  private revealCards(): void {
-    const tryReveal = (attemptsLeft: number) => {
-      const track = this.cardsTrack()?.nativeElement;
-      if (track) {
-        setTimeout(() => track.classList.add('cards-revealed'), 150);
-      } else if (attemptsLeft > 0) {
-        setTimeout(() => tryReveal(attemptsLeft - 1), 100);
-      }
-    };
-    tryReveal(10);
+    this.intersectionObserver.observe(this.el.nativeElement);
   }
 
   ngOnDestroy(): void {
-    this.hostObserver?.disconnect();
+    this.intersectionObserver?.disconnect();
   }
 
   onSpeciesFilterChange(species: PetSpeciesFilter): void {
     this.activeSpecies.set(species);
     this.resetScroll();
     // Re-animar cards al cambiar filtro
-    const track = this.cardsTrack()?.nativeElement;
-    if (track) {
-      track.classList.remove('cards-revealed');
-      setTimeout(() => track.classList.add('cards-revealed'), 50);
-    }
+    this.cardsRevealed.set(false);
+    requestAnimationFrame(() => this.cardsRevealed.set(true));
   }
 
   isSaved(id: string): boolean {

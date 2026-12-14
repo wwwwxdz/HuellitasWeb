@@ -47,15 +47,14 @@
   }
 
   a {
-    @include text-body-1-strong(#1c1b11);
+    @include text-body-1-strong($NeutralForeground1-Rest);
     transition:
       color 0.2s ease,
       background-color 0.2s ease;
 
     &:hover,
     &.active {
-      color: var(--text-main);
-      background-color: var(--bg-input);
+      color: $brand-70;
     }
 
     &.active {
@@ -252,18 +251,18 @@
 .nav-capsule-badge {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  border: 1.5px solid $Colors-Neutral-Grey-40;
   border-radius: var(--BorderRadius-Circular);
-  padding: 3px 14px;
-  height: 38px;
+  padding: 0rem 1.4rem;
+  height: 4rem;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
   .capsule-item {
-    color: #ffffff;
+    color: $Colors-Neutral-Grey-40;
     i,
     span {
-      color: #ffffff;
+      color: $Colors-Neutral-Grey-40;
     }
   }
 
@@ -282,7 +281,7 @@
 
   &:hover {
     background: rgba(255, 255, 255, 0.18);
-    border-color: #ffffff;
+    border-color: $Colors-Neutral-Grey-50;
     transform: translateY(-1px);
 
     .capsule-divider {

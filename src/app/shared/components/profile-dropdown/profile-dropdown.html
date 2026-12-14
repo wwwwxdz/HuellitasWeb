@@ -1,7 +1,8 @@
-<div class="profile-dropdown-wrapper">
+<div class="profile-dropdown">
   <!-- Botón Disparador (Avatar del Usuario) -->
-  <button 
-    class="profile-avatar-trigger" 
+  <button
+    type="button"
+    class="profile-dropdown__trigger"
     (click)="toggleDropdown()"
     [attr.aria-expanded]="isDropdownOpen()"
     aria-label="Menú de perfil de usuario"
@@ -10,43 +11,54 @@
       [src]="auth.usuario()?.foto_perfil"
       [name]="auth.usuario()?.nombre || 'Usuario'"
       [size]="40"
-      class="profile-avatar-wrapper"
+      class="profile-dropdown__avatar"
     ></app-avatar>
-    <i class="material-icons dropdown-arrow-icon" [style.transform]="isDropdownOpen() ? 'rotate(180deg)' : 'none'">keyboard_arrow_down</i>
+    <i
+      class="material-icons profile-dropdown__arrow"
+      [class.profile-dropdown__arrow--open]="isDropdownOpen()"
+      aria-hidden="true"
+      >keyboard_arrow_down</i
+    >
   </button>
 
   <!-- Menú Desplegable -->
   @if (isDropdownOpen()) {
-    <div class="profile-dropdown-menu" (click)="$event.stopPropagation()">
-      <div class="dropdown-header">
-        <span class="user-display-name">{{ auth.usuario()?.nombre }}</span>
-        <span class="user-display-email">{{ auth.usuario()?.email }}</span>
+    <div class="profile-dropdown__menu" (click)="$event.stopPropagation()">
+      <div class="profile-dropdown__header">
+        <span class="profile-dropdown__user-name">{{ auth.usuario()?.nombre }}</span>
+        <span class="profile-dropdown__user-email">{{ auth.usuario()?.email }}</span>
       </div>
-      
-      <div class="dropdown-divider"></div>
-      
-      <a routerLink="/perfil" class="dropdown-item" (click)="closeDropdown()">
-        <i class="material-icons">person</i>
-        <span>Mi Perfil</span>
+
+      <div class="profile-dropdown__divider" role="separator"></div>
+
+      <a routerLink="/perfil" class="profile-dropdown__item" (click)="closeDropdown()">
+        <i class="material-icons profile-dropdown__item-icon" aria-hidden="true">person</i>
+        <span class="profile-dropdown__item-label">Mi Perfil</span>
       </a>
 
-      <a routerLink="/ajustes" class="dropdown-item" (click)="closeDropdown()">
-        <i class="material-icons">manage_accounts</i>
-        <span>Ajustes</span>
+      <a routerLink="/ajustes" class="profile-dropdown__item" (click)="closeDropdown()">
+        <i class="material-icons profile-dropdown__item-icon" aria-hidden="true">manage_accounts</i>
+        <span class="profile-dropdown__item-label">Ajustes</span>
       </a>
 
-      <button class="dropdown-item" (click)="toggleTheme()">
-        <i class="material-icons">
+      <button type="button" class="profile-dropdown__item" (click)="toggleTheme()">
+        <i class="material-icons profile-dropdown__item-icon" aria-hidden="true">
           {{ themeService.theme() === 'light' ? 'dark_mode' : 'light_mode' }}
         </i>
-        <span>Tema {{ themeService.theme() === 'light' ? 'Oscuro' : 'Claro' }}</span>
+        <span class="profile-dropdown__item-label">
+          Tema {{ themeService.theme() === 'light' ? 'Oscuro' : 'Claro' }}
+        </span>
       </button>
 
-      <div class="dropdown-divider"></div>
+      <div class="profile-dropdown__divider" role="separator"></div>
 
-      <button class="dropdown-item logout" (click)="logout()">
-        <i class="material-icons">logout</i>
-        <span>Cerrar Sesión</span>
+      <button
+        type="button"
+        class="profile-dropdown__item profile-dropdown__item--danger"
+        (click)="logout()"
+      >
+        <i class="material-icons profile-dropdown__item-icon" aria-hidden="true">logout</i>
+        <span class="profile-dropdown__item-label">Cerrar Sesión</span>
       </button>
     </div>
   }

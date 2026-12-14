@@ -16,11 +16,11 @@
   }
 }
 
-.map-wrapper,
-.next-steps-wrapper {
+.map-wrapper {
   padding: 2.5rem 2rem;
   width: 100%;
   box-sizing: border-box;
+  height: 80.5vh;
 
   @include mobile {
     padding: 1.2rem 0.8rem;

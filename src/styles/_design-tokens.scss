@@ -90,7 +90,6 @@
   /* --- Neutral / Foreground / On Brand --- */
   --NeutralForegroundOnBrand-Rest: var(--Colors-Neutral-White);
 
-
   /* --- Neutral / Foreground / Inverted / 1 --- */
   --NeutralForegroundInverted1-Rest: var(--Colors-Neutral-White);
 
@@ -99,13 +98,13 @@
 
   /* --- Neutral / Foreground / Inverted / Disabled --- */
   --NeutralForegroundInvertedDisabled-Rest: rgba(255, 255, 255, 0.4);
-  
-/* --- Neutral / Background / 1 --- */
+
+  /* --- Neutral / Background / 1 --- */
   --NeutralBackground1-Rest: var(--Colors-Neutral-White);
   --NeutralBackground1-Hover: var(--Colors-Neutral-Grey-98);
   --NeutralBackground1-Pressed: var(--Colors-Neutral-Grey-94);
   --NeutralBackground1-Selected: var(--Colors-Neutral-Grey-94);
-/* --- Neutral / Background / 2 --- */
+  /* --- Neutral / Background / 2 --- */
   --NeutralBackground2-Rest: var(--Colors-Neutral-Grey-96);
   --NeutralBackground2-Hover: var(--Colors-Neutral-Grey-98);
   --NeutralBackground2-Pressed: var(--Colors-Neutral-Grey-92);
@@ -116,14 +115,13 @@
   --NeutralBackground3-Hover: var(--Colors-Neutral-Grey-92);
   --NeutralBackground3-Pressed: var(--Colors-Neutral-Grey-88);
   --NeutralBackground3-Selected: var(--Colors-Neutral-Grey-88);
-  
 
   /* --- Neutral / Background / 4 --- */
   --NeutralBackground4-Rest: var(--Colors-Neutral-Grey-90);
   --NeutralBackground4-Hover: var(--Colors-Neutral-Grey-92);
   --NeutralBackground4-Pressed: var(--Colors-Neutral-Grey-88);
   --NeutralBackground4-Selected: var(--Colors-Neutral-Grey-88);
-/* --- Neutral / Background / 5 --- */
+  /* --- Neutral / Background / 5 --- */
   --NeutralBackground5-Rest: var(--Colors-Neutral-Grey-82);
 
   /* --- Neutral / Background / 6 --- */
@@ -134,8 +132,7 @@
 
   /* --- Neutral / Stroke / 2 --- */
   --NeutralStroke2-Rest: var(--Colors-Neutral-Grey-88);
-
-  /* --- Neutral / Stroke / on Brand / 1 --- */
+  --NeutralStroke3-Rest: #afad9f; /* --- Neutral / Stroke / on Brand / 1 --- */
   --NeutralStrokeOnBrand1-Rest: var(--Colors-Neutral-White);
 
   /* --- Neutral / Stroke / on Brand / 2 --- */

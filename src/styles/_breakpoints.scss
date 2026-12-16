@@ -3,8 +3,8 @@
 /* 📱 Breakpoints y Mixins de Responsividad */
 
 // Puntos de corte del diseño
-$bp-mobile: 393px;
-$bp-tablet: 900px;
+$bp-mobile: 394px;
+$bp-tablet: 744px;
 $bp-pc-medium: 1600px;
 $bp-pc-large: 1980px;
 
@@ -12,7 +12,7 @@ $breakpoints: (
   mobile: $bp-mobile,
   tablet: $bp-tablet,
   pc-medium: $bp-pc-medium,
-  pc-large: $bp-pc-large,
+  pc-large: $bp-pc-large
 );
 
 // Mobile (hasta 393px)

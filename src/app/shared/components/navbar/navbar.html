@@ -36,16 +36,16 @@
             <div
               class="nav-capsule-badge"
               [class.has-unread]="
-                chatService.unreadChatsCount() > 0 || notificationService.unreadCount() > 0
+                chatService.unreadCount() > 0 || notificationService.unreadCount() > 0
               "
             >
               <button class="capsule-item" (click)="toggleChats()" title="Mensajes privados">
                 <i class="material-icons">chat_bubble_outline</i>
                 <span
                   class="capsule-count"
-                  [class.capsule-count--empty]="chatService.unreadChatsCount() === 0"
+                  [class.capsule-count--empty]="chatService.unreadCount() === 0"
                 >
-                  {{ chatService.unreadChatsCount() }}
+                  {{ chatService.unreadCount() }}
                 </span>
               </button>
               <button class="capsule-item" (click)="toggleNotifications()" title="Notificaciones">
@@ -253,7 +253,7 @@
           (click)="closeMobileMenu()"
         >
           <i class="material-icons">chat_bubble</i>
-          <span>Mensajes Privados ({{ chatService.unreadChatsCount() }})</span>
+          <span>Mensajes Privados ({{ chatService.unreadCount() }})</span>
         </a>
         <a
           routerLink="/notifications"

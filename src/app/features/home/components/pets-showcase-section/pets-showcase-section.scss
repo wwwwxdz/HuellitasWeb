@@ -6,6 +6,12 @@
    Sección "Mascotas que buscan volver a casa"
    =================================================================== */
 
+:host {
+  display: block;
+  position: relative;
+  z-index: 25;
+}
+
 .pets-showcase {
   position: relative;
   width: 100%;
@@ -133,9 +139,15 @@
     z-index: 12;
     pointer-events: none;
     user-select: none;
+    @include tablet {
+      top: 0;
+      bottom: auto;
+      left: 9rem;
+    }
     @include mobile {
       left: 7rem;
       top: 0 !important;
+      bottom: auto;
       transform: rotate(0deg);
     }
   }

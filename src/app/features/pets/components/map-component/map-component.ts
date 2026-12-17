@@ -1,6 +1,6 @@
 import { Component, input, output, OnInit, OnDestroy, AfterViewInit, ElementRef, viewChild, PLATFORM_ID, inject, effect, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ReporteMascotaPuntoMapa, PetReport } from '../../../../core/models/pet.model';
+import { ReporteMascotaPuntoMapa, PetCardModel, PetReport } from '../../../../core/models/pet.model';
 
 // Importación dinámica segura para el navegador
 let L: any;
@@ -92,7 +92,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   mapContainer = viewChild<ElementRef<HTMLDivElement>>('mapContainer');
 
   // Inputs y Outputs
-  reports = input<(ReporteMascotaPuntoMapa | PetReport | any)[]>([]);
+  reports = input<(ReporteMascotaPuntoMapa | PetCardModel | PetReport | any)[]>([]);
   center = input<[number, number]>([-9.1214, -78.5308]);
   zoom = input<number>(13);
   radiusKm = input<number>(10);
@@ -340,13 +340,19 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   // Creación del icono para reporte con foto
-  private createPetIcon(report: ReporteMascotaPuntoMapa) {
+  private createPetIcon(report: ReporteMascotaPuntoMapa | PetCardModel | any) {
     let stateClass = 'encontrado';
     if (report.estado === 2) stateClass = 'lost';
     if (report.estado === 3) stateClass = 'sighted';
     if (report.estado === 4) stateClass = 'reunion';
 
-    const photoUrl = (report as any).foto_principal || (report as any).imagen_principal?.url || 'https://ui-avatars.com/api/?name=Pet&background=eee&color=999';
+    const firstImg = Array.isArray(report.imagenes) ? report.imagenes[0] : undefined;
+    const cardPhoto = typeof firstImg === 'string' ? firstImg : firstImg?.url;
+    const photoUrl =
+      report.foto_principal ||
+      cardPhoto ||
+      report.imagen_principal?.url ||
+      'https://ui-avatars.com/api/?name=Pet&background=eee&color=999';
 
     return L.divIcon({
       html: `

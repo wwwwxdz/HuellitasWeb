@@ -75,7 +75,7 @@ export class ChatCenterComponent {
 
 
   loadChats(): void {
-    this.chatService.getMisChats().subscribe({
+    this.chatService.getMisChats(true).subscribe({
       next: (res) => {
         // Al cargar inicialmente los chats, si hay un chatId en la URL, seleccionarlo
         const cId = this.chatId();

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, inject, effect, computed } from '@angular/core';
+import { Component, OnInit, signal, inject, effect, computed, untracked } from '@angular/core';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { PetService } from '../../core/services/pet.service';
@@ -96,13 +96,20 @@ export class PerfilComponent implements OnInit {
   isLoading = signal<boolean>(false);
   isUploadingAvatar = signal<boolean>(false);
 
+  /** ID derivado por valor para no recargar reportes al actualizar datos del mismo perfil */
+  private readonly perfilUserId = computed<string | null>(
+    () => this.perfilUsuario()?.id_usuario ?? null,
+  );
+
   constructor() {
-    // Efecto reactivo para cargar los datos correctos cada vez que cambia la pestaña o el usuario
+    // Efecto reactivo solo cuando cambia la pestaña o el ID del usuario visualizado
     effect(() => {
       const tab = this.activeTab();
-      const user = this.perfilUsuario();
-      if (user) {
-        this.cargarDatos(tab);
+      const userId = this.perfilUserId();
+      if (userId) {
+        untracked(() => {
+          void this.cargarDatos(tab, userId);
+        });
       }
     });
   }
@@ -147,20 +154,20 @@ export class PerfilComponent implements OnInit {
     });
   }
 
-  async cargarDatos(tab: ProfileTab): Promise<void> {
-    const user = this.perfilUsuario();
-    if (!user || !user.id_usuario) return;
+  async cargarDatos(tab: ProfileTab, userId?: string): Promise<void> {
+    const id = userId ?? this.perfilUserId();
+    if (!id) return;
 
     this.isLoading.set(true);
     try {
       if (tab === 'creados') {
-        const reports = await this.petService.getReportesCreados(user.id_usuario);
+        const reports = await this.petService.getReportesCreados(id);
         this.userReports.set(reports);
       } else if (tab === 'likes') {
-        const reports = await this.petService.getReportesGustados(user.id_usuario);
+        const reports = await this.petService.getReportesGustados(id);
         this.likedReports.set(reports);
       } else if (tab === 'compartidos') {
-        const reports = await this.petService.getReportesCompartidos(user.id_usuario);
+        const reports = await this.petService.getReportesCompartidos(id);
         this.sharedReports.set(reports);
       }
     } catch (err) {

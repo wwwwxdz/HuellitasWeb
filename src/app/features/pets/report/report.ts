@@ -175,7 +175,7 @@ export class ReportComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     // Validar si el usuario está verificado
     const user = this.authService.usuario();
-    if (user && user.is_verificado === false) {
+    if (user && user.dni_verificado === false) {
       this.isUserVerified.set(false);
       return; // Detener carga adicional
     }

@@ -168,16 +168,23 @@
         </button>
       </div>
 
-      <!-- Componente Leaflet customizado -->
-      <app-map-component
-        [reports]="filteredPoints()"
-        [center]="center()"
-        [zoom]="zoom()"
-        [radiusKm]="radiusKm()"
-        [sightingsTrajectory]="selectedSighting() ? [selectedSighting()] : []"
-        (mapClick)="onMapClick($event)"
-        (markerClick)="onMarkerClick($event)"
-      />
+      <!-- Componente Leaflet customizado (se monta una sola vez en la ubicación final) -->
+      @if (initialLocationLoaded()) {
+        <app-map-component
+          [reports]="filteredPoints()"
+          [center]="center()"
+          [zoom]="zoom()"
+          [radiusKm]="radiusKm()"
+          [sightingsTrajectory]="selectedSighting() ? [selectedSighting()] : []"
+          (mapClick)="onMapClick($event)"
+          (markerClick)="onMarkerClick($event)"
+        />
+      } @else {
+        <div class="map-loading-skeleton" aria-live="polite" aria-busy="true">
+          <i class="material-icons map-loading-skeleton__icon">travel_explore</i>
+          <span class="map-loading-skeleton__text">Ubicando mapa...</span>
+        </div>
+      }
     </main>
 
     <!-- BARRA LATERAL DERECHA: Detalle del reporte seleccionado o lista de mascotas -->

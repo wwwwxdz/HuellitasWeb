@@ -1,13 +1,26 @@
-import { User } from './user.model';
-
-export interface UsuarioSession extends User {
+/**
+ * DTO ligero de sesión devuelto por GET /api/v1/auth/me y POST /api/v1/auth/login.
+ * Los datos extendidos del perfil (telefono, bio, ciudad, reportes, etc.)
+ * se cargan bajo demanda desde GET /api/v1/usuarios/:id.
+ */
+export interface UsuarioSesion {
+  id_usuario: string;
+  nombre: string;
+  email: string;
+  foto_perfil: string | null;
+  dni_verificado: boolean;
+  esta_baneado: boolean;
+  id_role: string;
   role?: Role;
-  permisos?: Permiso[];
+  permisos: Permiso[];
   restricciones?: Restriccion[];
-  latitud?: number;
-  longitud?: number;
-  radio?: number;
+  latitud?: number | null;
+  longitud?: number | null;
+  radio?: number | null;
 }
+
+export type AuthUser = UsuarioSesion;
+export type UsuarioSession = UsuarioSesion;
 
 export interface Role {
   id_role: string;
@@ -35,7 +48,7 @@ export interface Restriccion {
 
 export interface LoginResponse {
   token: string;
-  usuario: UsuarioSession;
+  usuario: UsuarioSesion;
 }
 
 export interface RegisterCodeResponse {

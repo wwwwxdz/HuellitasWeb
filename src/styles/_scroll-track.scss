@@ -1,0 +1,71 @@
+/* ===================================================================
+   UTIL REUTILIZABLE: HORIZONTAL SCROLL TRACK
+   Centraliza el comportamiento de carruseles y filas con scroll horizontal,
+   ocultación de scrollbar, drag-to-scroll y sincronización de padding con
+   scroll-padding-inline para que scroll-snap-align no ignore el margen inicial.
+   =================================================================== */
+
+/// Sincroniza padding-inline y scroll-padding-inline (opcionalmente top/bottom)
+/// para que los elementos con `scroll-snap-align: start` respeten siempre la
+/// separación lateral inicial y final.
+@mixin horizontal-scroll-padding($inline, $top: null, $bottom: null) {
+  padding-inline: $inline;
+  scroll-padding-inline: $inline;
+
+  @if $top != null {
+    padding-top: $top;
+  }
+
+  @if $bottom != null {
+    padding-bottom: $bottom;
+  }
+}
+
+/// Convierte un contenedor en una pista (track) con scroll horizontal reutilizable.
+/// Compatible con la directiva `appDragScroll` (`.is-dragging`).
+@mixin horizontal-scroll-track(
+  $gap: 2rem,
+  $padding-inline: 0,
+  $padding-top: 0,
+  $padding-bottom: 0,
+  $snap: true,
+  $draggable: true
+) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: $gap;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  box-sizing: border-box;
+
+  @include horizontal-scroll-padding($padding-inline, $padding-top, $padding-bottom);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @if $snap {
+    scroll-snap-type: x mandatory;
+  }
+
+  @if $draggable {
+    cursor: grab;
+    user-select: none;
+
+    &.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+
+      * {
+        user-select: none;
+        pointer-events: none;
+      }
+    }
+  }
+}

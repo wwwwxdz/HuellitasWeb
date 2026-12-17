@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { ConfigService } from './config.service';
+import { SKIP_AUTH } from '../interceptors/token.interceptor';
 import {
   PetReport,
   PetCardModel,
@@ -20,6 +21,15 @@ import {
 export class PetService {
   private readonly http = inject(HttpClient);
   private readonly configService = inject(ConfigService);
+  private readonly publicContext = new HttpContext().set(SKIP_AUTH, true);
+
+  // Caché y deduplicación en vuelo para catálogos estáticos (especies, colores, razas)
+  private especiesCache: Especie[] | null = null;
+  private especiesInFlight: Promise<Especie[]> | null = null;
+  private coloresCache: Color[] | null = null;
+  private coloresInFlight: Promise<Color[]> | null = null;
+  private razasCache = new Map<string, Raza[]>();
+  private razasInFlight = new Map<string, Promise<Raza[]>>();
 
   private get apiUrl(): string {
     return this.configService.apiUrl();
@@ -58,7 +68,10 @@ export class PetService {
 
     try {
       const response = await firstValueFrom(
-        this.http.get<PaginatedCardResponse>(`${this.apiUrl}/reportes`, { params }),
+        this.http.get<PaginatedCardResponse>(`${this.apiUrl}/reportes`, {
+          params,
+          context: this.publicContext,
+        }),
       );
       const data = response.data || [];
 
@@ -404,6 +417,7 @@ export class PetService {
       return await firstValueFrom(
         this.http.get<{ data: ReporteMascotaPuntoMapa[] }>(`${this.apiUrl}/reportes/mapa`, {
           params,
+          context: this.publicContext,
         }),
       );
     } catch (error) {
@@ -443,67 +457,112 @@ export class PetService {
   }
 
   /**
-   * Obtiene la lista de especies registradas.
+   * Obtiene la lista de especies registradas (con caché y deduplicación en vuelo).
    * Endpoint: GET /api/v1/especies
    */
   async getEspecies(): Promise<Especie[]> {
-    try {
-      return await firstValueFrom(this.http.get<Especie[]>(`${this.apiUrl}/especies`));
-    } catch (error) {
-      console.warn('Error al obtener especies reales. Usando mocks locales:', error);
-      return [
-        { id_especie: 'esp-dog-id', nombre: 'Perro' },
-        { id_especie: 'esp-cat-id', nombre: 'Gato' },
-        { id_especie: 'esp-bird-id', nombre: 'Ave' },
-      ];
-    }
+    if (this.especiesCache) return this.especiesCache;
+    if (this.especiesInFlight) return this.especiesInFlight;
+
+    this.especiesInFlight = (async () => {
+      try {
+        const res = await firstValueFrom(
+          this.http.get<Especie[]>(`${this.apiUrl}/especies`, { context: this.publicContext }),
+        );
+        this.especiesCache = res;
+        return res;
+      } catch (error) {
+        console.warn('Error al obtener especies reales. Usando mocks locales:', error);
+        return [
+          { id_especie: 'esp-dog-id', nombre: 'Perro' },
+          { id_especie: 'esp-cat-id', nombre: 'Gato' },
+          { id_especie: 'esp-bird-id', nombre: 'Ave' },
+        ];
+      } finally {
+        this.especiesInFlight = null;
+      }
+    })();
+
+    return this.especiesInFlight;
   }
 
   /**
-   * Obtiene la lista de razas registradas, opcionalmente filtradas por especie.
+   * Obtiene la lista de razas registradas, opcionalmente filtradas por especie (con caché).
    * Endpoint: GET /api/v1/razas
    */
   async getRazas(idEspecie?: string): Promise<Raza[]> {
+    const cacheKey = idEspecie || '__all__';
+    if (this.razasCache.has(cacheKey)) return this.razasCache.get(cacheKey)!;
+    const pending = this.razasInFlight.get(cacheKey);
+    if (pending) return pending;
+
     let params = new HttpParams();
     if (idEspecie) params = params.set('id_especie', idEspecie);
 
-    try {
-      return await firstValueFrom(this.http.get<Raza[]>(`${this.apiUrl}/razas`, { params }));
-    } catch (error) {
-      console.warn('Error al obtener razas reales. Usando mocks locales:', error);
-      const allRazas: Raza[] = [
-        { id_raza: '10000000-0000-0000-0000-000000000102', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Pitbull' },
-        { id_raza: '10000000-0000-0000-0000-000000000103', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Golden Retriever' },
-        { id_raza: '10000000-0000-0000-0000-000000000104', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Schnauzer' },
-        { id_raza: '10000000-0000-0000-0000-000000000105', id_especie: '10000000-0000-0000-0000-000000000002', nombre: 'Siamés' },
-        { id_raza: '10000000-0000-0000-0000-000000000106', id_especie: '10000000-0000-0000-0000-000000000002', nombre: 'Persa' },
-        { id_raza: '10000000-0000-0000-0000-000000000107', id_especie: '10000000-0000-0000-0000-000000000003', nombre: 'Canario' },
-      ];
-      if (idEspecie) {
-        return allRazas.filter((r) => r.id_especie === idEspecie);
+    const request = (async () => {
+      try {
+        const res = await firstValueFrom(
+          this.http.get<Raza[]>(`${this.apiUrl}/razas`, {
+            params,
+            context: this.publicContext,
+          }),
+        );
+        this.razasCache.set(cacheKey, res);
+        return res;
+      } catch (error) {
+        console.warn('Error al obtener razas reales. Usando mocks locales:', error);
+        const allRazas: Raza[] = [
+          { id_raza: '10000000-0000-0000-0000-000000000102', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Pitbull' },
+          { id_raza: '10000000-0000-0000-0000-000000000103', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Golden Retriever' },
+          { id_raza: '10000000-0000-0000-0000-000000000104', id_especie: '10000000-0000-0000-0000-000000000001', nombre: 'Schnauzer' },
+          { id_raza: '10000000-0000-0000-0000-000000000105', id_especie: '10000000-0000-0000-0000-000000000002', nombre: 'Siamés' },
+          { id_raza: '10000000-0000-0000-0000-000000000106', id_especie: '10000000-0000-0000-0000-000000000002', nombre: 'Persa' },
+          { id_raza: '10000000-0000-0000-0000-000000000107', id_especie: '10000000-0000-0000-0000-000000000003', nombre: 'Canario' },
+        ];
+        if (idEspecie) {
+          return allRazas.filter((r) => r.id_especie === idEspecie);
+        }
+        return allRazas;
+      } finally {
+        this.razasInFlight.delete(cacheKey);
       }
-      return allRazas;
-    }
+    })();
+
+    this.razasInFlight.set(cacheKey, request);
+    return request;
   }
 
   /**
-   * Obtiene la lista de colores registrados.
+   * Obtiene la lista de colores registrados (con caché y deduplicación en vuelo).
    * Endpoint: GET /api/v1/colores
    */
   async getColores(): Promise<Color[]> {
-    try {
-      return await firstValueFrom(this.http.get<Color[]>(`${this.apiUrl}/colores`));
-    } catch (error) {
-      console.warn('Error al obtener colores reales. Usando mocks locales:', error);
-      return [
-        { id_color: '1', nombre: 'Negro', hex: '#000000' },
-        { id_color: '2', nombre: 'Blanco', hex: '#ffffff' },
-        { id_color: '3', nombre: 'Marrón', hex: '#8B4513' },
-        { id_color: '4', nombre: 'Gris', hex: '#808080' },
-        { id_color: '5', nombre: 'Dorado', hex: '#FFD700' },
-        { id_color: '6', nombre: 'Naranja', hex: '#FFA500' },
-      ];
-    }
+    if (this.coloresCache) return this.coloresCache;
+    if (this.coloresInFlight) return this.coloresInFlight;
+
+    this.coloresInFlight = (async () => {
+      try {
+        const res = await firstValueFrom(
+          this.http.get<Color[]>(`${this.apiUrl}/colores`, { context: this.publicContext }),
+        );
+        this.coloresCache = res;
+        return res;
+      } catch (error) {
+        console.warn('Error al obtener colores reales. Usando mocks locales:', error);
+        return [
+          { id_color: '1', nombre: 'Negro', hex: '#000000' },
+          { id_color: '2', nombre: 'Blanco', hex: '#ffffff' },
+          { id_color: '3', nombre: 'Marrón', hex: '#8B4513' },
+          { id_color: '4', nombre: 'Gris', hex: '#808080' },
+          { id_color: '5', nombre: 'Dorado', hex: '#FFD700' },
+          { id_color: '6', nombre: 'Naranja', hex: '#FFA500' },
+        ];
+      } finally {
+        this.coloresInFlight = null;
+      }
+    })();
+
+    return this.coloresInFlight;
   }
 
   /**

@@ -8,7 +8,12 @@ import { UserService } from '../../../core/services/user.service';
 import { MapComponent as LeafletMapComponent } from '../components/map-component/map-component';
 import { Navbar } from '../../../shared/components/navbar/navbar';
 import { MiniPetCardComponent } from '../../../shared/components/mini-pet-card/mini-pet-card.component';
-import { ReporteMascotaPuntoMapa, PetReport, Especie, Avistamiento } from '../../../core/models/pet.model';
+import {
+  PetCardModel,
+  PetReport,
+  Especie,
+  Avistamiento,
+} from '../../../core/models/pet.model';
 import { LocationService, LocationSearchResult } from '../../../core/services/location.service';
 import { ToastService } from '../../../core/services/toast.service';
 
@@ -26,13 +31,16 @@ export class MapComponent implements OnInit {
   private readonly locationService = inject(LocationService);
   private readonly toastService = inject(ToastService);
 
+  // Lectura síncrona de preferencias cacheadas (sesión o localStorage) para 0ms sin salto
+  private readonly initialGeo = this.userService.getCachedGeoPreferences();
+
   // Filtros reactivos con Signals
   searchQuery = signal<string>('');
   addressQuery = signal<string>('');
   addressSuggestions = signal<LocationSearchResult[]>([]);
   isSearchingAddress = signal<boolean>(false);
   selectedStatuses = signal<number[]>([1, 2, 3]); // 1=encontrado, 2=perdido, 3=avistado, 4=reunido
-  radiusKm = signal<number>(10);
+  radiusKm = signal<number>(this.initialGeo?.radio_km ?? 10);
   selectedEspecie = signal<string | null>(null);
   
   // Especies dinámicas del catálogo
@@ -40,17 +48,19 @@ export class MapComponent implements OnInit {
   idPerro = signal<string | null>(null);
   idGato = signal<string | null>(null);
   
-  // Ubicación del mapa
-  center = signal<[number, number]>([-9.1214, -78.5308]); // Por defecto Nuevo Chimbote
+  // Ubicación del mapa (arranca directo en la ubicación cacheada si existe)
+  center = signal<[number, number]>(
+    this.initialGeo ? [this.initialGeo.lat, this.initialGeo.lng] : [-9.1214, -78.5308],
+  );
   zoom = signal<number>(13);
 
-  // Control de carga de ubicación inicial para evitar peticiones duplicadas
-  initialLocationLoaded = signal<boolean>(false);
+  // Si ya hay ubicación cacheada, montamos el mapa de inmediato sin skeleton ni salto
+  initialLocationLoaded = signal<boolean>(this.initialGeo !== null);
 
-  // Datos cargados de la API
-  points = signal<ReporteMascotaPuntoMapa[]>([]);
-  resultsList = signal<PetReport[]>([]);
+  // Datos cargados de la API (fuente única para pines del mapa y sidebar)
+  resultsList = signal<PetCardModel[]>([]);
   selectedReport = signal<PetReport | null>(null);
+  private lastQueryKey = '';
 
   // Avistamientos para el panel de reportes seleccionado
   sightings = signal<Avistamiento[]>([]);
@@ -65,65 +75,68 @@ export class MapComponent implements OnInit {
     return report.usuario?.id_usuario === user.id_usuario;
   });
 
-  // Filtrado de puntos basado en los checkboxes de estados
+  // Filtrado de puntos del mapa basado en los checkboxes de estados
   filteredPoints = computed(() => {
     const statuses = this.selectedStatuses();
-    return this.points().filter(pt => statuses.includes(pt.estado));
+    return this.resultsList().filter(
+      (pt) => statuses.includes(pt.estado) && pt.latitud != null && pt.longitud != null,
+    );
   });
 
   constructor() {
-    // Escuchar cambios de filtros/ubicación/especie para recargar la data
-    effect(async () => {
+    // Escuchar cambios de filtros/ubicación/especie para recargar con UNA sola petición (?view=card)
+    effect(() => {
       if (!this.initialLocationLoaded()) {
         return;
       }
 
-      const lat = this.center()[0];
-      const lng = this.center()[1];
+      const [lat, lng] = this.center();
       const rad = this.radiusKm();
       const especieFiltro = this.selectedEspecie();
-      
-      // Determinar qué enviar a la API
-      let apiEspecieId: string | undefined = undefined;
-      
-      if (especieFiltro === this.idPerro()) {
-        apiEspecieId = this.idPerro() || undefined;
-      } else if (especieFiltro === this.idGato()) {
-        apiEspecieId = this.idGato() || undefined;
-      } else if (especieFiltro && especieFiltro !== 'otros') {
-        apiEspecieId = especieFiltro;
-      }
-      
-      // Cargar marcadores de puntos en el mapa
-      const ptsResponse = await this.petService.getMapPoints({
-        lat,
-        lng,
-        radio: rad,
-        id_especie: apiEspecieId
-      });
-      let pts = ptsResponse.data || [];
+      const search = this.searchQuery().trim();
 
-      // Cargar lista detallada de mascotas en la vecindad
-      const reportsResponse = await this.petService.getReportes({
-        lat,
-        lng,
-        radio: rad,
-        id_especie: apiEspecieId,
-        search: this.searchQuery()
-      });
-      let reports = reportsResponse.data || [];
-      
-      // Si el filtro es 'otros', excluir localmente perro y gato
-      if (especieFiltro === 'otros') {
-        const perroId = this.idPerro();
-        const gatoId = this.idGato();
-        pts = pts.filter(pt => pt.id_especie !== perroId && pt.id_especie !== gatoId);
-        reports = reports.filter(r => r.id_especie !== perroId && r.id_especie !== gatoId);
-      }
+      // Determinar qué ID enviar sin leer idPerro()/idGato() (evita redisparar el effect al cargar especies)
+      const apiEspecieId =
+        especieFiltro && especieFiltro !== 'otros' ? especieFiltro : undefined;
 
-      this.points.set(pts);
-      this.resultsList.set(reports);
+      // Deduplicar llamadas con los mismos parámetros
+      const queryKey = `${lat.toFixed(5)}|${lng.toFixed(5)}|${rad}|${especieFiltro ?? ''}|${search}`;
+      if (queryKey === this.lastQueryKey) {
+        return;
+      }
+      this.lastQueryKey = queryKey;
+
+      void this.cargarReportesMapa(lat, lng, rad, apiEspecieId, especieFiltro, search);
     });
+  }
+
+  private async cargarReportesMapa(
+    lat: number,
+    lng: number,
+    radio: number,
+    idEspecie: string | undefined,
+    especieFiltro: string | null,
+    search: string,
+  ): Promise<void> {
+    const reportsResponse = await this.petService.getReportesCards({
+      lat,
+      lng,
+      radio,
+      id_especie: idEspecie,
+      search: search || undefined,
+    });
+
+    let reports = reportsResponse.data || [];
+
+    // Si el filtro es 'otros', excluir localmente perro y gato
+    if (especieFiltro === 'otros') {
+      reports = reports.filter((r) => {
+        const tipo = (r.tipo ?? '').toLowerCase();
+        return !tipo.includes('perr') && !tipo.includes('gat');
+      });
+    }
+
+    this.resultsList.set(reports);
   }
 
   async ngOnInit(): Promise<void> {
@@ -152,28 +165,42 @@ export class MapComponent implements OnInit {
     }
   }
 
-  // Cargar ubicación basada en la prioridad de preferencias de usuario
+  // Cargar ubicación basada en la prioridad de preferencias de usuario (stale-while-revalidate)
   async cargarUbicacionInicial(): Promise<void> {
+    const hadCache = this.initialGeo !== null;
+
     try {
       if (this.authService.isLoggedIn()) {
         const pref = await this.userService.getGeoPreferences();
         if (pref && typeof pref.lat === 'number' && typeof pref.lng === 'number') {
-          this.center.set([pref.lat, pref.lng]);
-          if (pref.radio_km && pref.radio_km > 0) {
-            this.radiusKm.set(pref.radio_km);
-          }
-          this.zoom.set(13);
+          this.applyLocationIfChanged(pref.lat, pref.lng, pref.radio_km);
           return;
         }
       }
 
-      // Fallback: obtener geolocalización del navegador
-      await this.obtenerUbicacionActual();
+      // Solo pedir GPS si no teníamos caché previa
+      if (!hadCache) {
+        await this.obtenerUbicacionActual();
+      }
     } catch (err) {
       console.warn('Error al cargar la ubicación inicial:', err);
     } finally {
-      // Marcar como cargado para habilitar las llamadas a la API
-      this.initialLocationLoaded.set(true);
+      // Habilitar el mapa (si no estaba ya montado por caché)
+      if (!this.initialLocationLoaded()) {
+        this.initialLocationLoaded.set(true);
+      }
+    }
+  }
+
+  /** Actualiza center/radio únicamente si cambió respecto al estado actual para evitar saltos */
+  private applyLocationIfChanged(lat: number, lng: number, radioKm?: number): void {
+    const [curLat, curLng] = this.center();
+    const moved = Math.abs(curLat - lat) > 0.0001 || Math.abs(curLng - lng) > 0.0001;
+    if (moved) {
+      this.center.set([lat, lng]);
+    }
+    if (radioKm && radioKm > 0 && radioKm !== this.radiusKm()) {
+      this.radiusKm.set(radioKm);
     }
   }
 
@@ -183,8 +210,15 @@ export class MapComponent implements OnInit {
       if (typeof navigator !== 'undefined' && navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            this.center.set([pos.coords.latitude, pos.coords.longitude]);
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            this.center.set([lat, lng]);
             this.zoom.set(13);
+            this.userService.saveGeoPreferencesCache({
+              lat,
+              lng,
+              radio_km: this.radiusKm(),
+            });
             this.toastService.show('Ubicación de búsqueda actualizada mediante GPS.', 'success');
             resolve();
           },
@@ -293,12 +327,14 @@ export class MapComponent implements OnInit {
   async onMarkerClick(idReporte: string): Promise<void> {
     try {
       this.selectedSighting.set(null); // Limpiar avistamiento temporal previo al cambiar de mascota
-      const report = await this.petService.getReporte(idReporte);
+      const [report, sightingsData] = await Promise.all([
+        this.petService.getReporte(idReporte),
+        this.petService.getSightings(idReporte),
+      ]);
       this.selectedReport.set(report);
-      
-      // Cargar avistamientos reales para este reporte llamando al servicio y filtrando los aceptados (estado === 1)
-      const sightingsData = await this.petService.getSightings(idReporte);
-      const reportSightings = (sightingsData || []).filter(s => s.estado === 1);
+
+      // Filtrar avistamientos aceptados (estado === 1)
+      const reportSightings = (sightingsData || []).filter((s) => s.estado === 1);
       this.sightings.set(reportSightings);
     } catch (error) {
       console.error('Error al cargar reporte:', error);

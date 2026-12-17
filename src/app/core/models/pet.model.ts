@@ -30,6 +30,8 @@ export interface PetCardModel {
   ubicacion: string;
   distrito: string;
   departamento: string;
+  latitud?: number | null;
+  longitud?: number | null;
   recompensa: boolean | null;
   monto_recompensa: number;
   imagenes: string[]; // hasta 6 URLs; imagenes[0] es la principal

@@ -62,7 +62,7 @@
 
     &--left {
       left: 0;
-      width: clamp(22rem, 26vw, 40rem);
+      width: clamp(28rem, 38vw, 56rem);
     }
 
     &--center {
@@ -78,7 +78,7 @@
 
     @include tablet {
       &--left {
-        width: 20rem;
+        width: 36rem;
       }
 
       &--center {
@@ -92,7 +92,7 @@
 
     @include mobile {
       &--left {
-        width: 12rem;
+        width: 20rem;
       }
 
       &--center {
@@ -116,14 +116,17 @@
   &__header {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 0.8rem;
     width: 100%;
     max-width: 136rem;
     margin: 0 auto;
+    padding-inline: 2.4rem;
+    box-sizing: border-box;
 
     @include mobile {
-      padding: 0 1.2rem;
+      padding-inline: 1.6rem;
     }
   }
 

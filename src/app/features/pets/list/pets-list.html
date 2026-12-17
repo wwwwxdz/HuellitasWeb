@@ -105,16 +105,14 @@
               <app-pet-card
                 [id]="r.id_reporte_mascota"
                 [name]="r.nombre || 'Sin nombre'"
-                [image]="r.imagen_principal?.url ?? '/images/lost-max.png'"
+                [image]="r.imagenes[0] || '/images/lost-max.png'"
                 [status]="getStatusLabel(r.estado)"
                 [timeAgo]="getTimeAgo(r.creado_en)"
                 [createdAt]="r.creado_en"
-                [location]="r.ubicacion || r.distrito + ', ' + r.departamento"
+                [location]="r.ubicacion || (r.distrito && r.departamento ? r.distrito + ', ' + r.departamento : r.distrito || r.departamento || '')"
                 [tags]="getTags(r)"
                 [hasReward]="tieneRecompensa(r)"
                 [montoRecompensa]="r.monto_recompensa || 0"
-                [likesCount]="r.total_likes || 0"
-                [liked]="r.liked_por_usuario || false"
               ></app-pet-card>
             }
           }

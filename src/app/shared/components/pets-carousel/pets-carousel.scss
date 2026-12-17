@@ -1,5 +1,6 @@
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
+@use "styles/scroll-track" as *;
 
 :host {
   display: block;
@@ -18,17 +19,12 @@
   z-index: 5;
 
   @include mobile {
-    padding: 0 0rem;
     gap: 2.5rem;
   }
 
   &__filters,
   &__footer {
     width: 100%;
-    min-width: 0;
-  }
-
-  &__cards-container {
     min-width: 0;
   }
 
@@ -64,6 +60,16 @@
       right: -5rem;
     }
 
+    @include tablet {
+      &--prev {
+        left: 2.4rem;
+      }
+
+      &--next {
+        right: 2.4rem;
+      }
+    }
+
     @include mobile {
       &--prev {
         left: 0.4rem;
@@ -78,24 +84,16 @@
   &__cards-container {
     position: relative;
     overflow: hidden;
+    width: 100%;
+    min-width: 0;
     // 4 cards × 30rem + 3 gaps × 2rem = 126rem exacto
     max-width: 126rem;
     margin: 0 auto;
   }
 
   &__cards-track {
-    display: flex;
+    @include horizontal-scroll-track($gap: 2rem, $padding-inline: 0);
     align-items: stretch;
-    gap: 2rem;
-    overflow-x: auto;
-    overflow-y: visible;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    box-sizing: border-box;
-    cursor: grab;
-    user-select: none;
 
     // Cards: por defecto ocultas, se revelan cuando el contenedor padre
     // recibe .is-visible (añadido por appScrollReveal en __carousel del showcase)
@@ -110,24 +108,14 @@
       animation-delay: calc(var(--card-index, 0) * 90ms);
     }
 
-    &.is-dragging {
-      cursor: grabbing;
-      scroll-snap-type: none;
-      scroll-behavior: auto;
-
-      * {
-        user-select: none;
-        pointer-events: none;
-      }
-    }
-
-    &::-webkit-scrollbar {
-      display: none;
+    @include tablet {
+      gap: 1.8rem;
+      @include horizontal-scroll-padding(8.8rem);
     }
 
     @include mobile {
       gap: 1.4rem;
-      padding: 3rem 0.4rem 1.5rem;
+      @include horizontal-scroll-padding(1.6rem);
     }
   }
 
@@ -143,11 +131,17 @@
     position: relative;
     z-index: 6;
     gap: 2rem;
+    box-sizing: border-box;
+
+    @include tablet {
+      padding-inline: 8.8rem;
+    }
 
     @include mobile {
       flex-direction: column;
       justify-content: center;
       gap: 1.8rem;
+      padding-inline: 1.6rem;
     }
   }
 

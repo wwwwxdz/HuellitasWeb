@@ -21,7 +21,7 @@ import { MapComponent } from '../components/map-component/map-component';
 import { PetService } from '../../../core/services/pet.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { UserService } from '../../../core/services/user.service';
-import { PetReport, Especie } from '../../../core/models/pet.model';
+import { PetCardModel, Especie } from '../../../core/models/pet.model';
 
 export type PetsListTab = 'perdidos' | 'encontrados';
 
@@ -94,8 +94,11 @@ export class PetsListComponent implements OnInit, OnDestroy {
   );
   readonly config = computed(() => PETS_LIST_TABS[this.activeTab()]);
 
+  // Lectura síncrona de preferencias cacheadas (sesión o localStorage) para arranque instantáneo
+  private readonly initialGeo = this.userService.getCachedGeoPreferences();
+
   // Datos y estado
-  readonly reports = signal<PetReport[]>([]);
+  readonly reports = signal<PetCardModel[]>([]);
   readonly loading = signal<boolean>(true);
   readonly loadingMore = signal<boolean>(false);
   readonly error = signal<string | null>(null);
@@ -106,12 +109,19 @@ export class PetsListComponent implements OnInit, OnDestroy {
   readonly especies = signal<Especie[]>([]);
 
   /** Centro actual del mapa (mini-map preview) */
-  readonly center = signal<[number, number]>([-9.1214, -78.5308]);
-  readonly initialLocationLoaded = signal<boolean>(false);
-  readonly userRadioLimit = signal<number>(15);
+  readonly center = signal<[number, number]>(
+    this.initialGeo ? [this.initialGeo.lat, this.initialGeo.lng] : [-9.1214, -78.5308],
+  );
+  readonly initialLocationLoaded = signal<boolean>(this.initialGeo !== null);
+  readonly userRadioLimit = signal<number>(this.initialGeo?.radio_km ?? 15);
 
   /** Filtro geográfico unificado: se actualiza atómicamente */
-  readonly geoFilter = signal<GeoFilter>({ lat: -9.1214, lng: -78.5308, radio: 15, active: false });
+  readonly geoFilter = signal<GeoFilter>({
+    lat: this.initialGeo?.lat ?? -9.1214,
+    lng: this.initialGeo?.lng ?? -78.5308,
+    radio: this.initialGeo?.radio_km ?? 15,
+    active: false,
+  });
   readonly geoFilterActive = computed(() => this.geoFilter().active);
 
   // Filtros rápidos
@@ -201,21 +211,39 @@ export class PetsListComponent implements OnInit, OnDestroy {
   }
 
   private async cargarUbicacionInicial(): Promise<void> {
+    const hadCache = this.initialGeo !== null;
+
     try {
       if (this.authService.isLoggedIn()) {
         const pref = await this.userService.getGeoPreferences();
         if (pref && typeof pref.lat === 'number' && typeof pref.lng === 'number') {
-          this.center.set([pref.lat, pref.lng]);
-          this.userRadioLimit.set(pref.radio_km || 15);
-          this.geoFilter.set({ lat: pref.lat, lng: pref.lng, radio: pref.radio_km || 15, active: false });
+          const [curLat, curLng] = this.center();
+          const moved = Math.abs(curLat - pref.lat) > 0.0001 || Math.abs(curLng - pref.lng) > 0.0001;
+          if (moved) {
+            this.center.set([pref.lat, pref.lng]);
+            this.geoFilter.update((g) => ({
+              ...g,
+              lat: pref.lat,
+              lng: pref.lng,
+              radio: pref.radio_km || 15,
+            }));
+          }
+          if (pref.radio_km && pref.radio_km !== this.userRadioLimit()) {
+            this.userRadioLimit.set(pref.radio_km);
+          }
           return;
         }
       }
-      await this.obtenerUbicacionActual();
+
+      if (!hadCache) {
+        await this.obtenerUbicacionActual();
+      }
     } catch (err) {
       console.warn('Error al cargar ubicación inicial:', err);
     } finally {
-      this.initialLocationLoaded.set(true);
+      if (!this.initialLocationLoaded()) {
+        this.initialLocationLoaded.set(true);
+      }
     }
   }
 
@@ -274,7 +302,7 @@ export class PetsListComponent implements OnInit, OnDestroy {
       const especieId = f.id_especie;
       const apiEspecieId = especieId && especieId !== 'otros' ? especieId : undefined;
 
-      const response = await this.petService.getReportes({
+      const response = await this.petService.getReportesCards({
         estado: cfg.apiEstado,
         search: f.search || undefined,
         id_especie: apiEspecieId,
@@ -298,7 +326,6 @@ export class PetsListComponent implements OnInit, OnDestroy {
       if (cfg.showReward && f.withReward) {
         newData = newData.filter((r) => this.tieneRecompensa(r));
       }
-      newData = this.aplicarFiltrosCaracteristicas(newData, f);
 
       this.hasMore.set(response.hasMore);
       this.totalResults.set(cfg.apiEstado !== undefined ? response.total : newData.length);
@@ -363,47 +390,26 @@ export class PetsListComponent implements OnInit, OnDestroy {
     return `Hace ${days}d`;
   }
 
-  getTags(r: PetReport): string[] {
-    return [r.raza, r.tipo].filter(Boolean);
+  getTags(r: PetCardModel): string[] {
+    return [r.tipo, r.sexo].filter((v): v is string => Boolean(v));
   }
 
-  tieneRecompensa(r: PetReport): boolean {
-    const c = r.caracteristicas as Record<string, unknown> | undefined;
-    const desc = r.descripcion?.toLowerCase() || '';
-    return (
-      Boolean(r.recompensa) ||
-      Boolean(c && (c['recompensa'] || c['has_reward'] || c['monto_recompensa'])) ||
-      desc.includes('recompensa') ||
-      desc.includes('ofrezco')
-    );
+  tieneRecompensa(r: PetCardModel): boolean {
+    return Boolean(r.recompensa) || (r.monto_recompensa ?? 0) > 0;
   }
 
-  private filtrarOtrasEspecies(list: PetReport[]): PetReport[] {
-    const match = (...keys: string[]) =>
-      this.especies().find((e) => keys.some((k) => e.nombre.toLowerCase().includes(k)))?.id_especie;
-    const perro = match('perro', 'can');
-    const gato = match('gato', 'felin');
-    return list.filter((r) => r.id_especie !== perro && r.id_especie !== gato);
+  private filtrarOtrasEspecies(list: PetCardModel[]): PetCardModel[] {
+    return list.filter((r) => {
+      const tipo = (r.tipo ?? '').toLowerCase();
+      return !tipo.includes('perr') && !tipo.includes('gat');
+    });
   }
 
-  private deduplicar(list: PetReport[]): PetReport[] {
+  private deduplicar(list: PetCardModel[]): PetCardModel[] {
     const seen = new Set<string>();
     return list.filter((r) => {
       if (seen.has(r.id_reporte_mascota)) return false;
       seen.add(r.id_reporte_mascota);
-      return true;
-    });
-  }
-
-  private aplicarFiltrosCaracteristicas(list: PetReport[], f: FilterValues): PetReport[] {
-    return list.filter((r) => {
-      const c = r.caracteristicas;
-      if (f.color && c?.color?.toLowerCase() !== f.color.toLowerCase()) return false;
-      if (f.color_secundario && c?.color_secundario?.toLowerCase() !== f.color_secundario.toLowerCase()) return false;
-      if (f.tamano && c?.tamano?.toLowerCase() !== f.tamano.toLowerCase()) return false;
-      if (f.pelo && c?.pelo?.toLowerCase() !== f.pelo.toLowerCase()) return false;
-      if (f.collar === 'si' && !c?.collar) return false;
-      if (f.collar === 'no' && c?.collar) return false;
       return true;
     });
   }

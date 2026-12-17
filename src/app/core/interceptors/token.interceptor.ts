@@ -1,10 +1,16 @@
-import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
+import { HttpInterceptorFn, HttpErrorResponse, HttpContextToken } from '@angular/common/http';
 import { inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { catchError, throwError, EMPTY } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
 import { ConfigService } from '../services/config.service';
+
+/**
+ * Marca una petición HTTP como pública para omitir el header `Authorization`
+ * y evitar peticiones CORS preflight (OPTIONS) innecesarias en GET públicos.
+ */
+export const SKIP_AUTH = new HttpContextToken<boolean>(() => false);
 
 export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
@@ -21,7 +27,7 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
     !req.url.includes('localhost') &&
     !req.url.includes('127.0.0.1');
 
-  if (isExternalApi) {
+  if (isExternalApi || req.context.get(SKIP_AUTH)) {
     return next(req);
   }
 

@@ -23,7 +23,7 @@
     </header>
 
     <!-- Cuadrícula de 4 Tarjetas de Pasos -->
-    <div class="features-section__grid">
+    <div class="features-section__grid" appDragScroll [sensitivity]="1.2">
       @for (step of steps; track $index) {
         <article class="feature-card">
           <!-- Badge con el número de paso -->

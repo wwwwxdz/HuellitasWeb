@@ -1,5 +1,6 @@
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
+@use "styles/scroll-track" as *;
 
 .blog-section {
   position: relative;
@@ -11,11 +12,11 @@
 
   @include tablet {
     min-height: auto;
-    padding: 4.5rem 2.4rem 12rem;
+    padding: 4.5rem 0 12rem;
   }
 
   @include mobile {
-    padding: 3.5rem 1.6rem 9rem;
+    padding: 3.5rem 0 9rem;
   }
 
   &__container {
@@ -36,10 +37,17 @@
     justify-content: space-between;
     gap: 2.4rem;
     width: 100%;
+    box-sizing: border-box;
 
     @include tablet {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      text-align: center;
+      padding-inline: 2.4rem;
+    }
+
+    @include mobile {
+      padding-inline: 1.6rem;
     }
   }
 
@@ -48,6 +56,11 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.6rem;
+
+    @include tablet {
+      align-items: center;
+      max-width: 56rem;
+    }
   }
 
   &__title {
@@ -77,28 +90,36 @@
   }
 
   &__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 32.5rem));
-    justify-content: space-between;
-    gap: 2rem;
-    width: 100%;
+    @include horizontal-scroll-track(
+      $gap: 2rem,
+      $padding-inline: 0,
+      $padding-top: 0.4rem,
+      $padding-bottom: 1.2rem
+    );
 
     @include tablet {
-      grid-template-columns: repeat(2, minmax(0, 32.5rem));
-      justify-content: center;
-      gap: 2.4rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      overflow-x: visible;
+      padding-inline: 2.4rem;
+      cursor: auto;
     }
 
     @include mobile {
-      grid-template-columns: minmax(0, 32.5rem);
-      justify-content: center;
-      gap: 2rem;
+      @include horizontal-scroll-track(
+        $gap: 1.6rem,
+        $padding-inline: 1.6rem,
+        $padding-top: 0.4rem,
+        $padding-bottom: 1.2rem
+      );
     }
   }
 }
 
 .blog-card {
-  width: 100%;
+  flex: 1 0 28rem;
+  min-width: 28rem;
   max-width: 32.5rem;
   height: 32.4rem;
   background-color: $NeutralBackground1-Rest;
@@ -106,9 +127,22 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  scroll-snap-align: start;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
+
+  @include tablet {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @include mobile {
+    flex: 0 0 28rem;
+    min-width: 28rem;
+    max-width: 28rem;
+  }
 
   &:hover {
     transform: translateY(-4px);

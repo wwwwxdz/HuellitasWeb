@@ -6,7 +6,6 @@ import { AuthService } from '../../core/auth/auth.service';
 import { UserService } from '../../core/services/user.service';
 import { CloudinaryService } from '../../core/services/cloudinary.service';
 import { LocationService } from '../../core/services/location.service';
-import { PetService } from '../../core/services/pet.service';
 import { MapComponent } from '../../features/pets/components/map-component/map-component';
 import { Navbar } from '../../shared/components/navbar/navbar';
 import { Footer } from '../../shared/components/footer/footer';
@@ -61,20 +60,17 @@ export class AjustesComponent implements OnInit {
   private readonly cloudinaryService = inject(CloudinaryService);
   private readonly locationService = inject(LocationService);
   private readonly fb = inject(FormBuilder);
-  private readonly petService = inject(PetService);
   private readonly router = inject(Router);
 
   // Estado reactivo
   usuario = this.authService.usuario;
+  perfilDetalle = signal<any>(null);
   activeTab = signal<SettingsTab>('perfil');
   isSaving = signal(false);
   isUploadingPhoto = signal(false);
   saveSuccess = signal<string | null>(null);
   saveError = signal<string | null>(null);
   previewUrl = signal<string | null>(null);
-
-  // Estadísticas para el sidebar unificado
-  userReports = signal<any[]>([]);
 
   // Datos cargados dinámicamente de ubigeo-peru
   private ubigeoData: any = null;
@@ -105,8 +101,19 @@ export class AjustesComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     this.buildForms();
     this.setupListeners();
-    this.cargarStats();
-    await this.loadUbigeoData();
+    await Promise.all([this.cargarPerfilCompleto(), this.loadUbigeoData()]);
+    this.patchPerfilForm();
+  }
+
+  private async cargarPerfilCompleto(): Promise<void> {
+    const user = this.usuario();
+    if (!user?.id_usuario) return;
+    try {
+      const res = await this.userService.getUsuarioById(user.id_usuario);
+      this.perfilDetalle.set(res?.data ?? res ?? null);
+    } catch (err) {
+      console.error('Error al cargar detalle de perfil en ajustes:', err);
+    }
   }
 
   private async loadUbigeoData(): Promise<void> {
@@ -114,21 +121,8 @@ export class AjustesComponent implements OnInit {
       const module = await import('ubigeo-peru');
       this.ubigeoData = module.default || module;
       this.initUbigeo();
-      this.patchPerfilForm();
     } catch (err) {
       console.error('Error al cargar dinámicamente ubigeo-peru:', err);
-    }
-  }
-
-  private async cargarStats(): Promise<void> {
-    const user = this.usuario();
-    if (user && user.id_usuario) {
-      try {
-        const reports = await this.petService.getReportesCreados(user.id_usuario);
-        this.userReports.set(reports);
-      } catch (err) {
-        console.error('Error al cargar estadísticas en ajustes:', err);
-      }
     }
   }
 
@@ -261,8 +255,11 @@ export class AjustesComponent implements OnInit {
   }
 
   private patchPerfilForm(): void {
-    const u = this.usuario();
-    if (!u) return;
+    const session = this.usuario();
+    const detalle = this.perfilDetalle();
+    if (!session) return;
+
+    const u = { ...session, ...(detalle ?? {}) };
 
     if (u.departamento && this.ubigeoData) {
       const dept = (this.ubigeoData as unknown as UbigeoData).reniec.find((i: UbigeoItem) => i.nombre === u.departamento && i.provincia === '00');
@@ -398,7 +395,11 @@ export class AjustesComponent implements OnInit {
       }
 
       await this.userService.updateUsuario(idUsuario, data);
-      this.authService.patchUsuario(data);
+      this.authService.patchUsuario({
+        ...(data.nombre ? { nombre: data.nombre } : {}),
+        ...(data.email ? { email: data.email } : {}),
+      });
+      this.perfilDetalle.update((prev) => (prev ? { ...prev, ...data } : data));
       await firstValueFrom(this.authService.refreshUser());
       this.saveSuccess.set('Datos guardados correctamente.');
     } catch (err: any) {

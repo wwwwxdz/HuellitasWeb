@@ -1,5 +1,6 @@
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
+@use "styles/scroll-track" as *;
 
 :host {
   display: block;
@@ -62,6 +63,8 @@
     text-align: center;
     width: 100%;
     max-width: 72rem;
+    padding-inline: 1.6rem;
+    box-sizing: border-box;
   }
 
   &__title {
@@ -74,32 +77,21 @@
 
   /* Fila horizontal de tarjetas (recto con scroll en pantallas pequeñas) */
   &__grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 2rem;
-    width: 100%;
-    overflow-x: auto;
-    padding: 2.5rem 0 1rem;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    box-sizing: border-box;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    @include horizontal-scroll-track(
+      $gap: 2rem,
+      $padding-inline: 0,
+      $padding-top: 2.5rem,
+      $padding-bottom: 1rem
+    );
 
     @include tablet {
       gap: 1.6rem;
-      padding: 2.5rem 2rem 1rem;
+      @include horizontal-scroll-padding(2.4rem);
     }
 
     @include mobile {
       gap: 1.6rem;
-      padding: 2.5rem 3.6rem 1rem;
-      margin: 1rem;
+      @include horizontal-scroll-padding(1.6rem);
     }
   }
 }

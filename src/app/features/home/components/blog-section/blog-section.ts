@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ButtonComponent } from '../../../../shared/components/button/button';
 import { PetCardBadgeComponent } from '../../../../shared/components/pet-card-badge/pet-card-badge';
+import { DragScrollDirective } from '../../../../shared/directives/drag-scroll.directive';
 
 export interface BlogArticle {
   id: number;
@@ -14,7 +15,7 @@ export interface BlogArticle {
 @Component({
   selector: 'app-blog-section',
   standalone: true,
-  imports: [ButtonComponent, PetCardBadgeComponent],
+  imports: [ButtonComponent, PetCardBadgeComponent, DragScrollDirective],
   templateUrl: './blog-section.html',
   styleUrl: './blog-section.scss',
 })

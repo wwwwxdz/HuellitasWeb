@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DragScrollDirective } from '../../../../shared/directives/drag-scroll.directive';
 
 export interface FeatureStep {
   number: number;
@@ -10,7 +10,7 @@ export interface FeatureStep {
 @Component({
   selector: 'app-features-section',
   standalone: true,
-  imports: [CommonModule],
+  imports: [DragScrollDirective],
   templateUrl: './features-section.html',
   styleUrl: './features-section.scss',
 })

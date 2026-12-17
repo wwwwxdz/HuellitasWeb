@@ -21,8 +21,8 @@
       </div>
     </header>
 
-    <!-- Grid de 4 tarjetas -->
-    <div class="blog-section__grid">
+    <!-- Grid de 4 tarjetas (scroll horizontal reutilizable) -->
+    <div class="blog-section__grid" appDragScroll [sensitivity]="1.2">
       @for (article of articles; track article.id) {
         <article class="blog-card">
           <div class="blog-card__media">

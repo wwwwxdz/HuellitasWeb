@@ -7,9 +7,9 @@
   role="button"
 >
   <div class="img-wrapper">
-    <img 
-      [src]="pet().imagen_principal?.url || '/images/pet-max.png'" 
-      [alt]="pet().nombre || 'Mascota'" 
+    <img
+      [src]="imageUrl()"
+      [alt]="pet().nombre || 'Mascota'"
     />
     <div class="status-indicator-dot" [class]="statusClass()"></div>
   </div>
@@ -21,21 +21,21 @@
         {{ statusLabel() }}
       </span>
     </div>
-    
+
     <p class="meta-text location">
       <i class="material-icons">location_on</i>
       <span>{{ formattedLocation() || 'Ubicación no especificada' }}</span>
     </p>
-    
+
     <p class="meta-text breed">
       <i class="material-icons">pets</i>
-      <span>{{ pet().raza || 'Raza desconocida' }}</span>
+      <span>{{ speciesOrBreed() }}</span>
     </p>
 
-    @if (pet().recompensa || $any(pet().caracteristicas)?.recompensa) {
+    @if (hasReward()) {
       <div class="recompensa-label">
         <i class="material-icons">paid</i>
-        <span>Recompensa: S/. {{ pet().monto_recompensa || $any(pet().caracteristicas)?.monto_recompensa || 0 }}</span>
+        <span>Recompensa: S/. {{ rewardAmount() }}</span>
       </div>
     }
   </div>

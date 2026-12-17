@@ -1,15 +1,18 @@
-import { Injectable, inject, signal, computed } from '@angular/core';
+import { Injectable, inject, signal, computed, NgZone } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { Observable, tap, of, shareReplay, finalize } from 'rxjs';
 import { ConfigService } from './config.service';
 import { Chat, ChatsResponse, Mensaje, MensajesResponse } from '../models/chat.model';
 import { AuthService } from '../auth/auth.service';
+import { ChatWsService } from './chat-ws.service';
 
 @Injectable({ providedIn: 'root' })
 export class ChatService {
-  private http = inject(HttpClient);
-  private configService = inject(ConfigService);
-  private auth = inject(AuthService);
+  private readonly http = inject(HttpClient);
+  private readonly configService = inject(ConfigService);
+  private readonly auth = inject(AuthService);
+  private readonly chatWs = inject(ChatWsService);
+  private readonly zone = inject(NgZone);
 
   private get apiUrl() {
     return `${this.configService.apiUrl()}/chats`;
@@ -18,48 +21,95 @@ export class ChatService {
   // ─── Signals de Estado ──────────────────────────────────────────────────
   private readonly _chats = signal<Chat[]>([]);
   private readonly _isLoading = signal<boolean>(false);
+  private readonly _unreadCount = signal<number>(0);
+
+  private hasLoaded = false;
+  private inFlightChats$: Observable<ChatsResponse> | null = null;
+  private unreadCountInFlight = false;
 
   /** Señal pública de solo lectura con la lista de chats */
   readonly chats = this._chats.asReadonly();
   /** Señal pública de solo lectura del estado de carga */
   readonly isLoading = this._isLoading.asReadonly();
+  /** Conteo global de mensajes no leídos (GET /api/v1/chats/unread-count) */
+  readonly unreadCount = this._unreadCount.asReadonly();
+  /** Alias retrocompatible para templates que consuman unreadChatsCount */
+  readonly unreadChatsCount = this._unreadCount.asReadonly();
 
   /** Total de chats disponibles */
   readonly totalChats = computed(() => this._chats().length);
 
-  /** Conteo global de chats no leídos */
-  readonly unreadChatsCount = computed(() => {
-    const list = this._chats();
-    const myId = this.auth.usuario()?.id_usuario;
-    if (!myId) return 0;
-    
-    return list.filter((c) => {
-      // Un chat no está leído si mensajes_sin_leer > 0, o si último mensaje existe y leido es false y el remitente no soy yo
-      if (c.mensajes_sin_leer > 0) return true;
-      if (c.ultimo_mensaje && !c.ultimo_mensaje.leido && c.ultimo_mensaje.id_remitente !== myId) return true;
-      return false;
-    }).length;
-  });
+  constructor() {
+    // Mantener unreadCount sincronizado cuando llegan eventos del WebSocket de chat
+    this.chatWs.events$.subscribe((event) => {
+      if (!event || !this.auth.isAuthenticated()) return;
+
+      if (event.tipo === 'mensaje') {
+        const myId = this.auth.usuario()?.id_usuario;
+        const senderId = event.payload?.remitente?.id_usuario;
+        if (senderId && senderId !== myId) {
+          this.zone.run(() => this._unreadCount.update((c) => c + 1));
+          this.fetchUnreadCount();
+        }
+      } else if (event.tipo === 'leido') {
+        this.fetchUnreadCount();
+      }
+    });
+  }
 
   // ─── HTTP ────────────────────────────────────────────────────────────────
+
+  /**
+   * Obtiene el conteo ligero de mensajes no leídos: GET /api/v1/chats/unread-count.
+   * Deduplica peticiones concurrentes en vuelo.
+   */
+  fetchUnreadCount(): void {
+    if (this.unreadCountInFlight) return;
+    this.unreadCountInFlight = true;
+
+    this.http
+      .get<{ count: number }>(`${this.apiUrl}/unread-count`)
+      .pipe(finalize(() => (this.unreadCountInFlight = false)))
+      .subscribe({
+        next: (res) => this.zone.run(() => this._unreadCount.set(res?.count ?? 0)),
+        error: () => {},
+      });
+  }
 
   /** Abre o recupera un chat con otro usuario */
   openOrCreate(idUsuarioDos: string): Observable<Chat> {
     return this.http.post<Chat>(this.apiUrl, { id_usuario_dos: idUsuarioDos });
   }
 
-  /** Lista todos los chats del usuario autenticado y actualiza la señal interna */
-  getMisChats(): Observable<ChatsResponse> {
+  /**
+   * Lista todos los chats del usuario autenticado y actualiza la señal interna.
+   * Reutiliza el estado cargado (o la petición en vuelo) salvo que se pase `force = true`.
+   */
+  getMisChats(force = false): Observable<ChatsResponse> {
+    if (!force && this.hasLoaded) {
+      const current = this._chats();
+      return of({ data: current, total: current.length });
+    }
+
+    if (this.inFlightChats$) {
+      return this.inFlightChats$;
+    }
+
     this._isLoading.set(true);
-    return this.http.get<ChatsResponse>(this.apiUrl).pipe(
-      tap({
-        next: (res: ChatsResponse) => {
-          this._chats.set(res.data ?? []);
-          this._isLoading.set(false);
-        },
-        error: () => this._isLoading.set(false),
-      })
+    this.inFlightChats$ = this.http.get<ChatsResponse>(this.apiUrl).pipe(
+      tap((res: ChatsResponse) => {
+        const list = res.data ?? [];
+        this._chats.set(list);
+        this.hasLoaded = true;
+      }),
+      finalize(() => {
+        this._isLoading.set(false);
+        this.inFlightChats$ = null;
+      }),
+      shareReplay(1)
     );
+
+    return this.inFlightChats$;
   }
 
   /** Actualiza o añade un chat a la lista local (Signal) */
@@ -85,8 +135,11 @@ export class ChatService {
     );
   }
 
-  /** Marca todos los mensajes del otro usuario como leídos */
+  /** Marca todos los mensajes del otro usuario como leídos y actualiza unreadCount */
   marcarLeidos(idChat: string): Observable<void> {
+    const target = this._chats().find((c) => c.id_chat === idChat);
+    const unreadInChat = target?.mensajes_sin_leer ?? 0;
+
     return this.http.put<void>(`${this.apiUrl}/${idChat}/leidos`, {}).pipe(
       tap(() => {
         this._chats.update((prev) =>
@@ -101,6 +154,12 @@ export class ChatService {
             return c;
           })
         );
+
+        if (unreadInChat > 0) {
+          this._unreadCount.update((c) => Math.max(0, c - unreadInChat));
+        } else {
+          this.fetchUnreadCount();
+        }
       })
     );
   }
@@ -120,6 +179,10 @@ export class ChatService {
   }
 
   reset(): void {
+    this.hasLoaded = false;
+    this.inFlightChats$ = null;
+    this.unreadCountInFlight = false;
     this._chats.set([]);
+    this._unreadCount.set(0);
   }
 }

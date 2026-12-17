@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { ConfigService } from './config.service';
 import { Notification, NotificationResponse } from '../models/notification.model';
 import { NotificationWsService } from './notification-ws.service';
+import { ChatService } from './chat.service';
 
 @Injectable({ providedIn: 'root' })
 export class NotificationService implements OnDestroy {
@@ -15,6 +16,7 @@ export class NotificationService implements OnDestroy {
   private router = inject(Router);
   private ws = inject(NotificationWsService);
   private configService = inject(ConfigService);
+  private chatService = inject(ChatService);
 
   private get apiUrl() {
     return `${this.configService.apiUrl()}/notificaciones`;
@@ -36,11 +38,14 @@ export class NotificationService implements OnDestroy {
   // ── Estado interno ────────────────────────────────────────────────────────
   private wsSubscription: Subscription | null = null;
   private boundVisibilityHandler = this.onVisibilityChange.bind(this);
+  private initialized = false;
+  private unreadCountInFlight = false;
 
   // ── Inicialización ────────────────────────────────────────────────────────
 
   init(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
+    if (!isPlatformBrowser(this.platformId) || this.initialized) return;
+    this.initialized = true;
 
     // 1. Conexión WebSocket (Notificaciones en tiempo real + Heartbeat)
     this.ws.connect();
@@ -64,6 +69,10 @@ export class NotificationService implements OnDestroy {
                 return exists ? currentList : [event.payload, ...currentList];
               });
             });
+            // Si la notificación corresponde a un nuevo mensaje de chat, refrescar el conteo de chats
+            if (event.payload?.entidad_tipo?.toUpperCase() === 'CHAT') {
+              this.chatService.fetchUnreadCount();
+            }
           }
         } catch (err) {
           console.error('[WS Subscription] Error procesando evento:', err, event);
@@ -85,15 +94,21 @@ export class NotificationService implements OnDestroy {
   private onVisibilityChange(): void {
     if (document.visibilityState === 'visible' && localStorage.getItem('token')) {
       this.fetchUnreadCount();
+      this.chatService.fetchUnreadCount();
     }
   }
 
-  /** UNA petición HTTP liviana */
+  /** UNA petición HTTP liviana (deduplicada si ya hay una en vuelo) */
   private fetchUnreadCount(): void {
-    this.http.get<{ count: number }>(`${this.apiUrl}/unread-count`).subscribe({
-      next: (res) => this.zone.run(() => this._unreadCount.set(res.count)),
-      error: () => {},
-    });
+    if (this.unreadCountInFlight) return;
+    this.unreadCountInFlight = true;
+    this.http
+      .get<{ count: number }>(`${this.apiUrl}/unread-count`)
+      .pipe(finalize(() => (this.unreadCountInFlight = false)))
+      .subscribe({
+        next: (res) => this.zone.run(() => this._unreadCount.set(res.count)),
+        error: () => {},
+      });
   }
 
   // ── HTTP ──────────────────────────────────────────────────────────────────
@@ -193,6 +208,8 @@ export class NotificationService implements OnDestroy {
   }
 
   reset(): void {
+    this.initialized = false;
+    this.unreadCountInFlight = false;
     this.ws.disconnect();
     this.wsSubscription?.unsubscribe();
     this.wsSubscription = null;

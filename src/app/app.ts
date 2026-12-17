@@ -1,4 +1,4 @@
-import { Component, signal, inject, effect, afterNextRender } from '@angular/core';
+import { Component, signal, computed, inject, effect, afterNextRender } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AuthService } from './core/auth/auth.service';
 import { NotificationService } from './core/services/notification.service';
@@ -18,15 +18,21 @@ export class App {
   private readonly notificationService = inject(NotificationService);
   private readonly chatService = inject(ChatService);
 
+  /**
+   * Señal derivada por valor (ID) para que actualizaciones de referencia del objeto usuario
+   * (ej. tras GET /auth/me o patchUsuario) no redispararen init() ni fetchUnreadCount().
+   */
+  private readonly authenticatedUserId = computed(
+    () => this.authService.usuario()?.id_usuario ?? null,
+  );
+
   constructor() {
-    // Inicialización y limpieza reactiva basada en el estado de autenticación del usuario
+    // Inicialización y limpieza reactiva solo cuando cambia la identidad autenticada
     effect(() => {
-      const user = this.authService.usuario();
-      if (user) {
+      const userId = this.authenticatedUserId();
+      if (userId) {
         this.notificationService.init();
-        this.chatService.getMisChats().subscribe({
-          error: (err) => console.error('[App] Error al precargar chats:', err)
-        });
+        this.chatService.fetchUnreadCount();
       } else {
         this.notificationService.reset();
         this.chatService.reset();

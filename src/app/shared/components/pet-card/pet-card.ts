@@ -1,12 +1,11 @@
 import { Component, input, output, computed, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { PetCardModel } from '../../../core/models/pet.model';
 import { PetCardBadgeComponent, BadgeColor } from '../pet-card-badge/pet-card-badge';
 import { ButtonComponent } from '../button/button';
 
 @Component({
   selector: 'app-pet-card',
-  imports: [CommonModule, PetCardBadgeComponent, ButtonComponent],
+  imports: [PetCardBadgeComponent, ButtonComponent],
   templateUrl: './pet-card.html',
   styleUrl: './pet-card.scss',
   host: {
@@ -164,7 +163,7 @@ export class PetCardComponent {
     const estado = p.estado === 1 ? 'Encontrado' : 'Perdido';
     const title = `${estado}: ${p.nombre}`;
     const text = `Ayúdanos a encontrar a ${p.nombre} en ${this.location()}`;
-    const url = window.location.origin + `/pets/${p.id_reporte_mascota}`;
+    const url = window.location.origin + `/reports/${p.id_reporte_mascota}`;
 
     if (navigator.share) {
       try {

@@ -5,12 +5,14 @@
 // Puntos de corte del diseño
 $bp-mobile: 394px;
 $bp-tablet: 744px;
+$bp-tablet-lg: 920px;
 $bp-pc-medium: 1600px;
 $bp-pc-large: 1980px;
 
 $breakpoints: (
   mobile: $bp-mobile,
   tablet: $bp-tablet,
+  tablet-lg: $bp-tablet-lg,
   pc-medium: $bp-pc-medium,
   pc-large: $bp-pc-large
 );
@@ -25,6 +27,20 @@ $breakpoints: (
 // Tablet (hasta 900px)
 @mixin tablet {
   @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+// Tablet grande / Navbar compacto (hasta 920px)
+@mixin tablet-lg {
+  @media (max-width: $bp-tablet-lg) {
+    @content;
+  }
+}
+
+// Desde 921px en adelante (Navbar expandido)
+@mixin desktop-nav {
+  @media (min-width: #{$bp-tablet-lg + 1px}) {
     @content;
   }
 }

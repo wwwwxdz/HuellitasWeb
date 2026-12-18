@@ -1,5 +1,4 @@
 import { Component, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { PetCardModel } from '../../../../core/models/pet.model';
 import { PetsCarouselComponent } from '../../../../shared/components/pets-carousel/pets-carousel';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal.directive';
@@ -7,7 +6,7 @@ import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reve
 @Component({
   selector: 'app-adoption-section',
   standalone: true,
-  imports: [CommonModule, PetsCarouselComponent, ScrollRevealDirective],
+  imports: [PetsCarouselComponent, ScrollRevealDirective],
   templateUrl: './adoption-section.html',
   styleUrl: './adoption-section.scss',
 })

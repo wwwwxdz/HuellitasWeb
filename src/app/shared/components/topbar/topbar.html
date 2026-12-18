@@ -1,5 +1,13 @@
 <div class="topbar">
   <div class="topbar__inner container">
+    <!-- Selector de ubicación (tablet y mobile) -->
+    <button type="button" class="topbar__location" aria-label="Ubicación actual: Nuevo Chimbote">
+      <span class="topbar__icon topbar__icon--pin" aria-hidden="true"></span>
+      <span class="topbar__location-text">Nuevo Chimbote</span>
+      <span class="topbar__icon topbar__icon--arrow" aria-hidden="true"></span>
+    </button>
+
+    <!-- Redes sociales -->
     <div class="topbar__socials">
       <a
         href="https://facebook.com"
@@ -28,11 +36,13 @@
         />
       </a>
     </div>
+
+    <!-- Enlaces informativos -->
     <nav class="topbar__nav" aria-label="Enlaces informativos">
-      <a href="#" class="topbar__link">Sobre Huellitas</a>
-      <a href="#" class="topbar__link">Donar</a>
+      <a href="#" class="topbar__link topbar__link--desktop-only">Sobre Huellitas</a>
+      <a href="#" class="topbar__link topbar__link--desktop-only">Donar</a>
       <a href="#" class="topbar__link">Ayuda</a>
-      <a href="#" class="topbar__link">Contáctanos</a>
+      <a href="#" class="topbar__link topbar__link--desktop-only">Contáctanos</a>
     </nav>
   </div>
 </div>

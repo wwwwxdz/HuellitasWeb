@@ -1,0 +1,155 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.auth-page {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 7rem);
+  background-color: $brand-20;
+  background-image: url("/images/bg1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.8rem 2rem 6.4rem;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  @include mobile {
+    padding: 3.2rem 1.6rem 5.6rem;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 48rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  /* Plantas decorativas inferiores (estructura copiada de adopción/home) */
+  &__plant {
+    position: absolute;
+    bottom: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 13;
+    height: auto;
+
+    &--left {
+      left: 0;
+      width: clamp(24rem, 36vw, 56rem);
+      transform: scaleY(-1);
+    }
+
+    &--center {
+      left: 55%;
+      transform: translateX(-50%);
+      width: clamp(7.5rem, 7.5vw, 11.5rem);
+    }
+
+    &--right {
+      right: 0;
+      width: clamp(16rem, 20vw, 30rem);
+      transform: scaleY(-1);
+    }
+
+    @include tablet {
+      &--left {
+        width: 28rem;
+      }
+
+      &--center {
+        width: 8rem;
+      }
+
+      &--right {
+        width: 16rem;
+      }
+    }
+
+    @include mobile {
+      &--left {
+        width: 15rem;
+      }
+
+      &--center {
+        display: none;
+      }
+
+      &--right {
+        width: 12rem;
+      }
+    }
+  }
+
+  &__env-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1.4rem;
+    background-color: rgba(255, 254, 245, 0.92);
+    border: 1px solid var(--NeutralStroke2-Rest);
+    border-radius: var(--BorderRadius-Circular);
+    position: relative;
+    z-index: 20;
+  }
+
+  &__env-label {
+    @include text-caption-1-strong(var(--NeutralForeground3-Rest));
+
+    &--active {
+      color: $brand-40;
+    }
+  }
+
+  &__env-switch {
+    position: relative;
+    width: 4rem;
+    height: 2rem;
+    background-color: var(--NeutralStroke2-Rest);
+    border: none;
+    border-radius: var(--BorderRadius-Circular);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  &__env-handle {
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background-color: $BrandBackground1-Rest;
+    transition: transform 0.25s ease;
+
+    &--remote {
+      transform: translateX(2rem);
+      background-color: var(--BrandBackground4-Rest);
+    }
+  }
+}
+
+.auth-card {
+  width: 100%;
+  background-color: var(--NeutralBackground2-Rest);
+  border-radius: 2.2rem;
+  padding: 4.8rem 4rem 4rem;
+  box-sizing: border-box;
+  box-shadow: 0 16px 40px rgba(17, 21, 0, 0.28);
+
+  @include mobile {
+    padding: 3.6rem 2.2rem 3.2rem;
+  }
+}

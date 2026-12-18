@@ -1,11 +1,10 @@
 import { Component, ElementRef, QueryList, ViewChildren, model, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-code-input',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './code-input.html',
   styleUrl: './code-input.scss'
 })

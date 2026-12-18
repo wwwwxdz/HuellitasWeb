@@ -16,6 +16,8 @@ import { OptionsDropdownComponent } from '../options-dropdown/options-dropdown';
 import { CommentItemComponent } from '../comment-item/comment-item';
 import { ImageCarouselComponent } from '../image-carousel/image-carousel';
 import { PetReport } from '../../../core/models/pet.model';
+import { formatTimeAgo } from '../../../core/utils/date.utils';
+import { formatLocation } from '../../../core/utils/pet.utils';
 import { Comentario } from '../../../core/models/comment.model';
 import { CommentService } from '../../../core/services/comment.service';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -100,36 +102,11 @@ export class PostCardSocialComponent {
 
   // Métodos de visualización
   get formattedLocation(): string {
-    const loc = this.report().ubicacion;
-    if (!loc) return '';
-
-    const parts = loc
-      .split(',')
-      .map((p) => p.trim())
-      .filter(Boolean);
-    const cleanedParts = parts.filter((p) => {
-      const lower = p.toLowerCase();
-      if (lower === 'perú' || lower === 'peru') return false;
-      if (/^\d+$/.test(lower)) return false;
-      return true;
-    });
-
-    if (cleanedParts.length > 3) {
-      return cleanedParts.slice(0, 3).join(', ');
-    }
-    return cleanedParts.join(', ');
+    return formatLocation(this.report().ubicacion, 3);
   }
 
   getTimeAgo(creado_en: string): string {
-    if (!creado_en) return '';
-    const diff = Date.now() - new Date(creado_en).getTime();
-    const mins = Math.floor(diff / 60000);
-    const hours = Math.floor(diff / 3600000);
-    const days = Math.floor(diff / 86400000);
-    if (mins < 1) return 'Hace un momento';
-    if (mins < 60) return `Hace ${mins}m`;
-    if (hours < 24) return `Hace ${hours}h`;
-    return `Hace ${days}d`;
+    return creado_en ? formatTimeAgo(creado_en) : '';
   }
 
   getImages(): string[] {

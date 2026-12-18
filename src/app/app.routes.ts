@@ -11,22 +11,32 @@ export const routes: Routes = [
     loadComponent: () => import('./features/pets/list/pets-list').then((m) => m.PetsListComponent),
   },
   {
-    path: 'pets/map',
+    path: 'map',
     loadComponent: () => import('./features/pets/map/map').then((m) => m.MapComponent),
   },
   {
-    path: 'pets/report',
+    path: 'maps',
+    redirectTo: 'map',
+    pathMatch: 'full',
+  },
+  {
+    path: 'report',
     loadComponent: () => import('./features/pets/report/report').then((m) => m.ReportComponent),
     canActivate: [authGuard],
   },
   {
-    path: 'pets/reports',
+    path: 'reports',
     loadComponent: () => import('./features/pets/reports/reports').then((m) => m.ReportsComponent),
   },
   {
-    path: 'pets/reports/detail/:id',
+    path: 'reports/:id',
     loadComponent: () => import('./features/pets/detail/detail').then((m) => m.PetDetailComponent),
   },
+  // Redirects retrocompatibles de rutas /pets/* antiguas
+  { path: 'pets/map', redirectTo: 'map', pathMatch: 'full' },
+  { path: 'pets/report', redirectTo: 'report', pathMatch: 'full' },
+  { path: 'pets/reports', redirectTo: 'reports', pathMatch: 'full' },
+  { path: 'pets/reports/detail/:id', redirectTo: 'reports/:id', pathMatch: 'full' },
   {
     path: 'login',
     loadComponent: () => import('./features/auth/auth/auth').then((m) => m.AuthComponent),

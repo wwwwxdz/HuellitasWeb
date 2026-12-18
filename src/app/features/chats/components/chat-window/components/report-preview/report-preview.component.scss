@@ -1,31 +1,44 @@
+@use "styles/variables" as *;
+@use "styles/typography" as *;
+
 .report-preview-modal {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 8px 0;
+  gap: 2rem;
+  padding: 0.8rem 0;
 
   .report-header {
     display: flex;
-    gap: 16px;
+    gap: 1.6rem;
     align-items: flex-start;
 
     .report-img-wrapper {
-      width: 100px;
-      height: 100px;
-      border-radius: var(--CornerRadius-120);
+      width: 10rem;
+      height: 10rem;
+      border-radius: 1.6rem;
       overflow: hidden;
       flex-shrink: 0;
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
+      background: var(--NeutralBackground2-Rest);
+      border: 1px solid var(--NeutralStroke2-Rest);
 
-      img { width: 100%; height: 100%; object-fit: cover; }
-      .no-img { 
-        width: 100%; 
-        height: 100%; 
-        display: flex; 
-        align-items: center; 
-        justify-content: center; 
-        i { font-size: 32px; opacity: 0.2; } 
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .no-img {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+          font-size: 3.2rem;
+          color: var(--NeutralForeground3-Rest);
+          opacity: 0.4;
+        }
       }
     }
 
@@ -33,67 +46,76 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 0.6rem;
 
-      h3 { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
-
+      h3 {
+        @include text-subtitle-1(var(--BrandForeground3-Rest));
+        margin: 0;
+      }
 
       .location {
         margin: 0;
-        font-size: 0.85rem;
-        color: var(--text-muted);
+        font-size: 1.35rem;
+        color: var(--NeutralForeground3-Rest);
         display: flex;
         align-items: center;
-        gap: 4px;
-        i { font-size: 1rem; color: var(--primary); }
+        gap: 0.5rem;
+
+        i {
+          font-size: 1.6rem;
+          color: var(--BrandBackground4-Rest);
+        }
       }
     }
   }
 
   h4 {
-    margin: 0 0 8px;
-    font-size: 0.85rem;
+    margin: 0 0 0.8rem;
+    @include text-caption-1(var(--NeutralForeground3-Rest));
     font-weight: 700;
-    color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.06em;
   }
 
   .report-description {
     p {
       margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-main);
+      font-family: $font-main;
+      font-size: 1.45rem;
+      color: $NeutralForeground1-Rest;
       line-height: 1.6;
-      background: var(--bg-input);
-      padding: 12px;
-      border-radius: var(--BorderRadius-XLarge);
-      border-left: 3px solid var(--primary);
+      background: var(--NeutralBackground2-Rest);
+      padding: 1.4rem 1.6rem;
+      border-radius: 1.4rem;
+      border-left: 4px solid $BrandBackground1-Rest;
     }
   }
 
   .message-sent-section {
     .msg-preview-area {
       width: 100%;
-      min-height: 100px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--BorderRadius-XLarge);
-      padding: 12px;
-      color: var(--text-main);
-      font-size: 0.9rem;
-      font-family: inherit;
+      min-height: 10rem;
+      background: var(--NeutralBackground2-Rest);
+      border: 1px solid var(--NeutralStroke2-Rest);
+      border-radius: 1.4rem;
+      padding: 1.2rem 1.4rem;
+      color: $NeutralForeground1-Rest;
+      font-size: 1.4rem;
+      font-family: $font-main;
       line-height: 1.5;
       resize: none;
       outline: none;
-      
-      &:focus { border-color: var(--primary); }
+      box-sizing: border-box;
+
+      &:focus {
+        background: var(--NeutralBackground1-Rest);
+        border-color: var(--BrandStroke2-Rest);
+      }
     }
 
     .msg-date {
-      margin: 6px 0 0;
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      margin: 0.6rem 0 0;
+      @include text-caption-1(var(--NeutralForeground3-Rest));
       text-align: right;
     }
   }
@@ -101,6 +123,6 @@
   .modal-actions {
     display: flex;
     justify-content: flex-end;
-    margin-top: 8px;
+    margin-top: 0.8rem;
   }
 }

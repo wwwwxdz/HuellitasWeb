@@ -3,16 +3,20 @@
 
 .pets-list-page {
   min-height: 100vh;
-  padding: 2rem 0 5rem;
-  background-color: var(--bg-dark);
-  transition: var(--theme-transition);
-  font-family: var(--font-body), sans-serif;
+  padding: 3.2rem 0 7rem;
+  background-color: var(--NeutralBackground3-Rest);
+  color: $NeutralForeground1-Rest;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  @include mobile {
+    padding: 2.4rem 0 5rem;
+  }
 
   &__tabs {
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.8rem;
     flex-wrap: wrap;
   }
 }
@@ -22,8 +26,8 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
 
   @include mobile {
     flex-direction: column;
@@ -31,39 +35,32 @@
   }
 
   h1 {
-    font-family: $font-house;
-    font-size: clamp(2.4rem, 4vw, 3.6rem);
-    font-weight: 400;
-    color: var(--text-main);
-    margin: 0 0 0.35rem 0;
-    letter-spacing: 0.5px;
-    transition: var(--theme-transition);
+    @include text-title-1(var(--BrandForeground3-Rest));
+    margin: 0 0 0.4rem 0;
   }
 
   p {
-    font-size: 1.4rem;
-    font-family: var(--font-body), sans-serif;
-    color: var(--text-muted);
+    @include text-body-1($NeutralForeground2-Rest);
     margin: 0;
     line-height: 1.5;
-    transition: var(--theme-transition);
   }
 }
 
 .results-count {
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-family: var(--font-brand), sans-serif;
-  color: var(--text-muted);
+  @include text-caption-1-strong(var(--BrandForeground3-Rest));
+  background-color: var(--NeutralBackground1-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--BorderRadius-Circular);
   white-space: nowrap;
-  transition: var(--theme-transition);
 }
 
 .main-layout {
   display: flex;
   flex-direction: row;
-  gap: 2rem;
+  gap: 2.4rem;
   align-items: flex-start;
+  margin-top: 2rem;
 
   @include tablet {
     flex-direction: column;
@@ -74,7 +71,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 2rem;
   min-width: 0;
   width: 100%;
 }
@@ -82,26 +79,29 @@
 .mini-map-banner {
   position: relative;
   width: 100%;
-  height: 220px;
+  height: 22rem;
   border-radius: var(--CornerRadius-240);
   overflow: hidden;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-card);
+  border: 2px solid var(--NeutralStroke2-Rest);
+  background-color: var(--NeutralBackground1-Rest);
+  box-shadow: 0 6px 20px rgba(28, 35, 0, 0.06);
   flex-shrink: 0;
   cursor: pointer;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 
   &:hover {
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    border-color: $BrandBackground1-Rest;
+    box-shadow: 0 10px 26px rgba(28, 35, 0, 0.12);
 
     .expand-map-btn {
-      background-color: var(--primary-color);
-      color: #ffffff;
+      background-color: var(--BrandBackground4-Rest);
+      color: var(--NeutralForegroundOnBrand-Rest);
       transform: translateY(-2px);
 
       i {
-        color: #ffffff;
+        color: var(--NeutralForegroundOnBrand-Rest);
       }
     }
   }
@@ -115,28 +115,25 @@
 
   .expand-map-btn {
     position: absolute;
-    bottom: 14px;
-    left: 14px;
+    bottom: 1.4rem;
+    left: 1.4rem;
     z-index: 1001;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    background-color: rgba(255, 255, 255, 0.95);
+    gap: 0.8rem;
+    padding: 1rem 2rem;
+    background-color: $brand-30;
     border: none;
     border-radius: var(--BorderRadius-Circular);
-    font-size: 1.3rem;
-    font-weight: 700;
-    font-family: var(--font-brand), sans-serif;
-    color: #0f172a;
+    @include text-body-1-strong($NeutralForegroundOnBrand-Rest);
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 16px rgba(17, 21, 0, 0.25);
     pointer-events: none;
     transition: all 0.25s ease;
 
     i {
-      font-size: 1.6rem;
-      color: var(--primary-color);
+      font-size: 1.7rem;
+      color: var(--BrandForeground1-Rest2);
       transition: color 0.25s ease;
     }
   }
@@ -144,12 +141,21 @@
 
 .pets-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+  gap: 2rem;
   width: 100%;
+
+  app-pet-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--NeutralStroke2-Rest);
+    box-shadow: 0 4px 14px rgba(28, 35, 0, 0.05);
+  }
 
   @include mobile {
     grid-template-columns: 1fr;
+    gap: 1.6rem;
   }
 }
 
@@ -164,31 +170,41 @@
 }
 
 .skeleton-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--CornerRadius-240);
+  background-color: var(--NeutralBackground1-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: var(--CornerRadius-160);
   overflow: hidden;
 }
 
 .skeleton-img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: linear-gradient(90deg, var(--bg-input) 25%, var(--border-color) 50%, var(--bg-input) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--NeutralBackground5-Rest) 25%,
+    var(--NeutralBackground2-Rest) 50%,
+    var(--NeutralBackground5-Rest) 75%
+  );
   background-size: 400px 100%;
   animation: shimmer 1.4s ease infinite;
 }
 
 .skeleton-body {
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1.4rem 1.6rem 1.8rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.9rem;
 }
 
 .skeleton-line {
-  height: 14px;
-  border-radius: var(--BorderRadius-XLarge);
-  background: linear-gradient(90deg, var(--bg-input) 25%, var(--border-color) 50%, var(--bg-input) 75%);
+  height: 1.4rem;
+  border-radius: var(--BorderRadius-Circular);
+  background: linear-gradient(
+    90deg,
+    var(--NeutralBackground5-Rest) 25%,
+    var(--NeutralBackground2-Rest) 50%,
+    var(--NeutralBackground5-Rest) 75%
+  );
   background-size: 400px 100%;
   animation: shimmer 1.4s ease infinite;
 }
@@ -196,17 +212,15 @@
 .error-banner {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  background-color: rgba(220, 38, 38, 0.08);
-  border: 1px solid rgba(220, 38, 38, 0.2);
+  gap: 1.2rem;
+  padding: 1.4rem 1.8rem;
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
   border-radius: var(--CornerRadius-160);
-  font-size: 1.3rem;
-  font-family: var(--font-body), sans-serif;
-  color: #dc2626;
+  @include text-body-1(var(--danger-text));
 
   i {
-    font-size: 1.8rem;
+    font-size: 2rem;
     flex-shrink: 0;
   }
 
@@ -215,19 +229,17 @@
   }
 
   button {
-    padding: 8px 18px;
-    background-color: #dc2626;
-    color: white;
+    padding: 0.8rem 1.8rem;
+    background-color: #c43501;
+    color: var(--Colors-Neutral-White);
     border: none;
     border-radius: var(--BorderRadius-Circular);
-    font-size: 1.2rem;
-    font-weight: 700;
-    font-family: var(--font-brand), sans-serif;
+    @include text-caption-1-strong($NeutralForegroundOnBrand-Rest);
     cursor: pointer;
     flex-shrink: 0;
 
     &:hover {
-      opacity: 0.85;
+      opacity: 0.88;
     }
   }
 }
@@ -239,19 +251,22 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  padding: 4rem 2rem;
+  padding: 5rem 2rem;
   text-align: center;
-  color: var(--text-muted);
+  background-color: var(--NeutralBackground1-Rest);
+  border: 1px dashed var(--NeutralStroke2-Rest);
+  border-radius: var(--CornerRadius-240);
 
   i {
-    font-size: 3.5rem;
-    opacity: 0.5;
+    font-size: 4rem;
+    color: $BrandBackground1-Rest;
+    opacity: 0.6;
   }
 
   p {
-    font-size: 1.4rem;
-    font-family: var(--font-body), sans-serif;
-    max-width: 320px;
+    @include text-body-1($NeutralForeground2-Rest);
+    max-width: 34rem;
+    margin: 0;
     line-height: 1.5;
   }
 }
@@ -260,26 +275,27 @@
   grid-column: 1 / -1;
   display: flex;
   justify-content: center;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   width: 100%;
 }
 
 .load-more-btn {
-  padding: 14px 32px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
+  padding: 1.3rem 3.2rem;
+  background-color: var(--BrandBackground4-Rest);
+  border: none;
+  color: var(--NeutralForegroundOnBrand-Rest);
   border-radius: var(--BorderRadius-Circular);
-  font-family: var(--font-brand), sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
+  @include text-body-1-strong($NeutralForegroundOnBrand-Rest);
   cursor: pointer;
-  transition: all 0.2s ease, var(--theme-transition);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover:not(:disabled) {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-    background-color: rgba($primary-color, 0.08);
+    background-color: var(--BrandBackground4-Hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(229, 119, 0, 0.28);
   }
 
   &:disabled {

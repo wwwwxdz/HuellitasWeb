@@ -7,17 +7,17 @@
   flex-direction: column;
   gap: 3.5rem;
   width: 100%;
-  background-color: $gray-90;
+  background-color: var(--NeutralBackground3-Rest);
   padding: 13rem 0 6rem;
   box-sizing: border-box;
   overflow: hidden;
 
   @include tablet {
-    padding: 10rem 0 5rem;
+    padding: 15rem 0 5rem;
   }
 
   @include mobile {
-    padding: 8rem 0 4rem;
+    padding: 17rem 0 4rem;
   }
 
   /* Ola decorativa superior detrás de las plantas */
@@ -78,29 +78,30 @@
 
     @include tablet {
       &--left {
-        width: 36rem;
+        width: 54rem;
       }
 
       &--center {
-        width: 8rem;
+        left: auto;
+        right: -5.5rem;
+        transform: scaleY(-1);
+        width: 10rem;
       }
 
       &--right {
-        width: 16rem;
+        display: none;
       }
     }
 
     @include mobile {
       &--left {
-        width: 20rem;
+        width: 50rem;
+        max-width: none;
       }
 
-      &--center {
-        display: none;
-      }
-
+      &--center,
       &--right {
-        width: 11rem;
+        display: none;
       }
     }
   }
@@ -133,11 +134,19 @@
   &__title {
     @include text-title-1($brand-40);
     margin: 0;
+
+    @include tablet {
+      max-width: 52rem;
+    }
   }
 
   &__subtitle {
     @include text-body-1($NeutralForeground1-Rest);
     max-width: 62rem;
     margin: 0;
+
+    @include tablet {
+      max-width: 50rem;
+    }
   }
 }

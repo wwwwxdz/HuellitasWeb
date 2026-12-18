@@ -3,61 +3,76 @@
 .chat-input-bar {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
+  gap: 1.2rem;
   padding: 1.2rem 1.6rem;
-  background: var(--bg-card);
-  border-top: 1px solid var(--border-color);
+  background: var(--NeutralBackground1-Rest);
+  border-top: 1px solid var(--NeutralStroke2-Rest);
   border-left: none;
   border-right: none;
   border-bottom: none;
-  border-radius: var(--BorderRadius-None);
+  border-radius: 0;
   flex-shrink: 0;
   z-index: 10;
-  
+
   @media (min-width: 768px) {
-    margin: 0 1.6rem 1.6rem;
-    border-radius: var(--CornerRadius-240);
-    border: 1px solid var(--border-color);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    backdrop-filter: blur(10px);
+    margin: 0 1.8rem 1.6rem;
+    border-radius: 2.2rem;
+    border: 1px solid var(--NeutralStroke2-Rest);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
   }
 }
 
 .msg-input {
   flex: 1;
-  background: var(--bg-input);
-  border: 1px solid var(--border-color);
+  background: var(--NeutralBackground2-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
   border-radius: var(--BorderRadius-Circular);
-  padding: 1.2rem 1.8rem;
-  color: var(--text-main);
-  font-family: var(--font-body), sans-serif;
-  font-size: 1.5rem;
+  padding: 1.1rem 1.8rem;
+  color: $NeutralForeground1-Rest;
+  font-family: $font-main;
+  font-size: 1.45rem;
   resize: none;
   outline: none;
-  max-height: 120px;
+  max-height: 12rem;
   line-height: 1.5;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 
-  &::placeholder { color: var(--text-muted); }
-  &:focus { border-color: var(--primary-color); }
+  &::placeholder {
+    color: var(--NeutralForeground3-Rest);
+  }
+
+  &:focus {
+    background: var(--NeutralBackground1-Rest);
+    border-color: var(--BrandStroke2-Rest);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.16);
+  }
 }
 
 .send-btn {
-  width: 44px;
-  height: 44px;
+  width: 4.4rem;
+  height: 4.4rem;
   border-radius: 50%;
-  background: var(--primary-color);
+  background: var(--BrandBackground4-Rest);
   border: none;
-  color: #fff;
+  color: $NeutralForegroundOnBrand-Rest;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: opacity 0.15s, transform 0.15s;
+  transition: background-color 0.18s ease, transform 0.15s ease, opacity 0.15s ease;
 
-  &:hover:not(:disabled) { opacity: 0.85; }
-  &:disabled { opacity: 0.3; cursor: not-allowed; }
+  &:hover:not(:disabled) {
+    background: var(--BrandBackground4-Hover);
+    transform: translateY(-1px);
+  }
 
-  i { font-size: 2.0rem; }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  i {
+    font-size: 2rem;
+  }
 }

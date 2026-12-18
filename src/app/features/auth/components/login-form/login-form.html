@@ -1,0 +1,130 @@
+@if (error()) {
+  <div class="auth-card__alert auth-card__alert--error" role="alert">
+    <i class="material-icons" aria-hidden="true">error_outline</i>
+    <span>{{ error() }}</span>
+  </div>
+}
+@if (successMessage()) {
+  <div class="auth-card__alert auth-card__alert--success" role="status">
+    <i class="material-icons" aria-hidden="true">check_circle</i>
+    <span class="auth-card__alert-text">{{ successMessage() }}</span>
+  </div>
+}
+
+<!-- Contenedor de título y subtítulo (gap 1.6rem) -->
+<header class="auth-card__header">
+  <h1 class="auth-card__title">Cada huellita cuenta contigo</h1>
+  <p class="auth-card__subtitle">Inicia sesión para reunir mascotas con sus familias.</p>
+</header>
+
+<!-- Contenedor de botones sociales (gap 1.2rem) -->
+<div class="auth-card__social">
+  <button type="button" class="auth-card__social-btn">
+    <img src="/icons/googleIcon.svg" alt="" class="auth-card__social-icon" aria-hidden="true" />
+    <span>Continuar con Google</span>
+  </button>
+  <button type="button" class="auth-card__social-btn">
+    <img src="/icons/facebookIcon.svg" alt="" class="auth-card__social-icon" aria-hidden="true" />
+    <span>Continuar con Facebook</span>
+  </button>
+</div>
+
+<!-- Contenedor divisor: línea | texto | línea (gap 2rem) -->
+<div class="auth-card__divider" aria-hidden="true">
+  <div class="auth-card__divider-line"></div>
+  <div class="auth-card__divider-text">o ingresa con tu correo</div>
+  <div class="auth-card__divider-line"></div>
+</div>
+
+<!-- Contenedor completo del formulario (gap 2rem entre inputs+checkbox y acciones) -->
+<form class="auth-card__form" (ngSubmit)="onLogin()" #loginForm="ngForm">
+  <!-- Contenedor desde correo hasta checkbox (gap 1.2rem) -->
+  <div class="auth-card__inputs-block">
+    <!-- Contenedor de correo electrónico y contraseña (gap 1rem / 10px) -->
+    <div class="auth-card__fields">
+      <div class="auth-card__field">
+        <label class="auth-card__label" for="login-email">Correo Electrónico</label>
+        <div class="auth-card__input-wrap">
+          <i class="material-icons auth-card__input-icon" aria-hidden="true">mail_outline</i>
+          <input
+            class="auth-card__input"
+            type="email"
+            id="login-email"
+            name="email"
+            [(ngModel)]="loginData.email"
+            (keydown)="handleEmailKeyDown($event)"
+            placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="auth-card__field">
+        <label class="auth-card__label" for="login-password">Contraseña</label>
+        <div class="auth-card__input-wrap">
+          <i class="material-icons auth-card__input-icon" aria-hidden="true">lock_outline</i>
+          <input
+            class="auth-card__input auth-card__input--with-eye"
+            [type]="showPassword() ? 'text' : 'password'"
+            id="login-password"
+            name="password"
+            [(ngModel)]="loginData.password"
+            placeholder="••••••••••••"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            class="auth-card__eye-btn"
+            (click)="showPassword.set(!showPassword())"
+            aria-label="Mostrar u ocultar contraseña"
+          >
+            @if (showPassword()) {
+              <i class="material-icons" aria-hidden="true">visibility</i>
+            } @else {
+              <span class="auth-card__eye-closed" aria-hidden="true"></span>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fila Recuérdame + Olvidé mi Contraseña -->
+    <div class="auth-card__options">
+      <label class="auth-card__remember">
+        <input
+          type="checkbox"
+          name="rememberMe"
+          [(ngModel)]="rememberMe"
+          class="auth-card__checkbox"
+        />
+        <span class="auth-card__checkbox-box" aria-hidden="true">
+          <i class="material-icons">check</i>
+        </span>
+        <span class="auth-card__remember-label">Recuérdame</span>
+      </label>
+
+      <a routerLink="/recover" class="auth-card__forgot">Olvidé mi Contraseña</a>
+    </div>
+  </div>
+
+  <!-- Contenedor de botón Iniciar Sesión + ¿No tienes cuenta? (gap 1.2rem) -->
+  <div class="auth-card__actions">
+    <button type="submit" class="auth-card__submit" [disabled]="isLoading()">
+      @if (isLoading()) {
+        <span class="auth-card__spinner"></span>
+        <span>Ingresando...</span>
+      } @else {
+        <span>Iniciar Sesión</span>
+      }
+    </button>
+
+    <p class="auth-card__switch">
+      <span>¿No tienes cuenta?</span>
+      <button type="button" class="auth-card__switch-link" (click)="switchToRegister.emit()">
+        Regístrate
+      </button>
+    </p>
+  </div>
+</form>

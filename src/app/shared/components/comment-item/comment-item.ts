@@ -2,6 +2,7 @@ import { Component, input, output, model, inject, computed } from '@angular/core
 
 import { FormsModule } from '@angular/forms';
 import { Comentario } from '../../../core/models/comment.model';
+import { formatTimeAgo } from '../../../core/utils/date.utils';
 import { AuthService } from '../../../core/auth/auth.service';
 import { MentionInputDirective } from '../../directives/mention-input.directive';
 import { MentionHighlightPipe } from '../../pipes/mention-highlight.pipe';
@@ -107,14 +108,6 @@ export class CommentItemComponent {
   }
 
   getTimeAgo(creado_en: string | Date): string {
-    if (!creado_en) return '';
-    const diff = Date.now() - new Date(creado_en).getTime();
-    const mins = Math.floor(diff / 60000);
-    const hours = Math.floor(diff / 3600000);
-    const days = Math.floor(diff / 86400000);
-    if (mins < 1) return 'Hace un momento';
-    if (mins < 60) return `Hace ${mins}m`;
-    if (hours < 24) return `Hace ${hours}h`;
-    return `Hace ${days}d`;
+    return creado_en ? formatTimeAgo(creado_en) : '';
   }
 }

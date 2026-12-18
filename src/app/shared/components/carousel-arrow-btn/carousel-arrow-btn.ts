@@ -1,10 +1,9 @@
 import { Component, input, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-carousel-arrow-btn',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './carousel-arrow-btn.html',
   styleUrl: './carousel-arrow-btn.scss',
 })

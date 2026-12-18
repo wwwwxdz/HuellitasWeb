@@ -9,7 +9,7 @@
     <div class="nav-links-desktop">
       <a routerLink="/pets" routerLinkActive="active">Reportes</a>
       <a routerLink="/adoptions" routerLinkActive="active">Adopciones</a>
-      <a routerLink="/pets/map" routerLinkActive="active">Mapa</a>
+      <a routerLink="/map" routerLinkActive="active">Mapa</a>
       <a routerLink="/reencuentros" routerLinkActive="active">Reencuentros</a>
     </div>
 
@@ -19,7 +19,7 @@
       <div class="nav-actions-desktop">
         <div class="nav-report-wrap">
           <app-button
-            routerLink="/pets/report"
+            routerLink="/report"
             variant="primary"
             size="md"
             shape="pill"
@@ -187,6 +187,15 @@
             </div>
           </div>
       } @else {
+        <button
+          type="button"
+          class="btn-icon-circle nav-theme-btn"
+          (click)="themeService.toggleTheme()"
+          [title]="themeService.theme() === 'light' ? 'Activar modo noche' : 'Activar modo día'"
+          [attr.aria-label]="themeService.theme() === 'light' ? 'Activar modo noche' : 'Activar modo día'"
+        >
+          <i class="material-icons">{{ themeService.theme() === 'light' ? 'dark_mode' : 'light_mode' }}</i>
+        </button>
         <app-button routerLink="/login" variant="outline" class="btn-login">
           Iniciar Sesión
         </app-button>
@@ -221,13 +230,13 @@
       <a routerLink="/adoptions" routerLinkActive="active" (click)="closeMobileMenu()"
         >Adopciones</a
       >
-      <a routerLink="/pets/map" routerLinkActive="active" (click)="closeMobileMenu()">Mapa</a>
+      <a routerLink="/map" routerLinkActive="active" (click)="closeMobileMenu()">Mapa</a>
       <a routerLink="/reencuentros" routerLinkActive="active" (click)="closeMobileMenu()"
         >Reencuentros</a
       >
 
       <a
-        routerLink="/pets/report"
+        routerLink="/report"
         class="mobile-theme-toggle mobile-report-link"
         (click)="closeMobileMenu()"
       >

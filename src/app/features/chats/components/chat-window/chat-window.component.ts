@@ -17,6 +17,7 @@ import { RouterModule } from '@angular/router';
 import { finalize, from } from 'rxjs';
 import { Chat, Mensaje } from '../../../../core/models/chat.model';
 import { ChatService } from '../../../../core/services/chat.service';
+import { getAvatarUrl } from '../../../../core/utils/pet.utils';
 import { ChatWsService } from '../../../../core/services/chat-ws.service';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { FlagService } from '../../../../core/services/flag.service';
@@ -152,7 +153,7 @@ export class ChatWindowComponent {
   }
 
   getAvatar(nombre: string, foto: string): string {
-    return foto || `https://ui-avatars.com/api/?name=${encodeURIComponent(nombre)}&background=106063&color=fff&size=64`;
+    return getAvatarUrl(nombre, foto, 64);
   }
 
   openFlagChat(): void {

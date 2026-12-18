@@ -1,5 +1,6 @@
 import { Component, input, output, computed } from '@angular/core';
 import { PetCardModel, PetReport } from '../../../core/models/pet.model';
+import { formatLocation, getPetStatusMeta } from '../../../core/utils/pet.utils';
 
 @Component({
   selector: 'app-mini-pet-card',
@@ -29,19 +30,9 @@ export class MiniPetCardComponent {
     return '/images/pet-max.png';
   });
 
-  statusClass = computed(() => {
-    const estado = this.pet().estado;
-    return estado === 1 ? 'encontrado' :
-           estado === 2 ? 'perdido' :
-           estado === 3 ? 'avistado' : 'reunido';
-  });
-
-  statusLabel = computed(() => {
-    const estado = this.pet().estado;
-    return estado === 1 ? 'Encontrado' :
-           estado === 2 ? 'Perdido' :
-           estado === 3 ? 'Avistado' : 'Reunido';
-  });
+  private readonly statusMeta = computed(() => getPetStatusMeta(this.pet().estado));
+  statusClass = computed(() => this.statusMeta().key);
+  statusLabel = computed(() => this.statusMeta().label);
 
   speciesOrBreed = computed(() => {
     const p = this.pet();
@@ -66,22 +57,7 @@ export class MiniPetCardComponent {
 
   formattedLocation = computed(() => {
     const p = this.pet();
-    const loc = p.ubicacion;
-    if (!loc) {
-      return [p.distrito, p.departamento].filter(Boolean).join(', ');
-    }
-
-    const parts = loc.split(',').map(part => part.trim()).filter(Boolean);
-    const cleanedParts = parts.filter(part => {
-      const lower = part.toLowerCase();
-      if (lower === 'perú' || lower === 'peru') return false;
-      if (/^\d+$/.test(lower)) return false;
-      return true;
-    });
-
-    if (cleanedParts.length > 2) {
-      return cleanedParts.slice(0, 2).join(', ');
-    }
-    return cleanedParts.join(', ');
+    const formatted = formatLocation(p.ubicacion, 2);
+    return formatted || [p.distrito, p.departamento].filter(Boolean).join(', ');
   });
 }

@@ -10,18 +10,24 @@
 
 .features-section {
   position: relative;
-  background-color: $gray-90;
-  overflow: visible;
+  background-color: var(--NeutralBackground3-Rest);
+  overflow-x: clip;
+  overflow-y: visible;
   width: 100%;
   box-sizing: border-box;
   height: 68.1rem;
+
+  @include tablet {
+    height: auto;
+  }
 
   /* Huellitas decorativas en las esquinas */
   &__deco-paws {
     position: absolute;
     z-index: 1;
     pointer-events: none;
-    width: clamp(260px, 24vw, 366px);
+    width: 36.6rem;
+    max-width: none;
 
     &--left {
       top: -5rem;
@@ -31,12 +37,21 @@
     &--right {
       top: -5rem;
       right: 0;
+      transform: scaleX(-1);
     }
 
     @include mobile {
-      width: 160px;
+      width: 18rem;
       top: -3.5rem;
       opacity: 0.6;
+
+      &--left {
+        left: -13rem;
+      }
+
+      &--right {
+        right: -13rem;
+      }
     }
   }
 
@@ -52,7 +67,11 @@
     z-index: 5;
     box-sizing: border-box;
     gap: 5.2rem;
-    padding: 10rem 0rem 8rem 0rem;
+    padding: 10rem 0rem 6rem 0rem;
+
+    @include mobile {
+      padding: 10rem 0rem 0rem 0rem;
+    }
   }
 
   /* Encabezado centrado */
@@ -75,23 +94,22 @@
     @include text-body-2($NeutralForeground1-Rest);
   }
 
-  /* Fila horizontal de tarjetas (recto con scroll en pantallas pequeñas) */
+  /* Fila horizontal de tarjetas (2×2 en tablet, scroll horizontal en mobile) */
   &__grid {
-    @include horizontal-scroll-track(
-      $gap: 2rem,
-      $padding-inline: 0,
-      $padding-top: 2.5rem,
-      $padding-bottom: 1rem
-    );
+    @include horizontal-scroll-track($gap: 2rem, $padding-inline: 0, $padding-top: 2.5rem, $padding-bottom: 1rem);
 
     @include tablet {
-      gap: 1.6rem;
-      @include horizontal-scroll-padding(2.4rem);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.4rem;
+      row-gap: 4.4rem;
+      overflow: visible;
+      padding: 2.5rem 3.2rem 1rem;
+      cursor: auto;
     }
 
     @include mobile {
-      gap: 1.6rem;
-      @include horizontal-scroll-padding(1.6rem);
+      @include horizontal-scroll-track($gap: 1.6rem, $padding-inline: 3rem, $padding-bottom: 1rem);
     }
   }
 }
@@ -114,11 +132,14 @@
   user-select: none;
 
   @include tablet {
-    flex: 0 0 28rem;
+    width: 100%;
+    min-width: 0;
   }
 
   @include mobile {
     flex: 0 0 28rem;
+    min-width: 28rem;
+    width: 28rem;
   }
 
   &:hover {

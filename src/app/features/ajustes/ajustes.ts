@@ -6,6 +6,7 @@ import { AuthService } from '../../core/auth/auth.service';
 import { UserService } from '../../core/services/user.service';
 import { CloudinaryService } from '../../core/services/cloudinary.service';
 import { LocationService } from '../../core/services/location.service';
+import { getAvatarUrl } from '../../core/utils/pet.utils';
 import { MapComponent } from '../../features/pets/components/map-component/map-component';
 import { Navbar } from '../../shared/components/navbar/navbar';
 import { Footer } from '../../shared/components/footer/footer';
@@ -131,7 +132,7 @@ export class AjustesComponent implements OnInit {
   }
 
   crearReporte(): void {
-    this.router.navigate(['/pets/report']);
+    this.router.navigate(['/report']);
   }
 
   private buildForms(): void {
@@ -475,11 +476,7 @@ export class AjustesComponent implements OnInit {
 
   // ── Helpers ─────────────────────────────────────────────────────
   get currentPhotoSrc(): string {
-    return (
-      this.previewUrl() ||
-      this.usuario()?.foto_perfil ||
-      `https://ui-avatars.com/api/?name=${encodeURIComponent(this.usuario()?.nombre || 'U')}&background=3c818a&color=fff`
-    );
+    return this.previewUrl() || getAvatarUrl(this.usuario()?.nombre, this.usuario()?.foto_perfil, 128);
   }
 
   get charCount(): number {

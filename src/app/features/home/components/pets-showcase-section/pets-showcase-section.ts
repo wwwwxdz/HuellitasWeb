@@ -1,5 +1,4 @@
 import { Component, OnInit, signal, computed, inject, viewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { PetService } from '../../../../core/services/pet.service';
 import { PetCardModel } from '../../../../core/models/pet.model';
 import { PetsCarouselComponent } from '../../../../shared/components/pets-carousel/pets-carousel';
@@ -12,7 +11,7 @@ import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reve
 @Component({
   selector: 'app-pets-showcase-section',
   standalone: true,
-  imports: [CommonModule, PetsCarouselComponent, ShowcaseTabsComponent, ScrollRevealDirective],
+  imports: [PetsCarouselComponent, ShowcaseTabsComponent, ScrollRevealDirective],
   templateUrl: './pets-showcase-section.html',
   styleUrl: './pets-showcase-section.scss',
 })

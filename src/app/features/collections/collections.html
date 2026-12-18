@@ -87,7 +87,7 @@
         @for (item of displayedItems(); track item.id) {
           <article class="saved-card">
             <a
-              [routerLink]="['/pets/reports/detail', item.reportId]"
+              [routerLink]="['/reports', item.reportId]"
               class="saved-card__media"
               aria-label="Ver detalle del reporte"
             >
@@ -100,7 +100,7 @@
 
             <div class="saved-card__body">
               <div class="saved-card__info">
-                <a [routerLink]="['/pets/reports/detail', item.reportId]" class="saved-card__title">
+                <a [routerLink]="['/reports', item.reportId]" class="saved-card__title">
                   {{ item.title }}
                 </a>
 

@@ -1,0 +1,190 @@
+@if (error()) {
+  <div class="auth-card__alert auth-card__alert--error" role="alert">
+    <i class="material-icons" aria-hidden="true">error_outline</i>
+    <span>{{ error() }}</span>
+  </div>
+}
+@if (successMessage()) {
+  <div class="auth-card__alert auth-card__alert--success" role="status">
+    <i class="material-icons" aria-hidden="true">check_circle</i>
+    <span class="auth-card__alert-text">{{ successMessage() }}</span>
+    @if (generatedCode && registerStep() === 2) {
+      <button
+        type="button"
+        class="auth-card__copy-btn"
+        (click)="copyCode(generatedCode)"
+        [class.auth-card__copy-btn--copied]="copiedCode()"
+        [title]="copiedCode() ? '¡Código copiado!' : 'Copiar código'"
+      >
+        <i class="material-icons" aria-hidden="true">{{ copiedCode() ? 'done' : 'content_copy' }}</i>
+        <span>{{ copiedCode() ? 'Copiado' : 'Copiar' }}</span>
+      </button>
+    }
+  </div>
+}
+
+<header class="auth-card__header">
+  @if (registerStep() === 2) {
+    <button type="button" class="auth-card__back" (click)="registerStep.set(1)">
+      <i class="material-icons" aria-hidden="true">arrow_back</i>
+      <span>Volver</span>
+    </button>
+  }
+  <h1 class="auth-card__title">Crea tu cuenta</h1>
+  <p class="auth-card__subtitle">
+    {{
+      registerStep() === 1
+        ? 'Ingresa tu correo para comenzar el registro.'
+        : 'Ingresa el código enviado a ' + registerData.email
+    }}
+  </p>
+</header>
+
+<form class="auth-card__form" (ngSubmit)="onRegister()" #registerForm="ngForm">
+  @if (registerStep() === 1) {
+    <div class="auth-card__fields">
+      <div class="auth-card__field">
+        <label class="auth-card__label" for="reg-email">Correo Electrónico</label>
+        <div class="auth-card__input-wrap">
+          <i class="material-icons auth-card__input-icon" aria-hidden="true">mail_outline</i>
+          <input
+            class="auth-card__input"
+            type="email"
+            id="reg-email"
+            name="email"
+            [(ngModel)]="registerData.email"
+            (keydown)="handleEmailKeyDown($event)"
+            placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-card__actions">
+      <button type="submit" class="auth-card__submit" [disabled]="isLoading()">
+        @if (isLoading()) {
+          <span class="auth-card__spinner"></span>
+          <span>Enviando código...</span>
+        } @else {
+          <span>Continuar</span>
+        }
+      </button>
+
+      <p class="auth-card__switch">
+        <span>¿Ya tienes cuenta?</span>
+        <button type="button" class="auth-card__switch-link" (click)="switchToLogin.emit()">
+          Inicia Sesión
+        </button>
+      </p>
+    </div>
+  }
+
+  @if (registerStep() === 2) {
+    <app-code-input
+      [codeValue]="codigoOTP()"
+      (codeValueChange)="codigoOTP.set($event)"
+    ></app-code-input>
+
+    <div class="auth-card__fields">
+      <div class="auth-card__field">
+        <label class="auth-card__label" for="reg-nombre">Nombre Completo</label>
+        <div class="auth-card__input-wrap">
+          <i class="material-icons auth-card__input-icon" aria-hidden="true">person_outline</i>
+          <input
+            class="auth-card__input"
+            type="text"
+            id="reg-nombre"
+            name="nombre"
+            [(ngModel)]="registerData.nombre"
+            placeholder="Tu nombre"
+            autocomplete="name"
+            [disabled]="!isCodeValid()"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="auth-card__field">
+        <label class="auth-card__label" for="reg-password">Contraseña</label>
+        <div class="auth-card__input-wrap">
+          <i class="material-icons auth-card__input-icon" aria-hidden="true">lock_outline</i>
+          <input
+            class="auth-card__input auth-card__input--with-eye"
+            [type]="showPassword() ? 'text' : 'password'"
+            id="reg-password"
+            name="password"
+            [(ngModel)]="registerData.password"
+            placeholder="Mínimo 6 caracteres"
+            autocomplete="new-password"
+            [disabled]="!isCodeValid()"
+            required
+          />
+          <button
+            type="button"
+            class="auth-card__eye-btn"
+            [disabled]="!isCodeValid()"
+            (click)="showPassword.set(!showPassword())"
+            aria-label="Mostrar u ocultar contraseña"
+          >
+            @if (showPassword()) {
+              <i class="material-icons" aria-hidden="true">visibility</i>
+            } @else {
+              <span class="auth-card__eye-closed" aria-hidden="true"></span>
+            }
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-card__field">
+        <label class="auth-card__label" for="reg-confirm">Confirmar Contraseña</label>
+        <div class="auth-card__input-wrap">
+          <i class="material-icons auth-card__input-icon" aria-hidden="true">lock_outline</i>
+          <input
+            class="auth-card__input auth-card__input--with-eye"
+            [type]="showConfirmPassword() ? 'text' : 'password'"
+            id="reg-confirm"
+            name="confirmPassword"
+            [(ngModel)]="registerData.confirmPassword"
+            placeholder="Repite tu contraseña"
+            autocomplete="new-password"
+            [disabled]="!isCodeValid()"
+            required
+          />
+          <button
+            type="button"
+            class="auth-card__eye-btn"
+            [disabled]="!isCodeValid()"
+            (click)="showConfirmPassword.set(!showConfirmPassword())"
+            aria-label="Mostrar u ocultar confirmación"
+          >
+            @if (showConfirmPassword()) {
+              <i class="material-icons" aria-hidden="true">visibility</i>
+            } @else {
+              <span class="auth-card__eye-closed" aria-hidden="true"></span>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-card__actions">
+      <button type="submit" class="auth-card__submit" [disabled]="isLoading() || !isCodeValid()">
+        @if (isLoading()) {
+          <span class="auth-card__spinner"></span>
+          <span>Registrando...</span>
+        } @else {
+          <span>Finalizar Registro</span>
+        }
+      </button>
+
+      <p class="auth-card__switch">
+        <span>¿Ya tienes cuenta?</span>
+        <button type="button" class="auth-card__switch-link" (click)="switchToLogin.emit()">
+          Inicia Sesión
+        </button>
+      </p>
+    </div>
+  }
+</form>

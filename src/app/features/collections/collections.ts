@@ -204,7 +204,7 @@ export class CollectionsComponent {
   }
 
   async shareItem(item: SavedPetEntry): Promise<void> {
-    const url = `${window.location.origin}/pets/reports/detail/${item.reportId}`;
+    const url = `${window.location.origin}/reports/${item.reportId}`;
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(url);
       this.toast.success('Enlace copiado al portapapeles');

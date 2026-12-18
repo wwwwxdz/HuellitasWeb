@@ -102,18 +102,7 @@
             </div>
           } @else {
             @for (r of reports(); track r.id_reporte_mascota) {
-              <app-pet-card
-                [id]="r.id_reporte_mascota"
-                [name]="r.nombre || 'Sin nombre'"
-                [image]="r.imagenes[0] || '/images/lost-max.png'"
-                [status]="getStatusLabel(r.estado)"
-                [timeAgo]="getTimeAgo(r.creado_en)"
-                [createdAt]="r.creado_en"
-                [location]="r.ubicacion || (r.distrito && r.departamento ? r.distrito + ', ' + r.departamento : r.distrito || r.departamento || '')"
-                [tags]="getTags(r)"
-                [hasReward]="tieneRecompensa(r)"
-                [montoRecompensa]="r.monto_recompensa || 0"
-              ></app-pet-card>
+              <app-pet-card [pet]="r"></app-pet-card>
             }
           }
         </div>

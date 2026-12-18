@@ -201,7 +201,7 @@ export class NotificationService implements OnDestroy {
   navigateToEntity(n: Notification): void {
     const tipo = n.entidad_tipo?.toUpperCase();
     switch (tipo) {
-      case 'REPORTE':   this.router.navigate(['/pets/reports/detail', n.id_entidad]); break;
+      case 'REPORTE':   this.router.navigate(['/reports', n.id_entidad]); break;
       case 'CHAT':      this.router.navigate(['/chats'], { queryParams: { chat: n.id_entidad } }); break;
       default:          this.router.navigate(['/notifications']); break;
     }

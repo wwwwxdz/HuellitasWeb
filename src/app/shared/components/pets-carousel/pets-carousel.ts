@@ -9,7 +9,6 @@ import {
   AfterViewInit,
   OnDestroy,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PetCardModel } from '../../../core/models/pet.model';
 import { PetCardComponent } from '../pet-card/pet-card';
@@ -25,7 +24,6 @@ import {
   selector: 'app-pets-carousel',
   standalone: true,
   imports: [
-    CommonModule,
     RouterLink,
     PetCardComponent,
     CarouselArrowBtnComponent,
@@ -49,7 +47,7 @@ export class PetsCarouselComponent implements AfterViewInit, OnDestroy {
   readonly ctaText = input<string>('Ver Todos los Reportes');
 
   /** Ruta del botón CTA inferior derecho */
-  readonly ctaRoute = input<string>('/pets/reports');
+  readonly ctaRoute = input<string>('/reports');
 
   /** Variante visual según el fondo de la sección padre */
   readonly theme = input<'dark' | 'light'>('dark');

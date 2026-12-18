@@ -42,7 +42,7 @@
 
     @include mobile {
       background: radial-gradient(95% 100% at 50% 100%, var(--Colors-Neutral-Grey-96) 99.7%, transparent 100%);
-      padding: 5.5rem 1.6rem 9.5rem;
+      padding: 10rem 1.6rem 14rem 1.6rem;
     }
   }
 
@@ -92,8 +92,11 @@
     position: relative;
     z-index: 5;
     margin: 0 auto;
+    @include tablet {
+      max-width: 50rem;
+    }
     @include mobile {
-      margin: 4.5rem auto;
+      max-width: 32rem;
     }
   }
 
@@ -116,6 +119,10 @@
     width: 100%;
     max-width: 78.4rem;
     z-index: 10;
+
+    @include tablet {
+      max-width: 50.4rem;
+    }
 
     @include mobile {
       max-width: 100%;

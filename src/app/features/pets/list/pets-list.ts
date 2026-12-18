@@ -15,7 +15,7 @@ import { Footer } from '../../../shared/components/footer/footer';
 import { ButtonComponent } from '../../../shared/components/button/button';
 import { FilterBar } from '../components/filter-bar/filter-bar';
 import { SideFilters, FilterValues } from '../components/side-filters/side-filters';
-import { PetCard } from '../components/pet-card/pet-card';
+import { PetCardComponent } from '../../../shared/components/pet-card/pet-card';
 import { LocationFilterModal } from '../components/location-filter-modal/location-filter-modal';
 import { MapComponent } from '../components/map-component/map-component';
 import { PetService } from '../../../core/services/pet.service';
@@ -68,7 +68,7 @@ const PETS_LIST_TABS: Record<PetsListTab, PetsListTabConfig> = {
     ButtonComponent,
     FilterBar,
     SideFilters,
-    PetCard,
+    PetCardComponent,
     LocationFilterModal,
     MapComponent,
   ],
@@ -370,28 +370,6 @@ export class PetsListComponent implements OnInit, OnDestroy {
 
   closeMapFilter(): void {
     this.isMapModalOpen.set(false);
-  }
-
-  getStatusLabel(estado: number): 'perdido' | 'avistado' | 'encontrado' | 'reunido' {
-    if (estado === 2) return 'perdido';
-    if (estado === 3) return 'avistado';
-    if (estado === 4) return 'reunido';
-    return 'encontrado';
-  }
-
-  getTimeAgo(creadoEn: string): string {
-    const diff = Date.now() - new Date(creadoEn).getTime();
-    const mins = Math.floor(diff / 60000);
-    const hours = Math.floor(diff / 3600000);
-    const days = Math.floor(diff / 86400000);
-    if (mins < 1) return 'Hace un momento';
-    if (mins < 60) return `Hace ${mins}m`;
-    if (hours < 24) return `Hace ${hours}h`;
-    return `Hace ${days}d`;
-  }
-
-  getTags(r: PetCardModel): string[] {
-    return [r.tipo, r.sexo].filter((v): v is string => Boolean(v));
   }
 
   tieneRecompensa(r: PetCardModel): boolean {

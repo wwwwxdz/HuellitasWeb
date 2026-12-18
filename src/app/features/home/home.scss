@@ -2,8 +2,9 @@
 @use "styles/breakpoints" as *;
 
 .main-content {
-  background-color: $gray-90;
+  background-color: var(--NeutralBackground3-Rest);
   width: 100%;
+  transition: background-color 0.25s ease;
 }
 
 .hero-wrapper {
@@ -21,6 +22,11 @@
   width: 100%;
   box-sizing: border-box;
   height: 80.5vh;
+
+  @include tablet {
+    height: auto;
+    padding: 2rem 1.6rem;
+  }
 
   @include mobile {
     padding: 1.2rem 0.8rem;

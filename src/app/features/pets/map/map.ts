@@ -9,6 +9,7 @@ import { MapComponent as LeafletMapComponent } from '../components/map-component
 import { Navbar } from '../../../shared/components/navbar/navbar';
 import { MiniPetCardComponent } from '../../../shared/components/mini-pet-card/mini-pet-card.component';
 import {
+  ReporteMascotaPuntoMapa,
   PetCardModel,
   PetReport,
   Especie,
@@ -16,6 +17,7 @@ import {
 } from '../../../core/models/pet.model';
 import { LocationService, LocationSearchResult } from '../../../core/services/location.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { formatLocation } from '../../../core/utils/pet.utils';
 
 @Component({
   selector: 'app-pet-map-page',
@@ -57,7 +59,8 @@ export class MapComponent implements OnInit {
   // Si ya hay ubicación cacheada, montamos el mapa de inmediato sin skeleton ni salto
   initialLocationLoaded = signal<boolean>(this.initialGeo !== null);
 
-  // Datos cargados de la API (fuente única para pines del mapa y sidebar)
+  // Datos cargados de la API
+  points = signal<(ReporteMascotaPuntoMapa | PetCardModel)[]>([]);
   resultsList = signal<PetCardModel[]>([]);
   selectedReport = signal<PetReport | null>(null);
   private lastQueryKey = '';
@@ -78,13 +81,13 @@ export class MapComponent implements OnInit {
   // Filtrado de puntos del mapa basado en los checkboxes de estados
   filteredPoints = computed(() => {
     const statuses = this.selectedStatuses();
-    return this.resultsList().filter(
+    return this.points().filter(
       (pt) => statuses.includes(pt.estado) && pt.latitud != null && pt.longitud != null,
     );
   });
 
   constructor() {
-    // Escuchar cambios de filtros/ubicación/especie para recargar con UNA sola petición (?view=card)
+    // Escuchar cambios de filtros/ubicación/especie (deduplicado por queryKey)
     effect(() => {
       if (!this.initialLocationLoaded()) {
         return;
@@ -137,6 +140,36 @@ export class MapComponent implements OnInit {
     }
 
     this.resultsList.set(reports);
+
+    // Si ?view=card ya devuelve latitud/longitud, reutilizamos la misma respuesta (1 sola petición)
+    const cardsWithCoords = reports.filter((r) => r.latitud != null && r.longitud != null);
+    if (reports.length === 0 || cardsWithCoords.length > 0) {
+      this.points.set(cardsWithCoords);
+      return;
+    }
+
+    // Fallback automático a /reportes/mapa mientras ?view=card no incluya latitud/longitud
+    const ptsResponse = await this.petService.getMapPoints({
+      lat,
+      lng,
+      radio,
+      id_especie: idEspecie,
+    });
+    let pts = ptsResponse.data || [];
+
+    if (especieFiltro === 'otros') {
+      const perroId = this.idPerro();
+      const gatoId = this.idGato();
+      pts = pts.filter((pt) => pt.id_especie !== perroId && pt.id_especie !== gatoId);
+    }
+
+    // Si hay búsqueda por texto, sincronizar los pines con los IDs encontrados en resultsList
+    if (search) {
+      const allowedIds = new Set(reports.map((r) => r.id_reporte_mascota));
+      pts = pts.filter((pt) => allowedIds.has(pt.id_reporte_mascota));
+    }
+
+    this.points.set(pts);
   }
 
   async ngOnInit(): Promise<void> {
@@ -401,19 +434,6 @@ export class MapComponent implements OnInit {
   }
 
   getFormattedLocation(loc: string | undefined | null): string {
-    if (!loc) return '';
-
-    const parts = loc.split(',').map(p => p.trim()).filter(Boolean);
-    const cleanedParts = parts.filter(p => {
-      const lower = p.toLowerCase();
-      if (lower === 'perú' || lower === 'peru') return false;
-      if (/^\d+$/.test(lower)) return false;
-      return true;
-    });
-
-    if (cleanedParts.length > 3) {
-      return cleanedParts.slice(0, 3).join(', ');
-    }
-    return cleanedParts.join(', ');
+    return formatLocation(loc, 3);
   }
 }

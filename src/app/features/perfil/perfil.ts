@@ -378,6 +378,6 @@ export class PerfilComponent implements OnInit {
   }
 
   crearReporte(): void {
-    this.router.navigate(['/pets/report']);
+    this.router.navigate(['/report']);
   }
 }

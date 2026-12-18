@@ -189,7 +189,7 @@ export class FacebookService {
     partes.push('');
     if (datos.reportId) {
       partes.push(
-        `🌐 Ver reporte completo en la web: https://huellitas.pe/pets/detail/${datos.reportId}`,
+        `🌐 Ver reporte completo en la web: https://huellitas.pe/reports/${datos.reportId}`,
       );
     }
     partes.push('💬 Si tienes información o reconoces a la mascota, ingresa a nuestra plataforma.');

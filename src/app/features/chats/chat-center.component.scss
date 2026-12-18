@@ -1,13 +1,21 @@
 @use "styles/variables" as *;
+@use "styles/typography" as *;
 
 :host {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100vh - 7.6rem);
+  height: calc(100dvh - 7.6rem);
   overflow: hidden;
   width: 100%;
-  background-color: var(--bg-dark, #09090b);
+  background-color: var(--NeutralBackground3-Rest);
+  padding: 0;
+  transition: background-color 0.25s ease;
+
+  @media (min-width: 768px) {
+    padding: 2rem 2.4rem 2.4rem;
+    box-sizing: border-box;
+  }
 }
 
 .chat-center {
@@ -16,26 +24,32 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background: var(--bg-card, #18181b);
+  background: var(--NeutralBackground1-Rest);
   border: none;
-  border-radius: var(--BorderRadius-None);
+  border-radius: 0;
   width: 100%;
-  max-width: var(--container-md, 1200px);
+  max-width: 120rem;
   margin: 0 auto;
 
   @media (min-width: 768px) {
-    grid-template-columns: 380px 1fr;
-    border-left: 1px solid var(--border-color);
-    border-right: 1px solid var(--border-color);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+    grid-template-columns: 36rem 1fr;
+    border: 1px solid var(--NeutralStroke2-Rest);
+    border-radius: 2.2rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
   }
 
   &.mobile-window-open {
-    .chat-sidebar { display: none; }
-    .chat-main    { display: flex; }
+    .chat-sidebar {
+      display: none;
+    }
+    .chat-main {
+      display: flex;
+    }
 
     @media (min-width: 768px) {
-      .chat-sidebar { display: flex; }
+      .chat-sidebar {
+        display: flex;
+      }
     }
   }
 }
@@ -44,27 +58,23 @@
 .chat-sidebar {
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--border-color);
-  background: var(--bg-card);
+  border-right: 1px solid var(--NeutralStroke2-Rest);
+  background: var(--NeutralBackground1-Rest);
   overflow: hidden;
   min-height: 0;
 }
 
 .sidebar-header {
-  padding: 2.0rem 2.0rem 1.0rem;
+  padding: 2rem 2rem 1rem;
   flex-shrink: 0;
   position: sticky;
   top: 0;
-  background: var(--bg-card);
+  background: var(--NeutralBackground1-Rest);
   z-index: 2;
 
   h2 {
+    @include text-title-3(var(--BrandForeground3-Rest));
     margin: 0;
-    font-family: var(--font-brand), $font-house;
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--text-main);
-    letter-spacing: -0.01em;
   }
 }
 
@@ -73,7 +83,7 @@
   display: none;
   flex-direction: column;
   overflow: hidden;
-  background: var(--bg-main);
+  background: var(--NeutralBackground2-Rest);
   min-height: 0;
 
   @media (min-width: 768px) {

@@ -1,0 +1,295 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
+
+/* ===================================================================
+   ESTILOS COMPARTIDOS DE FORMULARIOS AUTH (Login / Register / Recover)
+   =================================================================== */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.auth-card {
+  &__alert {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.4rem;
+    border-radius: var(--CornerRadius-120);
+    @include text-caption-1-strong($NeutralForeground1-Rest);
+
+    i {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    &--error {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    &--success {
+      background-color: var(--BrandBackground2-Rest);
+      border: 1px solid var(--BrandStroke2-Rest);
+      color: var(--BrandForeground3-Rest);
+      justify-content: space-between;
+    }
+  }
+
+  &__alert-text {
+    flex: 1;
+  }
+
+  &__copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: $BrandBackground1-Rest;
+    color: var(--NeutralForegroundOnBrand-Rest);
+    border: none;
+    border-radius: var(--BorderRadius-Circular);
+    padding: 0.4rem 1rem;
+    @include text-caption-2-strong($NeutralForegroundOnBrand-Rest);
+    cursor: pointer;
+
+    i {
+      font-size: 1.4rem;
+    }
+  }
+
+  /* Contenedor de título y subtítulo (gap 1.6rem) */
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.6rem;
+    width: 100%;
+  }
+
+  &__title {
+    @include text-title-2(var(--BrandForeground3-Rest));
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  &__subtitle {
+    @include text-body-1($NeutralForeground2-Rest);
+    margin: 0;
+    white-space: nowrap;
+
+    @include mobile {
+      white-space: normal;
+    }
+  }
+
+  &__back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    @include text-caption-1-strong($BrandForeground1-Rest3);
+
+    i {
+      font-size: 1.6rem;
+    }
+  }
+
+  /* Contenedor completo del formulario (gap 2rem entre bloque inputs y acciones) */
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  /* Contenedor de correo electrónico y contraseña (gap 1rem / 10px) */
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  &__label {
+    @include text-caption-1-strong($NeutralForeground1-Rest);
+  }
+
+  &__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__input-icon {
+    position: absolute;
+    left: 1.4rem;
+    font-size: 1.8rem;
+    color: var(--NeutralForeground3-Rest);
+    pointer-events: none;
+  }
+
+  &__input {
+    width: 100%;
+    height: 4.4rem;
+    padding: 0 1.6rem 0 4.2rem;
+    background-color: transparent;
+    border: 1px solid var(--NeutralStroke3-Rest);
+    border-radius: var(--BorderRadius-Circular);
+    @include text-body-1($NeutralForeground1-Rest);
+    box-sizing: border-box;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &--with-eye {
+      padding-right: 4.2rem;
+    }
+
+    &::placeholder {
+      color: var(--NeutralForeground3-Rest);
+    }
+
+    &:focus {
+      border-color: var(--BrandBackground4-Rest);
+      background-color: var(--Colors-Neutral-White);
+      box-shadow: 0 0 0 3px rgba(229, 119, 0, 0.12);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__eye-btn {
+    position: absolute;
+    right: 1.2rem;
+    background: none;
+    border: none;
+    padding: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--NeutralForeground3-Rest);
+    cursor: pointer;
+
+    i {
+      font-size: 1.8rem;
+    }
+
+    &:hover:not(:disabled) {
+      color: $NeutralForeground1-Rest;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__eye-closed {
+    display: inline-block;
+    width: 1.8rem;
+    height: 1.8rem;
+    background-color: currentColor;
+    -webkit-mask: url("/icons/eyeClosed.svg") no-repeat center / contain;
+    mask: url("/icons/eyeClosed.svg") no-repeat center / contain;
+  }
+
+  /* Contenedor de botón principal + enlace inferior (gap 1.2rem) */
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  &__submit {
+    width: 100%;
+    height: 4.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    background-color: var(--BrandBackground4-Rest);
+    color: var(--NeutralForegroundOnBrand-Rest);
+    border: none;
+    border-radius: var(--BorderRadius-Circular);
+    @include text-body-1-strong($NeutralForegroundOnBrand-Rest);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      transform 0.15s ease,
+      box-shadow 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background-color: var(--BrandBackground4-Hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(229, 119, 0, 0.28);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  &__spinner {
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: var(--Colors-Neutral-White);
+    border-radius: 50%;
+    animation: authSpin 0.65s linear infinite;
+  }
+
+  &__switch {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    @include text-caption-1($NeutralForeground2-Rest);
+  }
+
+  &__switch-link {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    @include text-caption-1-strong($BrandForeground1-Rest3);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@keyframes authSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

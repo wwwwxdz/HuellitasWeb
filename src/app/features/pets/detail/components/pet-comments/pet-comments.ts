@@ -1,5 +1,4 @@
 import { Component, OnInit, inject, input, signal, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommentService } from '../../../../../core/services/comment.service';
@@ -11,7 +10,7 @@ import { ButtonComponent } from '../../../../../shared/components/button/button'
 @Component({
   selector: 'app-pet-comments',
   standalone: true,
-  imports: [CommonModule, FormsModule, CommentItemComponent, ButtonComponent],
+  imports: [FormsModule, CommentItemComponent, ButtonComponent],
   templateUrl: './pet-comments.html',
   styleUrl: './pet-comments.scss'
 })

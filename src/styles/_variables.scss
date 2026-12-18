@@ -857,16 +857,3 @@ $letter-spacing-action-2: 0px;
   --weight-semibold: #{$weight-semibold};
   --weight-bold: #{$weight-bold};
 }
-
-body[data-theme="light"] {
-  --bg-dark: #f8fafc;
-  --bg-card: #ffffff;
-  --bg-sidebar: #f1f5f9;
-  --bg-input: rgba(0, 0, 0, 0.02);
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border-color: rgba(0, 0, 0, 0.06);
-  --border-glass: rgba(0, 0, 0, 0.03);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --shadow-main: 0 1rem 3rem -1.5rem rgba(0, 0, 0, 0.1);
-}

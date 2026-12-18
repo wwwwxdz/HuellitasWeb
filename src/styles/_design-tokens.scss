@@ -268,4 +268,160 @@
   --BorderRadius-Large: var(--CornerRadius-60);
   --BorderRadius-XLarge: var(--CornerRadius-80);
   --BorderRadius-Circular: var(--CornerRadius-Circular);
+
+  /* --- Aliases Semánticos (Sincronizados con Light Mode) --- */
+  --bg-dark: var(--NeutralBackground3-Rest);
+  --bg-main: var(--NeutralBackground2-Rest);
+  --bg-card: var(--NeutralBackground1-Rest);
+  --bg-card-hover: var(--NeutralBackground2-Rest);
+  --bg-sidebar: var(--NeutralBackground1-Rest);
+  --bg-input: var(--NeutralBackground2-Rest);
+  --bg-hover: var(--NeutralBackground2-Rest);
+  --text-main: var(--NeutralForeground1-Rest);
+  --text-muted: var(--NeutralForeground3-Rest);
+  --border-color: var(--NeutralStroke2-Rest);
+  --primary: var(--BrandBackground1-Rest);
+  --primary-color: var(--BrandBackground1-Rest);
+  --primary-hover: var(--BrandBackground1-Hover);
+  --primary-rgb: 87, 104, 18;
+  --danger-bg: #fdf2f0;
+  --danger-bg-hover: #fbe3de;
+  --danger-text: #c43501;
+  --danger-border: rgba(196, 53, 1, 0.25);
+}
+
+/* ===================================================================
+   DARK THEME (Paleta Cálida Oscura - Huellitas)
+   Activado por ThemeService mediante <body data-theme="dark">
+   =================================================================== */
+body[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* --- Neutral / Foreground --- */
+  --NeutralForeground1-Rest: var(--Colors-Neutral-Grey-94);
+  --NeutralForeground1-Hover: var(--Colors-Neutral-White);
+  --NeutralForeground1-Pressed: var(--Colors-Neutral-Grey-90);
+  --NeutralForeground1-Selected: var(--Colors-Neutral-White);
+
+  --NeutralForeground2-Rest: var(--Colors-Neutral-Grey-76);
+  --NeutralForeground2-Hover: var(--Colors-Neutral-Grey-88);
+  --NeutralForeground2-Pressed: var(--Colors-Neutral-Grey-70);
+  --NeutralForeground2-Selected: var(--Colors-Neutral-Grey-88);
+
+  --NeutralForeground2Brand-Hover: #{$brand-110};
+  --NeutralForeground2Brand-Pressed: #{$brand-100};
+  --NeutralForeground2Brand-Selected: #{$brand-110};
+
+  --NeutralForeground3-Rest: var(--Colors-Neutral-Grey-58);
+
+  --NeutralForeground3Brand-Hover: #{$brand-110};
+  --NeutralForeground3Brand-Pressed: #{$brand-100};
+  --NeutralForeground3Brand-Selected: #{$brand-110};
+
+  --NeutralForegroundDisabled-Rest: var(--Colors-Neutral-Grey-40);
+  --NeutralForegroundOnBrand-Rest: var(--Colors-Neutral-White);
+
+  /* --- Neutral / Background --- */
+  --NeutralBackground1-Rest: var(--Colors-Neutral-Grey-10);
+  --NeutralBackground1-Hover: var(--Colors-Neutral-Grey-14);
+  --NeutralBackground1-Pressed: var(--Colors-Neutral-Grey-18);
+  --NeutralBackground1-Selected: var(--Colors-Neutral-Grey-16);
+
+  --NeutralBackground2-Rest: var(--Colors-Neutral-Grey-14);
+  --NeutralBackground2-Hover: var(--Colors-Neutral-Grey-18);
+  --NeutralBackground2-Pressed: var(--Colors-Neutral-Grey-20);
+  --NeutralBackground2-Selected: var(--Colors-Neutral-Grey-20);
+
+  --NeutralBackground3-Rest: var(--Colors-Neutral-Grey-4);
+  --NeutralBackground3-Hover: var(--Colors-Neutral-Grey-8);
+  --NeutralBackground3-Pressed: var(--Colors-Neutral-Grey-12);
+  --NeutralBackground3-Selected: var(--Colors-Neutral-Grey-12);
+
+  --NeutralBackground4-Rest: var(--Colors-Neutral-Grey-6);
+  --NeutralBackground4-Hover: var(--Colors-Neutral-Grey-10);
+  --NeutralBackground4-Pressed: var(--Colors-Neutral-Grey-14);
+  --NeutralBackground4-Selected: var(--Colors-Neutral-Grey-14);
+
+  --NeutralBackground5-Rest: var(--Colors-Neutral-Grey-18);
+  --NeutralBackground6-Rest: var(--Colors-Neutral-Grey-8);
+
+  /* --- Neutral / Stroke --- */
+  --NeutralStroke1-Rest: var(--Colors-Neutral-Grey-26);
+  --NeutralStroke1-Hover: var(--Colors-Neutral-Grey-34);
+  --NeutralStroke1-Pressed: var(--Colors-Neutral-Grey-40);
+  --NeutralStroke1-Selected: var(--Colors-Neutral-Grey-36);
+
+  --NeutralStroke2-Rest: var(--Colors-Neutral-Grey-22);
+  --NeutralStroke3-Rest: var(--Colors-Neutral-Grey-36);
+  --NeutralStrokeAccessible-Selected: #{$brand-100};
+
+  /* --- Brand / Background --- */
+  --BrandBackground1-Rest: #{$brand-70};
+  --BrandBackground1-Hover: #{$brand-80};
+  --BrandBackground1-Pressed: #{$brand-60};
+  --BrandBackground1-Selected: #{$brand-80};
+
+  --BrandBackground2-Rest: rgba(162, 182, 84, 0.16);
+  --BrandBackground2-Hover: rgba(162, 182, 84, 0.24);
+  --BrandBackground2-Pressed: rgba(162, 182, 84, 0.3);
+
+  --BrandBackground4-Rest: #{$brand-03-100};
+  --BrandBackground4-Hover: #{$brand-03-90};
+  --BrandBackground4-Pressed: #{$brand-03-80};
+  --BrandBackground4-Selected: #{$brand-03-100};
+
+  --BrandBackgroundInverted-Rest: var(--Colors-Neutral-Grey-14);
+  --BrandBackgroundInverted-Hover: var(--Colors-Neutral-Grey-18);
+  --BrandBackgroundInverted-Pressed: var(--Colors-Neutral-Grey-22);
+  --BrandBackgroundInverted-Selected: var(--Colors-Neutral-Grey-20);
+
+  /* --- Brand / Foreground --- */
+  --BrandForeground1-Rest: #{$brand-110};
+  --BrandForeground1-Rest2: #{$brand-02-110};
+  --BrandForeground1-Rest3: #{$brand-03-110};
+
+  --BrandForeground2-Rest: #{$brand-110};
+  --BrandForeground2-Hover: #{$brand-120};
+  --BrandForeground2-Pressed: #{$brand-100};
+
+  --BrandForeground3-Rest: #{$brand-120};
+  --BrandForeground3-Hover: #{$brand-130};
+  --BrandForeground3-Pressed: #{$brand-110};
+
+  --BrandForegroundStatic-Rest: #{$brand-130};
+  --BrandForegroundLink-Rest: #{$brand-110};
+  --BrandForegroundLink-Hover: #{$brand-120};
+  --BrandForegroundLink-Pressed: #{$brand-100};
+
+  --BrandStroke1-Rest: #{$brand-100};
+  --BrandStroke2-Rest: #{$brand-80};
+  --BrandStroke2-Hover: #{$brand-90};
+  --BrandStroke2-Pressed: #{$brand-100};
+
+  /* --- Shadow --- */
+  --Shadow-BrandAmbient: rgba(0, 0, 0, 0.45);
+  --Shadow-BrandKey: rgba(0, 0, 0, 0.55);
+
+  /* --- Aliases Semánticos (Dark Mode) --- */
+  --bg-dark: var(--NeutralBackground3-Rest);
+  --bg-main: var(--NeutralBackground4-Rest);
+  --bg-card: var(--NeutralBackground1-Rest);
+  --bg-card-hover: var(--NeutralBackground2-Rest);
+  --bg-sidebar: var(--NeutralBackground1-Rest);
+  --bg-input: var(--NeutralBackground2-Rest);
+  --bg-hover: var(--NeutralBackground2-Rest);
+  --text-main: var(--NeutralForeground1-Rest);
+  --text-muted: var(--NeutralForeground3-Rest);
+  --border-color: var(--NeutralStroke2-Rest);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(28, 27, 17, 0.85);
+  --shadow-main: 0 1.2rem 3.2rem rgba(0, 0, 0, 0.45);
+  --primary: var(--BrandBackground1-Rest);
+  --primary-color: var(--BrandBackground1-Rest);
+  --primary-hover: var(--BrandBackground1-Hover);
+  --primary-rgb: 162, 182, 84;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-bg-hover: rgba(239, 68, 68, 0.22);
+  --danger-text: #ff7b6b;
+  --danger-border: rgba(239, 68, 68, 0.3);
 }

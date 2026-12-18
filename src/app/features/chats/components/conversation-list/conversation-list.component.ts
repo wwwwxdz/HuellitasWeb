@@ -3,6 +3,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Chat } from '../../../../core/models/chat.model';
 import { AuthService } from '../../../../core/auth/auth.service';
+import { getAvatarUrl } from '../../../../core/utils/pet.utils';
 import { ModalComponent } from '../../../../shared/components/modal/modal';
 import { ButtonComponent } from '../../../../shared/components/button/button';
 
@@ -56,7 +57,7 @@ export class ConversationListComponent {
   }
 
   getAvatar(nombre: string, foto?: string): string {
-    return foto || `https://ui-avatars.com/api/?name=${encodeURIComponent(nombre)}&background=106063&color=fff&size=64`;
+    return getAvatarUrl(nombre, foto, 64);
   }
 
   trackByChat(_: number, c: Chat) { return c.id_chat; }

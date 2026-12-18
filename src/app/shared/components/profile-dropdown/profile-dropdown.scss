@@ -8,17 +8,19 @@
   &__trigger {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.6rem;
     background: none;
     border: none;
-    padding: 4px 8px;
+    padding: 0.4rem 0.8rem;
     cursor: pointer;
     border-radius: var(--BorderRadius-Circular);
     transition: background-color 0.2s ease;
 
     &:hover {
+      background-color: rgba(28, 35, 0, 0.06);
+
       .profile-dropdown__arrow {
-        opacity: 0.75;
+        color: $BrandBackground1-Rest;
       }
     }
   }
@@ -32,8 +34,7 @@
     color: $Colors-Neutral-Grey-42;
     transition:
       transform 0.25s ease,
-      color 0.2s ease,
-      opacity 0.2s ease;
+      color 0.2s ease;
 
     &--open {
       transform: rotate(180deg);
@@ -42,96 +43,89 @@
 
   &__menu {
     position: absolute;
-    top: calc(100% + 12px);
+    top: calc(100% + 1.2rem);
     right: 0;
-    width: 240px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
+    width: 25rem;
+    background-color: var(--NeutralBackground1-Rest);
+    border: 1px solid var(--NeutralStroke2-Rest);
     border-radius: var(--CornerRadius-240);
-    padding: 10px 0;
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    padding: 1rem 0;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
     display: flex;
     flex-direction: column;
     z-index: 500;
     transform-origin: top right;
     animation: profile-dropdown-fade-in 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    font-family: var(--font-body), sans-serif;
 
     @include mobile {
-      right: -10px;
-      width: 220px;
+      right: -1rem;
+      width: 23rem;
     }
   }
 
   &__header {
-    padding: 12px 18px 10px;
+    padding: 1rem 1.8rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 0.3rem;
   }
 
   &__user-name {
-    font-size: 1.5rem;
-    font-weight: 700;
-    font-family: var(--font-brand), sans-serif;
-    color: var(--text-main);
+    @include text-subtitle-2($BrandForegroundStatic-Rest);
     line-height: 1.25;
   }
 
   &__user-email {
-    font-size: 1.2rem;
-    font-family: var(--font-body), sans-serif;
-    color: var(--text-muted);
+    @include text-caption-1(var(--NeutralForeground3-Rest));
     word-break: break-all;
   }
 
   &__divider {
     height: 1px;
-    background-color: var(--border-color);
-    margin: 6px 0;
+    background-color: var(--NeutralStroke2-Rest);
+    margin: 0.6rem 0;
   }
 
   &__item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 1.2rem;
     width: 100%;
-    padding: 11px 18px;
+    padding: 1.1rem 1.8rem;
     border: none;
     background: none;
-    color: var(--text-main);
-    font-size: 1.4rem;
-    font-weight: 700;
-    font-family: var(--font-brand), sans-serif;
+    @include text-body-1-strong($NeutralForeground1-Rest);
     text-align: left;
     text-decoration: none;
     cursor: pointer;
     box-sizing: border-box;
-    transition: all 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
 
     &:hover {
-      background-color: rgba($primary-color, 0.1);
-      color: var(--primary-color);
+      background-color: var(--BrandBackground2-Rest);
+      color: var(--BrandForeground3-Rest);
 
       .profile-dropdown__item-icon {
-        color: var(--primary-color);
+        color: var(--BrandForeground1-Rest);
         transform: translateX(2px);
       }
     }
 
     &--danger {
-      color: #ef4444;
+      color: var(--danger-text);
 
       .profile-dropdown__item-icon {
-        color: #ef4444;
+        color: var(--danger-text);
       }
 
       &:hover {
-        background-color: rgba(239, 68, 68, 0.12);
-        color: #ef4444;
+        background-color: var(--danger-bg);
+        color: var(--danger-text);
 
         .profile-dropdown__item-icon {
-          color: #ef4444;
+          color: var(--danger-text);
           transform: translateX(2px);
         }
       }
@@ -139,8 +133,8 @@
   }
 
   &__item-icon {
-    font-size: 1.8rem;
-    color: var(--text-muted);
+    font-size: 1.9rem;
+    color: var(--NeutralForeground3-Rest);
     transition:
       color 0.2s ease,
       transform 0.2s ease;
@@ -154,7 +148,7 @@
 @keyframes profile-dropdown-fade-in {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(-8px);
+    transform: scale(0.95) translateY(-0.8rem);
   }
   to {
     opacity: 1;

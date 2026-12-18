@@ -1,13 +1,15 @@
-import { Component, inject, signal, ViewChildren, QueryList, ElementRef } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../core/auth/auth.service';
 import { finalize } from 'rxjs';
+import { AuthService } from '../../../core/auth/auth.service';
+import { AuthShellComponent } from '../components/auth-shell/auth-shell';
+import { CodeInputComponent } from '../../../shared/components/code-input/code-input';
 
 @Component({
   selector: 'app-recover-page',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, AuthShellComponent, CodeInputComponent],
   templateUrl: './recover.html',
   styleUrl: './recover.scss',
 })
@@ -15,21 +17,19 @@ export class RecoverComponent {
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
 
-  @ViewChildren('codeField') codeFields!: QueryList<ElementRef>;
+  readonly step = signal(1);
+  readonly isLoading = signal(false);
+  readonly showPassword = signal(false);
+  readonly codigoOTP = signal('');
+  readonly error = signal('');
+  readonly successMessage = signal('');
 
-  step = signal(1);
   generatedCode = '';
-  isLoading = signal(false);
-  codeValidated = signal(false);
-  showPassword = signal(false);
-
   identifier = '';
-  code: string[] = ['', '', '', '', '', ''];
   newPassword = '';
   confirmPassword = '';
 
-  error = signal('');
-  successMessage = signal('');
+  readonly codeValidated = computed(() => this.codigoOTP().length === 6);
 
   onSendIdentifier(): void {
     this.error.set('');
@@ -47,39 +47,17 @@ export class RecoverComponent {
         next: (res) => {
           this.step.set(2);
           this.generatedCode = res.code || '';
-          if (this.generatedCode) {
-            this.successMessage.set(`Código de prueba: ${this.generatedCode}`);
-          } else {
-            this.successMessage.set('Código enviado. Revisa tu correo.');
-          }
+          this.codigoOTP.set('');
+          this.successMessage.set(
+            this.generatedCode
+              ? `Código de prueba: ${this.generatedCode}`
+              : 'Código enviado. Revisa tu correo.',
+          );
         },
         error: (err) => {
           this.error.set(err.error?.error || 'Usuario no encontrado.');
         },
       });
-  }
-
-  onCodeInput(index: number, event: Event): void {
-    const target = event.target as HTMLInputElement;
-    const value = target.value;
-    if (value && !/^\d+$/.test(value)) {
-      this.code[index] = '';
-      return;
-    }
-    if (value.length === 1 && index < 5) {
-      const nextInput = this.codeFields.toArray()[index + 1].nativeElement;
-      nextInput.focus();
-    }
-    if (this.code.every((digit) => digit !== '')) {
-      this.codeValidated.set(true);
-    }
-  }
-
-  onCodeKeyDown(index: number, event: KeyboardEvent): void {
-    if (event.key === 'Backspace' && !this.code[index] && index > 0) {
-      const prevInput = this.codeFields.toArray()[index - 1].nativeElement;
-      prevInput.focus();
-    }
   }
 
   onResetPassword(): void {
@@ -99,12 +77,11 @@ export class RecoverComponent {
     }
 
     this.isLoading.set(true);
-    const fullCode = this.code.join('');
 
     this.authService
       .resetPassword({
         identifier: this.identifier,
-        code: fullCode,
+        code: this.codigoOTP(),
         new_password: this.newPassword,
       })
       .pipe(finalize(() => this.isLoading.set(false)))

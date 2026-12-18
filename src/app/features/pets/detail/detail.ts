@@ -3,6 +3,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PetService } from '../../../core/services/pet.service';
+import { formatLocation } from '../../../core/utils/pet.utils';
 import { AuthService } from '../../../core/auth/auth.service';
 import { CloudinaryService } from '../../../core/services/cloudinary.service';
 import { UserService } from '../../../core/services/user.service';
@@ -195,7 +196,7 @@ export class PetDetailComponent implements OnInit {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (!id) {
-      this.router.navigate(['/pets/reports']);
+      this.router.navigate(['/reports']);
       return;
     }
     this.loadReportDetails(id);
@@ -212,7 +213,7 @@ export class PetDetailComponent implements OnInit {
       ]);
     } catch (err) {
       console.error('Error al cargar detalle de mascota:', err);
-      this.router.navigate(['/pets/reports']);
+      this.router.navigate(['/reports']);
     } finally {
       this.isLoading.set(false);
     }
@@ -521,7 +522,7 @@ export class PetDetailComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/pets/reports']);
+    this.router.navigate(['/reports']);
   }
 
 
@@ -571,20 +572,7 @@ export class PetDetailComponent implements OnInit {
   }
 
   getFormattedLocation(loc: string | undefined | null): string {
-    if (!loc) return '';
-
-    const parts = loc.split(',').map(p => p.trim()).filter(Boolean);
-    const cleanedParts = parts.filter(p => {
-      const lower = p.toLowerCase();
-      if (lower === 'perú' || lower === 'peru') return false;
-      if (/^\d+$/.test(lower)) return false;
-      return true;
-    });
-
-    if (cleanedParts.length > 3) {
-      return cleanedParts.slice(0, 3).join(', ');
-    }
-    return cleanedParts.join(', ');
+    return formatLocation(loc, 3);
   }
 
   onReportOptionSelected(option: any): void {

@@ -2,10 +2,11 @@
 @use "styles/breakpoints" as *;
 
 .perfil-page {
-  min-height: calc(100vh - 70px);
-  padding: 3.6rem 1.6rem;
-  background-color: var(--bg-dark);
-  transition: var(--theme-transition);
+  min-height: calc(100vh - 7rem);
+  padding: 3.6rem 1.6rem 6rem;
+  background-color: var(--NeutralBackground3-Rest);
+  color: $NeutralForeground1-Rest;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .perfil-layout {
@@ -26,9 +27,9 @@
 .perfil-sidebar {
   width: 26rem;
   flex-shrink: 0;
-  background: var(--Colors-Neutral-White);
-  border: 1px solid $NeutralStroke2-Rest;
-  border-radius: var(--CornerRadius-160);
+  background: var(--NeutralBackground1-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: var(--CornerRadius-240);
   padding: 2rem 1.4rem;
   display: flex;
   flex-direction: column;
@@ -36,6 +37,7 @@
   position: sticky;
   top: 9rem;
   box-sizing: border-box;
+  box-shadow: 0 6px 20px rgba(28, 35, 0, 0.05);
 
   @include tablet {
     width: 100%;
@@ -44,7 +46,7 @@
   }
 
   &__title {
-    @include text-subtitle-2($BrandForegroundStatic-Rest);
+    @include text-title-3(var(--BrandForeground3-Rest));
     margin: 0;
     padding: 0 1rem;
   }
@@ -74,15 +76,15 @@
       color 0.2s ease;
 
     &:hover {
-      background-color: $NeutralBackground4-Rest;
+      background-color: var(--NeutralBackground2-Rest);
     }
 
     &--active {
-      background-color: $NeutralBackground5-Rest;
-      color: $BrandForegroundStatic-Rest;
+      background-color: var(--BrandBackground2-Rest);
+      color: var(--BrandForeground3-Rest);
 
       .perfil-sidebar__icon {
-        color: $BrandBackground1-Rest;
+        color: var(--BrandForeground1-Rest);
       }
     }
   }
@@ -96,42 +98,43 @@
 .perfil-container {
   flex: 1;
   width: 100%;
-  max-width: 720px;
+  max-width: 74rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.4rem;
 }
 
 /* ==========================================================================
-   Header de Perfil (Estilo Twitter/X)
+   Header de Perfil
    ========================================================================== */
 .profile-header-card {
-  background: var(--bg-card, #18181b);
-  border: 1px solid var(--border-color, #27272a);
+  background: var(--NeutralBackground1-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
   border-radius: var(--CornerRadius-240);
   width: 100%;
   position: relative;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(28, 35, 0, 0.06);
 }
 
 .profile-banner {
-  height: 200px;
-  background: linear-gradient(135deg, #106063 0%, #1e3c72 100%);
+  height: 19rem;
+  background-color: $brand-30;
+  background-image: url("/images/patronDoodle.png");
+  background-repeat: repeat;
+  background-size: 31.4rem auto;
   position: relative;
-  border-top-left-radius: 23px;
-  border-top-right-radius: 23px;
+  border-top-left-radius: calc(var(--CornerRadius-240) - 1px);
+  border-top-right-radius: calc(var(--CornerRadius-240) - 1px);
+  overflow: hidden;
 
   @include mobile {
-    height: 150px;
+    height: 14rem;
   }
 
   .banner-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.2);
+    inset: 0;
+    background: linear-gradient(180deg, rgba(17, 21, 0, 0.12) 0%, rgba(17, 21, 0, 0.35) 100%);
   }
 }
 
@@ -141,24 +144,24 @@
   justify-content: space-between;
   align-items: flex-end;
   padding: 0 2.8rem;
-  margin-top: -65px;
+  margin-top: -6.5rem;
   position: relative;
   z-index: 5;
 
   @include mobile {
     padding: 0 1.6rem;
-    margin-top: -50px;
+    margin-top: -5rem;
   }
 }
 
 .avatar-container {
-  width: 130px;
-  height: 130px;
+  width: 13rem;
+  height: 13rem;
   border-radius: 50%;
-  border: 4px solid var(--bg-card, #18181b);
+  border: 4px solid var(--NeutralBackground1-Rest);
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  background: var(--bg-input, #09090b);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  background: var(--NeutralBackground2-Rest);
   position: relative;
   cursor: pointer;
   flex-shrink: 0;
@@ -167,15 +170,14 @@
     box-shadow 0.2s ease;
 
   @include mobile {
-    width: 100px;
-    height: 100px;
+    width: 10rem;
+    height: 10rem;
   }
 
   &.no-hover {
     cursor: default;
     &:hover {
       transform: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
   }
 
@@ -187,17 +189,14 @@
 
   .avatar-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.65);
+    inset: 0;
+    background-color: rgba(28, 35, 0, 0.65);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    color: #ffffff;
+    gap: 0.6rem;
+    color: var(--Colors-Neutral-White);
     opacity: 0;
     transition: opacity 0.25s ease;
     z-index: 2;
@@ -207,16 +206,14 @@
     }
 
     span {
-      font-size: 1.2rem;
-      font-weight: 700;
+      @include text-caption-2-strong($NeutralForegroundOnBrand-Rest);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.05em;
     }
   }
 
   &:hover:not(.no-hover) {
     transform: scale(1.02);
-    box-shadow: 0 10px 30px rgba(60, 129, 138, 0.4);
 
     .avatar-overlay {
       opacity: 1;
@@ -226,15 +223,12 @@
 
 .avatar-spinner {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.75);
+  inset: 0;
+  background-color: rgba(28, 35, 0, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary-color);
+  color: var(--BrandForeground1-Rest2);
   z-index: 5;
 
   i {
@@ -255,56 +249,53 @@
   }
 }
 
-/* Botones de acción estilo Twitter/X */
+/* Botones de acción */
 .profile-action-button-container {
-  padding-bottom: 12px;
+  padding-bottom: 1.2rem;
   display: flex;
   align-items: center;
 }
 
 .btn-twitter-action {
-  padding: 1rem 2.4rem;
-  border: 1px solid var(--border-color, #27272a);
-  background: transparent;
-  color: var(--text-main, #f4f4f5);
-  font-family: var(--font-brand), $font-house;
-  font-size: 1.4rem;
-  font-weight: 700;
+  padding: 1rem 2.2rem;
+  border: 1px solid var(--BrandStroke2-Rest);
+  background: var(--BrandBackground2-Rest);
+  @include text-body-1-strong(var(--BrandForeground3-Rest));
   border-radius: var(--BorderRadius-Circular);
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: var(--text-muted, #71717a);
+    background: $BrandBackground1-Rest;
+    border-color: $BrandBackground1-Rest;
+    color: var(--Colors-Neutral-White);
+    transform: translateY(-1px);
   }
 }
 
 .profile-actions-aside {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 1.2rem;
 
   .btn-action-main {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.8rem;
     padding: 1rem 2rem;
-    background: var(--primary-color);
+    background: var(--BrandBackground4-Rest);
     border: none;
     border-radius: var(--BorderRadius-Circular);
-    color: white;
-    font-family: var(--font-brand), $font-house;
-    font-weight: 700;
-    font-size: 1.4rem;
+    @include text-body-1-strong($NeutralForegroundOnBrand-Rest);
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(60, 129, 138, 0.2);
     text-decoration: none;
 
     i {
@@ -312,8 +303,9 @@
     }
 
     &:hover {
-      background: var(--primary-hover);
+      background: var(--BrandBackground4-Hover);
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(229, 119, 0, 0.28);
     }
   }
 
@@ -329,16 +321,16 @@
     ::ng-deep .dropdown-menu {
       right: 0 !important;
       left: auto !important;
-      top: calc(100% + 8px) !important;
+      top: calc(100% + 0.8rem) !important;
     }
 
     ::ng-deep .dropdown-trigger {
-      width: 42px;
-      height: 42px;
+      width: 4.2rem;
+      height: 4.2rem;
       border-radius: 50%;
-      background: var(--bg-input, #09090b);
-      border: 1px solid var(--border-color, #27272a);
-      color: var(--text-main, #f4f4f5);
+      background: var(--NeutralBackground2-Rest);
+      border: 1px solid var(--NeutralStroke2-Rest);
+      color: var(--BrandForeground3-Rest);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -350,19 +342,19 @@
       }
 
       &:hover {
-        background: rgba(255, 255, 255, 0.05);
-        border-color: var(--text-muted, #71717a);
+        background: var(--BrandBackground2-Rest);
+        border-color: var(--BrandStroke2-Rest);
       }
     }
   }
 }
 
-/* Detalles del Perfil (Debajo del avatar) */
+/* Detalles del Perfil */
 .profile-details-section {
-  padding: 2.4rem 2.8rem;
+  padding: 2.2rem 2.8rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.8rem;
   text-align: left;
 
   @include mobile {
@@ -373,45 +365,35 @@
 .name-role-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 1.2rem;
   flex-wrap: wrap;
 }
 
 .profile-name {
-  font-family: var(--font-brand), $font-house;
-  font-size: 2.6rem;
-  font-weight: 800;
-  color: var(--text-main, #f4f4f5);
+  @include text-title-2(var(--BrandForeground3-Rest));
   margin: 0;
-  letter-spacing: -0.5px;
 }
 
 .role-badge {
-  font-size: 1.2rem;
-  font-weight: 800;
+  @include text-caption-2-strong($NeutralForegroundOnBrand-Rest);
   text-transform: uppercase;
-  color: white;
-  padding: 4px 12px;
+  padding: 0.35rem 1.2rem;
   border-radius: var(--BorderRadius-Circular);
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.05em;
 }
 
 .profile-email {
-  font-size: 1.4rem;
-  color: var(--text-muted, #a1a1aa);
+  @include text-caption-1(var(--NeutralForeground3-Rest));
   margin: 0;
-  font-weight: 500;
 }
 
 .profile-bio {
-  font-size: 1.5rem;
-  color: var(--text-main, #e4e4e7);
-  margin: 4px 0 0;
+  @include text-body-1($NeutralForeground1-Rest);
+  margin: 0.4rem 0 0;
   line-height: 1.5;
 
   &.placeholder-bio {
-    color: var(--text-muted, #71717a);
+    color: var(--NeutralForeground3-Rest);
     font-style: italic;
   }
 }
@@ -420,25 +402,23 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1.6rem;
-  margin-top: 6px;
-  color: var(--text-muted, #a1a1aa);
+  margin-top: 0.6rem;
 }
 
 .profile-meta-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 1.4rem;
-  font-weight: 600;
+  gap: 0.6rem;
+  @include text-caption-1-strong($NeutralForeground2-Rest);
 
   i {
-    font-size: 1.8rem;
-    color: var(--text-muted, #71717a);
+    font-size: 1.7rem;
+    color: $BrandBackground1-Rest;
   }
 }
 
 /* ==========================================================================
-   Tabs (Componente Genérico Integrado)
+   Tabs
    ========================================================================== */
 .profile-tabs-comp {
   display: block;
@@ -450,26 +430,32 @@
     background: transparent !important;
     border: none !important;
     border-radius: var(--BorderRadius-None) !important;
-    border-top: 1px solid var(--border-color, #27272a) !important;
-    padding: 10px 24px !important;
-    gap: 16px !important;
+    border-top: 1px solid var(--NeutralStroke2-Rest) !important;
+    padding: 1.2rem 2.4rem !important;
+    gap: 1.2rem !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
 
     .tab-item {
-      padding: 12px 24px !important;
+      padding: 1rem 2rem !important;
       font-size: 1.4rem !important;
       border-radius: var(--CornerRadius-120) !important;
+      color: var(--NeutralForeground3-Rest) !important;
+
+      &:hover {
+        background: var(--NeutralBackground2-Rest) !important;
+        color: var(--BrandForeground3-Rest) !important;
+      }
 
       &.active {
-        background: rgba(var(--primary-rgb, 60, 129, 138), 0.08) !important;
-        color: var(--primary-color) !important;
+        background: var(--BrandBackground2-Rest) !important;
+        color: var(--BrandForeground3-Rest) !important;
         border-color: transparent !important;
         box-shadow: none !important;
 
         .tab-count {
-          background: var(--primary-color) !important;
-          color: white !important;
+          background: $BrandBackground1-Rest !important;
+          color: var(--Colors-Neutral-White) !important;
         }
       }
     }
@@ -477,7 +463,7 @@
 }
 
 /* ==========================================================================
-   Contenido Principal (Feed Vertical de Una Columna)
+   Contenido Principal
    ========================================================================== */
 .perfil-content {
   width: 100%;
@@ -490,48 +476,42 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2.8rem;
+  gap: 2.4rem;
 }
 
-/* Estados Vacíos */
 .empty-state-card {
   text-align: center;
-  background-color: var(--bg-card, #18181b);
-  border: 1px dashed var(--border-color, #27272a);
-  padding: 4rem 2rem;
+  background-color: var(--NeutralBackground1-Rest);
+  border: 1px dashed var(--NeutralStroke2-Rest);
+  padding: 4.5rem 2rem;
   border-radius: var(--CornerRadius-240);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.6rem;
+  gap: 1.2rem;
   width: 100%;
+  box-sizing: border-box;
 
   i {
-    font-size: 4.8rem;
-    color: var(--text-muted, #71717a);
-    opacity: 0.6;
-    margin-bottom: 0.5rem;
+    font-size: 4.4rem;
+    color: $BrandBackground1-Rest;
+    opacity: 0.55;
   }
 
   h3 {
-    font-family: var(--font-brand), $font-house;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--text-main, #f4f4f5);
+    @include text-title-3(var(--BrandForeground3-Rest));
     margin: 0;
   }
 
   p {
-    color: var(--text-muted, #a1a1aa);
-    font-size: 1.4rem;
-    max-width: 480px;
-    margin: 0 0 1rem;
+    @include text-body-1($NeutralForeground2-Rest);
+    max-width: 46rem;
+    margin: 0 0 0.8rem;
     line-height: 1.5;
   }
 }
 
-/* Carga */
 .loading-state-wrapper {
   display: flex;
   flex-direction: column;
@@ -539,16 +519,11 @@
   justify-content: center;
   padding: 5rem 0;
   gap: 1.4rem;
-  color: var(--text-muted, #a1a1aa);
-
-  p {
-    font-size: 1.4rem;
-    font-weight: 600;
-  }
+  @include text-body-1(var(--NeutralForeground3-Rest));
 }
 
 .loading-spin-large {
   font-size: 3.6rem;
-  color: var(--primary-color);
+  color: $BrandBackground1-Rest;
   animation: spin 1s infinite linear;
 }

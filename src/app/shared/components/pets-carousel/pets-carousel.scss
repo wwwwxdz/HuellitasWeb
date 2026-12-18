@@ -110,12 +110,7 @@
 
     @include tablet {
       gap: 1.8rem;
-      @include horizontal-scroll-padding(8.8rem);
-    }
-
-    @include mobile {
-      gap: 1.4rem;
-      @include horizontal-scroll-padding(1.6rem);
+      @include horizontal-scroll-padding(8rem);
     }
   }
 

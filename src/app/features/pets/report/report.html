@@ -14,7 +14,7 @@
         </p>
 
         <div class="warning-actions" style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: center;">
-          <a class="btn btn-outline" href="/pets/reports">
+          <a class="btn btn-outline" href="/reports">
             <i class="material-icons">arrow_back</i> Volver a Reportes
           </a>
           <a class="btn btn-primary" href="/ajustes">
@@ -536,7 +536,7 @@
         <!-- Acciones del Asistente (Wizard Navigation) -->
         <div class="wizard-actions" style="margin-top: 2rem;">
           @if (currentStep() === 1) {
-            <a class="btn btn-outline" href="/pets/reports">
+            <a class="btn btn-outline" href="/reports">
               <i class="material-icons">arrow_back</i> Cancelar
             </a>
           } @else {
@@ -576,7 +576,7 @@
           <button class="btn btn-outline" (click)="goToProfile()">
             Ir a mi Perfil
           </button>
-          <a class="btn btn-primary" href="/pets/map">
+          <a class="btn btn-primary" href="/map">
             Ver en el Mapa
           </a>
         </div>

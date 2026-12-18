@@ -70,21 +70,32 @@
     width: 100%;
     max-width: 136rem;
     margin: 0 auto;
+    padding-inline: 4rem;
+    box-sizing: border-box;
     position: relative;
     z-index: 5;
-    gap: 2rem;
+    gap: 2.4rem;
+
+    @include pc-medium {
+      max-width: 128rem;
+      padding-inline: 4.8rem;
+    }
+
+    @include tablet-lg {
+      padding-inline: 3.2rem;
+    }
 
     @include tablet {
       flex-direction: column;
       align-items: center;
       text-align: center;
+      padding-inline: 2.4rem;
       gap: 4rem;
     }
 
     @include mobile {
       max-width: 100%;
-      padding: 0 2rem;
-      box-sizing: border-box;
+      padding-inline: 2rem;
       gap: 2.8rem;
     }
   }
@@ -284,8 +295,9 @@
   /* Columna Derecha: Imagen Polaroid */
   &__media {
     flex-shrink: 0;
-    max-width: 94rem;
-    width: 40%;
+    width: clamp(38rem, 40%, 54rem);
+    min-width: 38rem;
+    max-width: 54rem;
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -293,13 +305,20 @@
     position: relative;
     z-index: 5;
 
+    @include tablet-lg {
+      min-width: 34rem;
+      width: 36rem;
+    }
+
     @include tablet {
+      min-width: 0;
       width: 75%;
       max-width: 34rem;
       justify-content: center;
     }
 
     @include mobile {
+      min-width: 0;
       width: 100%;
       max-width: 34rem;
       margin-top: 0.4rem;

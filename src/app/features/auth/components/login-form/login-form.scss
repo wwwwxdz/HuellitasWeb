@@ -1,0 +1,138 @@
+@use "styles/variables" as *;
+@use "../../styles/auth-form";
+
+.auth-card {
+  /* Contenedor de botones sociales (gap 1.2rem) */
+  &__social {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  &__social-btn {
+    width: 100%;
+    height: 4.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background-color: var(--NeutralBackground6-Rest);
+    border: none;
+    border-radius: var(--BorderRadius-Circular);
+    @include text-body-1-strong($NeutralForeground1-Rest);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      transform 0.15s ease;
+
+    &:hover {
+      background-color: var(--NeutralStroke2-Rest);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &__social-icon {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  /* Contenedor divisor con líneas (gap 2rem) */
+  &__divider {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  &__divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--NeutralStroke2-Rest);
+  }
+
+  &__divider-text {
+    @include text-caption-1(var(--NeutralForeground3-Rest));
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Bloque correo hasta checkbox (gap 1.2rem) */
+  &__inputs-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  /* Fila checkbox Recuérdame + Olvidé mi Contraseña */
+  &__options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  &__remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  &__checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .auth-card__checkbox-box {
+      background-color: var(--BrandBackground4-Rest);
+      border-color: var(--BrandBackground4-Rest);
+
+      i {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__checkbox-box {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: var(--CornerRadius-40);
+    border: 1.5px solid var(--NeutralStroke3-Rest);
+    background-color: var(--Colors-Neutral-White);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    i {
+      font-size: 1.3rem;
+      color: var(--Colors-Neutral-White);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+  }
+
+  &__remember-label {
+    @include text-caption-1($NeutralForeground1-Rest);
+  }
+
+  &__forgot {
+    @include text-caption-1-strong($BrandForeground1-Rest3);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

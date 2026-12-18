@@ -1,10 +1,9 @@
 import { Component, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-separator',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './separator.html',
   styleUrl: './separator.scss',
 })

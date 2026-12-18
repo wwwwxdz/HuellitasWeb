@@ -9,18 +9,17 @@ export type Theme = 'light' | 'dark';
 export class ThemeService {
   private readonly platformId = inject(PLATFORM_ID);
   
-  // Guardamos el tema actual en un Signal. Por defecto es 'dark'.
-  theme = signal<Theme>('dark');
+  // Guardamos el tema actual en un Signal. Por defecto es 'light' (identidad crema del Home).
+  theme = signal<Theme>('light');
 
   constructor() {
     // Solo accedemos a localStorage y document si estamos en el navegador
     if (isPlatformBrowser(this.platformId)) {
-      const savedTheme = localStorage.getItem('huellitas_theme') as Theme;
-      if (savedTheme) {
+      const savedTheme = localStorage.getItem('huellitas_theme') as Theme | null;
+      if (savedTheme === 'light' || savedTheme === 'dark') {
         this.theme.set(savedTheme);
       } else {
-        const systemPreference = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        this.theme.set(systemPreference);
+        this.theme.set('light');
       }
     }
 

@@ -2,6 +2,7 @@ import { Component, inject, signal, HostListener } from '@angular/core';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { take } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
+import { getAvatarUrl } from '../../../core/utils/pet.utils';
 import { ThemeService } from '../../../core/theme/theme.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { ChatService } from '../../../core/services/chat.service';
@@ -95,10 +96,7 @@ export class Navbar {
   }
 
   getAvatar(nombre: string, foto?: string): string {
-    return (
-      foto ||
-      `https://ui-avatars.com/api/?name=${encodeURIComponent(nombre)}&background=106063&color=fff&size=64`
-    );
+    return getAvatarUrl(nombre, foto, 64);
   }
 
   getMessagePreview(chat: any): string {

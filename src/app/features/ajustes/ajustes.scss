@@ -1,86 +1,95 @@
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
+@use "styles/typography" as *;
 
-// ── Ajustes de Cuenta (Instagram Rediseño) ───────────────────────────────────
+// ── Ajustes de Cuenta (Identidad Visual Home) ────────────────────────────────
 
 .ajustes-page {
-  min-height: calc(100vh - 70px);
-  padding: 2.5rem 1.5rem;
-  background-color: var(--bg-dark);
-  color: var(--text-main);
-  transition: var(--theme-transition);
+  min-height: calc(100vh - 8rem);
+  padding: 3.2rem 2rem 5.6rem;
+  background-color: var(--NeutralBackground3-Rest);
+  color: $NeutralForeground1-Rest;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  @include tablet {
+    padding: 2rem 1.6rem 4rem;
+  }
 }
 
 .ajustes-container {
-  max-width: 1080px;
+  max-width: 112rem;
   margin: 0 auto;
 }
 
 .ajustes-layout {
   display: grid;
-  grid-template-columns: 290px 1fr;
-  min-height: 600px;
-  border: none;
-  background-color: transparent;
+  grid-template-columns: 30rem 1fr;
+  gap: 2.4rem;
+  align-items: start;
+  min-height: 60rem;
 
   @include tablet {
     grid-template-columns: 1fr;
-    border: none;
+    gap: 2rem;
   }
 }
 
-// ── Sidebar Estilo Instagram ──────────────────────────────────────────────────
+// ── Sidebar de Navegación ────────────────────────────────────────────────────
 
 .insta-sidebar {
-  background-color: transparent;
-  border-right: none;
-  padding: 1rem 1.5rem 1rem 0;
+  background-color: var(--NeutralBackground1-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: 2.2rem;
+  padding: 2.4rem 1.8rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.8rem;
 
   @include tablet {
-    border-right: none;
-    border-bottom: none;
-    padding: 1rem 0;
+    padding: 2rem 1.6rem;
   }
 }
 
 .sidebar-title {
-  font-family: $font-house;
-  font-size: 2.8rem;
-  font-weight: 800;
-  color: var(--text-main);
-  margin: 0 0 0.5rem 0.5rem;
+  @include text-title-3(var(--BrandForeground3-Rest));
+  margin: 0 0.6rem 0.2rem;
 }
 
 // Buscador
 .search-box {
   position: relative;
-  margin: 0 0.5rem;
   display: flex;
   align-items: center;
 
   i {
     position: absolute;
-    left: 12px;
-    color: var(--text-muted);
+    left: 1.4rem;
+    color: var(--NeutralForeground3-Rest);
     font-size: 1.6rem;
+    pointer-events: none;
   }
 
   input {
     width: 100%;
-    padding: 12px 16px 12px 42px;
+    padding: 1.1rem 1.6rem 1.1rem 4rem;
     border-radius: var(--BorderRadius-Circular);
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    font-family: var(--font-body);
-    font-size: 1.5rem;
+    border: 1px solid var(--NeutralStroke2-Rest);
+    background-color: var(--NeutralBackground2-Rest);
+    color: $NeutralForeground1-Rest;
+    font-family: $font-main;
+    font-size: 1.4rem;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
     &::placeholder {
-      color: var(--text-muted);
+      color: var(--NeutralForeground3-Rest);
+    }
+
+    &:focus {
+      background-color: var(--NeutralBackground1-Rest);
+      border-color: var(--BrandStroke2-Rest);
+      box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.16);
     }
   }
 }
@@ -89,48 +98,45 @@
 .nav-groups-container {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 0.5rem;
+  gap: 1.8rem;
 }
 
 .nav-group-section {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.4rem;
 
   .group-title {
-    font-family: var(--font-brand);
-    font-size: 1.2rem;
+    @include text-caption-1(var(--NeutralForeground3-Rest));
     font-weight: 700;
-    color: var(--text-muted);
     text-transform: uppercase;
-    margin-left: 0.75rem;
-    margin-bottom: 4px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.4rem 1.2rem;
   }
 }
 
 .insta-nav-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 1.2rem;
+  padding: 1.2rem 1.6rem;
   border-radius: var(--BorderRadius-Circular);
   border: none;
   background: transparent;
-  color: var(--text-muted);
-  font-family: var(--font-brand);
-  font-size: 1.5rem;
+  color: $NeutralForeground2-Rest;
+  font-family: $font-main;
+  font-size: 1.45rem;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.18s ease, color 0.18s ease;
   width: 100%;
   box-sizing: border-box;
 
   i {
-    font-size: 2rem;
-    color: var(--text-main);
+    font-size: 1.9rem;
+    color: var(--NeutralForeground3-Rest);
+    transition: color 0.18s ease;
   }
 
   span {
@@ -138,17 +144,21 @@
   }
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: var(--text-main);
+    background-color: var(--NeutralBackground2-Rest);
+    color: var(--BrandForeground3-Rest);
+
+    i {
+      color: var(--BrandForeground3-Rest);
+    }
   }
 
   &.active {
-    background-color: rgba(var(--primary-rgb, 16, 96, 99), 0.12);
-    color: var(--primary-color);
+    background-color: var(--BrandBackground2-Rest);
+    color: var(--BrandForeground3-Rest);
     font-weight: 700;
 
     i {
-      color: var(--primary-color);
+      color: var(--BrandForeground3-Rest);
     }
   }
 
@@ -157,52 +167,59 @@
   }
 
   &.logout-btn {
-    color: #ed4956;
+    color: var(--danger-text);
+
     i {
-      color: #ed4956;
+      color: var(--danger-text);
     }
+
     &:hover {
-      background-color: rgba(237, 73, 86, 0.08);
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+
+      i {
+        color: var(--danger-text);
+      }
     }
   }
 }
 
-// ── Contenido Derecho (Ajustes Content) ──────────────────────────────────────
+// ── Contenido Derecho ────────────────────────────────────────────────────────
 
 .ajustes-content {
-  background-color: transparent;
-  padding: 1rem 0 2.5rem 2.5rem;
-  overflow-y: auto;
+  background-color: var(--NeutralBackground1-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: 2.2rem;
+  padding: 3.2rem 3.6rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 
   @include tablet {
-    padding: 1.5rem 0;
+    padding: 2.4rem 2rem;
   }
 }
 
 .settings-section {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  max-width: 600px;
+  gap: 2.2rem;
+  max-width: 64rem;
   margin: 0;
 }
 
 .section-main-title {
-  font-family: $font-house;
-  font-size: 2.8rem;
-  font-weight: 800;
-  color: var(--text-main);
+  @include text-title-2(var(--BrandForeground3-Rest));
   margin: 0;
 }
 
 .security-intro-box {
-  padding: 1.6rem 0;
-  background: transparent;
-  border: none;
+  padding: 2rem 2.2rem;
+  background-color: var(--NeutralBackground2-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: 1.8rem;
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
-  margin-bottom: 1.5rem;
+  gap: 1.4rem;
+  margin-bottom: 0.4rem;
 
   .security-intro-header {
     display: flex;
@@ -212,22 +229,18 @@
 
     .security-intro-title {
       margin: 0;
-      color: var(--text-main);
-      font-family: var(--font-brand);
-      font-size: 1.8rem;
+      @include text-subtitle-2(var(--BrandForeground3-Rest));
       font-weight: 700;
     }
   }
 
   .security-intro-text {
     margin: 0;
-    color: var(--text-muted);
-    font-family: var(--font-body);
-    font-size: 1.4rem;
+    @include text-body-1(var(--NeutralForeground3-Rest));
     line-height: 1.55;
 
     strong {
-      color: var(--text-main);
+      color: $NeutralForeground1-Rest;
     }
   }
 
@@ -238,60 +251,61 @@
 
 // Tarjeta Avatar Horizontal
 .avatar-card-horizontal {
-  background-color: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: var(--CornerRadius-160);
-  padding: 1.2rem 1.8rem;
+  background-color: var(--NeutralBackground2-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: 1.8rem;
+  padding: 1.6rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1.6rem;
+  flex-wrap: wrap;
 
   .avatar-card-left {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 1.6rem;
 
     img {
-      width: 64px;
-      height: 64px;
+      width: 6.4rem;
+      height: 6.4rem;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--border-color);
+      border: 3px solid var(--NeutralBackground1-Rest);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     .avatar-card-text {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 0.3rem;
 
       strong {
-        font-family: var(--font-brand);
-        font-size: 1.7rem;
-        color: var(--text-main);
+        @include text-subtitle-2($NeutralForeground1-Rest);
+        font-weight: 700;
       }
+
       span {
-        font-family: var(--font-body);
-        font-size: 1.4rem;
-        color: var(--text-muted);
+        @include text-caption-1(var(--NeutralForeground3-Rest));
       }
     }
   }
 
   .btn-change-photo {
-    background-color: var(--primary-color);
-    color: #ffffff;
+    background-color: $BrandBackground1-Rest;
+    color: $NeutralForegroundOnBrand-Rest;
     border: none;
     border-radius: var(--BorderRadius-Circular);
-    padding: 10px 22px;
-    font-family: var(--font-brand);
+    padding: 1rem 2.2rem;
+    font-family: $font-main;
     font-size: 1.4rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 
     &:hover:not(:disabled) {
-      background-color: var(--primary-hover);
+      background-color: $BrandBackground1-Hover;
+      transform: translateY(-1px);
     }
 
     &:disabled {
@@ -301,7 +315,7 @@
   }
 }
 
-// Formulario Estilo Instagram
+// Formulario
 .settings-form-insta {
   display: flex;
   flex-direction: column;
@@ -311,21 +325,20 @@
 .form-field-insta {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.8rem;
 
   label {
-    font-family: var(--font-brand);
-    font-size: 1.5rem;
+    font-family: $font-main;
+    font-size: 1.4rem;
     font-weight: 700;
-    color: var(--text-main);
+    color: $NeutralForeground1-Rest;
     display: flex;
     justify-content: space-between;
     align-items: center;
 
     .char-count {
-      font-size: 1.2rem;
+      @include text-caption-1(var(--NeutralForeground3-Rest));
       font-weight: 500;
-      color: var(--text-muted);
     }
   }
 
@@ -334,67 +347,72 @@
   input[type="tel"],
   input[type="password"] {
     width: 100%;
-    padding: 12px 20px;
+    padding: 1.2rem 1.8rem;
     border-radius: var(--BorderRadius-Circular);
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    font-family: var(--font-body);
-    font-size: 1.5rem;
+    border: 1px solid var(--NeutralStroke2-Rest);
+    background-color: var(--NeutralBackground2-Rest);
+    color: $NeutralForeground1-Rest;
+    font-family: $font-main;
+    font-size: 1.45rem;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     box-sizing: border-box;
 
     &::placeholder {
-      color: var(--text-muted);
+      color: var(--NeutralForeground3-Rest);
     }
 
     &:focus {
-      border-color: var(--primary-color);
+      background-color: var(--NeutralBackground1-Rest);
+      border-color: var(--BrandStroke2-Rest);
+      box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.16);
     }
   }
 
   textarea {
     width: 100%;
-    padding: 14px 20px;
-    border-radius: var(--CornerRadius-120);
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    font-family: var(--font-body);
-    font-size: 1.5rem;
+    padding: 1.4rem 1.8rem;
+    border-radius: 1.6rem;
+    border: 1px solid var(--NeutralStroke2-Rest);
+    background-color: var(--NeutralBackground2-Rest);
+    color: $NeutralForeground1-Rest;
+    font-family: $font-main;
+    font-size: 1.45rem;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     box-sizing: border-box;
     resize: none;
 
     &::placeholder {
-      color: var(--text-muted);
+      color: var(--NeutralForeground3-Rest);
     }
 
     &:focus {
-      border-color: var(--primary-color);
+      background-color: var(--NeutralBackground1-Rest);
+      border-color: var(--BrandStroke2-Rest);
+      box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.16);
     }
   }
 
   .input-disabled {
-    background-color: var(--bg-dark) !important;
-    border-color: var(--border-color) !important;
-    color: var(--text-muted) !important;
+    background-color: var(--NeutralBackground5-Rest) !important;
+    border-color: var(--NeutralStroke2-Rest) !important;
+    color: var(--NeutralForeground3-Rest) !important;
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: 0.75;
   }
 
   .field-error-insta {
-    font-family: var(--font-body);
+    font-family: $font-main;
     font-size: 1.3rem;
-    color: #ed4956;
-    margin-top: 2px;
+    color: var(--danger-text);
+    margin-top: 0.2rem;
   }
 
   &.has-error {
-    input, textarea {
-      border-color: #ed4956;
+    input,
+    textarea {
+      border-color: var(--danger-text);
     }
   }
 }
@@ -403,7 +421,7 @@
 .selectors-row-insta {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 1.2rem;
 
   @include mobile {
     grid-template-columns: 1fr;
@@ -417,10 +435,10 @@
 // Mapa Container
 .map-container-insta {
   width: 100%;
-  height: 320px;
-  border-radius: var(--CornerRadius-120);
+  height: 32rem;
+  border-radius: 1.8rem;
   overflow: hidden;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--NeutralStroke2-Rest);
 }
 
 // Slider
@@ -428,35 +446,39 @@
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 6px;
-  border-radius: var(--BorderRadius-Medium);
-  background: var(--bg-dark);
+  height: 0.6rem;
+  border-radius: var(--BorderRadius-Circular);
+  background: var(--NeutralStroke2-Rest);
   outline: none;
 
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 18px;
-    height: 18px;
+    width: 1.8rem;
+    height: 1.8rem;
     border-radius: 50%;
-    background: var(--primary-color);
+    background: var(--BrandBackground4-Rest);
     cursor: pointer;
-    transition: transform 0.1s;
+    box-shadow: 0 2px 6px rgba(217, 107, 0, 0.35);
+    transition: transform 0.15s ease;
+
     &:hover {
-      transform: scale(1.2);
+      transform: scale(1.18);
     }
   }
 
   &::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
+    width: 1.8rem;
+    height: 1.8rem;
     border-radius: 50%;
-    background: var(--primary-color);
+    background: var(--BrandBackground4-Rest);
     cursor: pointer;
     border: none;
-    transition: transform 0.1s;
+    box-shadow: 0 2px 6px rgba(217, 107, 0, 0.35);
+    transition: transform 0.15s ease;
+
     &:hover {
-      transform: scale(1.2);
+      transform: scale(1.18);
     }
   }
 }
@@ -468,52 +490,54 @@
   align-items: center;
 
   input {
-    padding-right: 42px !important;
+    padding-right: 4.4rem !important;
   }
 
   .btn-toggle-insta {
     position: absolute;
-    right: 12px;
+    right: 1.4rem;
     background: none;
     border: none;
-    color: var(--text-muted);
+    color: var(--NeutralForeground3-Rest);
     cursor: pointer;
     display: flex;
     align-items: center;
     padding: 0;
 
     i {
-      font-size: 1.4rem;
+      font-size: 1.6rem;
     }
 
     &:hover {
-      color: var(--text-main);
+      color: var(--BrandForeground3-Rest);
     }
   }
 }
 
 // Botones guardar del form
 .form-actions-insta {
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
 
   .btn-save-insta {
-    background-color: var(--primary-color);
-    color: #ffffff;
+    background-color: var(--BrandBackground4-Rest);
+    color: $NeutralForegroundOnBrand-Rest;
     border: none;
     border-radius: var(--BorderRadius-Circular);
-    padding: 12px 28px;
-    font-family: var(--font-brand);
+    padding: 1.2rem 3rem;
+    font-family: $font-main;
     font-size: 1.5rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s;
-    display: flex;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 0.8rem;
 
     &:hover:not(:disabled) {
-      background-color: var(--primary-hover);
+      background-color: var(--BrandBackground4-Hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(217, 107, 0, 0.25);
     }
 
     &:disabled {
@@ -528,58 +552,80 @@
   }
 }
 
-// Alertas de feedback en Instagram
+// Alertas de feedback
 .alert {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 18px;
-  border-radius: var(--CornerRadius-120);
-  font-family: var(--font-brand);
+  gap: 1rem;
+  padding: 1.4rem 1.8rem;
+  border-radius: 1.4rem;
+  font-family: $font-main;
   font-size: 1.4rem;
   font-weight: 600;
-  margin-bottom: 1.5rem;
-  max-width: 600px;
+  margin-bottom: 1.6rem;
+  max-width: 64rem;
   animation: slideDown 0.2s ease;
 
-  i { font-size: 20px; flex-shrink: 0; }
-  span { flex: 1; }
+  i {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  span {
+    flex: 1;
+  }
 
   .alert-close {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 2px;
+    padding: 0.2rem;
     display: flex;
     align-items: center;
     color: inherit;
-    opacity: 0.6;
-    transition: opacity 0.2s;
-    i { font-size: 18px; }
-    &:hover { opacity: 1; }
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+
+    i {
+      font-size: 1.8rem;
+    }
+
+    &:hover {
+      opacity: 1;
+    }
   }
 
   &-success {
-    background-color: rgba(34, 197, 94, 0.1);
-    border: 1px solid rgba(34, 197, 94, 0.2);
-    color: #22c55e;
+    background-color: var(--BrandBackground2-Rest);
+    border: 1px solid var(--BrandStroke2-Rest);
+    color: var(--BrandForeground3-Rest);
   }
 
   &-error {
-    background-color: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.2);
-    color: #ef4444;
+    background-color: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--danger-text);
   }
 }
 
 @keyframes slideDown {
-  from { opacity: 0; transform: translateY(-8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ══ Modal cambio de nombre ════════════════════════════════ */
@@ -587,108 +633,109 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 8px 0 4px;
+  gap: 1.6rem;
+  padding: 0.8rem 0 0.4rem;
   text-align: center;
 }
 
 .modal-nombre-icon-wrap {
-  width: 56px;
-  height: 56px;
+  width: 5.6rem;
+  height: 5.6rem;
   border-radius: 50%;
-  background: rgba(60, 129, 138, 0.12);
+  background: var(--BrandBackground2-Rest);
   display: flex;
   align-items: center;
   justify-content: center;
 
   i {
-    font-size: 2rem;
-    color: var(--primary-color);
+    font-size: 2.2rem;
+    color: var(--BrandForeground3-Rest);
   }
 }
 
 .modal-nombre-desc {
-  font-family: var(--font-body);
-  color: var(--text-muted);
-  font-size: 1.4rem;
+  @include text-body-1(var(--NeutralForeground3-Rest));
   line-height: 1.6;
   margin: 0;
 
   strong {
-    color: var(--text-main);
+    color: $NeutralForeground1-Rest;
   }
 }
 
 .modal-nombre-info-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(60, 129, 138, 0.08);
-  border: 1px solid rgba(60, 129, 138, 0.25);
-  border-radius: var(--CornerRadius-120);
-  padding: 12px 18px;
+  gap: 0.8rem;
+  background: var(--BrandBackground2-Rest);
+  border: 1px solid var(--BrandStroke2-Rest);
+  border-radius: 1.4rem;
+  padding: 1.2rem 1.8rem;
   width: 100%;
 
   i {
-    font-size: 1.5rem;
-    color: var(--primary-color);
+    font-size: 1.6rem;
+    color: var(--BrandForeground3-Rest);
     flex-shrink: 0;
   }
 
   span {
-    font-family: var(--font-brand);
-    color: var(--text-main);
-    font-size: 1.5rem;
+    font-family: $font-main;
+    color: var(--BrandForeground3-Rest);
+    font-size: 1.45rem;
+    font-weight: 600;
   }
 }
 
 .modal-nombre-footer {
   display: flex;
-  gap: 10px;
+  gap: 1rem;
   width: 100%;
   justify-content: flex-end;
 }
 
 .btn-modal-cancel {
-  padding: 10px 22px;
+  padding: 1rem 2.2rem;
   border-radius: var(--BorderRadius-Circular);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--NeutralStroke2-Rest);
   background: transparent;
-  color: var(--text-muted);
-  font-family: var(--font-brand);
+  color: $NeutralForeground2-Rest;
+  font-family: $font-main;
   font-size: 1.4rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 
   &:hover {
-    border-color: var(--text-muted);
-    color: var(--text-main);
+    background-color: var(--NeutralBackground2-Rest);
+    border-color: var(--NeutralStroke3-Rest);
+    color: $NeutralForeground1-Rest;
   }
 }
 
 .btn-modal-confirm {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 22px;
+  gap: 0.6rem;
+  padding: 1rem 2.2rem;
   border-radius: var(--BorderRadius-Circular);
   border: none;
-  background: var(--primary-color);
-  color: #fff;
-  font-family: var(--font-brand);
+  background: var(--BrandBackground4-Rest);
+  color: $NeutralForegroundOnBrand-Rest;
+  font-family: $font-main;
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 
   i {
     font-size: 1.5rem;
   }
 
   &:hover:not(:disabled) {
-    background: var(--primary-hover);
+    background: var(--BrandBackground4-Hover);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(60, 129, 138, 0.35);
+    box-shadow: 0 4px 12px rgba(217, 107, 0, 0.28);
   }
 
   &:disabled {

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, publicGuard, onlyBannedGuard } from './core/auth/auth.guard';
+import { authGuard, bannedGuard, publicGuard, onlyBannedGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
@@ -22,7 +22,7 @@ export const routes: Routes = [
   {
     path: 'report',
     loadComponent: () => import('./features/pets/report/report').then((m) => m.ReportComponent),
-    canActivate: [authGuard],
+    canActivate: [authGuard, bannedGuard],
   },
   {
     path: 'reports',
@@ -60,29 +60,29 @@ export const routes: Routes = [
   {
     path: 'perfil',
     loadComponent: () => import('./features/perfil/perfil').then((m) => m.PerfilComponent),
-    canActivate: [authGuard],
+    canActivate: [authGuard, bannedGuard],
   },
   {
     path: 'perfil/:id',
     loadComponent: () => import('./features/perfil/perfil').then((m) => m.PerfilComponent),
-    canActivate: [authGuard],
+    canActivate: [authGuard, bannedGuard],
   },
   {
     path: 'ajustes',
     loadComponent: () => import('./features/ajustes/ajustes').then((m) => m.AjustesComponent),
-    canActivate: [authGuard],
+    canActivate: [authGuard, bannedGuard],
   },
   {
     path: 'colecciones',
     loadComponent: () =>
       import('./features/collections/collections').then((m) => m.CollectionsComponent),
-    canActivate: [authGuard],
+    canActivate: [authGuard, bannedGuard],
   },
   {
     path: 'chats',
     loadComponent: () =>
       import('./features/chats/chat-center.component').then((m) => m.ChatCenterComponent),
-    canActivate: [authGuard],
+    canActivate: [authGuard, bannedGuard],
   },
   {
     path: 'mensajes',
@@ -95,7 +95,7 @@ export const routes: Routes = [
       import('./features/notifications/notifications-center.component').then(
         (m) => m.NotificationsCenterComponent,
       ),
-    canActivate: [authGuard],
+    canActivate: [authGuard, bannedGuard],
   },
   {
     path: 'dashboard',

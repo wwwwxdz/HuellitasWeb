@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="back-btn"
+  [class.back-btn--neutral]="variant() === 'neutral'"
+  [class.back-btn--sm]="size() === 'sm'"
+  [class.back-btn--lg]="size() === 'lg'"
+  [disabled]="disabled()"
+  [attr.aria-label]="ariaLabel()"
+  (click)="onClick($event)"
+>
+  <i class="material-icons back-btn__icon" aria-hidden="true">{{ icon() }}</i>
+</button>

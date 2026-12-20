@@ -88,17 +88,29 @@
       transform: scaleY(-1);
     }
 
-    @include mobile {
+    @include tablet {
       &--left {
-        width: 11rem;
+        display: none;
       }
 
+      &--center {
+        left: 32%;
+        width: 10rem;
+      }
+
+      &--right {
+        width: 20rem;
+      }
+    }
+
+    @include mobile {
+      &--left,
       &--center {
         display: none;
       }
 
       &--right {
-        width: 10rem;
+        width: 20rem;
       }
     }
   }

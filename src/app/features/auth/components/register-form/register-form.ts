@@ -4,11 +4,12 @@ import { finalize } from 'rxjs';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { handleEmailSpaceKey } from '../../../../core/utils/pet.utils';
 import { CodeInputComponent } from '../../../../shared/components/code-input/code-input';
+import { BackButtonComponent } from '../../../../shared/components/back-button/back-button';
 
 @Component({
   selector: 'app-register-form',
   standalone: true,
-  imports: [FormsModule, CodeInputComponent],
+  imports: [FormsModule, CodeInputComponent, BackButtonComponent],
   templateUrl: './register-form.html',
   styleUrl: './register-form.scss',
 })
@@ -43,12 +44,37 @@ export class RegisterFormComponent {
     });
   }
 
+  onBack(): void {
+    this.error.set('');
+    if (this.registerStep() === 2) {
+      this.successMessage.set('');
+      this.registerStep.set(1);
+      return;
+    }
+    this.switchToLogin.emit();
+  }
+
   onRegister(): void {
     this.error.set('');
 
     if (this.registerStep() === 1) {
-      if (!this.registerData.email) {
+      if (!this.registerData.nombre.trim()) {
+        this.error.set('Ingresa tu nombre.');
+        return;
+      }
+
+      if (!this.registerData.email.trim()) {
         this.error.set('Ingresa un correo electrónico válido.');
+        return;
+      }
+
+      if (!this.registerData.password || this.registerData.password.length < 6) {
+        this.error.set('La contraseña debe tener al menos 6 caracteres.');
+        return;
+      }
+
+      if (this.registerData.password !== this.registerData.confirmPassword) {
+        this.error.set('Las contraseñas no coinciden.');
         return;
       }
 
@@ -80,16 +106,6 @@ export class RegisterFormComponent {
       return;
     }
 
-    if (!this.registerData.nombre || !this.registerData.password) {
-      this.error.set('Completa todos los campos.');
-      return;
-    }
-
-    if (this.registerData.password !== this.registerData.confirmPassword) {
-      this.error.set('Las contraseñas no coinciden.');
-      return;
-    }
-
     this.isLoading.set(true);
     const createdEmail = this.registerData.email;
 
@@ -97,7 +113,7 @@ export class RegisterFormComponent {
       .registerWithCode({
         email: createdEmail,
         code: fullCode,
-        nombre: this.registerData.nombre,
+        nombre: this.registerData.nombre.trim(),
         password: this.registerData.password,
       })
       .subscribe({

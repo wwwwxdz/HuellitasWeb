@@ -1,1 +1,25 @@
+@use "styles/variables" as *;
+@use "styles/breakpoints" as *;
 @use "../../styles/auth-form";
+
+:host {
+  gap: 2.4rem;
+}
+
+.auth-card {
+  &__back-circle {
+    position: absolute;
+    top: 2.4rem;
+    left: 2.4rem;
+
+    @include mobile {
+      top: 1.8rem;
+      left: 1.8rem;
+    }
+  }
+
+  &__subtitle--wrap {
+    white-space: normal;
+    max-width: 34rem;
+  }
+}

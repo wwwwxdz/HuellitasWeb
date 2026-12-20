@@ -2,6 +2,9 @@
 
 Documento de referencia para el desarrollo de UI en el proyecto Angular 21 (`HW`).
 
+> Para reglas específicas de uso de colores, fondos, títulos, subtítulos, inputs y botones en **Modo Día (Light Mode)** basadas en `home` y `login`, consultar [`GUIA_MODO_DIA_IA.md`](./GUIA_MODO_DIA_IA.md).
+> Para el catálogo detallado de componentes, directivas y pipes reutilizables (inputs, outputs y ejemplos), consultar [`GUIA_COMPONENTES_IA.md`](./GUIA_COMPONENTES_IA.md).
+
 ---
 
 ## 1. Arquitectura de Estilos (`src/styles/`)

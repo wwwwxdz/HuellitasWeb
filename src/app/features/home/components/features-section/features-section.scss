@@ -40,17 +40,29 @@
       transform: scaleX(-1);
     }
 
-    @include mobile {
-      width: 18rem;
-      top: -3.5rem;
-      opacity: 0.6;
+    @include tablet {
+      top: -4.7rem;
 
       &--left {
-        left: -13rem;
+        left: -8.5rem;
       }
 
       &--right {
-        right: -13rem;
+        right: -8.5rem;
+      }
+    }
+
+    @include mobile {
+      width: 38.7rem;
+      top: -4.7rem;
+      opacity: 1;
+
+      &--left {
+        left: -26.1rem;
+      }
+
+      &--right {
+        right: -26.1rem;
       }
     }
   }
@@ -69,8 +81,13 @@
     gap: 5.2rem;
     padding: 10rem 0rem 6rem 0rem;
 
+    @include tablet {
+      padding: 10rem 0 8rem 0;
+    }
+
     @include mobile {
-      padding: 10rem 0rem 0rem 0rem;
+      gap: 5.6rem;
+      padding: 10rem 0 8rem 0;
     }
   }
 
@@ -84,6 +101,11 @@
     max-width: 72rem;
     padding-inline: 1.6rem;
     box-sizing: border-box;
+
+    @include mobile {
+      gap: 2rem;
+      padding-inline: 3rem;
+    }
   }
 
   &__title {
@@ -102,14 +124,14 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 2.4rem;
-      row-gap: 4.4rem;
+      row-gap: 2.8rem;
       overflow: visible;
-      padding: 2.5rem 3.2rem 1rem;
+      padding: 2.5rem 4rem 1rem;
       cursor: auto;
     }
 
     @include mobile {
-      @include horizontal-scroll-track($gap: 1.6rem, $padding-inline: 3rem, $padding-bottom: 1rem);
+      @include horizontal-scroll-track($gap: 2rem, $padding-inline: 3rem, $padding-top: 2.5rem, $padding-bottom: 1rem);
     }
   }
 }
@@ -200,7 +222,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1rem;
+    gap: 1.6rem;
     width: 100%;
     box-sizing: border-box;
   }

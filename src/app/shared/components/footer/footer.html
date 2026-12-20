@@ -65,8 +65,16 @@
 
       <!-- Contenedor 2: Columnas de navegación (max-width 87.8rem, gap 2.5rem) -->
       <div class="footer__columns">
-        <div class="footer__col">
-          <h4 class="footer__col-title">Explora</h4>
+        <div class="footer__col" [class.footer__col--open]="openSection() === 'explora'">
+          <button
+            type="button"
+            class="footer__col-toggle"
+            (click)="toggleSection('explora')"
+            [attr.aria-expanded]="openSection() === 'explora'"
+          >
+            <h4 class="footer__col-title">Explora</h4>
+            <span class="footer__col-arrow" aria-hidden="true"></span>
+          </button>
           <nav class="footer__nav" aria-label="Explora">
             <a routerLink="/" class="footer__link">Inicio</a>
             <a routerLink="/reports" class="footer__link">Reportes</a>
@@ -76,8 +84,16 @@
           </nav>
         </div>
 
-        <div class="footer__col">
-          <h4 class="footer__col-title">Sobre Huellitas</h4>
+        <div class="footer__col" [class.footer__col--open]="openSection() === 'sobre'">
+          <button
+            type="button"
+            class="footer__col-toggle"
+            (click)="toggleSection('sobre')"
+            [attr.aria-expanded]="openSection() === 'sobre'"
+          >
+            <h4 class="footer__col-title">Sobre Huellitas</h4>
+            <span class="footer__col-arrow" aria-hidden="true"></span>
+          </button>
           <nav class="footer__nav" aria-label="Sobre Huellitas">
             <a routerLink="/about" class="footer__link">Quiénes somos</a>
             <a routerLink="/blog" class="footer__link">Blog</a>
@@ -86,8 +102,16 @@
           </nav>
         </div>
 
-        <div class="footer__col">
-          <h4 class="footer__col-title">Accesos rápidos</h4>
+        <div class="footer__col" [class.footer__col--open]="openSection() === 'accesos'">
+          <button
+            type="button"
+            class="footer__col-toggle"
+            (click)="toggleSection('accesos')"
+            [attr.aria-expanded]="openSection() === 'accesos'"
+          >
+            <h4 class="footer__col-title">Accesos rápidos</h4>
+            <span class="footer__col-arrow" aria-hidden="true"></span>
+          </button>
           <nav class="footer__nav" aria-label="Accesos rápidos">
             <a routerLink="/report" class="footer__link">Reportar mascota</a>
             <a routerLink="/report" class="footer__link">Dar en adopción</a>
@@ -95,8 +119,16 @@
           </nav>
         </div>
 
-        <div class="footer__col">
-          <h4 class="footer__col-title">Contacto</h4>
+        <div class="footer__col" [class.footer__col--open]="openSection() === 'contacto'">
+          <button
+            type="button"
+            class="footer__col-toggle"
+            (click)="toggleSection('contacto')"
+            [attr.aria-expanded]="openSection() === 'contacto'"
+          >
+            <h4 class="footer__col-title">Contacto</h4>
+            <span class="footer__col-arrow" aria-hidden="true"></span>
+          </button>
           <nav class="footer__nav" aria-label="Contacto">
             <a routerLink="/contact" class="footer__link">Contáctanos</a>
             <a routerLink="/help" class="footer__link">Ayuda</a>

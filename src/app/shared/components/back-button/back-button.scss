@@ -1,0 +1,68 @@
+@use "styles/variables" as *;
+
+:host {
+  display: inline-flex;
+}
+
+.back-btn {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: var(--BorderRadius-Circular);
+  border: none;
+  background-color: rgba(0, 0, 0, 0.4);
+  color: var(--NeutralForegroundOnBrand-Rest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+
+  &__icon {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: rgba(0, 0, 0, 0.58);
+    transform: translateX(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateX(0);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &--neutral {
+    background-color: var(--NeutralBackground4-Rest);
+    color: var(--NeutralForeground1-Rest);
+
+    &:hover:not(:disabled) {
+      background-color: var(--NeutralBackground5-Rest);
+    }
+  }
+
+  &--sm {
+    width: 2.8rem;
+    height: 2.8rem;
+
+    .back-btn__icon {
+      font-size: 1.6rem;
+    }
+  }
+
+  &--lg {
+    width: 4rem;
+    height: 4rem;
+
+    .back-btn__icon {
+      font-size: 2.2rem;
+    }
+  }
+}

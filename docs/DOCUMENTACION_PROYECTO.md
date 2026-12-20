@@ -142,7 +142,7 @@ La página principal (`home.html`) sigue este orden vertical:
 ### Componentes Reutilizables (`shared/components/`)
 * **Navegación y Layout:** `topbar`, `navbar`, `footer`, `profile-dropdown`, `options-dropdown`, `tabs`, `showcase-tabs`, `separator`.
 * **Tarjetas y Carruseles:** `pets-carousel` (carrusel reutilizable con `theme="dark" | "light"`), `pet-species-filter` (variantes `filled` y `filled-light`), `pet-card` (usa `PetCardModel` y badge `condicion_encontrado`), `pet-card-badge` (variantes `filled` y `tint`), `mini-pet-card`, `post-card-social`, `carousel-arrow-btn`.
-* **Formularios y Controles:** `button` (4 variantes: `primary`, `outline`, `secondary`, `subtle`), `input` (variantes `default` y `neutral`), `checkbox`, `select`, `label`, `code-input`, `date-picker`, `time-picker`.
+* **Formularios y Controles:** `button` (4 variantes: `primary`, `outline`, `secondary`, `subtle`), `back-button` (botón circular de retroceso con variantes `translucent` y `neutral`), `input` (variantes `default` y `neutral`), `checkbox`, `select`, `label`, `code-input`, `date-picker`, `time-picker`.
 * **Modales y Overlays:** `modal`, `auth-modal`, `location-filter-modal`, `flag-modal`, `image-viewer`, `image-carousel`, `mention-overlay`, `toast-container`.
 * **Otros:** `avatar`, `badge`, `comment-item`, `notification-item`.
 

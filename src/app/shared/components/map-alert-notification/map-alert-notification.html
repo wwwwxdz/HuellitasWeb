@@ -7,11 +7,13 @@
     aria-hidden="true"
   />
 
+  <!-- Badge pegado al borde superior de la tarjeta -->
+  <app-pet-card-badge status="perdido" class="map-alert-notif__badge"></app-pet-card-badge>
+
   <!-- Imagen de mascota -->
   <div class="map-alert-notif__img-wrap">
-    <app-pet-card-badge status="perdido" class="map-alert-notif__badge"></app-pet-card-badge>
     <img
-      src="/images/mapCenter.jpg"
+      src="/images/gatoPerdido.jpg"
       alt="Foto de Max"
       class="map-alert-notif__img"
     />
@@ -19,27 +21,31 @@
 
   <!-- Contenido principal -->
   <div class="map-alert-notif__body">
+    <div class="map-alert-notif__info">
+      <!-- Subcontenedor: title + tiempo -->
+      <div class="map-alert-notif__title-row">
+        <h3 class="map-alert-notif__title">¡Nueva mascota reportada cerca de ti!</h3>
+        <span class="map-alert-notif__time">2 min</span>
+      </div>
 
-    <!-- Subcontenedor: title + tiempo -->
-    <div class="map-alert-notif__title-row">
-      <h3 class="map-alert-notif__title">¡Nueva mascota reportada cerca de ti!</h3>
-      <span class="map-alert-notif__time">2 min</span>
-    </div>
-
-    <!-- Subcontenedor: nombre + ubicación -->
-    <div class="map-alert-notif__meta">
-      <p class="map-alert-notif__name">Max · Gato · Macho</p>
-      <p class="map-alert-notif__location">
-        <span class="material-icons map-alert-notif__loc-icon" aria-hidden="true">location_on</span>
-        A 2 km de tu ubicación · Nuevo Chimbote
-      </p>
+      <!-- Subcontenedor: nombre + ubicación -->
+      <div class="map-alert-notif__meta">
+        <p class="map-alert-notif__name">Max · Gato · Macho</p>
+        <p class="map-alert-notif__location">
+          <span class="map-alert-notif__loc-icon" aria-hidden="true"></span>
+          <span>A 2 km de tu ubicación · Nuevo Chimbote</span>
+        </p>
+      </div>
     </div>
 
     <!-- Botones -->
     <div class="map-alert-notif__actions">
-      <app-button variant="primary" size="md" shape="pill">Ver detalles</app-button>
-      <app-button variant="outline" size="md" shape="pill">Ignorar</app-button>
+      <app-button variant="primary" size="sm" shape="pill" class="map-alert-notif__btn map-alert-notif__btn--primary">
+        Ver detalles
+      </app-button>
+      <app-button variant="outline" size="sm" shape="pill" class="map-alert-notif__btn map-alert-notif__btn--outline">
+        Ignorar
+      </app-button>
     </div>
-
   </div>
 </article>

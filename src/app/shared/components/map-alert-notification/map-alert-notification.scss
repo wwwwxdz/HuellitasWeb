@@ -5,69 +5,89 @@
   position: relative;
   display: flex;
   flex-direction: row;
-  align-items: stretch;
-  width: 51.1rem;
-  min-height: 16.7rem;
+  align-items: center;
+  width: 41.5rem;
+  max-width: 100%;
+  min-height: 13.4rem;
+  padding: 0.7rem 1.6rem 0.7rem 0.7rem;
+  gap: 1.6rem;
   background-color: var(--Colors-Neutral-Grey-96);
-  border-radius: 2.5rem;
+  border-radius: var(--CornerRadius-120);
   box-shadow: 0 8px 28px var(--Shadow-BrandAmbient);
   overflow: hidden;
   box-sizing: border-box;
-  gap: 0;
+
   @include mobile {
     display: none;
   }
 
-  /* ── Doodle decorativo: z-index 0, abajo derecha ── */
+  /* ── Doodle decorativo: z-index 0, esquina inferior derecha ── */
   &__doodle {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 13rem;
+    width: 8.5rem;
     height: auto;
     pointer-events: none;
     user-select: none;
     z-index: 0;
   }
 
+  /* ── Badge pegado al borde superior de la tarjeta ── */
+  &__badge {
+    position: absolute;
+    top: 0;
+    left: 1.6rem;
+    z-index: 3;
+    height: 2.1rem;
+    padding: 0 0.85rem;
+    font-size: 1.1rem;
+    gap: 0.4rem;
+
+    ::ng-deep .pet-card-badge__icon {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+  }
+
   /* ── Imagen de mascota ── */
   &__img-wrap {
     position: relative;
     flex-shrink: 0;
-    width: 15.1rem;
-    height: 16.7rem;
+    width: 12rem;
+    height: 12rem;
     overflow: hidden;
-    border-radius: var(--CornerRadius-160) 0 0 var(--CornerRadius-160);
-  }
-
-  &__badge {
-    position: absolute;
-    top: 0;
-    left: 1.4rem;
-    z-index: 2;
+    border-radius: var(--CornerRadius-80);
+    z-index: 1;
   }
 
   &__img {
-    padding: 1rem;
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    border-radius: 2.5rem;
   }
 
-  /* ── Cuerpo (todo lo de la derecha) ── */
+  /* ── Cuerpo derecho ── */
   &__body {
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    padding: 1.4rem 1.6rem 1.4rem 1.6rem;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 0.6rem 0;
     position: relative;
     z-index: 1;
     box-sizing: border-box;
-    justify-content: center;
+  }
+
+  /* ── Bloque de textos ── */
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    width: 100%;
   }
 
   /* ── Subcontenedor A: título + tiempo ── */
@@ -76,48 +96,61 @@
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 0.8rem;
+    gap: 1.2rem;
+    width: 100%;
   }
 
   &__title {
-    @include text-subtitle-1(#1c2300);
+    @include text-caption-1-strong($BrandForegroundStatic-Rest);
+    font-size: 1.25rem;
+    line-height: 1.6rem;
     margin: 0;
     flex: 1;
     min-width: 0;
+    max-width: 19.5rem;
   }
 
   &__time {
-    @include text-caption-1(#1c2300);
+    @include text-caption-2(var(--NeutralForeground3-Rest));
+    font-size: 1.15rem;
+    line-height: 1.5rem;
     flex-shrink: 0;
-    opacity: 0.55;
-    margin-top: 0.2rem;
+    white-space: nowrap;
   }
 
   /* ── Subcontenedor B: nombre + ubicación ── */
   &__meta {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-    margin-top: -1rem; // compensa el gap de 2rem del body para mantener 1rem entre title y meta
+    gap: 0.45rem;
   }
 
   &__name {
-    @include text-caption-1(#3c3a2f);
+    @include text-caption-2($NeutralForeground2-Rest);
+    font-size: 1.15rem;
+    line-height: 1.45rem;
     margin: 0;
   }
 
   &__location {
-    @include text-caption-1($NeutralForeground2-Rest);
+    @include text-caption-2($NeutralForeground1-Rest);
+    font-size: 1.12rem;
+    line-height: 1.45rem;
     margin: 0;
     display: flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 0.55rem;
+    white-space: nowrap;
   }
 
   &__loc-icon {
-    font-size: 1.4rem;
-    line-height: 1;
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
     flex-shrink: 0;
+    background-color: $NeutralForeground1-Rest;
+    -webkit-mask: url("/icons/mapPinIcon.svg") no-repeat center / contain;
+    mask: url("/icons/mapPinIcon.svg") no-repeat center / contain;
   }
 
   /* ── Botones ── */
@@ -125,7 +158,34 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 2rem;
+    gap: 0.7rem;
     flex-shrink: 0;
+  }
+
+  &__btn {
+    &--primary ::ng-deep .btn {
+      min-width: 10.6rem;
+      height: 2.7rem;
+      padding: 0 1.4rem;
+      font-size: 1.15rem;
+      background-color: var(--BrandBackground4-Rest);
+      border-color: var(--BrandBackground4-Rest);
+      color: var(--NeutralForegroundOnBrand-Rest);
+
+      &:hover:not(:disabled) {
+        background-color: var(--BrandBackground4-Hover);
+        border-color: var(--BrandBackground4-Hover);
+      }
+    }
+
+    &--outline ::ng-deep .btn {
+      min-width: 8rem;
+      height: 2.7rem;
+      padding: 0 1.4rem;
+      font-size: 1.15rem;
+      background-color: transparent;
+      border: 1px solid var(--NeutralStroke3-Rest);
+      color: $NeutralForeground1-Rest;
+    }
   }
 }

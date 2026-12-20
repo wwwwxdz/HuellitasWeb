@@ -12,6 +12,25 @@ import { ConfigService } from '../services/config.service';
  */
 export const SKIP_AUTH = new HttpContextToken<boolean>(() => false);
 
+/**
+ * Verifica de forma estricta que la URL destino pertenezca al mismo origin
+ * de nuestra API activa (o sea una ruta relativa interna), evitando filtrar
+ * el JWT hacia dominios externos.
+ */
+function isTrustedApiUrl(reqUrl: string, activeApiUrl: string): boolean {
+  if (reqUrl.startsWith('/') && !reqUrl.startsWith('//')) {
+    return true;
+  }
+
+  try {
+    const target = new URL(reqUrl);
+    const api = new URL(activeApiUrl);
+    return target.origin === api.origin && target.pathname.startsWith(api.pathname);
+  } catch {
+    return false;
+  }
+}
+
 export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const authService = inject(AuthService);
@@ -21,13 +40,7 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
 
   // No agregar token a peticiones externas (Cloudinary, Facebook, CDNs, etc.)
   const activeApiUrl = configService.apiUrl();
-  const isExternalApi =
-    req.url.startsWith('http') &&
-    !req.url.startsWith(activeApiUrl) &&
-    !req.url.includes('localhost') &&
-    !req.url.includes('127.0.0.1');
-
-  if (isExternalApi || req.context.get(SKIP_AUTH)) {
+  if (!isTrustedApiUrl(req.url, activeApiUrl) || req.context.get(SKIP_AUTH)) {
     return next(req);
   }
 

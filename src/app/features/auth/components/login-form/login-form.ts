@@ -25,7 +25,7 @@ export class LoginFormComponent {
   readonly error = signal('');
   readonly successMessage = signal('');
 
-  loginData = { email: 'furinalove@huellitas.com', password: 'jesusdl11' };
+  loginData = { email: '', password: '' };
   rememberMe = true;
 
   constructor() {
@@ -61,7 +61,7 @@ export class LoginFormComponent {
         }
 
         this.successMessage.set(`¡Bienvenido, ${res.usuario.nombre}!`);
-        const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
+        const returnUrl = this.getSafeReturnUrl(this.route.snapshot.queryParams['returnUrl']);
         setTimeout(() => this.router.navigateByUrl(returnUrl), 150);
       },
       error: (err) => {
@@ -86,5 +86,14 @@ export class LoginFormComponent {
   handleEmailKeyDown(event: KeyboardEvent): void {
     const next = handleEmailSpaceKey(event, this.loginData.email);
     if (next !== null) this.loginData.email = next;
+  }
+
+  private getSafeReturnUrl(raw: unknown): string {
+    if (typeof raw !== 'string') return '/';
+    const trimmed = raw.trim();
+    if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('://')) {
+      return '/';
+    }
+    return trimmed;
   }
 }

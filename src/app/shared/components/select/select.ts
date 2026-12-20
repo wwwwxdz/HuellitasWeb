@@ -85,7 +85,7 @@ export interface SelectOption {
                   <span>{{ opt.label }}</span>
                 </div>
                 @if (opt.value === value()) {
-                  <i class="material-icons" style="font-size: 1.1rem; color: var(--primary-color);">
+                  <i class="material-icons select-option__check" aria-hidden="true">
                     check
                   </i>
                 }
@@ -115,31 +115,33 @@ export interface SelectOption {
 
     .select-button {
       width: 100%;
-      padding: 12px 40px 12px 16px;
-      border-radius: 16px;
-      background-color: var(--bg-card);
-      color: var(--text-main);
+      min-height: 4rem;
+      padding: 0.8rem 4rem 0.8rem 1.6rem;
+      border-radius: var(--CornerRadius-80);
+      background-color: var(--Colors-Neutral-White);
+      color: var(--NeutralForeground1-Rest);
       font-size: 1.4rem;
-      font-weight: 600;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      box-sizing: border-box;
       transition: all 0.2s ease;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--NeutralStroke3-Rest);
       cursor: pointer;
 
       &.open {
-        border-color: var(--primary-color);
-        box-shadow: 0 0 0 3px rgba(60, 129, 138, 0.15);
+        border-color: var(--BrandBackground4-Rest);
+        box-shadow: 0 0 0 3px rgba(229, 119, 0, 0.12);
       }
 
       &.disabled {
         cursor: not-allowed;
         opacity: 0.5;
         pointer-events: none;
-        background-color: rgba(0, 0, 0, 0.25) !important;
-        border-color: var(--border-color) !important;
-        color: var(--text-muted) !important;
+        background-color: var(--NeutralBackground4-Rest) !important;
+        border-color: var(--NeutralStroke2-Rest) !important;
+        color: var(--NeutralForegroundDisabled-Rest) !important;
 
         .dropdown-arrow {
           opacity: 0.5;
@@ -149,11 +151,11 @@ export interface SelectOption {
 
     .dropdown-arrow {
       position: absolute;
-      right: 16px;
+      right: 1.4rem;
       top: 50%;
       transform: translateY(-50%);
       transition: transform 0.2s ease;
-      color: var(--text-muted);
+      color: var(--NeutralForeground3-Rest);
       pointer-events: none;
 
       &.open {
@@ -163,53 +165,54 @@ export interface SelectOption {
 
     .select-dropdown-wrapper {
       position: absolute;
-      top: calc(100% + 6px);
+      top: calc(100% + 0.6rem);
       left: 0;
       width: 100%;
-      background-color: var(--bg-card, #18181b) !important;
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      background-color: var(--NeutralBackground2-Rest);
+      border: 1px solid var(--NeutralStroke2-Rest);
+      border-radius: var(--CornerRadius-120);
+      box-shadow: 0 12px 28px rgba(17, 21, 0, 0.16);
       z-index: 99999 !important;
-      padding: 6px;
+      padding: 0.6rem;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 0.4rem;
     }
 
     .select-search-box {
       position: relative;
       display: flex;
       align-items: center;
-      padding: 6px 10px 8px 10px;
-      border-bottom: 1px solid var(--border-color);
+      padding: 0.6rem 1rem 0.8rem 1rem;
+      border-bottom: 1px solid var(--NeutralStroke2-Rest);
 
       .search-icon {
         position: absolute;
-        left: 14px;
-        font-size: 1.1rem;
-        color: var(--text-muted);
+        left: 1.4rem;
+        font-size: 1.6rem;
+        color: var(--NeutralForeground3-Rest);
         pointer-events: none;
       }
 
       .clear-icon {
         position: absolute;
-        right: 14px;
-        font-size: 1rem;
-        color: var(--text-muted);
+        right: 1.4rem;
+        font-size: 1.4rem;
+        color: var(--NeutralForeground3-Rest);
         cursor: pointer;
         &:hover {
-          color: var(--text-main);
+          color: var(--NeutralForeground1-Rest);
         }
       }
 
       .select-search-input {
         width: 100%;
-        padding: 8px 30px 8px 30px;
+        padding: 0.6rem 3rem;
         border-radius: 0;
         border: none;
         background: transparent;
-        color: var(--text-main);
+        color: var(--NeutralForeground1-Rest);
         font-size: 1.4rem;
         outline: none;
 
@@ -224,46 +227,56 @@ export interface SelectOption {
       margin: 0;
       padding: 0;
       list-style: none;
-      max-height: 220px;
+      max-height: 22rem;
       overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
     }
 
     .select-option {
-      padding: 10px 14px;
-      border-radius: 10px;
+      min-height: 3.6rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--CornerRadius-80);
       font-size: 1.4rem;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: var(--text-main);
-      background-color: var(--bg-card, #18181b) !important;
+      box-sizing: border-box;
+      color: var(--NeutralForeground1-Rest);
+      background-color: transparent;
+
+      .select-option__check {
+        font-size: 1.6rem;
+        color: var(--BrandBackground4-Rest);
+      }
 
       &.selected {
-        color: var(--primary-color);
-        background-color: var(--bg-dark, #09090b) !important;
+        color: var(--BrandForeground3-Rest);
+        background-color: var(--NeutralBackground5-Rest);
         font-weight: 600;
       }
 
       &.placeholder-option {
-        color: var(--text-muted);
+        color: var(--NeutralForeground3-Rest);
       }
 
       &.no-results {
-        color: var(--text-muted);
+        color: var(--NeutralForeground3-Rest);
         font-size: 1.3rem;
         cursor: default;
         justify-content: center;
         &:hover {
-          background-color: transparent !important;
-          color: var(--text-muted) !important;
+          background-color: transparent;
+          color: var(--NeutralForeground3-Rest);
         }
       }
 
       &:hover:not(.no-results) {
-        background-color: var(--bg-dark, #09090b) !important;
-        color: var(--primary-color) !important;
+        background-color: var(--NeutralBackground5-Rest);
+        color: var(--NeutralForeground1-Rest);
       }
     }
   `]

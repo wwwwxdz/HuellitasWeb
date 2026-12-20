@@ -10,11 +10,11 @@
 
   &__control {
     width: 100%;
-    height: 4.2rem;
-    padding: 0.8rem 1.8rem;
+    height: 4rem;
+    padding: 0.8rem 1.6rem;
     box-sizing: border-box;
-    border-radius: var(--CornerRadius-120);
-    border: 1px solid var(--border-color);
+    border-radius: var(--CornerRadius-80);
+    border: 1px solid var(--NeutralStroke3-Rest);
     background-color: var(--Colors-Neutral-White);
     @include text-body-1($NeutralForeground1-Rest);
     transition:
@@ -23,11 +23,13 @@
       background-color 0.2s ease;
 
     &::placeholder {
-      color: $NeutralForeground2-Rest;
+      color: var(--NeutralForeground3-Rest);
     }
 
     &:focus {
-      border-color: $BrandStroke1-Rest;
+      border-color: var(--BrandBackground4-Rest);
+      box-shadow: 0 0 0 3px rgba(229, 119, 0, 0.12);
+      outline: none;
     }
 
     &:disabled {

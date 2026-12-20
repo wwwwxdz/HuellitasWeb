@@ -157,18 +157,32 @@ export class AuthService {
     return this.checkAuthPromise;
   }
 
+  private handleAuthSuccess(res: LoginResponse): void {
+    if (this.isBrowser) {
+      localStorage.setItem('token', res.token);
+      localStorage.setItem('permisos', JSON.stringify(res.usuario.permisos ?? []));
+      localStorage.removeItem('is_banned_user');
+      this.saveToStorage(res.usuario);
+    }
+    this.usuario.set(res.usuario);
+  }
+
   login(email: string, password: string): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, { email, password }).pipe(
-      tap((res) => {
-        if (this.isBrowser) {
-          localStorage.setItem('token', res.token);
-          localStorage.setItem('permisos', JSON.stringify(res.usuario.permisos ?? []));
-          localStorage.removeItem('is_banned_user');
-          this.saveToStorage(res.usuario);
-        }
-        this.usuario.set(res.usuario);
-      })
-    );
+    return this.http
+      .post<LoginResponse>(`${this.apiUrl}/auth/login`, { email, password })
+      .pipe(tap((res) => this.handleAuthSuccess(res)));
+  }
+
+  loginWithGoogle(accessToken: string): Observable<LoginResponse> {
+    return this.http
+      .post<LoginResponse>(`${this.apiUrl}/auth/google`, { access_token: accessToken })
+      .pipe(tap((res) => this.handleAuthSuccess(res)));
+  }
+
+  loginWithFacebook(accessToken: string): Observable<LoginResponse> {
+    return this.http
+      .post<LoginResponse>(`${this.apiUrl}/auth/facebook`, { access_token: accessToken })
+      .pipe(tap((res) => this.handleAuthSuccess(res)));
   }
 
   requestRegisterCode(email: string): Observable<RegisterCodeResponse> {

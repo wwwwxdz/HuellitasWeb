@@ -31,18 +31,18 @@ import { Component, input, model } from '@angular/core';
       .checkbox-wrapper {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
+        gap: 0.8rem;
         cursor: pointer;
         user-select: none;
         outline: none;
-        transition: opacity var(--theme-transition, 0.3s ease);
-        padding: 4px 2px;
-        border-radius: 8px;
+        transition: opacity 0.2s ease;
+        padding: 0.2rem 0;
+        border-radius: var(--CornerRadius-40);
 
         &:focus-visible {
           .checkbox-box {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25);
+            border-color: var(--BrandBackground4-Rest);
+            box-shadow: 0 0 0 3px rgba(229, 119, 0, 0.16);
           }
         }
 
@@ -54,42 +54,41 @@ import { Component, input, model } from '@angular/core';
       }
 
       .checkbox-box {
-        width: 22px;
-        height: 22px;
-        border-radius: 6px;
-        border: 2px solid var(--border-color, #334155);
-        background-color: rgba(15, 23, 42, 0.6);
+        width: 1.8rem;
+        height: 1.8rem;
+        border-radius: var(--CornerRadius-40);
+        border: 1.5px solid var(--NeutralStroke3-Rest);
+        background-color: var(--Colors-Neutral-White);
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+        transition: all 0.2s ease;
+        box-sizing: border-box;
         flex-shrink: 0;
 
         .checkbox-wrapper:hover & {
-          border-color: var(--primary-color);
-          box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.15);
+          border-color: var(--BrandBackground4-Rest);
         }
 
         &.checked {
-          background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
-          border-color: var(--primary-color);
-          box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.25);
+          background-color: var(--BrandBackground4-Rest);
+          border-color: var(--BrandBackground4-Rest);
         }
       }
 
       .check-icon {
-        font-size: 1.4rem;
-        color: #ffffff;
-        font-weight: 900;
+        font-size: 1.3rem;
+        color: var(--NeutralForegroundOnBrand-Rest);
+        font-weight: 700;
         animation: scaleIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       .checkbox-label {
+        font-family: var(--font-main), sans-serif;
         font-size: 1.4rem;
-        font-weight: 600;
-        color: var(--text-main);
-        transition: color var(--theme-transition, 0.3s ease);
+        font-weight: 400;
+        color: var(--NeutralForeground1-Rest);
+        transition: color 0.2s ease;
       }
 
       @keyframes scaleIn {

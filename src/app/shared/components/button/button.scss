@@ -29,7 +29,7 @@
   @include text-body-1-strong;
 
   &:focus-visible {
-    outline: 2px solid var(--primary-color);
+    outline: 2px solid var(--BrandBackground4-Rest);
     outline-offset: 2px;
   }
 

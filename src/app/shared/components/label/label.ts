@@ -15,19 +15,21 @@ import { Component, input } from '@angular/core';
   styles: [
     `
       .custom-label {
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: var(--text-main);
+        font-family: var(--font-main), sans-serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        line-height: 1.8rem;
+        color: var(--NeutralForeground1-Rest);
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        margin-bottom: 6px;
+        gap: 0.4rem;
+        margin-bottom: 0.6rem;
         user-select: none;
-        transition: color var(--theme-transition, 0.3s ease);
+        transition: color 0.2s ease;
       }
 
       .required-indicator {
-        color: var(--danger, #ef4444);
+        color: var(--danger-text);
         font-weight: 700;
       }
     `,

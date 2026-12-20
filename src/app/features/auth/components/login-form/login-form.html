@@ -19,13 +19,33 @@
 
 <!-- Contenedor de botones sociales (gap 1.2rem) -->
 <div class="auth-card__social">
-  <button type="button" class="auth-card__social-btn">
-    <img src="/icons/googleIcon.svg" alt="" class="auth-card__social-icon" aria-hidden="true" />
-    <span>Continuar con Google</span>
+  <button
+    type="button"
+    class="auth-card__social-btn"
+    (click)="onGoogleLogin()"
+    [disabled]="isLoading() || isGoogleLoading() || isFacebookLoading()"
+  >
+    @if (isGoogleLoading()) {
+      <span class="auth-card__social-spinner" aria-hidden="true"></span>
+      <span>Conectando con Google...</span>
+    } @else {
+      <img src="/icons/googleIcon.svg" alt="" class="auth-card__social-icon" aria-hidden="true" />
+      <span>Continuar con Google</span>
+    }
   </button>
-  <button type="button" class="auth-card__social-btn">
-    <img src="/icons/facebookIcon.svg" alt="" class="auth-card__social-icon" aria-hidden="true" />
-    <span>Continuar con Facebook</span>
+  <button
+    type="button"
+    class="auth-card__social-btn"
+    (click)="onFacebookLogin()"
+    [disabled]="isLoading() || isGoogleLoading() || isFacebookLoading()"
+  >
+    @if (isFacebookLoading()) {
+      <span class="auth-card__social-spinner" aria-hidden="true"></span>
+      <span>Conectando con Facebook...</span>
+    } @else {
+      <img src="/icons/facebookIcon.svg" alt="" class="auth-card__social-icon" aria-hidden="true" />
+      <span>Continuar con Facebook</span>
+    }
   </button>
 </div>
 

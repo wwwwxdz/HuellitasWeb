@@ -29,9 +29,11 @@ $badge-colors: (
     flex-shrink: 0;
   }
 
-  // Bordes totalmente redondeados (0.6rem) para la variante Tint
+  // Bordes totalmente redondeados (0.6rem) y altura 2.4rem (24px) para la variante Tint
   &[data-variant="tint"] {
-    border-radius: 0.6rem !important;
+    height: 2.4rem;
+    padding: 0 1rem;
+    border-radius: var(--CornerRadius-60) !important;
   }
 
   // Genera automáticamente las combinaciones para Filled y Tint

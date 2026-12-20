@@ -6,4 +6,6 @@ export const environment = {
   // Mover la auto-publicación al backend usando variables de entorno del servidor.
   fbPageId: '',
   fbToken: '',
+  googleClientId: '528891368023-bvl68bmkkguvts4n7af51nik86ucb71a.apps.googleusercontent.com',
+  facebookAppId: '960316317049408',
 };

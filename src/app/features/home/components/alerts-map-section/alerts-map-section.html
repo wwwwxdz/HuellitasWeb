@@ -62,18 +62,22 @@
         />
 
         <!-- Sub-bloque independiente: Tarjeta Polaroid -->
-        <div class="polaroid-card alerts-map__polaroid">
-          <img src="/images/pingImg.png" alt="" class="polaroid-card__pin" aria-hidden="true" />
+        <a routerLink="/report" class="polaroid-card alerts-map__polaroid">
+          <img src="/images/polaroidClip.png" alt="" class="polaroid-card__clip" aria-hidden="true" />
 
-          <div class="polaroid-card__icon-wrap">
-            <img src="/images/addImg.svg" alt="" class="polaroid-card__add-img" />
+          <div class="polaroid-card__photo-wrap">
+            <img
+              src="/images/polaroidGato.jpg"
+              alt="Mascota perdida"
+              class="polaroid-card__photo"
+            />
           </div>
 
           <div class="polaroid-card__content">
             <h4 class="polaroid-card__title">¿Tienes una<br />mascota perdida?</h4>
-            <a routerLink="/report" class="polaroid-card__link">Repórtala Aquí</a>
+            <span class="polaroid-card__link">Repórtala Aquí</span>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </div>

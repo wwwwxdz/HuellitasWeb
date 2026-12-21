@@ -4,10 +4,7 @@
 .report-page {
   min-height: calc(100vh - 70px);
   padding: 4rem 1.5rem;
-  background-color: var(--bg-dark, #09090b);
-  background-image:
-    radial-gradient(at 0% 0%, rgba(var(--primary-rgb, 60, 129, 138), 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(var(--success-rgb, 16, 185, 129), 0.04) 0px, transparent 50%);
+  background-color: var(--NeutralBackground3-Rest);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -17,12 +14,11 @@
 .report-container {
   width: 100%;
   max-width: 1250px;
-  background-color: var(--glass-bg, rgba(24, 24, 27, 0.7));
-  backdrop-filter: blur(var(--glass-blur, 12px));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  background-color: var(--NeutralBackground2-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
   border-radius: var(--CornerRadius-240);
   padding: 3.6rem;
-  box-shadow: var(--shadow-main);
+  box-shadow: 0 12px 32px rgba(17, 21, 0, 0.08);
   transition: var(--theme-transition);
   animation: formEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -63,19 +59,13 @@
 
 /* --- Form Headers & Fields --- */
 .form-title {
-  font-family: var(--font-brand), $font-house;
-  font-size: clamp(2.4rem, 4vw, 3.2rem);
-  font-weight: 800;
+  @include text-title-1(var(--BrandForeground3-Rest));
   margin-bottom: 0.8rem;
-  color: var(--text-main);
   text-align: center;
-  letter-spacing: -0.02em;
 }
 
 .form-subtitle {
-  font-family: var(--font-body), sans-serif;
-  font-size: 1.5rem;
-  color: var(--text-muted);
+  @include text-body-1($NeutralForeground2-Rest);
   margin-bottom: 3rem;
   text-align: center;
 }
@@ -85,20 +75,17 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 2rem;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 1.0rem;
+  border-bottom: 1px solid var(--NeutralStroke2-Rest);
+  padding-bottom: 1rem;
 
   i {
-    color: var(--primary-color);
+    color: var(--BrandBackground1-Rest);
     font-size: 2.2rem;
   }
 
   h3 {
     margin: 0;
-    font-family: var(--font-brand), $font-house;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--text-main);
+    @include text-subtitle-1($BrandForegroundStatic-Rest);
   }
 }
 
@@ -124,25 +111,25 @@
   width: 100%;
   padding: 1.2rem 1.8rem;
   border-radius: var(--BorderRadius-Circular);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  background-color: var(--bg-input, rgba(255, 255, 255, 0.03));
-  color: var(--text-main, #f8fafc);
+  border: 1px solid var(--NeutralStroke3-Rest);
+  background-color: var(--Colors-Neutral-White);
+  color: $NeutralForeground1-Rest;
   font-family: var(--font-body), sans-serif;
   font-size: 1.5rem;
   font-weight: 500;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
+  box-sizing: border-box;
 }
 
 .form-control:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(var(--primary-rgb, 60, 129, 138), 0.15);
-  background-color: rgba(0, 0, 0, 0.2);
+  border-color: var(--BrandBackground4-Rest);
+  box-shadow: 0 0 0 3px rgba(229, 119, 0, 0.14);
+  background-color: var(--Colors-Neutral-White);
 }
 
 .form-control::placeholder {
-  color: var(--text-muted);
-  opacity: 0.6;
+  color: var(--NeutralForeground3-Rest);
 }
 
 textarea.form-control {
@@ -154,8 +141,8 @@ textarea.form-control {
 
 /* --- Photo Upload Dropzone --- */
 .photo-dropzone {
-  border: 2px dashed rgba(var(--primary-rgb, 60, 129, 138), 0.3);
-  background-color: var(--bg-input, rgba(255, 255, 255, 0.03));
+  border: 2px dashed var(--NeutralStroke3-Rest);
+  background-color: var(--Colors-Neutral-White);
   border-radius: var(--CornerRadius-240);
   padding: 3rem 1.5rem;
   text-align: center;
@@ -168,28 +155,22 @@ textarea.form-control {
 
   i {
     font-size: 3.2rem;
-    color: var(--primary-color);
+    color: var(--BrandBackground4-Rest);
     animation: floatIcon 3s ease-in-out infinite;
   }
 
   p {
-    font-family: var(--font-brand), $font-house;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-main);
+    @include text-subtitle-2($BrandForegroundStatic-Rest);
     margin: 0;
   }
 
   span {
-    font-family: var(--font-body), sans-serif;
-    font-size: 1.3rem;
-    color: var(--text-muted);
+    @include text-caption-1(var(--NeutralForeground3-Rest));
   }
 
   &:hover {
-    border-color: var(--primary-color);
-    background-color: rgba(var(--primary-rgb, 60, 129, 138), 0.05);
-    box-shadow: 0 10px 20px rgba(var(--primary-rgb, 60, 129, 138), 0.05);
+    border-color: var(--BrandBackground4-Rest);
+    background-color: var(--BrandBackground2-Rest);
   }
 }
 
@@ -264,7 +245,7 @@ textarea.form-control {
   display: flex;
   justify-content: space-between;
   padding: 1.4rem 0 0;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--NeutralStroke2-Rest);
 }
 
 .btn {
@@ -274,79 +255,257 @@ textarea.form-control {
   gap: 8px;
   padding: 1.2rem 2.8rem;
   border-radius: var(--BorderRadius-Circular);
-  font-family: var(--font-brand), $font-house;
-  font-weight: 700;
-  font-size: 1.5rem;
+  @include text-body-1-strong;
   cursor: pointer;
+  text-decoration: none;
   transition: all 0.2s ease;
 }
 
 .btn-primary {
-  background-color: var(--primary-color);
-  color: white;
+  background-color: var(--BrandBackground4-Rest);
+  color: var(--NeutralForegroundOnBrand-Rest);
   border: none;
-  box-shadow: 0 4px 12px rgba(60, 129, 138, 0.25);
 
-  &:hover {
-    background-color: var(--primary-hover);
-    box-shadow: 0 6px 16px rgba(60, 129, 138, 0.35);
+  &:hover:not(:disabled) {
+    background-color: var(--BrandBackground4-Hover);
+    box-shadow: 0 6px 16px rgba(229, 119, 0, 0.28);
     transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
+  color: $NeutralForeground1-Rest;
+  border: 1px solid var(--NeutralStroke3-Rest);
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.03);
-    border-color: var(--text-muted);
+    background-color: var(--NeutralBackground4-Rest);
+    border-color: var(--NeutralStroke3-Rest);
   }
 }
 
-/* --- Success State Screen --- */
-.success-screen {
+/* --- Success State Card (Emocional & Cálido) --- */
+.success-card {
+  position: relative;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.8rem;
-  padding: 2rem 0;
+  gap: 2.4rem;
+  padding: 4rem 3.2rem;
+  background-color: var(--NeutralBackground2-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: var(--CornerRadius-240);
+  box-shadow: 0 12px 32px rgba(17, 21, 0, 0.08);
+  overflow: hidden;
   animation: successEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @include mobile {
+    padding: 3rem 1.8rem;
+    gap: 2rem;
+  }
+
+  &__sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  &__sparkle {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0;
+    animation: floatSparkle 3.4s ease-in-out infinite;
+
+    &--1 { left: 10%; top: 18%; animation-delay: 0s; }
+    &--2 { right: 12%; top: 14%; animation-delay: 0.5s; }
+    &--3 { left: 18%; bottom: 26%; animation-delay: 1s; }
+    &--4 { right: 16%; bottom: 22%; animation-delay: 1.5s; }
+    &--5 { left: 50%; top: 8%; animation-delay: 0.8s; }
+  }
+
+  &__visual {
+    position: relative;
+    z-index: 2;
+    margin-top: 0.6rem;
+  }
+
+  &__polaroid {
+    position: relative;
+    background-color: var(--Colors-Neutral-White);
+    padding: 1rem 1rem 1.4rem;
+    border-radius: var(--CornerRadius-120);
+    box-shadow: 0 14px 30px rgba(17, 21, 0, 0.16);
+    transform: rotate(-2deg);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: 22rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    &:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0;
+    left: 1.4rem;
+    z-index: 3;
+  }
+
+  &__photo {
+    width: 100%;
+    height: 17.5rem;
+    object-fit: cover;
+    border-radius: var(--CornerRadius-80);
+    display: block;
+  }
+
+  &__polaroid-caption {
+    @include text-subtitle-2($BrandForegroundStatic-Rest);
+    font-family: $font-house, cursive;
+    letter-spacing: 0.02em;
+  }
+
+  &__icon-ring {
+    width: 9.6rem;
+    height: 9.6rem;
+    border-radius: 50%;
+    background-color: var(--BrandBackground2-Rest);
+    border: 2px solid var(--BrandStroke2-Rest);
+    color: var(--BrandForeground2-Rest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse-success 2.2s infinite;
+
+    i {
+      font-size: 4.2rem;
+    }
+  }
+
+  &__header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    max-width: 54rem;
+  }
+
+  &__pill-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1.4rem;
+    border-radius: var(--BorderRadius-Circular);
+    background-color: var(--BrandBackground2-Rest);
+    border: 1px solid var(--BrandStroke2-Rest);
+    @include text-caption-1-strong(var(--BrandForeground3-Rest));
+
+    i {
+      font-size: 1.5rem;
+      color: var(--BrandForeground1-Rest3);
+    }
+  }
+
+  &__title {
+    @include text-title-1(var(--BrandForeground3-Rest));
+    margin: 0;
+  }
+
+  &__subtitle {
+    @include text-body-1($NeutralForeground2-Rest);
+    margin: 0;
+  }
+
+  &__impact {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 58rem;
+  }
+
+  &__impact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: var(--CornerRadius-120);
+    background-color: var(--Colors-Neutral-White);
+    border: 1px solid var(--NeutralStroke2-Rest);
+    @include text-caption-1-strong($NeutralForeground1-Rest);
+
+    i {
+      font-size: 1.7rem;
+      color: var(--BrandForeground1-Rest3);
+    }
+  }
+
+  &__actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 0.4rem;
+
+    @include mobile {
+      flex-direction: column;
+      width: 100%;
+
+      app-button {
+        width: 100%;
+        display: block;
+
+        ::ng-deep .btn {
+          width: 100%;
+        }
+      }
+    }
+  }
 }
 
 @keyframes successEntrance {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.success-screen .success-icon {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  background-color: rgba(16, 185, 129, 0.1);
-  color: var(--success);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3.5rem;
-  animation: pulse-success 2s infinite;
+@keyframes floatSparkle {
+  0% { opacity: 0; transform: translateY(12px) scale(0.7); }
+  35% { opacity: 0.85; transform: translateY(-6px) scale(1.05); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.8); }
 }
 
 @keyframes pulse-success {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(87, 104, 18, 0.35); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(87, 104, 18, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(87, 104, 18, 0); }
 }
 
-/* --- Tags Input Container Premium --- */
+/* --- Tags Input Container --- */
 .tags-input-container {
   width: 100%;
   padding: 10px 16px;
   border-radius: var(--CornerRadius-160);
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-dark);
+  border: 1.5px solid var(--NeutralStroke3-Rest);
+  background-color: var(--Colors-Neutral-White);
   min-height: 54px;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
@@ -354,9 +513,9 @@ textarea.form-control {
   cursor: text;
 
   &:focus-within {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(60, 129, 138, 0.15);
-    background-color: rgba(15, 23, 42, 0.6);
+    border-color: var(--BrandBackground4-Rest);
+    box-shadow: 0 0 0 3px rgba(229, 119, 0, 0.14);
+    background-color: var(--Colors-Neutral-White);
   }
 }
 
@@ -369,8 +528,8 @@ textarea.form-control {
 }
 
 .tag-badge {
-  background: var(--primary-color);
-  color: white;
+  background-color: var(--BrandBackground1-Rest);
+  color: var(--Colors-Neutral-White);
   padding: 6px 14px;
   border-radius: var(--BorderRadius-Circular);
   font-family: var(--font-brand), $font-house;
@@ -410,15 +569,15 @@ textarea.form-control {
   background: transparent;
   border: none;
   outline: none;
-  color: var(--text-main);
+  color: $NeutralForeground1-Rest;
   font-size: 1.4rem;
   font-weight: 500;
   font-family: var(--font-body), sans-serif;
   padding: 4px 0;
 
   &::placeholder {
-    color: var(--text-muted);
-    opacity: 0.6;
+    color: var(--NeutralForeground3-Rest);
+    opacity: 1;
   }
 }
 
@@ -575,9 +734,9 @@ textarea.form-control {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: var(--bg-dark, #09090b);
-  border: 2px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  color: var(--text-muted, #71717a);
+  background-color: var(--Colors-Neutral-White);
+  border: 2px solid var(--NeutralStroke2-Rest);
+  color: var(--NeutralForeground3-Rest);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -585,7 +744,7 @@ textarea.form-control {
   font-weight: 700;
   font-size: 1.4rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2px 6px rgba(17, 21, 0, 0.05);
 
   @include mobile {
     width: 36px;
@@ -603,7 +762,7 @@ textarea.form-control {
   font-family: var(--font-brand), $font-house;
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--NeutralForeground3-Rest);
   transition: all 0.3s ease;
   letter-spacing: 0.02em;
 
@@ -615,7 +774,7 @@ textarea.form-control {
 .step-line {
   flex: 1;
   height: 2px;
-  background-color: var(--border-color, rgba(255, 255, 255, 0.08));
+  background-color: var(--NeutralStroke2-Rest);
   margin: 0 12px;
   transform: translateY(-16px);
   transition: all 0.4s ease;
@@ -627,39 +786,39 @@ textarea.form-control {
   }
 
   &.active {
-    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-color) 100%);
+    background-color: var(--BrandBackground1-Rest);
   }
 }
 
 /* Modificadores de Estado del Step */
 .step-badge.active {
   .step-num {
-    border-color: var(--primary-color);
-    color: white;
-    background-color: var(--primary-color);
-    box-shadow: 0 0 15px rgba(var(--primary-rgb, 60, 129, 138), 0.4);
-    transform: scale(1.1);
+    border-color: var(--BrandBackground1-Rest);
+    color: var(--Colors-Neutral-White);
+    background-color: var(--BrandBackground1-Rest);
+    box-shadow: 0 4px 12px rgba(87, 104, 18, 0.25);
+    transform: scale(1.08);
   }
   .step-label {
-    color: var(--primary-color);
+    color: var(--BrandForeground3-Rest);
     font-weight: 700;
   }
 }
 
 .step-badge.completed {
   .step-num {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-    background-color: rgba(var(--primary-rgb, 60, 129, 138), 0.1);
+    border-color: var(--BrandBackground1-Rest);
+    color: var(--BrandBackground1-Rest);
+    background-color: var(--BrandBackground2-Rest);
 
     &:hover {
-      background-color: var(--primary-color);
-      color: white;
-      box-shadow: 0 0 12px rgba(var(--primary-rgb, 60, 129, 138), 0.3);
+      background-color: var(--BrandBackground1-Rest);
+      color: var(--Colors-Neutral-White);
+      box-shadow: 0 4px 10px rgba(87, 104, 18, 0.2);
     }
   }
   .step-label {
-    color: var(--text-main);
+    color: $BrandForegroundStatic-Rest;
   }
 }
 
@@ -673,22 +832,22 @@ textarea.form-control {
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* --- Resumen Premium del Reporte (Paso 3) --- */
+/* --- Resumen del Reporte (Paso 4) --- */
 .report-summary-card {
-  background-color: rgba(255, 255, 255, 0.015);
-  border: 1px dashed var(--border-color);
+  background-color: var(--Colors-Neutral-White);
+  border: 1.5px dashed var(--NeutralStroke2-Rest);
   border-radius: var(--CornerRadius-240);
   padding: 1.8rem;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(17, 21, 0, 0.04);
 
   .summary-title {
     font-family: var(--font-brand), $font-house;
     font-size: 1.8rem;
     font-weight: 700;
-    color: var(--text-main);
+    color: $BrandForegroundStatic-Rest;
     margin-top: 0;
     margin-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--NeutralStroke2-Rest);
     padding-bottom: 10px;
     display: flex;
     align-items: center;
@@ -697,7 +856,7 @@ textarea.form-control {
     &::before {
       content: "receipt_long";
       font-family: "Material Icons";
-      color: var(--primary-color);
+      color: var(--BrandBackground4-Rest);
       font-size: 2.0rem;
     }
   }
@@ -714,7 +873,7 @@ textarea.form-control {
   justify-content: space-between;
   align-items: center;
   font-size: 1.4rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--NeutralStroke2-Rest);
   padding-bottom: 8px;
 
   &.location-item {
@@ -723,7 +882,7 @@ textarea.form-control {
     gap: 4px;
 
     .value {
-      color: var(--text-muted);
+      color: $NeutralForeground2-Rest;
       line-height: 1.4;
       text-align: left;
       font-size: 1.3rem;
@@ -732,13 +891,13 @@ textarea.form-control {
 
   .label {
     font-family: var(--font-brand), $font-house;
-    color: var(--text-muted);
+    color: var(--NeutralForeground3-Rest);
     font-weight: 600;
   }
 
   .value {
     font-family: var(--font-body), sans-serif;
-    color: var(--text-main);
+    color: $NeutralForeground1-Rest;
     font-weight: 600;
     text-align: right;
   }

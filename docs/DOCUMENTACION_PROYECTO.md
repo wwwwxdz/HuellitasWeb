@@ -116,9 +116,10 @@ La página principal (`home.html`) sigue este orden vertical:
 ## 6. Capa Core (`src/app/core/`)
 
 ### Autenticación y Seguridad
-* `core/auth/auth.service.ts`: Estado de sesión del usuario autenticado.
+* `core/auth/auth.service.ts`: Estado de sesión del usuario autenticado (login tradicional, Google y Facebook).
 * `core/auth/auth.guard.ts`: `authGuard`, `publicGuard` y `onlyBannedGuard`.
 * `core/interceptors/token.interceptor.ts`: Adjunta el token de autorización en las peticiones HTTP.
+* Para el detalle completo del flujo OAuth con Google/Facebook y el auto-posteo de reportes en Facebook, consultar [`AUTENTICACION_Y_FACEBOOK.md`](./AUTENTICACION_Y_FACEBOOK.md).
 
 ### Modelos (`core/models/`)
 * `auth.model.ts`, `user.model.ts`, `pet.model.ts` (`PetReport`, `PetCardModel`, `CondicionEncontrado`, `PetImage`, `PetCaracteristicas`, `ReporteMascotaPuntoMapa`, `Especie`, `Raza`, `Color`, `GetReportesFilters`), `chat.model.ts`, `comment.model.ts`, `flag.model.ts`, `notification.model.ts`.
@@ -130,7 +131,7 @@ La página principal (`home.html`) sigue este orden vertical:
   * `chat.service.ts` y `chat-ws.service.ts`
   * `notification.service.ts` y `notification-ws.service.ts`
 * **Interacciones Sociales y Moderación:** `comment.service.ts`, `mention.service.ts`, `flag.service.ts`.
-* **Media, Config y UI:** `cloudinary.service.ts`, `config.service.ts`, `facebook.service.ts`, `toast.service.ts`, `core/theme/theme.service.ts`.
+* **Media, Auth Social, Config y UI:** `cloudinary.service.ts`, `google-auth.service.ts`, `facebook-auth.service.ts`, `config.service.ts`, `toast.service.ts`, `core/theme/theme.service.ts`.
 
 ### Utilidades (`core/utils/`)
 * `date.utils.ts` y `mention.utils.ts`.

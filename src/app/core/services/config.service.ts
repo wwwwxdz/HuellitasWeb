@@ -10,10 +10,6 @@ export class ConfigService {
 
   readonly isProduction = environment.production;
 
-  // Facebook Config desde el entorno activo
-  readonly fbToken = computed(() => environment.fbToken);
-  readonly fbPageId = computed(() => environment.fbPageId);
-
   // Signal reactivo para alternar a local en desarrollo/pruebas
   readonly useLocalDev = signal<boolean>(this.loadInitialState());
 

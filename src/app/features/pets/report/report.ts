@@ -19,7 +19,8 @@ import { TimePickerComponent } from '../../../shared/components/time-picker/time
 import { CloudinaryService } from '../../../core/services/cloudinary.service';
 import { MentionInputDirective } from '../../../shared/directives/mention-input.directive';
 import { ToastService } from '../../../core/services/toast.service';
-import { FacebookService } from '../../../core/services/facebook.service';
+import { ButtonComponent } from '../../../shared/components/button/button';
+import { PetCardBadgeComponent } from '../../../shared/components/pet-card-badge/pet-card-badge';
 
 @Component({
   selector: 'app-report-page',
@@ -37,6 +38,8 @@ import { FacebookService } from '../../../core/services/facebook.service';
     TimePickerComponent,
     MentionInputDirective,
     SelectOptionsPipe,
+    ButtonComponent,
+    PetCardBadgeComponent,
   ],
   templateUrl: './report.html',
   styleUrl: './report.scss',
@@ -48,11 +51,37 @@ export class ReportComponent implements OnInit {
   private readonly locationService = inject(LocationService);
   private readonly cloudinaryService = inject(CloudinaryService);
   private readonly toastService = inject(ToastService);
-  private readonly facebookService = inject(FacebookService);
 
   isSubmitted = signal<boolean>(false);
   isLoading = signal<boolean>(false);
   isUserVerified = signal<boolean>(true);
+  createdReportId = signal<string | null>(null);
+  copiedShareLink = signal<boolean>(false);
+
+  readonly successHeadline = computed<string>(() => {
+    switch (this.estado()) {
+      case 1:
+        return '¡Gracias por darle una esperanza!';
+      case 3:
+        return '¡Cada pista nos acerca más!';
+      case 2:
+      default:
+        return '¡No estás solo, la comunidad está contigo!';
+    }
+  });
+
+  readonly successMessage = computed<string>(() => {
+    const petName = this.nombre().trim() || 'esta huellita';
+    switch (this.estado()) {
+      case 1:
+        return `Tu reporte sobre ${petName} ya brilla en el mapa. Acabamos de avisar a las personas de la zona para ayudar a reunirlo con su familia.`;
+      case 3:
+        return `Tu avistamiento de ${petName} ya está visible en tiempo real. Esa información puede ser la clave para que vuelva a casa hoy.`;
+      case 2:
+      default:
+        return `La alerta de ${petName} ya está activa en el mapa en tiempo real y notificamos a los vecinos cercanos. ¡Compártela para llegar aún más lejos!`;
+    }
+  });
 
   readonly estadoOptions: TabOption[] = [
     { value: 2, label: 'Se Perdió', icon: 'error_outline' },
@@ -443,22 +472,11 @@ export class ReportComponent implements OnInit {
     };
 
     try {
-      const nuevoReporte = await this.petService.createReporte(request);
+      const created = await this.petService.createReporte(request);
+      const createdId = created?.id_reporte_mascota || (created as any)?.data?.id_reporte_mascota || null;
+      this.createdReportId.set(createdId);
       this.isSubmitted.set(true);
       this.toastService.success('¡Alerta de mascota publicada exitosamente!');
-
-      // Publicar en la página de Facebook en segundo plano
-      const idReporteCreado = nuevoReporte?.id_reporte_mascota || (nuevoReporte as any)?.data?.id_reporte_mascota;
-
-      this.facebookService.publicarReporte({
-        nombre: this.nombre().trim() || undefined,
-        estado: this.estado(),
-        descripcion: desc || undefined,
-        ubicacion: this.direccion().trim() || 'Ubicación registrada',
-        imagenesUrls: imageUrls,
-        imagenUrl: imageUrls.length > 0 ? imageUrls[0] : undefined,
-        reportId: idReporteCreado,
-      });
     } catch (err) {
       console.error('Error al guardar reporte:', err);
       this.toastService.error('Hubo un error al guardar el reporte. Inténtalo de nuevo.');
@@ -469,6 +487,47 @@ export class ReportComponent implements OnInit {
 
   goToProfile(): void {
     this.router.navigate(['/perfil']);
+  }
+
+  goToMap(): void {
+    this.router.navigate(['/pets/map']);
+  }
+
+  viewCreatedReport(): void {
+    const id = this.createdReportId();
+    if (id) {
+      this.router.navigate(['/pets/reports/detail', id]);
+    } else {
+      this.router.navigate(['/pets/map']);
+    }
+  }
+
+  async shareCreatedReport(): Promise<void> {
+    const id = this.createdReportId();
+    const petName = this.nombre().trim() || 'esta mascota';
+    const url = id
+      ? `${window.location.origin}/pets/reports/detail/${id}`
+      : `${window.location.origin}/pets/map`;
+    const text =
+      this.estado() === 2
+        ? `Ayúdanos a encontrar a ${petName}. Comparte esta alerta:`
+        : `Mira este reporte sobre ${petName} en Huellitas al Rescate:`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `Huellitas al Rescate — ${petName}`, text, url });
+        return;
+      } catch {
+        // Usuario canceló el diálogo nativo; continuamos con copia al portapapeles
+      }
+    }
+
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(url);
+      this.copiedShareLink.set(true);
+      this.toastService.success('¡Enlace copiado! Compártelo en tus redes para ayudar.');
+      setTimeout(() => this.copiedShareLink.set(false), 3000);
+    }
   }
 
   onTagKeyDown(event: KeyboardEvent, inputEl: HTMLInputElement): void {

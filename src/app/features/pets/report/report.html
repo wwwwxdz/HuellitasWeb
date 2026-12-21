@@ -561,26 +561,112 @@
         </div>
       </div>
     } @else {
-      <!-- Paso 3: Éxito -->
-      <div class="success-screen">
-        <div class="success-icon">
-          <i class="material-icons">check_circle</i>
+      <!-- Pantalla de Celebración y Éxito -->
+      <section class="success-card" aria-live="polite">
+        <!-- Partículas / huellitas animadas -->
+        <div class="success-card__sparkles" aria-hidden="true">
+          <span class="success-card__sparkle success-card__sparkle--1">🐾</span>
+          <span class="success-card__sparkle success-card__sparkle--2">💛</span>
+          <span class="success-card__sparkle success-card__sparkle--3">✨</span>
+          <span class="success-card__sparkle success-card__sparkle--4">🐾</span>
+          <span class="success-card__sparkle success-card__sparkle--5">🧡</span>
         </div>
-        <h2 class="form-title">¡Alerta Publicada!</h2>
-        <p class="form-subtitle">
-          El reporte de <strong>{{ nombre() || 'mascota sin nombre' }}</strong> ya se encuentra en nuestro mapa en tiempo real. 
-          Hemos enviado notificaciones a las personas suscritas en la zona.
-        </p>
 
-        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-          <button class="btn btn-outline" (click)="goToProfile()">
-            Ir a mi Perfil
-          </button>
-          <a class="btn btn-primary" href="/map">
-            Ver en el Mapa
-          </a>
+        <!-- Polaroid con la foto de la mascota o icono cálido -->
+        <div class="success-card__visual">
+          @if (uploadedImages().length > 0) {
+            <div class="success-card__polaroid">
+              <app-pet-card-badge
+                class="success-card__badge"
+                [status]="estado()"
+              ></app-pet-card-badge>
+              <img
+                [src]="uploadedImages()[0]"
+                [alt]="nombre() || 'Mascota reportada'"
+                class="success-card__photo"
+              />
+              <span class="success-card__polaroid-caption">
+                {{ nombre().trim() || 'Huellita en camino a casa' }}
+              </span>
+            </div>
+          } @else {
+            <div class="success-card__icon-ring">
+              <i class="material-icons" aria-hidden="true">pets</i>
+            </div>
+          }
         </div>
-      </div>
+
+        <!-- Mensaje principal -->
+        <header class="success-card__header">
+          <span class="success-card__pill-status">
+            <i class="material-icons" aria-hidden="true">favorite</i>
+            Alerta publicada en tiempo real
+          </span>
+          <h2 class="success-card__title">{{ successHeadline() }}</h2>
+          <p class="success-card__subtitle">{{ successMessage() }}</p>
+        </header>
+
+        <!-- Impacto inmediato -->
+        <div class="success-card__impact">
+          <div class="success-card__impact-item">
+            <i class="material-icons" aria-hidden="true">location_on</i>
+            <span>Visible en el mapa ({{ radio() }} m)</span>
+          </div>
+          <div class="success-card__impact-item">
+            <i class="material-icons" aria-hidden="true">notifications_active</i>
+            <span>Vecinos de la zona alertados</span>
+          </div>
+          <div class="success-card__impact-item">
+            <i class="material-icons" aria-hidden="true">volunteer_activism</i>
+            <span>Lista para difundir y ayudar</span>
+          </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="success-card__actions">
+          <app-button
+            variant="primary"
+            size="lg"
+            shape="pill"
+            [icon]="copiedShareLink() ? 'check' : 'share'"
+            (btnClick)="shareCreatedReport()"
+          >
+            {{ copiedShareLink() ? '¡Enlace copiado!' : 'Compartir alerta ahora' }}
+          </app-button>
+
+          @if (createdReportId()) {
+            <app-button
+              variant="secondary"
+              size="lg"
+              shape="pill"
+              icon="visibility"
+              (btnClick)="viewCreatedReport()"
+            >
+              Ver publicación
+            </app-button>
+          } @else {
+            <app-button
+              variant="secondary"
+              size="lg"
+              shape="pill"
+              icon="map"
+              (btnClick)="goToMap()"
+            >
+              Ver en el Mapa
+            </app-button>
+          }
+
+          <app-button
+            variant="outline"
+            size="lg"
+            shape="pill"
+            icon="person"
+            (btnClick)="goToProfile()"
+          >
+            Ir a mi Perfil
+          </app-button>
+        </div>
+      </section>
     }
 
   </div>

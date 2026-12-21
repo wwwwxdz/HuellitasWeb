@@ -3,7 +3,8 @@
 
 :host {
   position: relative;
-  background-color: var(--Colors-Neutral-White);
+  background-color: var(--NeutralBackground1-Rest);
+  border: 1px solid transparent;
   border-radius: var(--CornerRadius-120);
   padding: 1rem 1rem 1.6rem 1rem;
   width: 30rem;
@@ -16,7 +17,9 @@
   box-sizing: border-box;
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
   overflow: visible;
 
   @include mobile {
@@ -26,6 +29,11 @@
     padding: 1rem;
     border-radius: var(--CornerRadius-120);
   }
+}
+
+:host-context(body[data-theme="dark"]) {
+  border-color: var(--NeutralStroke2-Rest);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
 .pet-card {
@@ -59,6 +67,62 @@
     @include mobile {
       height: 18rem;
     }
+
+    &:hover .pet-card__nav {
+      opacity: 1;
+    }
+  }
+
+  &__slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: var(--BorderRadius-Circular);
+    border: none;
+    background-color: rgba(17, 21, 0, 0.55);
+    color: var(--Colors-Neutral-White);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 8;
+    transition:
+      opacity 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.18s ease;
+
+    i {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    &:hover {
+      background-color: rgba(17, 21, 0, 0.8);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    &--prev {
+      left: 0.8rem;
+    }
+
+    &--next {
+      right: 0.8rem;
+    }
+
+    @include mobile {
+      display: none;
+    }
   }
 
   &__condition-badge {
@@ -70,9 +134,11 @@
 
   &__image {
     width: 100%;
+    min-width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    flex-shrink: 0;
     user-select: none;
     -webkit-user-drag: none;
     pointer-events: none;
@@ -204,7 +270,7 @@
     padding: 0;
     border: none;
     border-radius: var(--BorderRadius-Circular);
-    background-color: var(--Colors-Neutral-Grey-80);
+    background-color: var(--NeutralStroke1-Rest);
     cursor: pointer;
     transition: background-color 0.2s ease;
 
@@ -244,6 +310,10 @@
     object-fit: contain;
     flex-shrink: 0;
     opacity: 0.85;
+
+    :host-context(body[data-theme="dark"]) & {
+      filter: brightness(0) invert(0.76);
+    }
   }
 
   &__location-text {
@@ -285,6 +355,14 @@
       transform: scale(1.06);
     }
 
+    :host-context(body[data-theme="dark"]) & {
+      background-color: var(--NeutralBackground5-Rest);
+
+      &:hover {
+        background-color: var(--NeutralBackground2-Hover);
+      }
+    }
+
     &--active {
     }
   }
@@ -293,5 +371,9 @@
     width: 1.3rem;
     height: 1.7rem;
     object-fit: contain;
+
+    :host-context(body[data-theme="dark"]) & {
+      filter: brightness(0) invert(0.9);
+    }
   }
 }

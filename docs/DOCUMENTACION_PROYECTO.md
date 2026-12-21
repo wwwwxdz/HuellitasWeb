@@ -155,3 +155,20 @@ La página principal (`home.html`) sigue este orden vertical:
 * `time-ago.pipe.ts`: Formato relativo de fechas.
 * `mention-highlight.pipe.ts`: Resaltado de menciones en textos/comentarios.
 * `select-options.pipe.ts`: Adaptación/filtrado de opciones para `app-select`.
+
+---
+
+## 🤖 Módulo de Búsqueda Visual con IA (`/ai-search`)
+
+`HW` integra búsqueda de mascotas por fotografía conectada al backend Go (`/api/v1/ia/*`) y al microservicio Rust `HuellitasIA` (`YOLOv8n + DINOv2 FP32 + pgvector + Etapa 2 VLM`):
+
+### Archivos del módulo
+* `src/app/core/services/ia.service.ts`: Servicio Angular conectado a `ConfigService.apiUrl()` para `POST /ia/comparar` (archivo multipart o URL), `GET /ia/cuota` y `GET /ia/historial`.
+* `src/app/features/pets/ai-search/ai-search.{ts,html,scss}`: Vista principal de búsqueda visual accesible desde el Navbar (`Buscar con IA`, ruta `/ai-search`, protegida con `authGuard` y `bannedGuard`).
+  * **Soporte multi-foto:** permite subir hasta **3 fotos a la vez** (selector `multiple`, arrastrar y soltar o pegar directo con `Ctrl+V`) y combina los resultados quedándose con la mejor coincidencia por reporte.
+  * **Selector de modelo:** permite elegir entre `DINOv2-base FP32 (768d)` y `DINOv2-small FP32 (384d)`.
+  * **Filtros híbridos y Etapa 2 VLM:** filtro por especie, estado del reporte y checkbox opcional para activar el Juez Visual Facial (VLM) sobre el Top 3.
+
+### Indexación automática al crear o editar reportes
+* En `src/app/features/pets/report/` el usuario puede seleccionar **varias fotos al mismo tiempo** (`input type="file" multiple`), que se suben a Cloudinary y se envían al backend Go (`POST /api/v1/reportes` / `PUT /api/v1/reportes/:id`).
+* El backend Go indexa automáticamente todas las imágenes en segundo plano contra `HuellitasIA` y guarda sus vectores en `imagen_mascota.embedding` (Supabase `pgvector`), sin añadir latencia al usuario.

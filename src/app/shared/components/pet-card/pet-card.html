@@ -3,13 +3,44 @@
 
 <!-- Imagen de la mascota y cinta de recompensa -->
 <div class="pet-card__media">
-  <div class="pet-card__image-frame">
-    <img
-      [src]="imageUrl()"
-      [alt]="pet().nombre"
-      class="pet-card__image"
-      draggable="false"
-    />
+  <div
+    class="pet-card__image-frame"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
+    <div
+      class="pet-card__slides"
+      [style.transform]="'translateX(-' + activeImageIndex() * 100 + '%)'"
+    >
+      @for (img of galleryImages(); track img + $index) {
+        <img
+          [src]="img"
+          [alt]="pet().nombre + ' - foto ' + ($index + 1)"
+          class="pet-card__image"
+          draggable="false"
+          loading="lazy"
+        />
+      }
+    </div>
+
+    @if (galleryImages().length > 1) {
+      <button
+        type="button"
+        class="pet-card__nav pet-card__nav--prev"
+        aria-label="Foto anterior"
+        (click)="onStepImage(-1, $event)"
+      >
+        <i class="material-icons" aria-hidden="true">chevron_left</i>
+      </button>
+      <button
+        type="button"
+        class="pet-card__nav pet-card__nav--next"
+        aria-label="Siguiente foto"
+        (click)="onStepImage(1, $event)"
+      >
+        <i class="material-icons" aria-hidden="true">chevron_right</i>
+      </button>
+    }
 
     @if (condicionBadge(); as cond) {
       <app-pet-card-badge
@@ -82,17 +113,19 @@
           </div>
         </div>
 
-        <div class="pet-card__dots" aria-hidden="true">
-          @for (dot of dots(); track dot) {
-            <button
-              type="button"
-              class="pet-card__dot"
-              [class.pet-card__dot--active]="activeImageIndex() === dot"
-              (click)="onSelectDot(dot, $event)"
-              tabindex="-1"
-            ></button>
-          }
-        </div>
+        @if (dots().length > 0) {
+          <div class="pet-card__dots" aria-hidden="true">
+            @for (dot of dots(); track dot) {
+              <button
+                type="button"
+                class="pet-card__dot"
+                [class.pet-card__dot--active]="activeImageIndex() === dot"
+                (click)="onSelectDot(dot, $event)"
+                tabindex="-1"
+              ></button>
+            }
+          </div>
+        }
       </div>
 
       <h3 class="pet-card__name">{{ pet().nombre }}</h3>

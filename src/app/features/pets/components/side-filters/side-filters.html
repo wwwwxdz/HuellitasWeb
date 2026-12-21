@@ -5,9 +5,19 @@
       <i class="material-icons">tune</i>
       Filtros
     </h3>
-    <button class="clear-btn" id="btn-clear-filters" (click)="handleClear()">
-      Limpiar
-    </button>
+    <div class="filters-header__actions">
+      <button class="clear-btn" id="btn-clear-filters" (click)="handleClear()">
+        Limpiar
+      </button>
+      <button
+        type="button"
+        class="close-drawer-btn"
+        (click)="closeDrawer.emit()"
+        aria-label="Cerrar filtros"
+      >
+        <i class="material-icons">close</i>
+      </button>
+    </div>
   </div>
 
   <!-- ══ FILTROS PRINCIPALES ══════════════════════════════════ -->

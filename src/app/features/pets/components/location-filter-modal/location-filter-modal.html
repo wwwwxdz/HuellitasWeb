@@ -1,81 +1,111 @@
-@if (isOpen()) {
-  <div (click)="handleCancel()" class="location-modal-backdrop">
-    <div (click)="$event.stopPropagation()" class="location-modal-container">
-      <!-- Header -->
-      <div class="modal-header">
-        <h2 class="modal-title">Filtrar por Ubicación y Rango</h2>
-        <button (click)="handleCancel()" class="btn-close" type="button" aria-label="Cerrar modal">
-          <i class="material-icons">close</i>
-        </button>
+<app-bottom-sheet
+  [isOpen]="isOpen()"
+  maxWidth="74rem"
+  height="52rem"
+  ariaLabelledBy="location-modal-title"
+  (closed)="handleCancel()"
+>
+  <!-- Header -->
+  <div sheet-header class="modal-header">
+    <div class="modal-header__title-wrap">
+      <div class="modal-header__icon" aria-hidden="true">
+        <i class="material-icons">travel_explore</i>
       </div>
-
-      <!-- Content Body -->
-      <div class="modal-body">
-        <!-- Left panel: Controls -->
-        <div class="sidebar-controls">
-          <div class="controls-group">
-            <div>
-              <span class="radius-label">📡 Radio de Búsqueda</span>
-              <div class="radius-display">
-                {{ tempRadius().toFixed(1) }} <span class="unit">KM</span>
-              </div>
-            </div>
-
-            <!-- Slider -->
-            <div class="slider-container">
-              <input
-                type="range"
-                [min]="0.5"
-                [max]="50"
-                [step]="0.5"
-                [ngModel]="tempRadius()"
-                (ngModelChange)="updateTempRadius($event)"
-              />
-              <div class="slider-labels">
-                <span>0.5km</span>
-                <span>25km</span>
-                <span>50km</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Info Box & GPS Button -->
-          <button type="button" class="btn-gps-location" (click)="useCurrentLocation()">
-            <i class="material-icons">my_location</i>
-            <span>Usar mi ubicación GPS actual</span>
-          </button>
-
-          <div class="info-box">
-            <i class="material-icons info-icon">info_outline</i>
-            <p class="info-text">
-              Haz clic en cualquier punto del mapa para establecer el centro de tu búsqueda. El radio se ajustará automáticamente.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right panel: Map -->
-        <div class="map-container">
-          <app-map-component
-            [reports]="reports()"
-            [center]="tempCenter()"
-            [zoom]="13"
-            [radiusKm]="tempRadius()"
-            [editable]="true"
-            (mapClick)="updateTempCenter($event)"
-          ></app-map-component>
-        </div>
-      </div>
-
-      <!-- Footer Actions -->
-      <div class="modal-footer">
-        <button (click)="handleCancel()" class="btn-cancel" type="button">
-          Cancelar Selección
-        </button>
-        <button (click)="handleApply()" class="btn-apply" type="button">
-          <i class="material-icons">check</i>
-          Aplicar Filtro Geográfico
-        </button>
+      <div>
+        <h2 id="location-modal-title" class="modal-title">Filtrar por Ubicación y Rango</h2>
+        <p class="modal-subtitle">Define el punto central en el mapa y el radio de búsqueda</p>
       </div>
     </div>
+    <button (click)="handleCancel()" class="btn-close" type="button" aria-label="Cerrar modal">
+      <i class="material-icons">close</i>
+    </button>
   </div>
-}
+
+  <!-- Content Body -->
+  <div class="modal-body">
+    <!-- Left panel: Controls -->
+    <aside class="sidebar-controls">
+      <div class="controls-group">
+        <!-- Radio Card -->
+        <div class="radius-card">
+          <div class="radius-card__header">
+            <span class="radius-label">
+              <i class="material-icons" aria-hidden="true">radar</i>
+              Radio de búsqueda
+            </span>
+            <div class="radius-display">
+              {{ tempRadius().toFixed(1) }} <span class="unit">km</span>
+            </div>
+          </div>
+
+          <!-- Slider -->
+          <div class="slider-container">
+            <input
+              type="range"
+              aria-label="Radio de búsqueda en kilómetros"
+              [min]="0.5"
+              [max]="50"
+              [step]="0.5"
+              [style.--slider-progress]="sliderProgress() + '%'"
+              [ngModel]="tempRadius()"
+              (ngModelChange)="updateTempRadius($event)"
+            />
+            <div class="slider-labels">
+              <span>0.5 km</span>
+              <span>25 km</span>
+              <span>50 km</span>
+            </div>
+          </div>
+
+          <!-- Accesos rápidos -->
+          <div class="quick-radii" role="group" aria-label="Radios rápidos">
+            @for (r of quickRadii; track r) {
+              <button
+                type="button"
+                class="quick-radius-chip"
+                [class.active]="tempRadius() === r"
+                (click)="updateTempRadius(r)"
+              >
+                {{ r }} km
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Coordenadas -->
+        <div class="coords-pill">
+          <i class="material-icons" aria-hidden="true">place</i>
+          <span>Centro: <strong>{{ formattedCoords() }}</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right panel: Map -->
+    <div class="map-container">
+      <div class="map-hint-badge" aria-hidden="true">
+        <i class="material-icons">ads_click</i>
+        <span>Haz clic en el mapa para fijar el punto</span>
+      </div>
+      <app-map-component
+        [reports]="reports()"
+        [center]="tempCenter()"
+        [zoom]="13"
+        [radiusKm]="tempRadius()"
+        [editable]="true"
+        controlsPosition="bottom-right"
+        (mapClick)="updateTempCenter($event)"
+      ></app-map-component>
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div sheet-footer class="modal-footer">
+    <app-button variant="outline" shape="pill" (btnClick)="handleCancel()">
+      Cancelar
+    </app-button>
+    <app-button variant="primary" shape="pill" (btnClick)="handleApply()">
+      <i class="material-icons" style="font-size: 1.8rem;">check</i>
+      Aplicar Filtro Geográfico
+    </app-button>
+  </div>
+</app-bottom-sheet>

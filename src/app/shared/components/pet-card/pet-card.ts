@@ -1,4 +1,4 @@
-import { Component, input, output, computed, signal } from '@angular/core';
+import { Component, input, output, computed, linkedSignal } from '@angular/core';
 import { PetCardModel } from '../../../core/models/pet.model';
 import { PetCardBadgeComponent, BadgeColor } from '../pet-card-badge/pet-card-badge';
 import { ButtonComponent } from '../button/button';
@@ -25,18 +25,24 @@ export class PetCardComponent {
   /** Evento emitido al hacer clic en compartir */
   readonly share = output<PetCardModel>();
 
-  /** Índice activo del carrusel de fotos de la tarjeta */
-  readonly activeImageIndex = signal<number>(0);
+  /** Índice activo del carrusel de fotos (se reinicia al cambiar de mascota) */
+  readonly activeImageIndex = linkedSignal<number>(() => {
+    this.pet();
+    return 0;
+  });
 
-  /** Lista de imágenes disponibles (máximo 6 dots) */
+  private touchStartX = 0;
+
+  /** Lista de imágenes disponibles (máximo 6) */
   readonly galleryImages = computed<string[]>(() => {
     const urls = (this.pet().imagenes || []).filter(Boolean);
     return urls.length ? urls.slice(0, 6) : ['/images/pet-placeholder.png'];
   });
 
-  /** Cantidad visual de dots (hasta 6) */
+  /** Cantidad dinámica de dots según las imágenes disponibles (oculto si solo hay 1) */
   readonly dots = computed<number[]>(() => {
-    const count = Math.min(Math.max(this.galleryImages().length, 6), 6);
+    const count = this.galleryImages().length;
+    if (count <= 1) return [];
     return Array.from({ length: count }, (_, i) => i);
   });
 
@@ -100,13 +106,6 @@ export class PetCardComponent {
     return parts.length ? parts.join(', ') : 'Perú';
   });
 
-  /** URL de la imagen activa */
-  readonly imageUrl = computed<string>(() => {
-    const imgs = this.galleryImages();
-    const idx = this.activeImageIndex();
-    return imgs[idx] || imgs[0] || '/images/pet-placeholder.png';
-  });
-
   /** Texto de recompensa si el reporte ofrece recompensa (no aplica en encontrados) */
   readonly rewardText = computed<string | null>(() => {
     const p = this.pet();
@@ -145,8 +144,32 @@ export class PetCardComponent {
   /** Seleccionar imagen desde los dots */
   onSelectDot(index: number, event: MouseEvent): void {
     event.stopPropagation();
-    if (index < this.galleryImages().length) {
+    if (index >= 0 && index < this.galleryImages().length) {
       this.activeImageIndex.set(index);
+    }
+  }
+
+  /** Navegar a la imagen anterior o siguiente del carrusel */
+  onStepImage(delta: -1 | 1, event: Event): void {
+    event.stopPropagation();
+    const total = this.galleryImages().length;
+    if (total <= 1) return;
+    this.activeImageIndex.update((idx) => (idx + delta + total) % total);
+  }
+
+  /** Inicio de gesto táctil para swipe en el carrusel */
+  onTouchStart(event: TouchEvent): void {
+    this.touchStartX = event.changedTouches[0]?.clientX ?? 0;
+  }
+
+  /** Fin de gesto táctil para cambiar de imagen si hubo desplazamiento */
+  onTouchEnd(event: TouchEvent): void {
+    if (this.galleryImages().length <= 1) return;
+    const endX = event.changedTouches[0]?.clientX ?? 0;
+    const diff = this.touchStartX - endX;
+    if (Math.abs(diff) > 35) {
+      event.stopPropagation();
+      this.onStepImage(diff > 0 ? 1 : -1, event);
     }
   }
 

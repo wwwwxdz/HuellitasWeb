@@ -8,11 +8,13 @@ import {
   effect,
   untracked,
   computed,
+  PLATFORM_ID,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { Navbar } from '../../../shared/components/navbar/navbar';
 import { Footer } from '../../../shared/components/footer/footer';
-import { ButtonComponent } from '../../../shared/components/button/button';
+import { Tabs, TabOption } from '../../../shared/components/tabs/tabs';
 import { FilterBar } from '../components/filter-bar/filter-bar';
 import { SideFilters, FilterValues } from '../components/side-filters/side-filters';
 import { PetCardComponent } from '../../../shared/components/pet-card/pet-card';
@@ -65,7 +67,7 @@ const PETS_LIST_TABS: Record<PetsListTab, PetsListTabConfig> = {
   imports: [
     Navbar,
     Footer,
-    ButtonComponent,
+    Tabs,
     FilterBar,
     SideFilters,
     PetCardComponent,
@@ -80,14 +82,36 @@ export class PetsListComponent implements OnInit, OnDestroy {
   private readonly authService = inject(AuthService);
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
+
+  // Drawer lateral de filtros en móvil/tableta
+  readonly isCompactViewport = signal<boolean>(this.isBrowser ? window.innerWidth <= 920 : false);
+  readonly isFiltersDrawerOpen = signal<boolean>(false);
+  readonly isDraggingFilters = signal<boolean>(false);
+  readonly filtersDragOffsetX = signal<number>(0);
+
+  private mediaQueryList: MediaQueryList | null = null;
+  private readonly onMediaQueryChange = (e: MediaQueryListEvent) => {
+    this.isCompactViewport.set(e.matches);
+    if (!e.matches) {
+      this.isFiltersDrawerOpen.set(false);
+    }
+  };
+
+  private filtersDragMode: 'open' | 'close' = 'open';
+  private filtersStartX = 0;
+  private filtersMoved = false;
+  private readonly onFiltersMoveBound = (e: PointerEvent) => this.onFiltersDragMove(e);
+  private readonly onFiltersEndBound = (e: PointerEvent) => this.onFiltersDragEnd(e);
 
   /** Query param `?estado=perdidos|encontrados` (enlazado vía withComponentInputBinding) */
   readonly estado = input<string | undefined>();
 
-  readonly tabs = Object.entries(PETS_LIST_TABS).map(([id, cfg]) => ({
-    id: id as PetsListTab,
-    label: cfg.label,
-  }));
+  readonly tabs: TabOption[] = [
+    { label: 'Perdidos', value: 'perdidos', icon: 'campaign' },
+    { label: 'Encontrados', value: 'encontrados', icon: 'favorite' },
+  ];
 
   readonly activeTab = computed<PetsListTab>(() =>
     this.estado() === 'encontrados' ? 'encontrados' : 'perdidos',
@@ -138,6 +162,22 @@ export class PetsListComponent implements OnInit, OnDestroy {
     id_raza: '',
     radio: 0,
     withReward: false,
+  });
+
+  readonly activeFiltersCount = computed<number>(() => {
+    const f = this.advancedFilters();
+    let count = 0;
+    if (f.search?.trim()) count++;
+    if (f.id_especie) count++;
+    if (f.id_raza) count++;
+    if (f.color) count++;
+    if (f.color_secundario) count++;
+    if (f.tamano) count++;
+    if (f.pelo) count++;
+    if (f.collar) count++;
+    if (f.withReward) count++;
+    if (this.geoFilterActive()) count++;
+    return count;
   });
 
   constructor() {
@@ -196,13 +236,81 @@ export class PetsListComponent implements OnInit, OnDestroy {
 
     if (typeof window !== 'undefined') {
       window.addEventListener('pet-report-created', this.handleReportCreated);
+      this.mediaQueryList = window.matchMedia('(max-width: 920px)');
+      this.isCompactViewport.set(this.mediaQueryList.matches);
+      this.mediaQueryList.addEventListener('change', this.onMediaQueryChange);
     }
   }
 
   ngOnDestroy(): void {
+    this.removeFiltersListeners();
+    this.mediaQueryList?.removeEventListener('change', this.onMediaQueryChange);
     if (typeof window !== 'undefined') {
       window.removeEventListener('pet-report-created', this.handleReportCreated);
     }
+  }
+
+  openFiltersDrawer(): void {
+    if (this.filtersMoved) return;
+    this.isFiltersDrawerOpen.set(true);
+  }
+
+  closeFiltersDrawer(): void {
+    this.isFiltersDrawerOpen.set(false);
+  }
+
+  onFiltersDragStart(event: PointerEvent, mode: 'open' | 'close'): void {
+    if (!this.isBrowser || window.innerWidth > 920) return;
+    this.filtersDragMode = mode;
+    this.filtersStartX = event.clientX;
+    this.filtersMoved = false;
+    this.isDraggingFilters.set(true);
+    this.filtersDragOffsetX.set(0);
+
+    window.addEventListener('pointermove', this.onFiltersMoveBound, { passive: true });
+    window.addEventListener('pointerup', this.onFiltersEndBound);
+    window.addEventListener('pointercancel', this.onFiltersEndBound);
+  }
+
+  private onFiltersDragMove(event: PointerEvent): void {
+    if (!this.isDraggingFilters()) return;
+    const deltaX = event.clientX - this.filtersStartX;
+    if (Math.abs(deltaX) > 6) {
+      this.filtersMoved = true;
+    }
+
+    if (this.filtersDragMode === 'open') {
+      // Jalar hacia la izquierda (negativo) desde el borde derecho
+      this.filtersDragOffsetX.set(Math.min(0, Math.max(deltaX, -340)));
+    } else {
+      // Jalar hacia la derecha (positivo) para cerrar
+      this.filtersDragOffsetX.set(Math.max(0, deltaX));
+    }
+  }
+
+  private onFiltersDragEnd(event: PointerEvent): void {
+    if (!this.isDraggingFilters()) return;
+    this.removeFiltersListeners();
+    const deltaX = event.clientX - this.filtersStartX;
+    this.isDraggingFilters.set(false);
+    this.filtersDragOffsetX.set(0);
+
+    if (this.filtersDragMode === 'open' && deltaX < -45) {
+      this.isFiltersDrawerOpen.set(true);
+    } else if (this.filtersDragMode === 'close' && deltaX > 65) {
+      this.isFiltersDrawerOpen.set(false);
+    }
+
+    setTimeout(() => {
+      this.filtersMoved = false;
+    }, 50);
+  }
+
+  private removeFiltersListeners(): void {
+    if (!this.isBrowser) return;
+    window.removeEventListener('pointermove', this.onFiltersMoveBound);
+    window.removeEventListener('pointerup', this.onFiltersEndBound);
+    window.removeEventListener('pointercancel', this.onFiltersEndBound);
   }
 
   selectTab(tab: PetsListTab): void {
@@ -365,6 +473,7 @@ export class PetsListComponent implements OnInit, OnDestroy {
   }
 
   openMapFilter(): void {
+    this.isFiltersDrawerOpen.set(false);
     this.isMapModalOpen.set(true);
   }
 

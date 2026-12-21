@@ -1,6 +1,16 @@
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
 
+:host {
+  display: block;
+  width: 100%;
+
+  @include desktop-nav {
+    width: 28rem;
+    flex-shrink: 0;
+  }
+}
+
 .side-filters {
   width: 100%;
   background-color: var(--NeutralBackground1-Rest);
@@ -14,7 +24,15 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
   box-sizing: border-box;
 
-  @include desktop {
+  @include tablet-lg {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  @include desktop-nav {
     width: 28rem;
     position: sticky;
     top: 9rem;
@@ -53,6 +71,33 @@
     i {
       font-size: 2.2rem;
       color: $BrandBackground1-Rest;
+    }
+  }
+
+  &__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+.close-drawer-btn {
+  display: none;
+
+  @include tablet-lg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: var(--BorderRadius-Circular);
+    border: 1px solid var(--NeutralStroke2-Rest);
+    background-color: var(--NeutralBackground1-Rest);
+    color: var(--NeutralForeground2-Rest);
+    cursor: pointer;
+
+    i {
+      font-size: 1.8rem;
     }
   }
 }

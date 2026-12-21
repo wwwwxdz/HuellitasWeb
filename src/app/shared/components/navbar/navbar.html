@@ -10,6 +10,9 @@
       <a routerLink="/pets" routerLinkActive="active">Reportes</a>
       <a routerLink="/adoptions" routerLinkActive="active">Adopciones</a>
       <a routerLink="/map" routerLinkActive="active">Mapa</a>
+      @if (auth.rol() === 'admin') {
+        <a routerLink="/ai-search" routerLinkActive="active">Buscar con IA</a>
+      }
       <a routerLink="/reencuentros" routerLinkActive="active">Reencuentros</a>
     </div>
 
@@ -231,6 +234,11 @@
         >Adopciones</a
       >
       <a routerLink="/map" routerLinkActive="active" (click)="closeMobileMenu()">Mapa</a>
+      @if (auth.rol() === 'admin') {
+        <a routerLink="/ai-search" routerLinkActive="active" (click)="closeMobileMenu()"
+          >Buscar con IA</a
+        >
+      }
       <a routerLink="/reencuentros" routerLinkActive="active" (click)="closeMobileMenu()"
         >Reencuentros</a
       >

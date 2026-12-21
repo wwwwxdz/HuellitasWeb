@@ -13,11 +13,7 @@
   }
 
   &__tabs {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
     margin-bottom: 1.8rem;
-    flex-wrap: wrap;
   }
 }
 
@@ -26,6 +22,7 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: flex-end;
+  flex-wrap: wrap;
   gap: 1.2rem;
   margin-bottom: 2rem;
 
@@ -62,8 +59,217 @@
   align-items: flex-start;
   margin-top: 2rem;
 
-  @include tablet {
+  @include tablet-lg {
     flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+}
+
+.filters-drawer-panel {
+  flex-shrink: 0;
+
+  @include tablet-lg {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(88vw, 34rem);
+    z-index: 1300;
+    background-color: var(--NeutralBackground2-Rest);
+    border-left: 1px solid var(--NeutralStroke2-Rest);
+    padding: 1.6rem 1.6rem 2.4rem 2.2rem;
+    overflow-y: auto;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.28);
+    transform: translateX(100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+
+    &.drawer-open {
+      transform: translateX(0);
+    }
+
+    &.dragging {
+      transition: none;
+    }
+
+    ::ng-deep .close-drawer-btn {
+      display: none !important;
+    }
+  }
+}
+
+.filters-drawer-topbar {
+  display: none;
+
+  @include tablet-lg {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--NeutralStroke2-Rest);
+
+    &__title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      @include text-title-3(var(--BrandForeground3-Rest));
+
+      i {
+        font-size: 2rem;
+        color: $BrandBackground1-Rest;
+      }
+    }
+
+    &__close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: var(--BorderRadius-Circular);
+      border: 1px solid var(--NeutralStroke2-Rest);
+      background-color: var(--NeutralBackground1-Rest);
+      color: var(--NeutralForeground2-Rest);
+      cursor: pointer;
+
+      i {
+        font-size: 1.8rem;
+      }
+    }
+  }
+}
+
+.filters-drawer-pull-tab {
+  display: none;
+
+  @include tablet-lg {
+    position: fixed;
+    right: 0;
+    top: 24%;
+    transform: translateY(-50%);
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.2rem 0.7rem 1.2rem 0.9rem;
+    background-color: var(--NeutralBackground1-Rest);
+    border: 1px solid var(--NeutralStroke2-Rest);
+    border-right: none;
+    border-radius: var(--CornerRadius-160) 0 0 var(--CornerRadius-160);
+    box-shadow: -4px 4px 18px rgba(17, 21, 0, 0.18);
+    color: var(--BrandForeground3-Rest);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition:
+      background-color 0.2s ease,
+      padding-right 0.2s ease;
+
+    &:hover {
+      padding-right: 1.1rem;
+      background-color: var(--NeutralBackground2-Rest);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    .pull-tab-grip {
+      width: 0.35rem;
+      height: 2.2rem;
+      border-radius: var(--BorderRadius-Circular);
+      background-color: var(--BrandBackground4-Rest);
+      margin-bottom: 0.2rem;
+    }
+
+    .pull-tab-arrow {
+      font-size: 1.8rem;
+      color: var(--BrandBackground1-Rest);
+      animation: pullTabLeftNudge 1.8s ease-in-out infinite;
+    }
+
+    .pull-tab-count {
+      @include text-caption-2-strong($NeutralForegroundOnBrand-Rest);
+      background-color: var(--BrandBackground1-Rest);
+      min-width: 2.2rem;
+      height: 2.2rem;
+      padding: 0 0.5rem;
+      border-radius: var(--BorderRadius-Circular);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pull-tab-label {
+      @include text-caption-2-strong(var(--NeutralForeground2-Rest));
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 0.04em;
+    }
+  }
+}
+
+@keyframes pullTabLeftNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+.filters-drawer-backdrop {
+  display: none;
+
+  @include tablet-lg {
+    position: fixed;
+    inset: 0;
+    z-index: 1290;
+    background-color: rgba(17, 21, 0, 0.5);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    display: block;
+
+    &.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+.filters-drawer-edge-handle {
+  display: none;
+
+  @include tablet-lg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    touch-action: none;
+    z-index: 10;
+
+    span {
+      width: 0.4rem;
+      height: 4.2rem;
+      border-radius: var(--BorderRadius-Circular);
+      background-color: var(--NeutralStroke3-Rest);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
   }
 }
 

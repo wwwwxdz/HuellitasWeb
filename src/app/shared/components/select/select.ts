@@ -118,7 +118,7 @@ export interface SelectOption {
       min-height: 4rem;
       padding: 0.8rem 4rem 0.8rem 1.6rem;
       border-radius: var(--CornerRadius-80);
-      background-color: var(--Colors-Neutral-White);
+      background-color: var(--NeutralBackground1-Rest);
       color: var(--NeutralForeground1-Rest);
       font-size: 1.4rem;
       font-weight: 500;
@@ -129,6 +129,11 @@ export interface SelectOption {
       transition: all 0.2s ease;
       border: 1px solid var(--NeutralStroke3-Rest);
       cursor: pointer;
+
+      :host-context(body[data-theme="dark"]) & {
+        background-color: var(--NeutralBackground2-Rest);
+        border-color: var(--NeutralStroke2-Rest);
+      }
 
       &.open {
         border-color: var(--BrandBackground4-Rest);
@@ -172,6 +177,10 @@ export interface SelectOption {
       border: 1px solid var(--NeutralStroke2-Rest);
       border-radius: var(--CornerRadius-120);
       box-shadow: 0 12px 28px rgba(17, 21, 0, 0.16);
+
+      :host-context(body[data-theme="dark"]) & {
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      }
       z-index: 99999 !important;
       padding: 0.6rem;
       box-sizing: border-box;

@@ -17,41 +17,113 @@
     </div>
 
     <!-- Selector Perdidos / Encontrados -->
-    <div class="pets-list-page__tabs" role="tablist" aria-label="Tipo de reporte">
-      @for (tab of tabs; track tab.id) {
-        <app-button
-          variant="subtle"
-          size="md"
-          shape="pill"
-          role="tab"
-          [selected]="activeTab() === tab.id"
-          [attr.aria-selected]="activeTab() === tab.id"
-          (btnClick)="selectTab(tab.id)"
-        >
-          {{ tab.label }}
-        </app-button>
-      }
+    <div class="pets-list-page__tabs">
+      <app-tabs
+        [tabs]="tabs"
+        [value]="activeTab()"
+        variant="primary"
+        (tabChange)="selectTab($event)"
+      ></app-tabs>
     </div>
 
-    <!-- Barra de filtros rápidos -->
-    <app-filter-bar
-      [especies]="especies()"
-      [(selectedEspecieId)]="selectedEspecieId"
-      [(selectedOrder)]="selectedOrder"
-      [(radio)]="radioFilter"
-      [(withReward)]="withRewardFilter"
-      [showRewardOption]="config().showReward"
-      [geoActive]="geoFilterActive()"
-      (openMap)="openMapFilter()"
-      (clearGeo)="handleClearGeoFilter()"
-    ></app-filter-bar>
+    <!-- Barra de filtros rápidos (solo en desktop; en móvil/tableta vive dentro del drawer derecho) -->
+    @if (!isCompactViewport()) {
+      <app-filter-bar
+        [especies]="especies()"
+        [(selectedEspecieId)]="selectedEspecieId"
+        [(selectedOrder)]="selectedOrder"
+        [(radio)]="radioFilter"
+        [(withReward)]="withRewardFilter"
+        [showRewardOption]="config().showReward"
+        [geoActive]="geoFilterActive()"
+        (openMap)="openMapFilter()"
+        (clearGeo)="handleClearGeoFilter()"
+      ></app-filter-bar>
+    }
+
+    <!-- Tirador derecho flotante para abrir filtros en móvil y tableta -->
+    @if (!isFiltersDrawerOpen()) {
+      <button
+        type="button"
+        class="filters-drawer-pull-tab"
+        (pointerdown)="onFiltersDragStart($event, 'open')"
+        (click)="openFiltersDrawer()"
+        aria-label="Abrir filtros"
+      >
+        <span class="pull-tab-grip" aria-hidden="true"></span>
+        <i class="material-icons pull-tab-arrow" aria-hidden="true">chevron_left</i>
+        @if (activeFiltersCount() > 0) {
+          <span class="pull-tab-count">{{ activeFiltersCount() }}</span>
+        }
+        <span class="pull-tab-label">Filtros</span>
+      </button>
+    }
+
+    <!-- Backdrop para drawer de filtros en móvil/tableta -->
+    <div
+      class="filters-drawer-backdrop"
+      [class.open]="isFiltersDrawerOpen()"
+      (click)="closeFiltersDrawer()"
+    ></div>
 
     <!-- Layout principal -->
     <div class="main-layout">
-      <app-side-filters
-        [currentFilters]="advancedFilters()"
-        (applyFilters)="handleFiltersApply($event)"
-      ></app-side-filters>
+      <div
+        class="filters-drawer-panel"
+        [class.drawer-open]="isFiltersDrawerOpen()"
+        [class.dragging]="isDraggingFilters()"
+        [style.transform]="
+          isDraggingFilters()
+            ? isFiltersDrawerOpen()
+              ? 'translateX(' + filtersDragOffsetX() + 'px)'
+              : 'translateX(calc(100% + ' + filtersDragOffsetX() + 'px))'
+            : null
+        "
+      >
+        @if (isCompactViewport()) {
+          <div class="filters-drawer-topbar">
+            <span class="filters-drawer-topbar__title">
+              <i class="material-icons" aria-hidden="true">tune</i>
+              Filtros
+            </span>
+            <button
+              type="button"
+              class="filters-drawer-topbar__close"
+              (click)="closeFiltersDrawer()"
+              aria-label="Cerrar filtros"
+            >
+              <i class="material-icons">close</i>
+            </button>
+          </div>
+
+          <app-filter-bar
+            [especies]="especies()"
+            [(selectedEspecieId)]="selectedEspecieId"
+            [(selectedOrder)]="selectedOrder"
+            [(radio)]="radioFilter"
+            [(withReward)]="withRewardFilter"
+            [showRewardOption]="config().showReward"
+            [geoActive]="geoFilterActive()"
+            (openMap)="openMapFilter()"
+            (clearGeo)="handleClearGeoFilter()"
+          ></app-filter-bar>
+        }
+
+        <app-side-filters
+          [currentFilters]="advancedFilters()"
+          (applyFilters)="handleFiltersApply($event)"
+          (closeDrawer)="closeFiltersDrawer()"
+        ></app-side-filters>
+
+        <!-- Tirador izquierdo del drawer para jalar y cerrar -->
+        <div
+          class="filters-drawer-edge-handle"
+          (pointerdown)="onFiltersDragStart($event, 'close')"
+          aria-hidden="true"
+        >
+          <span></span>
+        </div>
+      </div>
 
       <section class="content-area">
         <!-- Mini mapa para búsqueda geográfica -->

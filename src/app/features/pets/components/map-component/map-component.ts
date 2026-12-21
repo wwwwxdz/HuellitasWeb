@@ -16,12 +16,17 @@ let L: any;
     }
   `],
   template: `
-    <div style="position: relative; width: 100%; height: 100%;">
+    <div style="position: relative; width: 100%; height: 100%; overflow: hidden;">
       <div #mapContainer style="width: 100%; height: 100%; z-index: 1;"></div>
 
       <!-- Controles flotantes (opcionales) -->
       @if (showControls()) {
-        <div class="custom-zoom-controls" style="position: absolute; bottom: 24px; left: 24px; z-index: 1000; display: flex; flexDirection: column; gap: 8px;">
+        <div
+          class="custom-zoom-controls"
+          [style.left]="controlsPosition() === 'bottom-left' ? '16px' : 'auto'"
+          [style.right]="controlsPosition() === 'bottom-right' ? '16px' : 'auto'"
+          style="position: absolute; bottom: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 8px;"
+        >
           <button
             (click)="handleZoomIn()"
             style="
@@ -99,6 +104,8 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   editable = input<boolean>(false);
   /** Mostrar los controles de zoom y recentrar. Por defecto true. Pasar false en previews estáticas. */
   showControls = input<boolean>(true);
+  /** Posición de los controles flotantes dentro del mapa */
+  controlsPosition = input<'bottom-left' | 'bottom-right'>('bottom-left');
 
   mapClick = output<[number, number]>();
   markerClick = output<string>();
@@ -113,6 +120,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
   private searchMarker: any;
   private isBrowser = false;
   private isDragging = false;
+  private resizeObserver: ResizeObserver | null = null;
   mapReady = signal<boolean>(false);
 
   constructor() {
@@ -317,23 +325,37 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit {
         this.mapClick.emit([lat, lng]);
       });
 
-      // Forzar redibujo de Leaflet una vez cargado el DOM y ajustar bounds iniciales
+      // Observar cambios de tamaño del contenedor (bottom sheet, animaciones, resize)
+      if (typeof ResizeObserver !== 'undefined') {
+        this.resizeObserver = new ResizeObserver(() => {
+          this.map?.invalidateSize({ animate: false });
+        });
+        this.resizeObserver.observe(container);
+      }
+
+      // Forzar redibujo de Leaflet una vez cargado el DOM y al finalizar la animación de entrada
       setTimeout(() => {
         if (this.map) {
-          this.map.invalidateSize();
+          this.map.invalidateSize({ animate: false });
           if (this.editable() && this.radiusKm() > 0 && this.circle) {
             const bounds = this.circle.getBounds();
             this.map.fitBounds(bounds, { padding: [20, 20] });
           }
           this.mapReady.set(true);
         }
-      }, 100);
+      }, 120);
+
+      setTimeout(() => {
+        this.map?.invalidateSize({ animate: false });
+      }, 320);
     } catch (err) {
       console.error('Error al inicializar el mapa de Leaflet:', err);
     }
   }
 
   ngOnDestroy(): void {
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = null;
     if (this.isBrowser && this.map) {
       this.map.remove();
     }

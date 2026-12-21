@@ -25,6 +25,12 @@ export const routes: Routes = [
     canActivate: [authGuard, bannedGuard],
   },
   {
+    path: 'ai-search',
+    loadComponent: () =>
+      import('./features/pets/ai-search/ai-search').then((m) => m.AiSearchComponent),
+    canActivate: [authGuard, bannedGuard],
+  },
+  {
     path: 'reports',
     loadComponent: () => import('./features/pets/reports/reports').then((m) => m.ReportsComponent),
   },

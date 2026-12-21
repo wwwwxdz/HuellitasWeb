@@ -49,6 +49,7 @@ export class SideFilters implements OnInit, OnDestroy {
   // Inputs y Outputs
   currentFilters = input<FilterValues>();
   applyFilters = output<FilterValues>();
+  closeDrawer = output<void>();
 
   // ── Filtros principales ──────────────────────────────────────
   search       = signal<string>('');

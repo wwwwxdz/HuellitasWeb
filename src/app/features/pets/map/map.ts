@@ -1,5 +1,5 @@
-import { Component, OnInit, signal, computed, inject, effect } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, OnDestroy, signal, computed, inject, effect, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { PetService } from '../../../core/services/pet.service';
@@ -26,12 +26,25 @@ import { formatLocation } from '../../../core/utils/pet.utils';
   templateUrl: './map.html',
   styleUrl: './map.scss',
 })
-export class MapComponent implements OnInit {
+export class MapComponent implements OnInit, OnDestroy {
   private readonly petService = inject(PetService);
   private readonly authService = inject(AuthService);
   private readonly userService = inject(UserService);
   private readonly locationService = inject(LocationService);
   private readonly toastService = inject(ToastService);
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
+
+  // Estado del drawer lateral derecho en móvil/tableta
+  isRightDrawerOpen = signal<boolean>(false);
+  isDraggingDrawer = signal<boolean>(false);
+  drawerDragOffsetX = signal<number>(0);
+
+  private drawerDragMode: 'open' | 'close' = 'open';
+  private drawerStartX = 0;
+  private drawerMoved = false;
+  private readonly onDrawerMoveBound = (e: PointerEvent) => this.onDrawerDragMove(e);
+  private readonly onDrawerEndBound = (e: PointerEvent) => this.onDrawerDragEnd(e);
 
   // Lectura síncrona de preferencias cacheadas (sesión o localStorage) para 0ms sin salto
   private readonly initialGeo = this.userService.getCachedGeoPreferences();
@@ -44,6 +57,13 @@ export class MapComponent implements OnInit {
   selectedStatuses = signal<number[]>([1, 2, 3]); // 1=encontrado, 2=perdido, 3=avistado, 4=reunido
   radiusKm = signal<number>(this.initialGeo?.radio_km ?? 10);
   selectedEspecie = signal<string | null>(null);
+
+  readonly statusOptions = [
+    { id: 2, slug: 'perdido', label: 'Perdidos', icon: '/icons/warningTriangle.svg' },
+    { id: 1, slug: 'encontrado', label: 'Encontrados', icon: '/icons/mapPinSolidIcon.svg' },
+    { id: 3, slug: 'avistado', label: 'Avistados', icon: '/icons/lupaIcon.svg' },
+    { id: 4, slug: 'reunido', label: 'Reunidos', icon: '/icons/heartIcon.svg' },
+  ] as const;
   
   // Especies dinámicas del catálogo
   especies = signal<Especie[]>([]);
@@ -76,6 +96,15 @@ export class MapComponent implements OnInit {
     const user = this.currentUser();
     if (!report || !user) return false;
     return report.usuario?.id_usuario === user.id_usuario;
+  });
+
+  // Conteo dinámico por estado en los puntos cargados
+  readonly statusCounts = computed<Record<number, number>>(() => {
+    const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    for (const pt of this.points()) {
+      counts[pt.estado] = (counts[pt.estado] ?? 0) + 1;
+    }
+    return counts;
   });
 
   // Filtrado de puntos del mapa basado en los checkboxes de estados
@@ -369,6 +398,10 @@ export class MapComponent implements OnInit {
       // Filtrar avistamientos aceptados (estado === 1)
       const reportSightings = (sightingsData || []).filter((s) => s.estado === 1);
       this.sightings.set(reportSightings);
+
+      if (this.isBrowser && window.innerWidth <= 920) {
+        this.isRightDrawerOpen.set(true);
+      }
     } catch (error) {
       console.error('Error al cargar reporte:', error);
     }
@@ -382,6 +415,73 @@ export class MapComponent implements OnInit {
     } else {
       this.selectedStatuses.set([...current, status]);
     }
+  }
+
+  ngOnDestroy(): void {
+    this.removeDrawerListeners();
+  }
+
+  openRightDrawer(): void {
+    if (this.drawerMoved) return;
+    this.isRightDrawerOpen.set(true);
+  }
+
+  closeRightDrawer(): void {
+    this.isRightDrawerOpen.set(false);
+  }
+
+  onDrawerDragStart(event: PointerEvent, mode: 'open' | 'close'): void {
+    if (!this.isBrowser || window.innerWidth > 920) return;
+    this.drawerDragMode = mode;
+    this.drawerStartX = event.clientX;
+    this.drawerMoved = false;
+    this.isDraggingDrawer.set(true);
+    this.drawerDragOffsetX.set(0);
+
+    window.addEventListener('pointermove', this.onDrawerMoveBound, { passive: true });
+    window.addEventListener('pointerup', this.onDrawerEndBound);
+    window.addEventListener('pointercancel', this.onDrawerEndBound);
+  }
+
+  private onDrawerDragMove(event: PointerEvent): void {
+    if (!this.isDraggingDrawer()) return;
+    const deltaX = event.clientX - this.drawerStartX;
+    if (Math.abs(deltaX) > 6) {
+      this.drawerMoved = true;
+    }
+
+    if (this.drawerDragMode === 'open') {
+      // Jalar hacia la izquierda (negativo)
+      this.drawerDragOffsetX.set(Math.min(0, Math.max(deltaX, -340)));
+    } else {
+      // Jalar hacia la derecha (positivo) para cerrar
+      this.drawerDragOffsetX.set(Math.max(0, deltaX));
+    }
+  }
+
+  private onDrawerDragEnd(event: PointerEvent): void {
+    if (!this.isDraggingDrawer()) return;
+    this.removeDrawerListeners();
+    const deltaX = event.clientX - this.drawerStartX;
+    this.isDraggingDrawer.set(false);
+    this.drawerDragOffsetX.set(0);
+
+    if (this.drawerDragMode === 'open' && deltaX < -45) {
+      this.isRightDrawerOpen.set(true);
+    } else if (this.drawerDragMode === 'close' && deltaX > 65) {
+      this.isRightDrawerOpen.set(false);
+    }
+
+    setTimeout(() => {
+      this.drawerMoved = false;
+    }, 50);
+  }
+
+  private removeDrawerListeners(): void {
+    if (!this.isBrowser) return;
+    window.removeEventListener('pointermove', this.onDrawerMoveBound);
+    window.removeEventListener('pointerup', this.onDrawerEndBound);
+    window.removeEventListener('pointercancel', this.onDrawerEndBound);
   }
 
   // Limpiar el reporte seleccionado de la barra lateral derecha

@@ -52,54 +52,31 @@
 
       <div class="filter-section">
         <h3>Estados de Alerta</h3>
-        <div class="status-list">
-          <label class="status-checkbox perdido">
-            <input 
-              type="checkbox" 
-              [checked]="selectedStatuses().includes(2)"
-              (change)="toggleStatus(2)"
-            />
-            <span class="checkbox-custom">
-              <i class="material-icons">done</i>
-            </span>
-            Perdidos (Rojo)
-          </label>
-
-          <label class="status-checkbox encontrado">
-            <input 
-              type="checkbox" 
-              [checked]="selectedStatuses().includes(1)"
-              (change)="toggleStatus(1)"
-            />
-            <span class="checkbox-custom">
-              <i class="material-icons">done</i>
-            </span>
-            Encontrados (Azul)
-          </label>
-
-          <label class="status-checkbox avistado">
-            <input 
-              type="checkbox" 
-              [checked]="selectedStatuses().includes(3)"
-              (change)="toggleStatus(3)"
-            />
-            <span class="checkbox-custom">
-              <i class="material-icons">done</i>
-            </span>
-            Avistados (Naranja)
-          </label>
-
-          <label class="status-checkbox reunido">
-            <input 
-              type="checkbox" 
-              [checked]="selectedStatuses().includes(4)"
-              (change)="toggleStatus(4)"
-            />
-            <span class="checkbox-custom">
-              <i class="material-icons">done</i>
-            </span>
-            Reunidos (Gris)
-          </label>
+        <div class="status-list" role="group" aria-label="Estados de Alerta">
+          @for (st of statusOptions; track st.id) {
+            @let active = selectedStatuses().includes(st.id);
+            <button
+              type="button"
+              class="status-item"
+              [ngClass]="st.slug"
+              [class.active]="active"
+              [attr.aria-pressed]="active"
+              (click)="toggleStatus(st.id)"
+            >
+              <span class="status-item__icon-wrap" aria-hidden="true">
+                <span
+                  class="status-item__icon"
+                  [style.-webkit-mask-image]="'url(' + st.icon + ')'"
+                  [style.mask-image]="'url(' + st.icon + ')'"
+                ></span>
+              </span>
+              <span class="status-item__label">{{ st.label }}</span>
+              <span class="status-item__count">{{ statusCounts()[st.id] }}</span>
+              <span class="status-item__check" aria-hidden="true">
+                <i class="material-icons">{{ active ? 'check' : '' }}</i>
+              </span>
+            </button>
+          }
         </div>
       </div>
 
@@ -132,10 +109,6 @@
     <main class="map-center">
       <!-- Barra superior flotante de filtros rápidos de especie -->
       <div class="map-floating-bar">
-        <span class="bar-text">
-          <span class="red-dot"></span>
-          Filtrar:
-        </span>
         <button 
           class="btn-pill" 
           [class.active]="selectedEspecie() === null" 
@@ -185,10 +158,52 @@
           <span class="map-loading-skeleton__text">Ubicando mapa...</span>
         </div>
       }
+
+      <!-- Pestaña/tirador derecho para jalar o abrir el listado en móvil y tableta -->
+      @if (!isRightDrawerOpen()) {
+        <button
+          type="button"
+          class="right-drawer-pull-tab"
+          (pointerdown)="onDrawerDragStart($event, 'open')"
+          (click)="openRightDrawer()"
+          aria-label="Abrir listado de mascotas"
+        >
+          <span class="pull-tab-grip" aria-hidden="true"></span>
+          <i class="material-icons pull-tab-arrow" aria-hidden="true">chevron_left</i>
+          <span class="pull-tab-count">{{ resultsList().length }}</span>
+          <span class="pull-tab-label">{{ selectedReport() ? 'Detalle' : 'Cerca' }}</span>
+        </button>
+      }
     </main>
 
+    <!-- Backdrop para el drawer derecho en móvil/tableta -->
+    <div
+      class="right-drawer-backdrop"
+      [class.open]="isRightDrawerOpen()"
+      (click)="closeRightDrawer()"
+    ></div>
+
     <!-- BARRA LATERAL DERECHA: Detalle del reporte seleccionado o lista de mascotas -->
-    <aside class="right-sidebar">
+    <aside
+      class="right-sidebar"
+      [class.drawer-open]="isRightDrawerOpen()"
+      [class.dragging]="isDraggingDrawer()"
+      [style.transform]="
+        isDraggingDrawer()
+          ? isRightDrawerOpen()
+            ? 'translateX(' + drawerDragOffsetX() + 'px)'
+            : 'translateX(calc(100% + ' + drawerDragOffsetX() + 'px))'
+          : null
+      "
+    >
+      <!-- Tirador para jalar y cerrar el drawer en móvil/tableta -->
+      <div
+        class="drawer-edge-handle"
+        (pointerdown)="onDrawerDragStart($event, 'close')"
+        aria-hidden="true"
+      >
+        <span></span>
+      </div>
       @if (selectedReport()) {
         <!-- Vista de Detalle de Mascota Seleccionada -->
         <div class="sidebar-header">
@@ -346,7 +361,17 @@
         <!-- Vista por defecto: Lista de Mascotas en el Radio de Búsqueda -->
         <div class="sidebar-header" style="padding-bottom: 8px;">
           <h2>Mascotas Cerca</h2>
-          <span class="result-count">{{ resultsList().length }} encontradas</span>
+          <div class="sidebar-header-actions">
+            <span class="result-count">{{ resultsList().length }} encontradas</span>
+            <button
+              type="button"
+              class="btn-close-drawer"
+              (click)="closeRightDrawer()"
+              aria-label="Cerrar listado"
+            >
+              <i class="material-icons">close</i>
+            </button>
+          </div>
         </div>
 
         <div class="search-box" style="margin: 0 16px 16px 16px;">

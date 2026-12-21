@@ -15,10 +15,16 @@
   border: 1px solid var(--NeutralStroke2-Rest);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
-  @include tablet {
+  @include tablet-lg {
     flex-direction: column;
     align-items: stretch;
     gap: 1.2rem;
+    padding: 0 0 1.4rem 0;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--NeutralStroke2-Rest);
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 
@@ -27,12 +33,15 @@
   flex-flow: row wrap;
   gap: 0.8rem;
 
-  @include mobile {
-    justify-content: space-between;
+  @include tablet-lg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
 
     .cat-pill {
-      flex: 1 1 calc(50% - 0.5rem);
       justify-content: center;
+      padding: 0.75rem 1rem;
+      font-size: 1.3rem;
     }
   }
 }
@@ -91,11 +100,7 @@
   gap: 1.2rem;
   flex-wrap: wrap;
 
-  @include tablet {
-    justify-content: space-between;
-  }
-
-  @include mobile {
+  @include tablet-lg {
     flex-direction: column;
     align-items: stretch;
     gap: 1rem;
@@ -111,12 +116,12 @@
     min-width: 17rem;
   }
 
-  @include mobile {
+  @include tablet-lg {
     justify-content: space-between;
 
     app-select {
-      flex-grow: 1;
-      min-width: unset;
+      flex: 1;
+      min-width: 0;
     }
   }
 }
@@ -132,11 +137,13 @@
   align-items: center;
   gap: 0.8rem;
 
-  @include mobile {
-    width: 100%;
+  @include tablet-lg {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
 
     .toggle-pill {
-      flex: 1;
+      width: 100%;
       justify-content: center;
     }
   }

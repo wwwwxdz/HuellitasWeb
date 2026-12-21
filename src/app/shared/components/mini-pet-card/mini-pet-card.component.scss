@@ -4,7 +4,7 @@
   display: flex;
   gap: 1.2rem;
   padding: 1.2rem 1.4rem;
-  background-color: var(--Colors-Neutral-White);
+  background-color: var(--NeutralBackground1-Rest);
   border: 1px solid var(--NeutralStroke2-Rest);
   border-radius: var(--CornerRadius-160);
   cursor: pointer;
@@ -69,6 +69,10 @@
     box-shadow: 0 8px 20px rgba(28, 35, 0, 0.08);
     outline: none;
 
+    :host-context(body[data-theme="dark"]) & {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
     .img-wrapper img {
       transform: scale(1.06);
     }
@@ -124,7 +128,7 @@
     width: 1.2rem;
     height: 1.2rem;
     border-radius: 50%;
-    border: 2px solid var(--Colors-Neutral-White);
+    border: 2px solid var(--NeutralBackground1-Rest);
 
     &.perdido {
       background-color: #c43501;
@@ -177,18 +181,28 @@
   &.perdido {
     background-color: rgba(196, 53, 1, 0.12);
     color: #c43501;
+
+    :host-context(body[data-theme="dark"]) & {
+      background-color: rgba(196, 53, 1, 0.22);
+      color: #ff7b6b;
+    }
   }
   &.encontrado {
     background-color: rgba(0, 91, 112, 0.12);
     color: #005b70;
+
+    :host-context(body[data-theme="dark"]) & {
+      background-color: rgba(0, 91, 112, 0.28);
+      color: #6fd3e8;
+    }
   }
   &.avistado {
     background-color: rgba(229, 119, 0, 0.14);
     color: var(--BrandBackground4-Rest);
   }
   &.reunido {
-    background-color: $brand-160;
-    color: $brand-30;
+    background-color: var(--BrandBackground2-Rest);
+    color: var(--BrandForeground3-Rest);
   }
 }
 

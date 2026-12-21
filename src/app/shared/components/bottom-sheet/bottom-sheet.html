@@ -1,0 +1,27 @@
+@if (isOpen()) {
+  <div (click)="onBackdropClick()" class="bottom-sheet-backdrop">
+    <div
+      (click)="$event.stopPropagation()"
+      class="bottom-sheet-container"
+      [class.dragging]="isDragging()"
+      [class.expanded]="isExpanded()"
+      [style.--sheet-max-width]="maxWidth()"
+      [style.--sheet-height]="height()"
+      [style.transform]="dragOffsetY() !== 0 ? 'translateY(' + dragOffsetY() + 'px)' : null"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="ariaLabelledBy() || null"
+    >
+      <div class="bottom-sheet-drag-zone" (pointerdown)="onDragStart($event)">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <ng-content select="[sheet-header]"></ng-content>
+      </div>
+
+      <div class="bottom-sheet-body">
+        <ng-content></ng-content>
+      </div>
+
+      <ng-content select="[sheet-footer]"></ng-content>
+    </div>
+  </div>
+}

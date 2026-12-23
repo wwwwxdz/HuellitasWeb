@@ -45,13 +45,42 @@ export function formatLocation(
     : cleanedParts.join(', ');
 }
 
-/** Devuelve la foto de perfil o un avatar generado por iniciales */
+/**
+ * Inyecta transformaciones de optimización en URLs de Cloudinary (`f_auto,q_auto:good[,w_N,c_limit]`)
+ * para entregar WebP/AVIF liviano y ahorrar ancho de banda. Es idempotente y segura con URLs externas o locales.
+ */
+export function optimizeCloudinaryUrl(
+  url: string | undefined | null,
+  width?: number,
+): string {
+  if (!url) return '';
+  if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
+    return url;
+  }
+
+  const marker = '/image/upload/';
+  const idx = url.indexOf(marker);
+  const afterMarker = url.slice(idx + marker.length);
+
+  // Evitar duplicar transformaciones si la URL ya está optimizada
+  if (afterMarker.startsWith('f_auto') || afterMarker.startsWith('q_auto')) {
+    return url;
+  }
+
+  const transforms = width
+    ? `f_auto,q_auto:good,w_${Math.round(width)},c_limit`
+    : 'f_auto,q_auto:good';
+
+  return `${url.slice(0, idx + marker.length)}${transforms}/${afterMarker}`;
+}
+
+/** Devuelve la foto de perfil optimizada o un avatar generado por iniciales */
 export function getAvatarUrl(
   nombre: string | undefined | null,
   foto?: string | null,
   size = 64,
 ): string {
-  if (foto) return foto;
+  if (foto) return optimizeCloudinaryUrl(foto, size * 2);
   const safeName = encodeURIComponent(nombre || 'U');
   return `https://ui-avatars.com/api/?name=${safeName}&background=546600&color=fff&size=${size}`;
 }

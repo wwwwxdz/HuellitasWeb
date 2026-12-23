@@ -3,6 +3,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, AbstractContro
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { ThemeService } from '../../core/theme/theme.service';
 import { UserService } from '../../core/services/user.service';
 import { CloudinaryService } from '../../core/services/cloudinary.service';
 import { LocationService } from '../../core/services/location.service';
@@ -35,6 +36,7 @@ import { CodeInputComponent } from '../../shared/components/code-input/code-inpu
 import { ModalComponent } from '../../shared/components/modal/modal';
 import { Select } from '../../shared/components/select/select';
 import { BadgeComponent } from '../../shared/components/badge/badge';
+import { AvatarCropperModalComponent } from '../../shared/components/avatar-cropper-modal/avatar-cropper-modal';
 
 @Component({
   selector: 'app-ajustes',
@@ -50,13 +52,15 @@ import { BadgeComponent } from '../../shared/components/badge/badge';
     CodeInputComponent,
     ModalComponent,
     Select,
-    BadgeComponent
+    BadgeComponent,
+    AvatarCropperModalComponent
   ],
   templateUrl: './ajustes.html',
   styleUrl: './ajustes.scss',
 })
 export class AjustesComponent implements OnInit {
   private readonly authService = inject(AuthService);
+  protected readonly themeService = inject(ThemeService);
   private readonly userService = inject(UserService);
   private readonly cloudinaryService = inject(CloudinaryService);
   private readonly locationService = inject(LocationService);
@@ -69,6 +73,8 @@ export class AjustesComponent implements OnInit {
   activeTab = signal<SettingsTab>('perfil');
   isSaving = signal(false);
   isUploadingPhoto = signal(false);
+  isCropperOpen = signal(false);
+  pendingPhotoFile = signal<File | null>(null);
   saveSuccess = signal<string | null>(null);
   saveError = signal<string | null>(null);
   previewUrl = signal<string | null>(null);
@@ -237,6 +243,19 @@ export class AjustesComponent implements OnInit {
     this.updateAddress(lat, lng);
   }
 
+  readonly quickRadiiKm = [2, 5, 10, 25];
+
+  get radiusSliderProgress(): number {
+    const val = Number(this.perfilForm?.get('radio')?.value || 10000);
+    const min = 500;
+    const max = 50000;
+    return Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100));
+  }
+
+  setQuickRadius(km: number): void {
+    this.perfilForm.patchValue({ radio: km * 1000 });
+  }
+
   onRadiusInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.perfilForm.patchValue({
@@ -313,15 +332,30 @@ export class AjustesComponent implements OnInit {
     this.saveError.set(null);
   }
 
-  // ── Foto de perfil ──────────────────────────────────────────────
-  async onFileSelected(event: Event): Promise<void> {
-    const file = (event.target as HTMLInputElement).files?.[0];
+  // ── Foto de perfil (recorte y zoom) ────────────────────────────
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
     if (!file) return;
+
+    this.pendingPhotoFile.set(file);
+    this.isCropperOpen.set(true);
+  }
+
+  onPhotoCropCancelled(): void {
+    this.isCropperOpen.set(false);
+    this.pendingPhotoFile.set(null);
+  }
+
+  async onPhotoCropped(croppedFile: File): Promise<void> {
+    this.isCropperOpen.set(false);
+    this.pendingPhotoFile.set(null);
 
     // Preview local inmediata
     const reader = new FileReader();
     reader.onload = () => this.previewUrl.set(reader.result as string);
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(croppedFile);
 
     const user = this.usuario();
     if (!user) return;
@@ -330,7 +364,7 @@ export class AjustesComponent implements OnInit {
     this.clearMessages();
 
     try {
-      const url = await this.cloudinaryService.uploadImage(file, `usuarios/${user.id_usuario}/perfil`);
+      const url = await this.cloudinaryService.uploadImage(croppedFile, `usuarios/${user.id_usuario}/perfil`);
       this.perfilForm.patchValue({ foto_perfil: url });
       await this.userService.updateUsuario(user.id_usuario, { foto_perfil: url });
       this.authService.patchUsuario({ foto_perfil: url });

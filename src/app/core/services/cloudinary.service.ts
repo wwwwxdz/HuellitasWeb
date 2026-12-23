@@ -15,9 +15,9 @@ export class CloudinaryService {
 
   /**
    * Comprime y redimensiona una imagen en el navegador del cliente antes de subirla.
-   * Redimensiona para que el lado más largo mida máximo 1200px y aplica compresión JPEG de 80%.
+   * Redimensiona para que el lado más largo mida máximo 1200px y aplica compresión WebP (fallback JPEG).
    */
-  private compressImage(file: File, maxWidth = 1200, maxHeight = 1200, quality = 0.8): Promise<Blob> {
+  private compressImage(file: File, maxWidth = 1200, maxHeight = 1200, quality = 0.82): Promise<Blob> {
     return new Promise((resolve, reject) => {
       if (!file.type.startsWith('image/')) {
         return resolve(file);
@@ -57,14 +57,18 @@ export class CloudinaryService {
           ctx.drawImage(img, 0, 0, width, height);
 
           canvas.toBlob(
-            (blob) => {
-              if (blob) {
-                resolve(blob);
-              } else {
-                resolve(file);
+            (webpBlob) => {
+              if (webpBlob && webpBlob.type === 'image/webp') {
+                resolve(webpBlob);
+                return;
               }
+              canvas.toBlob(
+                (jpegBlob) => resolve(jpegBlob ?? file),
+                'image/jpeg',
+                quality
+              );
             },
-            'image/jpeg',
+            'image/webp',
             quality
           );
         };
@@ -82,15 +86,19 @@ export class CloudinaryService {
   async uploadImage(file: File, carpeta = 'perfiles'): Promise<string> {
     const formData = new FormData();
     
-    // Comprimir imagen en el cliente de forma asíncrona
+    // Comprimir imagen en el cliente de forma asíncrona (WebP 82% / máx 1200px)
     let fileToUpload: Blob = file;
+    let uploadName = file.name;
     try {
-      fileToUpload = await this.compressImage(file, 1200, 1200, 0.85);
+      fileToUpload = await this.compressImage(file, 1200, 1200, 0.82);
+      if (fileToUpload.type === 'image/webp') {
+        uploadName = file.name.replace(/\.[^.]+$/, '') + '.webp';
+      }
     } catch (err) {
       console.warn('No se pudo comprimir la imagen en el cliente, subiendo original:', err);
     }
 
-    formData.append('file', fileToUpload, file.name);
+    formData.append('file', fileToUpload, uploadName);
     formData.append('upload_preset', this.uploadPreset);
     formData.append('folder', `huellitas/${carpeta}`);
 

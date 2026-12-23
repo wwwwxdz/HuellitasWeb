@@ -18,7 +18,8 @@ export type CondicionEncontrado =
   | 'deambulando'
   | 'abandonado'
   | 'en_riesgo'
-  | 'no_identificado';
+  | 'no_identificado'
+  | 'fallecido';
 
 export interface PetCardModel {
   id_reporte_mascota: string;

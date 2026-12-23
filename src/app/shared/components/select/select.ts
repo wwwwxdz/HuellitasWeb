@@ -26,9 +26,9 @@ export interface SelectOption {
       >
         <div style="display: flex; align-items: center; gap: 8px;">
           @if (selectedOption?.hex) {
-            <span 
-              [style.backgroundColor]="selectedOption?.hex" 
-              style="width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.2); display: inline-block; box-shadow: var(--shadow-sm);"
+            <span
+              class="color-swatch"
+              [style.backgroundColor]="selectedOption?.hex"
             ></span>
           }
           <span>{{ displayLabel }}</span>
@@ -77,9 +77,9 @@ export interface SelectOption {
               >
                 <div style="display: flex; align-items: center; gap: 8px;">
                   @if (opt.hex) {
-                    <span 
-                      [style.backgroundColor]="opt.hex" 
-                      style="width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.2); display: inline-block; box-shadow: var(--shadow-sm);"
+                    <span
+                      class="color-swatch"
+                      [style.backgroundColor]="opt.hex"
                     ></span>
                   }
                   <span>{{ opt.label }}</span>
@@ -111,6 +111,16 @@ export interface SelectOption {
       &.active-dropdown {
         z-index: 2000 !important; /* Eleva el select abierto sobre sus hermanos */
       }
+    }
+
+    .color-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--NeutralStroke3-Rest);
+      display: inline-block;
+      flex-shrink: 0;
+      box-sizing: border-box;
     }
 
     .select-button {

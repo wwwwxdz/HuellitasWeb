@@ -3,7 +3,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PetService } from '../../../core/services/pet.service';
-import { formatLocation } from '../../../core/utils/pet.utils';
+import { formatLocation, optimizeCloudinaryUrl } from '../../../core/utils/pet.utils';
 import { AuthService } from '../../../core/auth/auth.service';
 import { CloudinaryService } from '../../../core/services/cloudinary.service';
 import { UserService } from '../../../core/services/user.service';
@@ -19,7 +19,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal';
 import { PetCommentsComponent } from './components/pet-comments/pet-comments';
 
 import { AvatarComponent } from '../../../shared/components/avatar/avatar';
-import { BadgeComponent } from '../../../shared/components/badge/badge';
+import { PetCardBadgeComponent } from '../../../shared/components/pet-card-badge/pet-card-badge';
 import { ButtonComponent } from '../../../shared/components/button/button';
 import { MentionInputDirective } from '../../../shared/directives/mention-input.directive';
 import { MentionHighlightPipe } from '../../../shared/pipes/mention-highlight.pipe';
@@ -27,6 +27,7 @@ import { OptionsDropdownComponent } from '../../../shared/components/options-dro
 import { formatTimeAgo } from '../../../core/utils/date.utils';
 import { FlagModalComponent } from '../../../shared/components/flag-modal/flag-modal';
 import { FlagService } from '../../../core/services/flag.service';
+import { AnalyticsService } from '../../../core/services/analytics.service';
 import { MotivoDenuncia } from '../../../core/models/flag.model';
 
 @Component({
@@ -40,7 +41,7 @@ import { MotivoDenuncia } from '../../../core/models/flag.model';
     Footer,
     MapComponent,
     ImageCarouselComponent,
-    BadgeComponent,
+    PetCardBadgeComponent,
     ButtonComponent,
     ImageViewerComponent,
     ModalComponent,
@@ -63,6 +64,7 @@ export class PetDetailComponent implements OnInit {
   private locationService = inject(LocationService);
   private flagService = inject(FlagService);
   private userService = inject(UserService);
+  private analytics = inject(AnalyticsService);
   private cdr = inject(ChangeDetectorRef);
 
   // Estado
@@ -237,6 +239,11 @@ export class PetDetailComponent implements OnInit {
       return;
     }
     this.isContactModalOpen.set(true);
+    const r = this.report();
+    this.analytics.capture('contact_owner_opened', {
+      report_id: r?.id_reporte_mascota,
+      estado: r?.estado,
+    });
   }
 
   openSightingModal(): void {
@@ -389,6 +396,10 @@ export class PetDetailComponent implements OnInit {
       };
 
       await this.petService.createSighting(r.id_reporte_mascota, payload);
+      this.analytics.capture('sighting_submitted', {
+        report_id: r.id_reporte_mascota,
+        images_count: imageUrls.length,
+      });
       this.isSightingModalOpen.set(false);
       await this.loadSightings(r.id_reporte_mascota);
     } catch (err) {
@@ -449,12 +460,12 @@ export class PetDetailComponent implements OnInit {
   getImages(report: PetReport): string[] {
     const urls: string[] = [];
     if (report.imagen_principal?.url) {
-      urls.push(report.imagen_principal.url);
+      urls.push(optimizeCloudinaryUrl(report.imagen_principal.url, 1200));
     }
     if (report.imagenes && report.imagenes.length) {
       report.imagenes.forEach(img => {
         if (img.url && img.url !== report.imagen_principal?.url) {
-          urls.push(img.url);
+          urls.push(optimizeCloudinaryUrl(img.url, 1200));
         }
       });
     }
@@ -466,7 +477,7 @@ export class PetDetailComponent implements OnInit {
 
   getSightingImages(s: Avistamiento): string[] {
     if (!s.imagenes || s.imagenes.length === 0) return [];
-    return s.imagenes.map(img => img.url);
+    return s.imagenes.map(img => optimizeCloudinaryUrl(img.url, 600));
   }
 
   getStatusLabel(estado: number): 'perdido' | 'avistado' | 'encontrado' | 'reunido' {

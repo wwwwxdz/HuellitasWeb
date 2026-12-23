@@ -49,9 +49,21 @@
   <app-input variant="neutral" shape="pill" placeholder="Tu correo" [(value)]="email" />
   ```
 
-### `app-select` — Selector desplegable (con buscador opcional)
+### `app-select` — Selector desplegable (con buscador opcional y muestras de color)
 * **Archivo:** `src/app/shared/components/select/select.ts` (`Select`, interfaz `SelectOption`)
-* **Models / Inputs:** `options: SelectOption[]`, `value = model<string>('')`, `placeholder`, `disabled`, `id`, `searchable: boolean`, `searchPlaceholder`.
+* **Models / Inputs:** `options: SelectOption[]` (soporta `hex` con muestra circular `.color-swatch` con borde `1px solid var(--NeutralStroke3-Rest)`), `value = model<string>('')`, `placeholder`, `disabled`, `id`, `searchable: boolean`, `searchPlaceholder`.
+
+### `app-tags-input` — Campo de etiquetas con mención clickable
+* **Archivo:** `src/app/shared/components/tags-input/tags-input.ts` (`TagsInputComponent`)
+* **Models / Inputs:**
+  * `tags = model<string[]>([])` (enlazar con `[(tags)]`)
+  * `placeholder: string` (default `'Escribe una característica...'`)
+  * `maxTags: number` (default `10`)
+* **Comportamiento:** Al escribir despliega debajo una mención clickable (`+ Agregar "..."`) que convierte el texto en tag al tocarla; también soporta `Enter`, `,` y `Backspace`, detección de duplicados y Modo Día/Noche.
+* **Uso:**
+  ```html
+  <app-tags-input [(tags)]="caracteristicasTags" placeholder="Ej: Collar de cuero..." />
+  ```
 
 ### `app-checkbox` — Casilla de verificación
 * **Archivo:** `src/app/shared/components/checkbox/checkbox.ts` (`CheckboxComponent`)
@@ -89,6 +101,19 @@
   </app-modal>
   ```
 
+### `app-bottom-sheet` — Bottom Sheet arrastrable (móvil/tableta) y Modal centrado (desktop)
+* **Archivo:** `src/app/shared/components/bottom-sheet/bottom-sheet.ts` (`BottomSheetComponent`)
+* **Inputs:** `isOpen: boolean`, `maxWidth: string` (default `'68rem'`), `height: string` (default `'48rem'`), `ariaLabelledBy: string`.
+* **Outputs:** `closed: void`.
+* **Slots:** `[sheet-header]` (zona de arrastre), contenido principal por defecto y `[sheet-footer]`.
+* **Comportamiento:** Bloquea automáticamente el scroll del `body` al abrirse. En `<= 920px` (`@include tablet-lg`) funciona como bottom sheet interactivo arrastrable hacia arriba (expandir `80vh → 93vh`) y hacia abajo (colapsar/cerrar); en `>= 921px` se muestra como modal compacto centrado.
+
+### `app-avatar-cropper-modal` — Recorte circular y zoom de foto de perfil
+* **Archivo:** `src/app/shared/components/avatar-cropper-modal/avatar-cropper-modal.ts` (`AvatarCropperModalComponent`)
+* **Inputs:** `isOpen: boolean`, `imageFile: File | null`, `outputSize: number` (default `512`).
+* **Outputs:** `cancelled: void`, `cropped: File` (imagen cuadrada lista para subir a Cloudinary).
+* **Comportamiento:** Arrastre libre con límites automáticos, zoom `100%–300%` (slider, botones `−/+`, rueda del ratón) y botón de centrado.
+
 ### Otros Modales y Overlays especializados
 | Selector | Archivo | Uso |
 | :--- | :--- | :--- |
@@ -108,7 +133,7 @@
 * **Archivo:** `src/app/shared/components/pet-card/pet-card.ts` (`PetCardComponent`)
 * **Inputs:** `pet = input.required<PetCardModel>()` (formato ligero `view=card`), `isSaved: boolean`.
 * **Outputs:** `save: PetCardModel`, `share: PetCardModel`.
-* **Características:** Muestra `app-pet-card-badge` superior, galería de hasta 6 fotos con dots, badge `tint` de `condicion_encontrado` (si `estado === 1`), cinta de recompensa, botón `Compartir` (`app-button[variant="secondary"]`) y botón guardar (`bookMakerIcon.svg` / `bookMakerSolidICon.svg`).
+* **Características:** Muestra `app-pet-card-badge` superior, carrusel deslizante dinámico de hasta 6 fotos (dots dinámicos, flechas en hover y swipe táctil), badge `tint` de `condicion_encontrado` si `estado === 1` (`deambulando`, `abandonado`, `en_riesgo`, `no_identificado`, `fallecido`), cinta de recompensa, navegación a `/reports/:id` al hacer clic, botón `Compartir` (`app-button[variant="secondary"]`), botón guardar (`bookMakerIcon.svg` / `bookMakerSolidICon.svg`) y soporte completo de Modo Día/Noche.
 
 ### `app-pet-card-badge` — Badge de estado / categoría
 * **Archivo:** `src/app/shared/components/pet-card-badge/pet-card-badge.ts` (`PetCardBadgeComponent`)
@@ -172,3 +197,10 @@
 * **`timeAgo`** (`time-ago.pipe.ts`): Formatea fechas ISO a texto relativo ("Hace 5 min", "Ayer").
 * **`mentionHighlight`** (`mention-highlight.pipe.ts`): Resalta `@menciones` en comentarios y textos.
 * **`selectOptions`** (`select-options.pipe.ts`): Adapta arrays genéricos a `SelectOption[]` para `app-select`.
+
+---
+
+## 6. Utilidades de Imágenes y Cloudinary (`src/app/core/`)
+
+* **`optimizeCloudinaryUrl(url, width?)`** (`core/utils/pet.utils.ts`): Inyecta `f_auto,q_auto:good[,w_N,c_limit]` en URLs de Cloudinary de forma idempotente para entregar WebP/AVIF liviano y ahorrar ancho de banda (`getAvatarUrl()` lo aplica automáticamente). Usar en cualquier nueva tarjeta/galería (`w_600` cards, `w_160` miniaturas, `w_1200` detalle).
+* **`CloudinaryService`** (`core/services/cloudinary.service.ts`): Comprime automáticamente en el cliente a **WebP 82%** (máx. `1200×1200`, fallback JPEG) antes de subir.

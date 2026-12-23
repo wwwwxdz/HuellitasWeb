@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { AuthService } from './core/auth/auth.service';
 import { NotificationService } from './core/services/notification.service';
 import { ChatService } from './core/services/chat.service';
+import { AnalyticsService } from './core/services/analytics.service';
 import { ToastContainerComponent } from './shared/components/toast-container/toast-container.component';
 
 @Component({
@@ -17,6 +18,7 @@ export class App {
   private readonly authService = inject(AuthService);
   private readonly notificationService = inject(NotificationService);
   private readonly chatService = inject(ChatService);
+  private readonly analyticsService = inject(AnalyticsService);
 
   /**
    * Señal derivada por valor (ID) para que actualizaciones de referencia del objeto usuario
@@ -27,13 +29,23 @@ export class App {
   );
 
   constructor() {
+    // Inicializar analíticas (PostHog)
+    this.analyticsService.init();
+
     // Inicialización y limpieza reactiva solo cuando cambia la identidad autenticada
     effect(() => {
       const userId = this.authenticatedUserId();
       if (userId) {
+        const user = this.authService.usuario();
+        this.analyticsService.identify(userId, {
+          email: user?.email,
+          name: user?.nombre,
+          role: user?.role?.slug ?? 'usuario',
+        });
         this.notificationService.init();
         this.chatService.fetchUnreadCount();
       } else {
+        this.analyticsService.reset();
         this.notificationService.reset();
         this.chatService.reset();
       }

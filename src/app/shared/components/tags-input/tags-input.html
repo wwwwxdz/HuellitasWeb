@@ -1,0 +1,64 @@
+<div class="tags-input-wrapper">
+  <div class="tags-input-box" [class.focused]="isFocused()" (click)="tagInput.focus()">
+    <div class="tags-list">
+      @for (tag of tags(); track tag; let i = $index) {
+        <span class="tag-pill">
+          <span>{{ tag }}</span>
+          <button
+            type="button"
+            class="tag-pill__remove"
+            (click)="removeTag(i, $event)"
+            aria-label="Eliminar etiqueta"
+          >
+            <i class="material-icons">close</i>
+          </button>
+        </span>
+      }
+
+      <input
+        #tagInput
+        type="text"
+        class="tag-inline-input"
+        [placeholder]="tags().length === 0 ? placeholder() : 'Añadir otra...'"
+        [disabled]="isLimitReached()"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+        (focus)="isFocused.set(true)"
+        (blur)="isFocused.set(false)"
+        (keydown)="onKeyDown($event, tagInput)"
+      />
+    </div>
+  </div>
+
+  <!-- Mención desplegable para agregar como tag al hacer clic -->
+  @if (showSuggestion()) {
+    <div class="tags-mention-dropdown" role="listbox" aria-label="Agregar característica">
+      @if (isDuplicate()) {
+        <div class="tags-mention-item tags-mention-item--info">
+          <i class="material-icons" aria-hidden="true">info_outline</i>
+          <span>Ya agregaste <strong>"{{ trimmedQuery() }}"</strong></span>
+        </div>
+      } @else if (isLimitReached()) {
+        <div class="tags-mention-item tags-mention-item--info">
+          <i class="material-icons" aria-hidden="true">warning_amber</i>
+          <span>Máximo {{ maxTags() }} características permitidas</span>
+        </div>
+      } @else {
+        <button
+          type="button"
+          class="tags-mention-item tags-mention-item--action"
+          role="option"
+          (mousedown)="$event.preventDefault(); addCurrentTag(tagInput)"
+        >
+          <span class="tags-mention-item__icon" aria-hidden="true">
+            <i class="material-icons">add</i>
+          </span>
+          <span class="tags-mention-item__text">
+            Agregar <strong>"{{ trimmedQuery() }}"</strong>
+          </span>
+          <span class="tags-mention-item__hint">Tocar para añadir</span>
+        </button>
+      }
+    </div>
+  }
+</div>

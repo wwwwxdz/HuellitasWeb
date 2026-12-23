@@ -17,7 +17,7 @@ import { CommentItemComponent } from '../comment-item/comment-item';
 import { ImageCarouselComponent } from '../image-carousel/image-carousel';
 import { PetReport } from '../../../core/models/pet.model';
 import { formatTimeAgo } from '../../../core/utils/date.utils';
-import { formatLocation } from '../../../core/utils/pet.utils';
+import { formatLocation, optimizeCloudinaryUrl } from '../../../core/utils/pet.utils';
 import { Comentario } from '../../../core/models/comment.model';
 import { CommentService } from '../../../core/services/comment.service';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -113,12 +113,12 @@ export class PostCardSocialComponent {
     const r = this.report();
     const urls: string[] = [];
     if (r.imagen_principal?.url) {
-      urls.push(r.imagen_principal.url);
+      urls.push(optimizeCloudinaryUrl(r.imagen_principal.url, 900));
     }
     if (r.imagenes && r.imagenes.length) {
       r.imagenes.forEach((img) => {
         if (img.url && img.url !== r.imagen_principal?.url) {
-          urls.push(img.url);
+          urls.push(optimizeCloudinaryUrl(img.url, 900));
         }
       });
     }

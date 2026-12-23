@@ -19,8 +19,10 @@ import { TimePickerComponent } from '../../../shared/components/time-picker/time
 import { CloudinaryService } from '../../../core/services/cloudinary.service';
 import { MentionInputDirective } from '../../../shared/directives/mention-input.directive';
 import { ToastService } from '../../../core/services/toast.service';
+import { AnalyticsService } from '../../../core/services/analytics.service';
 import { ButtonComponent } from '../../../shared/components/button/button';
 import { PetCardBadgeComponent } from '../../../shared/components/pet-card-badge/pet-card-badge';
+import { TagsInputComponent } from '../../../shared/components/tags-input/tags-input';
 
 @Component({
   selector: 'app-report-page',
@@ -40,6 +42,7 @@ import { PetCardBadgeComponent } from '../../../shared/components/pet-card-badge
     SelectOptionsPipe,
     ButtonComponent,
     PetCardBadgeComponent,
+    TagsInputComponent,
   ],
   templateUrl: './report.html',
   styleUrl: './report.scss',
@@ -51,6 +54,7 @@ export class ReportComponent implements OnInit {
   private readonly locationService = inject(LocationService);
   private readonly cloudinaryService = inject(CloudinaryService);
   private readonly toastService = inject(ToastService);
+  private readonly analytics = inject(AnalyticsService);
 
   isSubmitted = signal<boolean>(false);
   isLoading = signal<boolean>(false);
@@ -100,6 +104,7 @@ export class ReportComponent implements OnInit {
     { value: 'abandonado', label: 'Abandonado' },
     { value: 'en_riesgo', label: 'En riesgo' },
     { value: 'no_identificado', label: 'No identificado' },
+    { value: 'fallecido', label: 'Fallecido' },
   ];
 
   // Listas de catálogo
@@ -155,7 +160,6 @@ export class ReportComponent implements OnInit {
   recompensa = signal<boolean>(false);
   montoRecompensa = signal<number>(0);
   caracteristicasTags = signal<string[]>([]);
-  currentTagInput = signal<string>('');
   descripcion = signal<string>('');
   uploadedImages = signal<string[]>([]); // URLs base64 de fotos cargadas para previsualizar
   uploadedFiles = signal<File[]>([]); // Archivos reales cargados
@@ -334,12 +338,14 @@ export class ReportComponent implements OnInit {
         return;
       }
       this.currentStep.set(2);
+      this.analytics.capture('report_step_completed', { step: 1, estado: this.estado() });
     } else if (this.currentStep() === 2) {
       if (!this.color()) {
         this.toastService.warning('Por favor selecciona el color principal de la mascota.');
         return;
       }
       this.currentStep.set(3);
+      this.analytics.capture('report_step_completed', { step: 2, estado: this.estado() });
     } else if (this.currentStep() === 3) {
       if (!this.fechaAvistamientoDate()) {
         this.toastService.warning('Por favor selecciona la fecha del suceso.');
@@ -476,6 +482,13 @@ export class ReportComponent implements OnInit {
       const createdId = created?.id_reporte_mascota || (created as any)?.data?.id_reporte_mascota || null;
       this.createdReportId.set(createdId);
       this.isSubmitted.set(true);
+      this.analytics.capture('report_published', {
+        report_id: createdId,
+        estado: this.estado(),
+        condicion_encontrado: this.estado() === 1 ? this.condicionEncontrado() || null : null,
+        has_reward: recompensaFinal,
+        images_count: request.imagenes?.length ?? 0,
+      });
       this.toastService.success('¡Alerta de mascota publicada exitosamente!');
     } catch (err) {
       console.error('Error al guardar reporte:', err);
@@ -528,21 +541,5 @@ export class ReportComponent implements OnInit {
       this.toastService.success('¡Enlace copiado! Compártelo en tus redes para ayudar.');
       setTimeout(() => this.copiedShareLink.set(false), 3000);
     }
-  }
-
-  onTagKeyDown(event: KeyboardEvent, inputEl: HTMLInputElement): void {
-    if (event.key === ',' || event.key === 'Enter') {
-      event.preventDefault();
-      const val = inputEl.value.trim().replace(/,$/, '');
-      if (val && !this.caracteristicasTags().includes(val)) {
-        this.caracteristicasTags.update((prev) => [...prev, val]);
-        this.currentTagInput.set('');
-        inputEl.value = '';
-      }
-    }
-  }
-
-  removeTag(index: number): void {
-    this.caracteristicasTags.update((prev) => prev.filter((_, i) => i !== index));
   }
 }

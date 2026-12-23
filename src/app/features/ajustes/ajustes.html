@@ -2,92 +2,111 @@
 
 <div class="ajustes-page">
   <div class="ajustes-container">
-
-    <!-- Layout principal -->
     <div class="ajustes-layout">
-
-      <!-- Sidebar izquierdo: estilo Instagram -->
-      <aside class="insta-sidebar">
-        <h1 class="sidebar-title">Configuración</h1>
-        
-        <!-- Buscador -->
-        <div class="search-box">
-          <i class="material-icons">search</i>
-          <input type="text" placeholder="Buscar" disabled />
+      <!-- Sidebar de Configuración -->
+      <aside class="ajustes-sidebar" aria-label="Menú de configuración">
+        <!-- Mini cabecera de usuario (desktop) -->
+        <div class="sidebar-user-card">
+          <img
+            [src]="currentPhotoSrc"
+            [alt]="usuario()?.nombre || 'Usuario'"
+            class="sidebar-user-card__avatar"
+          />
+          <div class="sidebar-user-card__meta">
+            <strong>{{ usuario()?.nombre || 'Mi cuenta' }}</strong>
+            <a routerLink="/perfil" class="sidebar-user-card__link">
+              Ver mi perfil
+              <i class="material-icons" aria-hidden="true">arrow_forward</i>
+            </a>
+          </div>
         </div>
 
-
-        <!-- Opciones de Navegación -->
-        <div class="nav-groups-container">
+        <nav class="nav-groups-container">
           <div class="nav-group-section">
-            <span class="group-title">Cómo usas Huellitas</span>
+            <span class="group-title">Cuenta</span>
             <button
+              type="button"
               class="insta-nav-item"
               [class.active]="activeTab() === 'perfil'"
               (click)="setTab('perfil')"
             >
-              <i class="material-icons">person_outline</i>
+              <i class="material-icons" aria-hidden="true">person_outline</i>
               <span>Editar perfil</span>
             </button>
-          </div>
 
-          <div class="nav-group-section">
-            <span class="group-title">Zona e interés</span>
             <button
+              type="button"
               class="insta-nav-item"
               [class.active]="activeTab() === 'mapa'"
               (click)="setTab('mapa')"
             >
-              <i class="material-icons">map</i>
-              <span>Mapa de Cobertura</span>
+              <i class="material-icons" aria-hidden="true">map</i>
+              <span>Mapa de cobertura</span>
             </button>
-          </div>
 
-          <div class="nav-group-section">
-            <span class="group-title">Seguridad</span>
             <button
+              type="button"
               class="insta-nav-item"
               [class.active]="activeTab() === 'seguridad'"
               (click)="setTab('seguridad')"
             >
-              <i class="material-icons">lock</i>
-              <span>Seguridad y Contraseña</span>
+              <i class="material-icons" aria-hidden="true">lock_outline</i>
+              <span>Seguridad</span>
             </button>
           </div>
 
-          <div class="nav-group-section">
-            <span class="group-title">Acciones</span>
-            <button class="insta-nav-item logout-btn" (click)="logout()">
-              <i class="material-icons">logout</i>
-              <span>Cerrar Sesión</span>
+          <div class="nav-group-section nav-group-section--secondary">
+            <span class="group-title">Preferencias</span>
+            <button
+              type="button"
+              class="insta-nav-item"
+              (click)="themeService.toggleTheme()"
+            >
+              <i class="material-icons" aria-hidden="true">
+                {{ themeService.theme() === 'light' ? 'dark_mode' : 'light_mode' }}
+              </i>
+              <span>Modo {{ themeService.theme() === 'light' ? 'Noche' : 'Día' }}</span>
+            </button>
+
+            <button type="button" class="insta-nav-item logout-btn" (click)="logout()">
+              <i class="material-icons" aria-hidden="true">logout</i>
+              <span>Cerrar sesión</span>
             </button>
           </div>
-        </div>
+        </nav>
       </aside>
 
-      <!-- Contenido derecho -->
+      <!-- Contenido Principal -->
       <main class="ajustes-content">
-
         <!-- Mensajes de feedback global -->
         @if (saveSuccess()) {
-          <div class="alert alert-success">
+          <div class="alert alert-success" role="status">
             <i class="material-icons">check_circle</i>
             <span>{{ saveSuccess() }}</span>
-            <button (click)="clearMessages()" class="alert-close"><i class="material-icons">close</i></button>
+            <button (click)="clearMessages()" class="alert-close" aria-label="Cerrar aviso">
+              <i class="material-icons">close</i>
+            </button>
           </div>
         }
         @if (saveError()) {
-          <div class="alert alert-error">
+          <div class="alert alert-error" role="alert">
             <i class="material-icons">error</i>
             <span>{{ saveError() }}</span>
-            <button (click)="clearMessages()" class="alert-close"><i class="material-icons">close</i></button>
+            <button (click)="clearMessages()" class="alert-close" aria-label="Cerrar aviso">
+              <i class="material-icons">close</i>
+            </button>
           </div>
         }
 
         <!-- ══ TAB: Editar Perfil ══════════════════════════ -->
         @if (activeTab() === 'perfil') {
           <section class="settings-section">
-            <h2 class="section-main-title">Editar perfil</h2>
+            <div class="section-heading">
+              <h1 class="section-main-title">Editar perfil</h1>
+              <p class="section-subtitle">
+                Actualiza tu foto, datos de contacto y biografía visible para la comunidad.
+              </p>
+            </div>
 
             <!-- Tarjeta de Foto Horizontal -->
             <div class="avatar-card-horizontal">
@@ -96,48 +115,67 @@
                 <div class="avatar-card-text">
                   <strong>{{ usuario()?.nombre || 'Usuario' }}</strong>
                   <span>{{ usuario()?.email }}</span>
+                  @if (usuario()?.id_usuario) {
+                    <span class="user-id-tag">
+                      ID #{{ usuario()!.id_usuario.substring(0, 8) }}
+                    </span>
+                  }
                 </div>
               </div>
-              <button class="btn-change-photo" (click)="fileInput.click()" [disabled]="isUploadingPhoto()">
-                @if (isUploadingPhoto()) {
-                  <span>Cargando...</span>
-                } @else {
-                  <span>Cambiar foto</span>
-                }
-              </button>
+              <app-button
+                variant="secondary"
+                shape="pill"
+                icon="photo_camera"
+                [loading]="isUploadingPhoto()"
+                [disabled]="isUploadingPhoto()"
+                (btnClick)="fileInput.click()"
+              >
+                {{ isUploadingPhoto() ? 'Cargando...' : 'Cambiar foto' }}
+              </app-button>
               <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
             </div>
 
             <form [formGroup]="perfilForm" (ngSubmit)="onSavePerfil()" class="settings-form-insta">
-              
-              <!-- ID Usuario -->
-              <div class="form-field-insta">
-                <label>ID Usuario</label>
-                <input
-                  type="text"
-                  [value]="usuario()?.id_usuario || ''"
-                  disabled
-                  class="input-disabled"
-                />
-              </div>
+              <div class="form-grid-two">
+                <!-- Nombre -->
+                <div
+                  class="form-field-insta"
+                  [class.has-error]="
+                    perfilForm.get('nombre')?.touched && perfilForm.get('nombre')?.invalid
+                  "
+                >
+                  <label for="nombre">Nombre completo</label>
+                  <input
+                    id="nombre"
+                    type="text"
+                    formControlName="nombre"
+                    placeholder="Tu nombre completo"
+                  />
+                  @if (getError(perfilForm, 'nombre')) {
+                    <span class="field-error-insta">{{ getError(perfilForm, 'nombre') }}</span>
+                  }
+                </div>
 
-              <!-- Nombre -->
-              <div class="form-field-insta" [class.has-error]="perfilForm.get('nombre')?.touched && perfilForm.get('nombre')?.invalid">
-                <label for="nombre">Nombre Completo</label>
-                <input
-                  id="nombre"
-                  type="text"
-                  formControlName="nombre"
-                  placeholder="Tu nombre completo"
-                />
-                @if (getError(perfilForm, 'nombre')) {
-                  <span class="field-error-insta">{{ getError(perfilForm, 'nombre') }}</span>
-                }
+                <!-- Teléfono -->
+                <div class="form-field-insta">
+                  <label for="telefono">Teléfono de contacto</label>
+                  <input
+                    id="telefono"
+                    type="tel"
+                    formControlName="telefono"
+                    placeholder="Ej: 999 888 777"
+                  />
+                </div>
               </div>
 
               <!-- Email -->
-              <div class="form-field-insta" [class.has-error]="perfilForm.get('email')?.touched && perfilForm.get('email')?.invalid">
-                <label for="email">Correo Electrónico</label>
+              <div
+                class="form-field-insta"
+                [class.has-error]="
+                  perfilForm.get('email')?.touched && perfilForm.get('email')?.invalid
+                "
+              >
+                <label for="email">Correo electrónico</label>
                 <input
                   id="email"
                   type="email"
@@ -149,24 +187,21 @@
                 }
               </div>
 
-              <!-- Teléfono -->
-              <div class="form-field-insta">
-                <label for="telefono">Teléfono de Contacto</label>
-                <input
-                  id="telefono"
-                  type="tel"
-                  formControlName="telefono"
-                  placeholder="Tu número telefónico"
-                />
-              </div>
-
               <!-- Bio -->
-              <div class="form-field-insta" [class.has-error]="perfilForm.get('bio')?.touched && perfilForm.get('bio')?.invalid">
-                <label for="bio">Biografía <span class="char-count">{{ charCount }}/250</span></label>
+              <div
+                class="form-field-insta"
+                [class.has-error]="
+                  perfilForm.get('bio')?.touched && perfilForm.get('bio')?.invalid
+                "
+              >
+                <label for="bio">
+                  Biografía
+                  <span class="char-count">{{ charCount }}/250</span>
+                </label>
                 <textarea
                   id="bio"
                   formControlName="bio"
-                  placeholder="Escribe una pequeña descripción personal..."
+                  placeholder="Cuéntale a la comunidad cómo ayudas a las mascotas..."
                   rows="3"
                 ></textarea>
                 @if (getError(perfilForm, 'bio')) {
@@ -174,15 +209,17 @@
                 }
               </div>
 
-              <!-- Botón guardar -->
               <div class="form-actions-insta">
-                <button type="submit" class="btn-save-insta" [disabled]="isSaving() || perfilForm.invalid">
-                  @if (isSaving()) {
-                    <i class="material-icons spin-icon">sync</i> Guardando...
-                  } @else {
-                    <span>Guardar Cambios</span>
-                  }
-                </button>
+                <app-button
+                  type="submit"
+                  variant="primary"
+                  shape="pill"
+                  icon="check"
+                  [loading]="isSaving()"
+                  [disabled]="isSaving() || perfilForm.invalid"
+                >
+                  {{ isSaving() ? 'Guardando...' : 'Guardar cambios' }}
+                </app-button>
               </div>
             </form>
           </section>
@@ -191,37 +228,44 @@
         <!-- ══ TAB: Mapa de Cobertura ═══════════════════════════ -->
         @if (activeTab() === 'mapa') {
           <section class="settings-section">
-            <h2 class="section-main-title">Mapa de Cobertura</h2>
+            <div class="section-heading">
+              <h1 class="section-main-title">Mapa de cobertura</h1>
+              <p class="section-subtitle">
+                Define tu zona habitual para priorizar alertas cercanas y recibir avisos relevantes.
+              </p>
+            </div>
 
             <form [formGroup]="perfilForm" (ngSubmit)="onSavePerfil()" class="settings-form-insta">
-              
               <div class="form-field-insta">
-                <label>Ubicación General</label>
+                <label>Ubicación general</label>
                 <div class="selectors-row-insta">
-                  <!-- Departamento -->
                   <div class="select-wrapper-insta">
                     <app-select
                       id="departamento"
                       [options]="departamentos()"
                       [value]="perfilForm.get('departamento')?.value || ''"
-                      (valueChange)="perfilForm.get('departamento')?.setValue($event); onDepartamentoChange($event)"
+                      (valueChange)="
+                        perfilForm.get('departamento')?.setValue($event);
+                        onDepartamentoChange($event)
+                      "
                       placeholder="Departamento"
                     ></app-select>
                   </div>
 
-                  <!-- Provincia -->
                   <div class="select-wrapper-insta">
                     <app-select
                       id="provincia"
                       [options]="provincias()"
                       [value]="perfilForm.get('provincia')?.value || ''"
-                      (valueChange)="perfilForm.get('provincia')?.setValue($event); onProvinciaChange($event)"
+                      (valueChange)="
+                        perfilForm.get('provincia')?.setValue($event);
+                        onProvinciaChange($event)
+                      "
                       placeholder="Provincia"
                       [disabled]="!perfilForm.get('departamento')?.value"
                     ></app-select>
                   </div>
 
-                  <!-- Distrito -->
                   <div class="select-wrapper-insta">
                     <app-select
                       id="distrito"
@@ -237,53 +281,87 @@
 
               <!-- Mapa -->
               <div class="form-field-insta">
-                <label>Ubicación exacta y Radio de Búsqueda</label>
+                <label>Ubicación exacta en el mapa</label>
                 <div class="map-container-insta">
                   <app-map-component
-                    [center]="[perfilForm.get('latitud')?.value || -9.1214, perfilForm.get('longitud')?.value || -78.5308]"
+                    [center]="[
+                      perfilForm.get('latitud')?.value || -9.1214,
+                      perfilForm.get('longitud')?.value || -78.5308,
+                    ]"
                     [radiusKm]="(perfilForm.get('radio')?.value || 10000) / 1000"
                     [zoom]="13"
                     [editable]="true"
                     [showControls]="true"
+                    controlsPosition="bottom-right"
                     (mapClick)="onLocationChange($event)"
                   ></app-map-component>
                 </div>
               </div>
 
               <!-- Radio Control -->
-              <div class="form-field-insta">
-                <label>Ajustar Radio: {{ (perfilForm.get('radio')?.value || 10000) / 1000 | number:'1.1-1' }} km ({{ perfilForm.get('radio')?.value || 10000 | number:'1.0-0' }} metros)</label>
-                <input 
-                  type="range" 
-                  min="500" 
-                  max="50000" 
-                  step="500" 
+              <div class="coverage-radius-card">
+                <div class="coverage-radius-card__header">
+                  <span class="coverage-radius-card__label">
+                    <i class="material-icons" aria-hidden="true">radar</i>
+                    Radio de alertas
+                  </span>
+                  <strong class="coverage-radius-card__value">
+                    {{ (perfilForm.get('radio')?.value || 10000) / 1000 | number: '1.1-1' }}
+                    <span>km</span>
+                  </strong>
+                </div>
+
+                <input
+                  type="range"
+                  min="500"
+                  max="50000"
+                  step="500"
                   [value]="perfilForm.get('radio')?.value || 10000"
+                  [style.--slider-progress]="radiusSliderProgress + '%'"
                   (input)="onRadiusInput($event)"
                   class="radius-slider-insta"
-                >
-              </div>
-
-              <!-- Dirección física autocompletada -->
-              <div class="form-field-insta">
-                <label>Dirección Estimada</label>
-                <input
-                  type="text"
-                  [value]="currentAddress()"
-                  disabled
-                  class="input-disabled"
                 />
+
+                <div class="coverage-radius-card__labels">
+                  <span>0.5 km</span>
+                  <span>25 km</span>
+                  <span>50 km</span>
+                </div>
+
+                <div class="coverage-quick-radii" role="group" aria-label="Radios rápidos">
+                  @for (km of quickRadiiKm; track km) {
+                    <button
+                      type="button"
+                      class="quick-radius-btn"
+                      [class.active]="(perfilForm.get('radio')?.value || 10000) === km * 1000"
+                      (click)="setQuickRadius(km)"
+                    >
+                      {{ km }} km
+                    </button>
+                  }
+                </div>
               </div>
 
-              <!-- Botón guardar -->
+              <!-- Dirección estimada -->
+              <div class="address-preview-card">
+                <i class="material-icons" aria-hidden="true">place</i>
+                <div>
+                  <span class="address-preview-card__label">Dirección estimada</span>
+                  <p class="address-preview-card__value">{{ currentAddress() }}</p>
+                </div>
+              </div>
+
               <div class="form-actions-insta">
-                <button type="submit" class="btn-save-insta" [disabled]="isSaving() || perfilForm.invalid">
-                  @if (isSaving()) {
-                    <i class="material-icons spin-icon">sync</i> Guardando...
-                  } @else {
-                    <span>Guardar Ubicación</span>
-                  }
-                </button>
+                <app-button
+                  type="submit"
+                  variant="primary"
+                  shape="pill"
+                  icon="check"
+                  [loading]="isSaving()"
+                  [disabled]="isSaving() || perfilForm.invalid"
+                >
+                  {{ isSaving() ? 'Guardando...' : 'Guardar ubicación' }}
+                </app-button>
               </div>
             </form>
           </section>
@@ -292,19 +370,28 @@
         <!-- ══ TAB: Seguridad ══════════════════════════════════════ -->
         @if (activeTab() === 'seguridad') {
           <section class="settings-section">
-            <h2 class="section-main-title">Seguridad y Contraseña</h2>
+            <div class="section-heading">
+              <h1 class="section-main-title">Seguridad y contraseña</h1>
+              <p class="section-subtitle">
+                Protege tu cuenta verificando tu identidad por correo antes de cambiar tu contraseña.
+              </p>
+            </div>
 
             @if (!codigoEnviado()) {
               <div class="security-intro-box">
                 <div class="security-intro-header">
                   <app-badge status="verificacion"></app-badge>
-                  <h4 class="security-intro-title">Verificación por Correo Requerida</h4>
+                  <h4 class="security-intro-title">Verificación por correo requerida</h4>
                 </div>
                 <p class="security-intro-text">
-                  Enviaremos un código de seguridad de 6 dígitos a tu correo registrado <strong>{{ usuario()?.email }}</strong>. Deberás introducirlo para poder registrar tu nueva contraseña.
+                  Enviaremos un código de seguridad de 6 dígitos a tu correo registrado
+                  <strong>{{ usuario()?.email }}</strong
+                  >. Deberás introducirlo para poder registrar tu nueva contraseña.
                 </p>
-                <app-button 
-                  variant="primary" 
+                <app-button
+                  variant="primary"
+                  shape="pill"
+                  icon="mail"
                   [loading]="enviandoCodigo()"
                   (btnClick)="solicitarCodigoVerificacion()"
                   class="btn-send-code"
@@ -313,78 +400,135 @@
                 </app-button>
               </div>
             } @else {
-              <div class="alert alert-success" style="margin-bottom: 20px;">
+              <div class="alert alert-success security-code-notice">
                 <i class="material-icons">info</i>
                 <span>Código enviado. Si no lo encuentras, revisa tu bandeja de spam.</span>
-                <button type="button" class="btn-resend-link" style="background: none; border: none; color: var(--primary-color); font-weight: 700; cursor: pointer; text-decoration: underline; margin-left: 8px;" (click)="solicitarCodigoVerificacion()" [disabled]="enviandoCodigo()">
+                <button
+                  type="button"
+                  class="btn-resend-link"
+                  (click)="solicitarCodigoVerificacion()"
+                  [disabled]="enviandoCodigo()"
+                >
                   Reenviar código
                 </button>
               </div>
 
-              <form [formGroup]="seguridadForm" (ngSubmit)="onSavePassword()" class="settings-form-insta">
-                
-                <!-- Código de verificación -->
-                <div class="form-field-insta" [class.has-error]="seguridadForm.get('codigo_verificacion')?.touched && seguridadForm.get('codigo_verificacion')?.invalid">
-                  <label>Código de Verificación (6 dígitos)</label>
-                  <app-code-input 
-                    [codeValue]="seguridadForm.get('codigo_verificacion')?.value || ''" 
-                    (codeValueChange)="seguridadForm.get('codigo_verificacion')?.setValue($event); seguridadForm.get('codigo_verificacion')?.markAsTouched()"
+              <form
+                [formGroup]="seguridadForm"
+                (ngSubmit)="onSavePassword()"
+                class="settings-form-insta"
+              >
+                <div
+                  class="form-field-insta"
+                  [class.has-error]="
+                    seguridadForm.get('codigo_verificacion')?.touched &&
+                    seguridadForm.get('codigo_verificacion')?.invalid
+                  "
+                >
+                  <label>Código de verificación (6 dígitos)</label>
+                  <app-code-input
+                    [codeValue]="seguridadForm.get('codigo_verificacion')?.value || ''"
+                    (codeValueChange)="
+                      seguridadForm.get('codigo_verificacion')?.setValue($event);
+                      seguridadForm.get('codigo_verificacion')?.markAsTouched()
+                    "
                   ></app-code-input>
                   @if (getError(seguridadForm, 'codigo_verificacion')) {
-                    <span class="field-error-insta">{{ getError(seguridadForm, 'codigo_verificacion') }}</span>
+                    <span class="field-error-insta">{{
+                      getError(seguridadForm, 'codigo_verificacion')
+                    }}</span>
                   }
                 </div>
 
-                <!-- Nueva contraseña -->
-                <div class="form-field-insta" [class.has-error]="seguridadForm.get('password_nuevo')?.touched && seguridadForm.get('password_nuevo')?.invalid">
-                  <label for="password_nuevo">Nueva Contraseña</label>
-                  <div class="password-wrapper-insta">
-                    <input
-                      id="password_nuevo"
-                      [type]="showPasswordNuevo() ? 'text' : 'password'"
-                      formControlName="password_nuevo"
-                      placeholder="Mínimo 6 caracteres"
-                    />
-                    <button type="button" class="btn-toggle-insta" (click)="togglePasswordNuevo()">
-                      <i class="material-icons">{{ showPasswordNuevo() ? 'visibility_off' : 'visibility' }}</i>
-                    </button>
-                  </div>
-                  @if (getError(seguridadForm, 'password_nuevo')) {
-                    <span class="field-error-insta">{{ getError(seguridadForm, 'password_nuevo') }}</span>
-                  }
-                </div>
-
-                <!-- Confirmar nueva contraseña -->
-                <div class="form-field-insta" [class.has-error]="seguridadForm.get('password_confirmar')?.touched && (seguridadForm.get('password_confirmar')?.invalid || seguridadForm.errors?.['noMatch'])">
-                  <label for="password_confirmar">Confirmar Nueva Contraseña</label>
-                  <div class="password-wrapper-insta">
-                    <input
-                      id="password_confirmar"
-                      [type]="showPasswordConfirmar() ? 'text' : 'password'"
-                      formControlName="password_confirmar"
-                      placeholder="Repite la nueva contraseña"
-                    />
-                    <button type="button" class="btn-toggle-insta" (click)="togglePasswordConfirmar()">
-                      <i class="material-icons">{{ showPasswordConfirmar() ? 'visibility_off' : 'visibility' }}</i>
-                    </button>
-                  </div>
-                  @if (seguridadForm.errors?.['noMatch'] && seguridadForm.get('password_confirmar')?.touched) {
-                    <span class="field-error-insta">Las contraseñas no coinciden.</span>
-                  }
-                </div>
-
-                <!-- Botones -->
-                <div class="form-actions-insta" style="display: flex; gap: 12px; align-items: center;">
-                  <button type="submit" class="btn-save-insta" [disabled]="isSaving() || seguridadForm.invalid">
-                    @if (isSaving()) {
-                      <i class="material-icons spin-icon">sync</i> Guardando...
-                    } @else {
-                      <span>Actualizar Contraseña</span>
+                <div class="form-grid-two">
+                  <div
+                    class="form-field-insta"
+                    [class.has-error]="
+                      seguridadForm.get('password_nuevo')?.touched &&
+                      seguridadForm.get('password_nuevo')?.invalid
+                    "
+                  >
+                    <label for="password_nuevo">Nueva contraseña</label>
+                    <div class="password-wrapper-insta">
+                      <input
+                        id="password_nuevo"
+                        [type]="showPasswordNuevo() ? 'text' : 'password'"
+                        formControlName="password_nuevo"
+                        placeholder="Mínimo 6 caracteres"
+                      />
+                      <button
+                        type="button"
+                        class="btn-toggle-insta"
+                        (click)="togglePasswordNuevo()"
+                        aria-label="Mostrar u ocultar contraseña"
+                      >
+                        <i class="material-icons">{{
+                          showPasswordNuevo() ? 'visibility_off' : 'visibility'
+                        }}</i>
+                      </button>
+                    </div>
+                    @if (getError(seguridadForm, 'password_nuevo')) {
+                      <span class="field-error-insta">{{
+                        getError(seguridadForm, 'password_nuevo')
+                      }}</span>
                     }
-                  </button>
-                  <button type="button" class="btn-change-photo" style="background: transparent; color: var(--text-muted); border: 1px solid var(--border-color);" (click)="codigoEnviado.set(false)">
+                  </div>
+
+                  <div
+                    class="form-field-insta"
+                    [class.has-error]="
+                      seguridadForm.get('password_confirmar')?.touched &&
+                      (seguridadForm.get('password_confirmar')?.invalid ||
+                        seguridadForm.errors?.['noMatch'])
+                    "
+                  >
+                    <label for="password_confirmar">Confirmar contraseña</label>
+                    <div class="password-wrapper-insta">
+                      <input
+                        id="password_confirmar"
+                        [type]="showPasswordConfirmar() ? 'text' : 'password'"
+                        formControlName="password_confirmar"
+                        placeholder="Repite la nueva contraseña"
+                      />
+                      <button
+                        type="button"
+                        class="btn-toggle-insta"
+                        (click)="togglePasswordConfirmar()"
+                        aria-label="Mostrar u ocultar confirmación"
+                      >
+                        <i class="material-icons">{{
+                          showPasswordConfirmar() ? 'visibility_off' : 'visibility'
+                        }}</i>
+                      </button>
+                    </div>
+                    @if (
+                      seguridadForm.errors?.['noMatch'] &&
+                      seguridadForm.get('password_confirmar')?.touched
+                    ) {
+                      <span class="field-error-insta">Las contraseñas no coinciden.</span>
+                    }
+                  </div>
+                </div>
+
+                <div class="form-actions-insta">
+                  <app-button
+                    type="button"
+                    variant="outline"
+                    shape="pill"
+                    (btnClick)="codigoEnviado.set(false)"
+                  >
                     Cancelar
-                  </button>
+                  </app-button>
+                  <app-button
+                    type="submit"
+                    variant="primary"
+                    shape="pill"
+                    icon="lock_reset"
+                    [loading]="isSaving()"
+                    [disabled]="isSaving() || seguridadForm.invalid"
+                  >
+                    {{ isSaving() ? 'Guardando...' : 'Actualizar contraseña' }}
+                  </app-button>
                 </div>
               </form>
             }
@@ -397,8 +541,16 @@
 
 <app-footer></app-footer>
 
+<!-- ══ Modal: Recorte y Zoom de Foto de Perfil ════════════════════════ -->
+<app-avatar-cropper-modal
+  [isOpen]="isCropperOpen()"
+  [imageFile]="pendingPhotoFile()"
+  (cancelled)="onPhotoCropCancelled()"
+  (cropped)="onPhotoCropped($event)"
+></app-avatar-cropper-modal>
+
 <!-- ══ Modal: Advertencia de Cambio de Nombre ═════════════════════════ -->
-<app-modal 
+<app-modal
   [(isOpen)]="mostrarModalNombre"
   title="¿Cambiar tu nombre?"
   size="sm"
@@ -410,7 +562,8 @@
       <i class="material-icons">edit</i>
     </div>
     <p class="modal-nombre-desc">
-      Esta acción <strong>solo puedes realizarla una vez al mes</strong>. Si confirmas el cambio, no podrás volver a modificar tu nombre hasta dentro de 30 días.
+      Esta acción <strong>solo puedes realizarla una vez al mes</strong>. Si confirmas el cambio, no
+      podrás volver a modificar tu nombre hasta dentro de 30 días.
     </p>
     <div class="modal-nombre-info-row">
       <i class="material-icons">arrow_forward</i>
@@ -419,24 +572,18 @@
   </div>
 
   <div footer class="modal-nombre-footer">
-    <button 
-      type="button" 
-      class="btn-modal-cancel" 
-      (click)="cancelarCambioNombre()"
-    >
+    <app-button variant="outline" shape="pill" (btnClick)="cancelarCambioNombre()">
       Cancelar
-    </button>
-    <button 
-      type="button"
-      class="btn-modal-confirm"
+    </app-button>
+    <app-button
+      variant="primary"
+      shape="pill"
+      icon="check"
+      [loading]="isSaving()"
       [disabled]="isSaving()"
-      (click)="confirmarCambioNombre()"
+      (btnClick)="confirmarCambioNombre()"
     >
-      @if (isSaving()) {
-        <i class="material-icons spin-icon">sync</i> Guardando...
-      } @else {
-        <i class="material-icons">check</i> Sí, cambiar nombre
-      }
-    </button>
+      {{ isSaving() ? 'Guardando...' : 'Sí, cambiar nombre' }}
+    </app-button>
   </div>
 </app-modal>

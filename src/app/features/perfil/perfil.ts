@@ -11,6 +11,8 @@ import { PostCardSocialComponent } from '../../shared/components/post-card-socia
 import { FlagModalComponent } from '../../shared/components/flag-modal/flag-modal';
 import { OptionsDropdownComponent, DropdownOption } from '../../shared/components/options-dropdown/options-dropdown';
 import { Tabs, TabOption } from '../../shared/components/tabs/tabs';
+import { ButtonComponent } from '../../shared/components/button/button';
+import { AvatarCropperModalComponent } from '../../shared/components/avatar-cropper-modal/avatar-cropper-modal';
 import { PetReport } from '../../core/models/pet.model';
 import { MotivoDenuncia } from '../../core/models/flag.model';
 import { firstValueFrom } from 'rxjs';
@@ -26,7 +28,9 @@ type ProfileTab = 'creados' | 'likes' | 'compartidos';
     PostCardSocialComponent,
     FlagModalComponent,
     OptionsDropdownComponent,
-    Tabs
+    Tabs,
+    ButtonComponent,
+    AvatarCropperModalComponent
   ],
   templateUrl: './perfil.html',
   styleUrl: './perfil.scss',
@@ -95,6 +99,8 @@ export class PerfilComponent implements OnInit {
 
   isLoading = signal<boolean>(false);
   isUploadingAvatar = signal<boolean>(false);
+  isCropperOpen = signal<boolean>(false);
+  pendingAvatarFile = signal<File | null>(null);
 
   /** ID derivado por valor para no recargar reportes al actualizar datos del mismo perfil */
   private readonly perfilUserId = computed<string | null>(
@@ -240,10 +246,26 @@ export class PerfilComponent implements OnInit {
     }
   }
 
-  // Seleccionar y subir foto de perfil a Cloudinary
-  async onAvatarSelected(event: any): Promise<void> {
-    const file = event.target.files?.[0];
+  // Seleccionar foto y abrir modal de recorte/zoom
+  onAvatarSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
     if (!file) return;
+
+    this.pendingAvatarFile.set(file);
+    this.isCropperOpen.set(true);
+  }
+
+  onAvatarCropCancelled(): void {
+    this.isCropperOpen.set(false);
+    this.pendingAvatarFile.set(null);
+  }
+
+  // Subir la foto ya recortada a Cloudinary
+  async onAvatarCropped(croppedFile: File): Promise<void> {
+    this.isCropperOpen.set(false);
+    this.pendingAvatarFile.set(null);
 
     const user = this.usuario();
     if (!user || !user.id_usuario) return;
@@ -252,7 +274,7 @@ export class PerfilComponent implements OnInit {
 
     try {
       const secureUrl = await this.cloudinaryService.uploadImage(
-        file,
+        croppedFile,
         `usuarios/${user.id_usuario}/perfil`,
       );
       await this.userService.updateUsuario(user.id_usuario, { foto_perfil: secureUrl });

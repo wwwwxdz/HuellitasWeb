@@ -1,0 +1,222 @@
+@use "styles/variables" as *;
+
+:host ::ng-deep .modal-content.sm {
+  max-width: 40rem !important;
+}
+
+.cropper-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0;
+}
+
+.cropper-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  @include text-caption-2(var(--NeutralForeground3-Rest));
+  text-align: center;
+
+  i {
+    font-size: 1.4rem;
+    color: var(--BrandBackground4-Rest);
+    flex-shrink: 0;
+  }
+}
+
+.cropper-stage {
+  position: relative;
+  border-radius: var(--CornerRadius-160);
+  overflow: hidden;
+  background-color: #111500;
+  border: 1px solid var(--NeutralStroke2-Rest);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 8px 24px rgba(17, 21, 0, 0.16);
+
+  &.dragging {
+    cursor: grabbing;
+  }
+}
+
+.cropper-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  &.loaded {
+    opacity: 1;
+  }
+}
+
+/* Sombra exterior que deja un círculo transparente exacto de 280px */
+.cropper-circle-mask {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 9999px rgba(17, 21, 0, 0.56),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cropper-controls {
+  width: 100%;
+  background-color: var(--NeutralBackground2-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: var(--CornerRadius-120);
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  box-sizing: border-box;
+}
+
+.cropper-zoom-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cropper-zoom-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  @include text-caption-2-strong(var(--NeutralForeground3-Rest));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  i {
+    font-size: 1.5rem;
+    color: var(--BrandBackground1-Rest);
+  }
+}
+
+.cropper-zoom-value {
+  @include text-caption-2-strong($BrandForegroundStatic-Rest);
+}
+
+.cropper-zoom-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.zoom-step-btn {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  border: 1px solid var(--NeutralStroke2-Rest);
+  background-color: var(--NeutralBackground1-Rest);
+  color: var(--NeutralForeground1-Rest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+
+  i {
+    font-size: 1.6rem;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--BrandBackground1-Rest);
+    color: var(--BrandForeground3-Rest);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.cropper-zoom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 0.6rem;
+  border-radius: var(--BorderRadius-Circular);
+  background: linear-gradient(
+    90deg,
+    var(--BrandBackground4-Rest) 0%,
+    var(--BrandBackground4-Rest) var(--slider-progress, 0%),
+    var(--NeutralStroke2-Rest) var(--slider-progress, 0%),
+    var(--NeutralStroke2-Rest) 100%
+  );
+  outline: none;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background-color: var(--BrandBackground4-Rest);
+    border: 2.5px solid var(--Colors-Neutral-White);
+    box-shadow: 0 2px 6px rgba(17, 21, 0, 0.25);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+
+  &::-moz-range-thumb {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background-color: var(--BrandBackground4-Rest);
+    border: 2.5px solid var(--Colors-Neutral-White);
+    box-shadow: 0 2px 6px rgba(17, 21, 0, 0.25);
+    cursor: pointer;
+  }
+}
+
+.btn-reset-crop {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  padding: 0.3rem 0.8rem;
+  @include text-caption-1-strong(var(--BrandForeground3-Rest));
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+
+  i {
+    font-size: 1.6rem;
+  }
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.cropper-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}

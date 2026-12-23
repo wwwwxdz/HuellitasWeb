@@ -1,6 +1,6 @@
 import { Component, input, output, computed } from '@angular/core';
 import { PetCardModel, PetReport } from '../../../core/models/pet.model';
-import { formatLocation, getPetStatusMeta } from '../../../core/utils/pet.utils';
+import { formatLocation, getPetStatusMeta, optimizeCloudinaryUrl } from '../../../core/utils/pet.utils';
 
 @Component({
   selector: 'app-mini-pet-card',
@@ -19,15 +19,15 @@ export class MiniPetCardComponent {
 
   imageUrl = computed(() => {
     const p = this.pet();
+    let raw = '/images/pet-max.png';
     if ('imagenes' in p && Array.isArray(p.imagenes) && p.imagenes.length > 0) {
       const first = p.imagenes[0];
-      if (typeof first === 'string' && first) return first;
-      if (typeof first === 'object' && first?.url) return first.url;
+      if (typeof first === 'string' && first) raw = first;
+      else if (typeof first === 'object' && first?.url) raw = first.url;
+    } else if ('imagen_principal' in p && p.imagen_principal?.url) {
+      raw = p.imagen_principal.url;
     }
-    if ('imagen_principal' in p && p.imagen_principal?.url) {
-      return p.imagen_principal.url;
-    }
-    return '/images/pet-max.png';
+    return optimizeCloudinaryUrl(raw, 160);
   });
 
   private readonly statusMeta = computed(() => getPetStatusMeta(this.pet().estado));

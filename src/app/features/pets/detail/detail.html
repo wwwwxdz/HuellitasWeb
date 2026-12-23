@@ -8,136 +8,25 @@
     </div>
   } @else if (!report()) {
     <div class="empty-state-box">
-      <i class="material-icons">error_outline</i>
+      <i class="material-icons">pets</i>
       <h3>No se encontró el reporte</h3>
-      <button class="btn-back" (click)="goBack()">Volver al listado</button>
+      <p>Es posible que la alerta haya sido eliminada o ya no esté disponible.</p>
+      <app-button variant="primary" shape="pill" icon="arrow_back" (btnClick)="goBack()">
+        Volver al listado
+      </app-button>
     </div>
   } @else {
     <div class="pet-detail-content-wrapper">
-      <!-- Volver -->
+      <!-- Barra superior de navegación -->
       <nav class="detail-navigation-bar">
-        <app-button variant="outline" icon="arrow_back" (btnClick)="goBack()">
+        <app-button variant="outline" shape="pill" icon="arrow_back" (btnClick)="goBack()">
           Volver a Alertas
         </app-button>
-      </nav>
 
-      <!-- SECCIÓN 6: REPORTADO POR -->
-      @if (report()?.usuario) {
-        <section class="detail-author-section">
-          <h2 class="section-subtitle" style="margin-bottom: 12px">Reportado por</h2>
-          <div class="author-simple-card">
-            <!-- Avatar interactivo -->
-            <div
-              class="user-hover-trigger"
-              (click)="navigateToProfile($event)"
-              (mouseenter)="onUserEnter()"
-              (mouseleave)="onUserLeave()"
-            >
-              <img
-                [src]="report()!.usuario.foto_perfil || 'assets/images/default-avatar.png'"
-                class="author-avatar clickable-user"
-                onerror="this.src = 'assets/images/default-avatar.png'"
-              />
-            </div>
-            <div class="author-info">
-              <!-- Nombre interactivo -->
-              <div
-                class="user-hover-trigger inline-trigger"
-                (click)="navigateToProfile($event)"
-                (mouseenter)="onUserEnter()"
-                (mouseleave)="onUserLeave()"
-              >
-                <span class="author-name clickable-user">{{ report()!.usuario.nombre }}</span>
-              </div>
-              <span class="author-since">Miembro de la comunidad</span>
-            </div>
-            <!-- Popover de Resumen de Perfil -->
-            <div
-              class="user-popover-card"
-              [class.visible]="isPopoverVisible()"
-              (mouseenter)="onPopoverEnter()"
-              (mouseleave)="onPopoverLeave()"
-            >
-              @if (isLoadingPopover()) {
-                <div class="popover-loading">
-                  <i class="material-icons loading-spin">sync</i>
-                  <span>Cargando perfil...</span>
-                </div>
-              } @else {
-                @if (popoverUser()) {
-                  <div class="popover-header">
-                    <img
-                      [src]="
-                        popoverUser().foto_perfil ||
-                        'https://ui-avatars.com/api/?name=User&background=3c818a&color=fff'
-                      "
-                      alt="Avatar"
-                      class="popover-avatar"
-                    />
-                    <div class="popover-user-meta">
-                      <span class="popover-name">{{ popoverUser().nombre }}</span>
-                      <span class="popover-email">{{
-                        popoverUser().email || 'Guardián de Huellitas'
-                      }}</span>
-                    </div>
-                  </div>
-                  <p class="popover-bio">
-                    {{
-                      popoverUser().bio ||
-                        'Colaborando activamente para ayudar a las mascotas de la comunidad.'
-                    }}
-                  </p>
-                  <div class="popover-stats">
-                    <div class="popover-stat-item">
-                      <span class="stat-count">{{ popoverUser().totalReports }}</span>
-                      <span class="stat-label">Alertas</span>
-                    </div>
-                    <div class="popover-stat-item">
-                      <span class="stat-count reunido-count">{{
-                        popoverUser().totalReunidos
-                      }}</span>
-                      <span class="stat-label">Reunidos</span>
-                    </div>
-                  </div>
-                  <div class="popover-actions">
-                    <button class="btn-popover-action" (click)="navigateToProfile($event)">
-                      <i class="material-icons">visibility</i> Ver perfil completo
-                    </button>
-                  </div>
-                } @else {
-                  <div class="popover-error">
-                    <i class="material-icons">error_outline</i>
-                    <span>No se pudo cargar la información</span>
-                  </div>
-                }
-              }
-            </div>
-          </div>
-        </section>
-      }
-
-      <!-- SECCIÓN 2: GALERÍA -->
-      <section class="detail-gallery-section">
-        <div class="media-card-box">
-          <app-image-carousel
-            [images]="getImages(report()!)"
-            [alt]="report()!.nombre || 'Mascota'"
-            [zoomable]="true"
-            (imageClick)="activeViewerImage.set($event)"
-          ></app-image-carousel>
-        </div>
-      </section>
-
-      <!-- SECCIÓN 2: DATOS -->
-      <section class="detail-specs-section">
-        <!-- CABECERA DE LA ALERTA -->
-        <div class="hero-header-row">
-          <div class="hero-header-badge-group">
-            <app-badge [status]="report()!.estado"></app-badge>
-            <span class="report-id-badge"
-              >Alerta #{{ report()!.id_reporte_mascota.substring(0, 8) }}</span
-            >
-          </div>
+        <div class="detail-navigation-bar__right">
+          <span class="report-id-badge">
+            Alerta #{{ report()!.id_reporte_mascota.substring(0, 8) }}
+          </span>
           @if (!isOwnReport()) {
             <app-options-dropdown
               [options]="REPORT_OPTIONS"
@@ -145,27 +34,182 @@
             ></app-options-dropdown>
           }
         </div>
+      </nav>
 
-        <h1 class="pet-detail-name" style="margin-top: 4px">
-          {{ report()!.nombre || 'Mascota sin nombre' }}
-        </h1>
+      <!-- FILA 1: HERO EN 2 COLUMNAS ALINEADAS (Galería + Autor | Ficha) -->
+      <div class="detail-hero-grid">
+        <!-- COLUMNA IZQUIERDA: Galería protagonista + Autor -->
+        <div class="detail-left-column">
+          <section class="detail-gallery-section">
+            <div class="media-card-box">
+              <app-image-carousel
+                [images]="getImages(report()!)"
+                [alt]="report()!.nombre || 'Mascota'"
+                [zoomable]="true"
+                (imageClick)="activeViewerImage.set($event)"
+              ></app-image-carousel>
+            </div>
+          </section>
 
-        <div class="hero-quick-meta" style="border-bottom: none; padding-bottom: 0">
-          <span class="meta-item"
-            ><i class="material-icons">place</i>
-            {{ report()!.distrito || report()!.ubicacion || 'Ubicación no indicada' }}</span
-          >
-          <span class="meta-item"
-            ><i class="material-icons">schedule</i>
-            {{ getFechaRelativa(report()!.creado_en) }}</span
-          >
+          @if (report()?.usuario) {
+            <section class="detail-author-section">
+              <div class="author-section-label">Reportado por</div>
+              <div class="author-simple-card">
+                <div
+                  class="user-hover-trigger"
+                  (click)="navigateToProfile($event)"
+                  (mouseenter)="onUserEnter()"
+                  (mouseleave)="onUserLeave()"
+                >
+                  <img
+                    [src]="report()!.usuario.foto_perfil || 'assets/images/default-avatar.png'"
+                    [alt]="report()!.usuario.nombre || 'Usuario'"
+                    class="author-avatar clickable-user"
+                    onerror="this.src = 'assets/images/default-avatar.png'"
+                  />
+                </div>
+                <div class="author-info">
+                  <div
+                    class="user-hover-trigger inline-trigger"
+                    (click)="navigateToProfile($event)"
+                    (mouseenter)="onUserEnter()"
+                    (mouseleave)="onUserLeave()"
+                  >
+                    <span class="author-name clickable-user">{{ report()!.usuario.nombre }}</span>
+                  </div>
+                  <span class="author-since">Miembro de la comunidad Huellitas</span>
+                </div>
+                <button
+                  type="button"
+                  class="author-profile-link"
+                  (click)="navigateToProfile($event)"
+                  aria-label="Ver perfil del usuario"
+                >
+                  <i class="material-icons">chevron_right</i>
+                </button>
+
+                <!-- Popover de Resumen de Perfil -->
+                <div
+                  class="user-popover-card"
+                  [class.visible]="isPopoverVisible()"
+                  (mouseenter)="onPopoverEnter()"
+                  (mouseleave)="onPopoverLeave()"
+                >
+                  @if (isLoadingPopover()) {
+                    <div class="popover-loading">
+                      <i class="material-icons loading-spin">sync</i>
+                      <span>Cargando perfil...</span>
+                    </div>
+                  } @else if (popoverUser()) {
+                    <div class="popover-header">
+                      <img
+                        [src]="
+                          popoverUser().foto_perfil ||
+                          'https://ui-avatars.com/api/?name=User&background=576812&color=fff'
+                        "
+                        alt="Avatar"
+                        class="popover-avatar"
+                      />
+                      <div class="popover-user-meta">
+                        <span class="popover-name">{{ popoverUser().nombre }}</span>
+                        <span class="popover-email">{{
+                          popoverUser().email || 'Guardián de Huellitas'
+                        }}</span>
+                      </div>
+                    </div>
+                    <p class="popover-bio">
+                      {{
+                        popoverUser().bio ||
+                          'Colaborando activamente para ayudar a las mascotas de la comunidad.'
+                      }}
+                    </p>
+                    <div class="popover-stats">
+                      <div class="popover-stat-item">
+                        <span class="stat-count">{{ popoverUser().totalReports }}</span>
+                        <span class="stat-label">Alertas</span>
+                      </div>
+                      <div class="popover-stat-item">
+                        <span class="stat-count reunido-count">{{
+                          popoverUser().totalReunidos
+                        }}</span>
+                        <span class="stat-label">Reunidos</span>
+                      </div>
+                    </div>
+                    <div class="popover-actions">
+                      <button class="btn-popover-action" (click)="navigateToProfile($event)">
+                        <i class="material-icons">visibility</i> Ver perfil completo
+                      </button>
+                    </div>
+                  } @else {
+                    <div class="popover-error">
+                      <i class="material-icons">error_outline</i>
+                      <span>No se pudo cargar la información</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            </section>
+          }
         </div>
 
+        <!-- COLUMNA DERECHA: Ficha Principal de la Alerta -->
+        <section class="detail-specs-section">
+        <div class="hero-header-row">
+          <div class="hero-header-badge-group">
+            <app-pet-card-badge [status]="report()!.estado"></app-pet-card-badge>
+            @if (report()!.estado === 1 && report()!.caracteristicas?.condicion_encontrado) {
+              <app-pet-card-badge
+                variant="tint"
+                color="blue"
+                [customLabel]="report()!.caracteristicas!.condicion_encontrado!.replace('_', ' ') | titlecase"
+              ></app-pet-card-badge>
+            }
+          </div>
+          @if (report()!.tipo) {
+            <span class="pet-species-pill">
+              <i class="material-icons" aria-hidden="true">pets</i>
+              {{ report()!.tipo | titlecase }}
+            </span>
+          }
+        </div>
+
+        <div class="hero-title-block">
+          <h1 class="pet-detail-name">
+            {{ report()!.nombre || 'Mascota sin nombre' }}
+          </h1>
+
+          <div class="hero-quick-meta">
+            <span class="meta-item">
+              <i class="material-icons">place</i>
+              {{ report()!.distrito || report()!.ubicacion || 'Ubicación no indicada' }}
+            </span>
+            <span class="meta-item">
+              <i class="material-icons">schedule</i>
+              {{ getFechaRelativa(report()!.creado_en) }}
+            </span>
+          </div>
+        </div>
+
+        @if (report()!.estado !== 1 && (report()!.recompensa || (report()!.monto_recompensa ?? 0) > 0)) {
+          <div class="reward-highlight-banner">
+            <div class="reward-highlight-banner__icon" aria-hidden="true">
+              <i class="material-icons">paid</i>
+            </div>
+            <div class="reward-highlight-banner__content">
+              <span class="reward-highlight-banner__label">Recompensa ofrecida</span>
+              <strong class="reward-highlight-banner__amount">
+                S/. {{ report()!.monto_recompensa || 0 }}
+              </strong>
+            </div>
+          </div>
+        }
+
         <!-- ACCIONES PRINCIPALES -->
-        <div class="hero-actions-container" style="margin-top: 4px">
+        <div class="hero-actions-container">
           @if (!isOwnReport()) {
             <app-button
               variant="primary"
+              shape="pill"
               icon="chat"
               class="btn-contact-owner"
               (btnClick)="openContactModal()"
@@ -175,7 +219,8 @@
           }
           <div class="hero-secondary-actions">
             <app-button
-              variant="outline"
+              variant="secondary"
+              shape="pill"
               icon="share"
               class="btn-share-report"
               (btnClick)="toggleLike()"
@@ -187,6 +232,7 @@
               <app-button
                 id="btn-avisar-sighting"
                 variant="outline"
+                shape="pill"
                 icon="campaign"
                 class="btn-report-sighting"
                 (btnClick)="openSightingModal()"
@@ -197,61 +243,93 @@
           </div>
         </div>
 
-        <hr style="border: 0; border-top: 1px solid var(--border-color, #27272a); margin: 8px 0" />
+        <hr class="detail-divider" />
 
-        <!-- DETALLES DE LA MASCOTA -->
-        <h2 class="section-subtitle">Datos de la Mascota</h2>
-        <div class="pet-specs-grid">
-          <div class="spec-card">
-            <span class="spec-label">Raza</span>
-            <span class="spec-value">{{ report()!.raza || 'Criollo' | titlecase }}</span>
-          </div>
-          <div class="spec-card">
-            <span class="spec-label">Sexo</span>
-            <span class="spec-value">{{
-              report()!.caracteristicas?.sexo || 'No indicado' | titlecase
-            }}</span>
-          </div>
-          <div class="spec-card">
-            <span class="spec-label">Edad</span>
-            <span class="spec-value">{{
-              report()!.caracteristicas?.edad || 'No indicada' | titlecase
-            }}</span>
-          </div>
-          <div class="spec-card">
-            <span class="spec-label">Tamaño</span>
-            <span class="spec-value">{{
-              report()!.caracteristicas?.tamano || 'No indicado' | titlecase
-            }}</span>
-          </div>
-          <div class="spec-card">
-            <span class="spec-label">Color</span>
-            <span class="spec-value">{{
-              report()!.caracteristicas?.color || 'No indicado' | titlecase
-            }}</span>
-          </div>
-          <div class="spec-card">
-            <span class="spec-label">Pelaje</span>
-            <span class="spec-value">{{
-              report()!.caracteristicas?.pelo || 'No indicado' | titlecase
-            }}</span>
+        <!-- DATOS DE LA MASCOTA -->
+        <div class="specs-block">
+          <h2 class="section-subtitle">
+            <i class="material-icons" aria-hidden="true">badge</i>
+            Datos de la Mascota
+          </h2>
+          <div class="pet-specs-grid">
+            <div class="spec-card">
+              <span class="spec-card__icon" aria-hidden="true"><i class="material-icons">pets</i></span>
+              <div class="spec-card__text">
+                <span class="spec-label">Raza</span>
+                <span class="spec-value">{{ (report()!.raza || 'Criollo') | titlecase }}</span>
+              </div>
+            </div>
+            <div class="spec-card">
+              <span class="spec-card__icon" aria-hidden="true"><i class="material-icons">wc</i></span>
+              <div class="spec-card__text">
+                <span class="spec-label">Sexo</span>
+                <span class="spec-value">{{
+                  (report()!.caracteristicas?.sexo || 'No indicado') | titlecase
+                }}</span>
+              </div>
+            </div>
+            <div class="spec-card">
+              <span class="spec-card__icon" aria-hidden="true"><i class="material-icons">cake</i></span>
+              <div class="spec-card__text">
+                <span class="spec-label">Edad</span>
+                <span class="spec-value">{{
+                  (report()!.caracteristicas?.edad || 'No indicada') | titlecase
+                }}</span>
+              </div>
+            </div>
+            <div class="spec-card">
+              <span class="spec-card__icon" aria-hidden="true"><i class="material-icons">straighten</i></span>
+              <div class="spec-card__text">
+                <span class="spec-label">Tamaño</span>
+                <span class="spec-value">{{
+                  (report()!.caracteristicas?.tamano || 'No indicado') | titlecase
+                }}</span>
+              </div>
+            </div>
+            <div class="spec-card">
+              <span class="spec-card__icon" aria-hidden="true"><i class="material-icons">palette</i></span>
+              <div class="spec-card__text">
+                <span class="spec-label">Color</span>
+                <span class="spec-value">{{
+                  (report()!.caracteristicas?.color || 'No indicado') | titlecase
+                }}</span>
+              </div>
+            </div>
+            <div class="spec-card">
+              <span class="spec-card__icon" aria-hidden="true"><i class="material-icons">texture</i></span>
+              <div class="spec-card__text">
+                <span class="spec-label">Pelaje</span>
+                <span class="spec-value">{{
+                  (report()!.caracteristicas?.pelo || 'No indicado') | titlecase
+                }}</span>
+              </div>
+            </div>
           </div>
         </div>
 
         @if (report()!.descripcion) {
-          <div class="specs-description-box" style="margin-top: 8px">
-            <span class="spec-label">Descripción</span>
+          <div class="specs-description-box">
+            <span class="spec-label">Descripción e historia</span>
             <p class="description-text" [innerHTML]="report()!.descripcion | mentionHighlight"></p>
           </div>
         }
       </section>
+      </div>
 
-      <!-- SECCIÓN 3: UBICACIÓN -->
+      <!-- FILA 2: MAPA PANORÁMICO A ANCHO COMPLETO -->
       @if (report()!.latitud && report()!.longitud) {
         <section class="detail-map-section">
-          <h2 class="section-subtitle">
-            <i class="material-icons">place</i> Última ubicación conocida
-          </h2>
+          <div class="section-header-row">
+            <h2 class="section-subtitle">
+              <i class="material-icons">place</i> Última ubicación conocida
+            </h2>
+            @if (report()!.ubicacion || report()!.distrito) {
+              <span class="map-address-pill">
+                <i class="material-icons" aria-hidden="true">near_me</i>
+                {{ report()!.ubicacion || report()!.distrito }}
+              </span>
+            }
+          </div>
           <div class="map-render-container">
             <app-map-component
               [center]="[report()!.latitud, report()!.longitud]"
@@ -265,14 +343,27 @@
         </section>
       }
 
-      <!-- SECCIÓN 4: AVISTAMIENTOS -->
+      <!-- FILA 3: AVISTAMIENTOS A ANCHO COMPLETO -->
       @if (hasSightingsSection()) {
         <section class="detail-sightings-section">
-          <h2 class="section-subtitle">
-            <i class="material-icons">visibility</i> Avistamientos ({{
-              sightingsVisibles().length
-            }})
-          </h2>
+          <div class="section-header-row">
+            <h2 class="section-subtitle">
+              <i class="material-icons">visibility</i> Avistamientos ({{
+                sightingsVisibles().length
+              }})
+            </h2>
+            @if (!isOwnReport()) {
+              <app-button
+                variant="outline"
+                size="sm"
+                shape="pill"
+                icon="campaign"
+                (btnClick)="openSightingModal()"
+              >
+                Reportar avistamiento
+              </app-button>
+            }
+          </div>
 
           @if (isLoadingSightings()) {
             <div class="sightings-loading-row">
@@ -281,8 +372,13 @@
             </div>
           } @else if (sightingsVisibles().length === 0) {
             <div class="sightings-empty">
-              <i class="material-icons">search_off</i>
-              <p>Aún no hay avistamientos para este reporte.</p>
+              <div class="sightings-empty__icon" aria-hidden="true">
+                <i class="material-icons">visibility_off</i>
+              </div>
+              <div class="sightings-empty__text">
+                <strong>Aún no hay avistamientos registrados</strong>
+                <p>Si viste a {{ report()!.nombre || 'esta mascota' }} cerca, reporta su ubicación para ayudar a su familia.</p>
+              </div>
             </div>
           } @else {
             <div class="sightings-cards-grid">
@@ -292,7 +388,6 @@
                   [class.accepted]="s.estado === 1"
                   [class.rejected]="s.estado === 3"
                 >
-                  <!-- Indicador de Estado Flotante -->
                   <div
                     class="sighting-status-badge"
                     [ngClass]="{
@@ -309,7 +404,6 @@
                     </span>
                   </div>
 
-                  <!-- Imagen o Carrusel de Cabecera de la Tarjeta -->
                   @if (s.imagenes && s.imagenes.length > 1) {
                     <div class="sighting-card-photo-wrapper sighting-carousel-wrapper">
                       <app-image-carousel
@@ -335,9 +429,7 @@
                     </div>
                   }
 
-                  <!-- Cuerpo de la Tarjeta -->
                   <div class="sighting-card-body">
-                    <!-- Informante -->
                     <div class="sighting-card-header">
                       <div class="informant-avatar-name">
                         <img
@@ -356,7 +448,6 @@
                       </div>
                     </div>
 
-                    <!-- Datos (Ubicación y Descripción) -->
                     <div class="sighting-card-details">
                       <div class="sighting-info-row">
                         <i class="material-icons text-danger">place</i>
@@ -376,7 +467,6 @@
                       }
                     </div>
 
-                    <!-- Botón de Mapa y Moderación -->
                     <div class="sighting-card-actions">
                       <button
                         class="btn-view-map-sighting"
@@ -409,7 +499,6 @@
                           </app-button>
                         </div>
                       }
-
                     </div>
                   </div>
                 </div>
@@ -417,15 +506,12 @@
             </div>
 
             @if (tieneMasSightings()) {
-              <div
-                class="view-more-sightings-row"
-                style="margin-top: 16px; display: flex; justify-content: center; width: 100%"
-              >
+              <div class="view-more-sightings-row">
                 <app-button
                   variant="outline"
+                  shape="pill"
                   icon="history"
                   (btnClick)="isAllSightingsModalOpen.set(true)"
-                  style="width: 100%"
                 >
                   Ver todos los avistamientos ({{ sightingsVisibles().length }})
                 </app-button>
@@ -435,10 +521,15 @@
         </section>
       }
 
-      <!-- SECCIÓN 5: COMENTARIOS -->
-      <app-pet-comments [reporteId]="report()!.id_reporte_mascota" (reportComment)="onReportComment($event)"></app-pet-comments>
+      <!-- FILA 4: COMENTARIOS -->
+      <section class="detail-comments-section">
+        <app-pet-comments
+          [reporteId]="report()!.id_reporte_mascota"
+          (reportComment)="onReportComment($event)"
+        ></app-pet-comments>
+      </section>
 
-      <!-- SECCIÓN 7: HISTORIAL (Acordeón) -->
+      <!-- SECCIÓN HISTORIAL (Acordeón) -->
       @if (historial() && historial().length > 0) {
         <section class="detail-history-section">
           <details class="history-details-accordion">
@@ -471,18 +562,8 @@
     size="md"
   >
     @if (selectedSightingForMap()) {
-      <div class="sighting-map-modal-body" style="padding: 8px 4px">
-        <div
-          class="map-container-sighting-view"
-          style="
-            width: 100%;
-            height: 350px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            position: relative;
-          "
-        >
+      <div class="sighting-map-modal-body">
+        <div class="map-container-sighting-view">
           <app-map-component
             [center]="[selectedSightingForMap()!.latitud, selectedSightingForMap()!.longitud]"
             [radiusKm]="selectedSightingForMap()!.radio / 1000"
@@ -492,25 +573,11 @@
             [showControls]="true"
           ></app-map-component>
         </div>
-        <div
-          class="sighting-map-info-footer"
-          style="
-            margin-top: 12px;
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            font-size: 0.9rem;
-            color: var(--text-main);
-          "
-        >
-          <i
-            class="material-icons"
-            style="color: var(--primary-color, #106063); flex-shrink: 0; margin-top: 2px"
-            >place</i
-          >
+        <div class="sighting-map-info-footer">
+          <i class="material-icons">place</i>
           <div>
-            <p style="font-weight: 700; margin: 0 0 2px 0">Dirección / Referencia:</p>
-            <p style="margin: 0; color: var(--text-secondary, #a1a1aa)">
+            <p class="sighting-map-info-footer__title">Dirección / Referencia:</p>
+            <p class="sighting-map-info-footer__text">
               {{ getFormattedLocation(selectedSightingForMap()!.ubicacion) }}
             </p>
           </div>
@@ -533,7 +600,6 @@
       </p>
 
       <div class="sighting-modal-grid">
-        <!-- Columna Izquierda: Datos del Avistamiento -->
         <div class="sighting-modal-col-left">
           <div class="sm-form-group">
             <label class="sm-label">Ubicación / Referencia</label>
@@ -582,80 +648,25 @@
           <div class="sm-form-group">
             <label class="sm-label">Fotos de la mascota avistada (opcional, máx. 4)</label>
 
-            <div
-              class="sighting-images-uploader-grid"
-              style="
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 8px;
-                margin-bottom: 8px;
-              "
-            >
+            <div class="sighting-images-uploader-grid">
               @for (preview of sightingImagePreviews(); track preview; let idx = $index) {
-                <div
-                  class="uploader-preview-card"
-                  style="
-                    position: relative;
-                    aspect-ratio: 1;
-                    border-radius: 8px;
-                    overflow: hidden;
-                    border: 1px solid var(--border-color, #27272a);
-                    background-color: rgba(255, 255, 255, 0.02);
-                  "
-                >
-                  <img
-                    [src]="preview"
-                    alt="Vista previa"
-                    style="width: 100%; height: 100%; object-fit: cover"
-                  />
+                <div class="uploader-preview-card">
+                  <img [src]="preview" alt="Vista previa" />
                   <button
                     type="button"
+                    class="uploader-remove-btn"
                     (click)="removeSelectedSightingImage(idx); $event.stopPropagation()"
-                    style="
-                      position: absolute;
-                      top: 4px;
-                      right: 4px;
-                      border: none;
-                      background-color: rgba(239, 68, 68, 0.9);
-                      color: white;
-                      border-radius: 50%;
-                      width: 20px;
-                      height: 20px;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      cursor: pointer;
-                      transition: all 0.2s;
-                    "
                     title="Eliminar imagen"
                   >
-                    <i class="material-icons" style="font-size: 14px">close</i>
+                    <i class="material-icons">close</i>
                   </button>
                 </div>
               }
 
               @if (sightingImagePreviews().length < 4) {
-                <div
-                  class="uploader-add-card"
-                  (click)="fileInputRef.click()"
-                  style="
-                    aspect-ratio: 1;
-                    border: 1px dashed var(--border-color, #27272a);
-                    border-radius: 8px;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    cursor: pointer;
-                    background-color: rgba(255, 255, 255, 0.01);
-                    color: var(--text-muted, #94a3b8);
-                    transition: all 0.2s;
-                  "
-                >
-                  <i class="material-icons" style="font-size: 1.5rem; margin-bottom: 2px"
-                    >add_a_photo</i
-                  >
-                  <span style="font-size: 0.65rem; text-align: center">Subir</span>
+                <div class="uploader-add-card" (click)="fileInputRef.click()">
+                  <i class="material-icons">add_a_photo</i>
+                  <span>Subir</span>
                 </div>
               }
             </div>
@@ -671,23 +682,10 @@
           </div>
         </div>
 
-        <!-- Columna Derecha: Datos de Mapa y Cobertura -->
         <div class="sighting-modal-col-right">
-          <!-- MAPA DE SELECCIÓN DE UBICACIÓN -->
           <div class="sm-form-group">
             <label class="sm-label">Marca el lugar exacto en el mapa</label>
-            <div
-              class="map-container-sighting"
-              style="
-                width: 100%;
-                height: 210px;
-                border-radius: 12px;
-                overflow: hidden;
-                border: 1px solid var(--border-color);
-                margin-top: 4px;
-                position: relative;
-              "
-            >
+            <div class="map-container-sighting">
               <app-map-component
                 [center]="[sightingForm().latitud, sightingForm().longitud]"
                 [radiusKm]="sightingForm().radio / 1000"
@@ -700,9 +698,9 @@
           </div>
 
           <div class="sm-form-group">
-            <label class="sm-label"
-              >Radio de Incertidumbre: <strong>{{ sightingForm().radio }}m</strong></label
-            >
+            <label class="sm-label">
+              Radio de Incertidumbre: <strong>{{ sightingForm().radio }}m</strong>
+            </label>
             <input
               type="range"
               min="50"
@@ -721,11 +719,12 @@
       </div>
 
       <div class="sm-actions-row">
-        <app-button variant="outline" (btnClick)="isSightingModalOpen.set(false)"
-          >Cancelar</app-button
-        >
+        <app-button variant="outline" shape="pill" (btnClick)="isSightingModalOpen.set(false)">
+          Cancelar
+        </app-button>
         <app-button
           variant="primary"
+          shape="pill"
           icon="send"
           [loading]="isSubmittingSighting()"
           [disabled]="!sightingForm().ubicacion.trim()"
@@ -744,42 +743,20 @@
     [showFooter]="false"
     size="sm"
   >
-    <div
-      class="contact-modal-body"
-      style="display: flex; flex-direction: column; gap: 16px; padding: 8px 4px"
-    >
-      <p
-        class="modal-info-text"
-        style="font-size: 0.95rem; line-height: 1.5; color: var(--text-main); margin: 0"
-      >
+    <div class="contact-modal-body">
+      <p class="modal-info-text">
         Puedes comunicarte directamente con
         <strong>{{ report()?.usuario?.nombre || 'el dueño' }}</strong> a través de los siguientes
         canales:
       </p>
 
-      <div
-        class="contact-options"
-        style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px"
-      >
+      <div class="contact-options">
         @if (report()?.usuario?.telefono) {
           <a
             [href]="'https://wa.me/' + report()!.usuario.telefono"
             target="_blank"
             rel="noopener noreferrer"
             class="contact-option-btn whatsapp"
-            style="
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              gap: 10px;
-              padding: 12px;
-              border-radius: 12px;
-              font-weight: 700;
-              text-decoration: none;
-              color: #fff;
-              background-color: #25d366;
-              transition: background-color 0.2s;
-            "
           >
             <i class="material-icons">chat</i>
             <span>Enviar WhatsApp</span>
@@ -787,59 +764,23 @@
           <a
             [href]="'tel:' + report()!.usuario.telefono"
             class="contact-option-btn phone"
-            style="
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              gap: 10px;
-              padding: 12px;
-              border-radius: 12px;
-              font-weight: 700;
-              text-decoration: none;
-              color: #fff;
-              background-color: #3b82f6;
-              transition: background-color 0.2s;
-            "
           >
             <i class="material-icons">call</i>
             <span>Llamar por Teléfono ({{ report()!.usuario.telefono }})</span>
           </a>
         }
         @if (report()?.usuario?.email) {
-          <a
-            [href]="'mailto:' + report()!.usuario.email"
-            class="contact-option-btn email"
-            style="
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              gap: 10px;
-              padding: 12px;
-              border-radius: 12px;
-              font-weight: 700;
-              text-decoration: none;
-              color: #fff;
-              background-color: #4b5563;
-              transition: background-color 0.2s;
-            "
-          >
+          <a [href]="'mailto:' + report()!.usuario.email" class="contact-option-btn email">
             <i class="material-icons">email</i>
             <span>Enviar Correo</span>
           </a>
         }
       </div>
 
-      <div
-        class="modal-actions-row border-top"
-        style="
-          display: flex;
-          justify-content: flex-end;
-          padding-top: 14px;
-          border-top: 1px solid var(--border-color, #334155);
-          margin-top: 8px;
-        "
-      >
-        <app-button variant="outline" (btnClick)="isContactModalOpen.set(false)">Cerrar</app-button>
+      <div class="modal-actions-row">
+        <app-button variant="outline" shape="pill" (btnClick)="isContactModalOpen.set(false)">
+          Cerrar
+        </app-button>
       </div>
     </div>
   </app-modal>
@@ -858,18 +799,14 @@
     [showFooter]="false"
     size="lg"
   >
-    <div class="all-sightings-modal-body" style="max-height: 70vh; overflow-y: auto; padding: 4px">
-      <div
-        class="sightings-cards-grid"
-        style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px"
-      >
+    <div class="all-sightings-modal-body">
+      <div class="sightings-cards-grid sightings-cards-grid--modal">
         @for (s of sightingsOrdenados(); track s.id_avistamiento) {
           <div
             class="sighting-card-modern"
             [class.accepted]="s.estado === 1"
             [class.rejected]="s.estado === 3"
           >
-            <!-- Indicador de Estado Flotante -->
             <div
               class="sighting-status-badge"
               [ngClass]="{
@@ -886,7 +823,6 @@
               </span>
             </div>
 
-            <!-- Imagen o Carrusel de Cabecera de la Tarjeta -->
             @if (s.imagenes && s.imagenes.length > 1) {
               <div class="sighting-card-photo-wrapper sighting-carousel-wrapper">
                 <app-image-carousel
@@ -912,9 +848,7 @@
               </div>
             }
 
-            <!-- Cuerpo de la Tarjeta -->
             <div class="sighting-card-body">
-              <!-- Informante -->
               <div class="sighting-card-header">
                 <div class="informant-avatar-name">
                   <img
@@ -931,7 +865,6 @@
                 </div>
               </div>
 
-              <!-- Datos (Ubicación y Descripción) -->
               <div class="sighting-card-details">
                 <div class="sighting-info-row">
                   <i class="material-icons text-danger">place</i>
@@ -949,7 +882,6 @@
                 }
               </div>
 
-              <!-- Botón de Mapa y Moderación -->
               <div class="sighting-card-actions">
                 <button
                   class="btn-view-map-sighting"
@@ -982,7 +914,6 @@
                     </app-button>
                   </div>
                 }
-
               </div>
             </div>
           </div>
@@ -1001,6 +932,6 @@
     (closed)="closeFlagModal()"
     (confirmSubmit)="submitFlag()"
   ></app-flag-modal>
-
-  <app-footer></app-footer>
 </div>
+
+<app-footer></app-footer>

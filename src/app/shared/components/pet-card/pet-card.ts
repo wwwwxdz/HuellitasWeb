@@ -1,5 +1,8 @@
-import { Component, input, output, computed, linkedSignal } from '@angular/core';
+import { Component, input, output, computed, linkedSignal, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { PetCardModel } from '../../../core/models/pet.model';
+import { optimizeCloudinaryUrl } from '../../../core/utils/pet.utils';
+import { AnalyticsService } from '../../../core/services/analytics.service';
 import { PetCardBadgeComponent, BadgeColor } from '../pet-card-badge/pet-card-badge';
 import { ButtonComponent } from '../button/button';
 
@@ -10,9 +13,14 @@ import { ButtonComponent } from '../button/button';
   styleUrl: './pet-card.scss',
   host: {
     class: 'pet-card',
+    tabindex: '0',
+    '(click)': 'onCardClick($event)',
+    '(keydown.enter)': 'onCardClick($event)',
   },
 })
 export class PetCardComponent {
+  private readonly router = inject(Router);
+  private readonly analytics = inject(AnalyticsService);
   /** Mascota reportada en formato ligero (view=card) */
   readonly pet = input.required<PetCardModel>();
 
@@ -33,10 +41,13 @@ export class PetCardComponent {
 
   private touchStartX = 0;
 
-  /** Lista de imágenes disponibles (máximo 6) */
+  /** Lista de imágenes disponibles (máximo 6, optimizadas para tarjeta) */
   readonly galleryImages = computed<string[]>(() => {
-    const urls = (this.pet().imagenes || []).filter(Boolean);
-    return urls.length ? urls.slice(0, 6) : ['/images/pet-placeholder.png'];
+    const urls = (this.pet().imagenes || [])
+      .filter(Boolean)
+      .slice(0, 6)
+      .map((u) => optimizeCloudinaryUrl(u, 600));
+    return urls.length ? urls : ['/images/pet-placeholder.png'];
   });
 
   /** Cantidad dinámica de dots según las imágenes disponibles (oculto si solo hay 1) */
@@ -136,10 +147,20 @@ export class PetCardComponent {
         return { label: 'En riesgo', color: 'danger' };
       case 'no_identificado':
         return { label: 'No identificado', color: 'gray' };
+      case 'fallecido':
+        return { label: 'Fallecido', color: 'gray' };
       default:
         return null;
     }
   });
+
+  /** Navegar al detalle del reporte al hacer clic en la tarjeta */
+  onCardClick(event: Event): void {
+    if (event.defaultPrevented) return;
+    const id = this.pet().id_reporte_mascota;
+    if (!id) return;
+    this.router.navigate(['/reports', id]);
+  }
 
   /** Seleccionar imagen desde los dots */
   onSelectDot(index: number, event: MouseEvent): void {
@@ -176,13 +197,23 @@ export class PetCardComponent {
   /** Alternar estado de guardado */
   onToggleSave(event: MouseEvent): void {
     event.stopPropagation();
-    this.save.emit(this.pet());
+    const p = this.pet();
+    this.analytics.capture('pet_card_saved_toggled', {
+      report_id: p.id_reporte_mascota,
+      estado: p.estado,
+      will_save: !this.isSaved(),
+    });
+    this.save.emit(p);
   }
 
   /** Compartir ficha de la mascota */
   async onShare(event: MouseEvent): Promise<void> {
     event.stopPropagation();
     const p = this.pet();
+    this.analytics.capture('pet_card_shared', {
+      report_id: p.id_reporte_mascota,
+      estado: p.estado,
+    });
     const estado = p.estado === 1 ? 'Encontrado' : 'Perdido';
     const title = `${estado}: ${p.nombre}`;
     const text = `Ayúdanos a encontrar a ${p.nombre} en ${this.location()}`;

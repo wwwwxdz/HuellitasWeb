@@ -190,6 +190,8 @@
                     [options]="coloresSelectOptions()"
                     [value]="color()"
                     (valueChange)="color.set($event)"
+                    [searchable]="true"
+                    searchPlaceholder="Buscar color..."
                     placeholder="Seleccionar Color Principal..."
                   ></app-select>
                 </div>
@@ -201,6 +203,8 @@
                     [options]="colorSecundarioOptions()"
                     [value]="colorSecundario()"
                     (valueChange)="colorSecundario.set($event)"
+                    [searchable]="true"
+                    searchPlaceholder="Buscar color..."
                     placeholder="Ninguno"
                   ></app-select>
                 </div>
@@ -233,33 +237,11 @@
 
               <!-- Características Especiales (Badges) -->
               <div class="form-group">
-                <app-label>Características Especiales (Separa con comas o enter)</app-label>
-                <div class="tags-input-container" (click)="tagInput.focus()">
-                  <div class="tags-list-wrapper">
-                    @for (tag of caracteristicasTags(); track tag; let i = $index) {
-                      <span class="tag-badge animate-scale-in">
-                        {{ tag }}
-                        <button
-                          type="button"
-                          class="tag-remove-btn"
-                          (click)="removeTag(i); $event.stopPropagation()"
-                          aria-label="Eliminar característica"
-                        >
-                          <i class="material-icons">close</i>
-                        </button>
-                      </span>
-                    }
-                    <input 
-                      #tagInput
-                      type="text" 
-                      class="tag-inline-input" 
-                      placeholder="Ej: Cojea de una pata, collar de cuero..."
-                      [ngModel]="currentTagInput()"
-                      (ngModelChange)="currentTagInput.set($event)"
-                      (keydown)="onTagKeyDown($event, tagInput)"
-                    />
-                  </div>
-                </div>
+                <app-label>Características Especiales</app-label>
+                <app-tags-input
+                  [(tags)]="caracteristicasTags"
+                  placeholder="Ej: Cojea de una pata, collar de cuero..."
+                ></app-tags-input>
               </div>
 
               <!-- Tiene Collar? y Recompensa en fila -->

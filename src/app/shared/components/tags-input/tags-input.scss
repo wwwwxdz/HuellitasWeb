@@ -1,0 +1,220 @@
+@use "styles/variables" as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.tags-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.tags-input-box {
+  width: 100%;
+  padding: 1rem 1.4rem;
+  border-radius: var(--CornerRadius-120);
+  border: 1.5px solid var(--NeutralStroke3-Rest);
+  background-color: var(--NeutralBackground1-Rest);
+  min-height: 5rem;
+  display: flex;
+  align-items: center;
+  cursor: text;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+
+  :host-context(body[data-theme="dark"]) & {
+    background-color: var(--NeutralBackground2-Rest);
+    border-color: var(--NeutralStroke2-Rest);
+  }
+
+  &.focused {
+    border-color: var(--BrandBackground4-Rest);
+    box-shadow: 0 0 0 3px rgba(229, 119, 0, 0.14);
+  }
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  width: 100%;
+}
+
+.tag-pill {
+  background-color: var(--BrandBackground1-Rest);
+  color: var(--Colors-Neutral-White);
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--BorderRadius-Circular);
+  @include text-caption-1-strong($NeutralForegroundOnBrand-Rest);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+  animation: tagPop 0.18s ease-out;
+
+  &__remove {
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    color: var(--Colors-Neutral-White);
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+
+    i {
+      font-size: 1.3rem;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+  }
+}
+
+.tag-inline-input {
+  flex: 1;
+  min-width: 14rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--NeutralForeground1-Rest);
+  font-size: 1.4rem;
+  font-weight: 500;
+  font-family: var(--font-body), sans-serif;
+  padding: 0.3rem 0;
+
+  &::placeholder {
+    color: var(--NeutralForeground3-Rest);
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+/* Mención desplegable debajo del input */
+.tags-mention-dropdown {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  right: 0;
+  z-index: 500;
+  background-color: var(--NeutralBackground1-Rest);
+  border: 1px solid var(--NeutralStroke2-Rest);
+  border-radius: var(--CornerRadius-120);
+  padding: 0.5rem;
+  box-shadow: 0 10px 24px rgba(17, 21, 0, 0.14);
+  animation: tagSlideDown 0.16s ease-out;
+
+  :host-context(body[data-theme="dark"]) & {
+    background-color: var(--NeutralBackground2-Rest);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.tags-mention-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border: none;
+  border-radius: var(--CornerRadius-80);
+  background: transparent;
+  text-align: left;
+  box-sizing: border-box;
+
+  &--action {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: var(--BrandBackground2-Rest);
+    }
+  }
+
+  &--info {
+    @include text-caption-1(var(--NeutralForeground3-Rest));
+
+    i {
+      font-size: 1.7rem;
+      color: var(--BrandBackground4-Rest);
+    }
+
+    strong {
+      color: var(--NeutralForeground1-Rest);
+    }
+  }
+
+  &__icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background-color: var(--BrandBackground4-Rest);
+    color: var(--Colors-Neutral-White);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    i {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    @include text-body-1($NeutralForeground2-Rest);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    strong {
+      color: var(--BrandForegroundStatic-Rest);
+      font-weight: 700;
+    }
+  }
+
+  &__hint {
+    @include text-caption-2-strong(var(--BrandForeground3-Rest));
+    background-color: var(--BrandBackground2-Rest);
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--BorderRadius-Circular);
+    flex-shrink: 0;
+  }
+}
+
+@keyframes tagPop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tagSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

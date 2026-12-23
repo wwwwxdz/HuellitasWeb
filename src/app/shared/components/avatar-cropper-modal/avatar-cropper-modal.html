@@ -1,0 +1,117 @@
+<app-modal
+  [isOpen]="isOpen()"
+  title="Ajustar foto de perfil"
+  size="sm"
+  [showFooter]="true"
+  (closed)="handleCancel()"
+>
+  <div class="cropper-body">
+    <p class="cropper-hint">
+      <i class="material-icons" aria-hidden="true">open_with</i>
+      Arrastra la imagen para encuadrarla y usa el control para acercarla
+    </p>
+
+    <!-- Lienzo interactivo de recorte circular -->
+    <div
+      class="cropper-stage"
+      [style.width.px]="viewportSize"
+      [style.height.px]="viewportSize"
+      [class.dragging]="isDragging()"
+      (pointerdown)="onPointerDown($event)"
+      (wheel)="onWheel($event)"
+    >
+      @if (imageSrc(); as src) {
+        <img
+          [src]="src"
+          alt="Vista previa para recorte"
+          class="cropper-image"
+          [class.loaded]="imageLoaded()"
+          [style.width.px]="renderWidth()"
+          [style.height.px]="renderHeight()"
+          [style.transform]="imageTransform()"
+          draggable="false"
+          (load)="onImageLoad($event)"
+        />
+      }
+
+      <!-- Máscara circular -->
+      <div class="cropper-circle-mask" aria-hidden="true"></div>
+    </div>
+
+    <!-- Controles de Zoom -->
+    <div class="cropper-controls">
+      <div class="cropper-zoom-header">
+        <span class="cropper-zoom-label">
+          <i class="material-icons" aria-hidden="true">zoom_in</i>
+          Zoom
+        </span>
+        <span class="cropper-zoom-value">{{ zoomPercent() }}%</span>
+      </div>
+
+      <div class="cropper-zoom-bar">
+        <button
+          type="button"
+          class="zoom-step-btn"
+          [disabled]="zoom() <= minZoom"
+          (click)="stepZoom(-0.2)"
+          aria-label="Alejar"
+        >
+          <i class="material-icons">remove</i>
+        </button>
+
+        <input
+          type="range"
+          class="cropper-zoom-slider"
+          aria-label="Nivel de zoom"
+          [min]="minZoom"
+          [max]="maxZoom"
+          [step]="zoomStep"
+          [value]="zoom()"
+          [style.--slider-progress]="zoomSliderProgress() + '%'"
+          (input)="onZoomInput($event)"
+        />
+
+        <button
+          type="button"
+          class="zoom-step-btn"
+          [disabled]="zoom() >= maxZoom"
+          (click)="stepZoom(0.2)"
+          aria-label="Acercar"
+        >
+          <i class="material-icons">add</i>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="btn-reset-crop"
+        [disabled]="zoom() === 1 && offsetX() === 0 && offsetY() === 0"
+        (click)="resetCrop()"
+      >
+        <i class="material-icons" aria-hidden="true">restart_alt</i>
+        Centrar imagen
+      </button>
+    </div>
+  </div>
+
+  <div footer class="cropper-footer">
+    <app-button
+      variant="outline"
+      shape="pill"
+      [disabled]="isProcessing()"
+      (btnClick)="handleCancel()"
+    >
+      Cancelar
+    </app-button>
+    <app-button
+      variant="primary"
+      shape="pill"
+      icon="check"
+      [loading]="isProcessing()"
+      [disabled]="!imageLoaded() || isProcessing()"
+      (btnClick)="handleConfirm()"
+    >
+      {{ isProcessing() ? 'Recortando...' : 'Aplicar y guardar' }}
+    </app-button>
+  </div>
+</app-modal>

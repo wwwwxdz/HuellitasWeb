@@ -199,6 +199,9 @@
 }
 
 .species-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   padding: 0.6rem 1.2rem;
   border-radius: var(--BorderRadius-Circular);
   border: 1px solid var(--NeutralStroke2-Rest);
@@ -209,6 +212,23 @@
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  &__icon {
+    display: inline-block;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--icon-url) no-repeat center / contain;
+    mask: var(--icon-url) no-repeat center / contain;
+  }
+
+  &__icon-img {
+    width: 1.8rem;
+    height: 1.8rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
 
   &:hover {
     border-color: var(--BrandForeground3-Rest);

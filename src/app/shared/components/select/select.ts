@@ -16,6 +16,7 @@ export interface SelectOption {
   value: string;
   label: string;
   hex?: string;
+  iconUrl?: string;
 }
 
 @Component({
@@ -36,7 +37,13 @@ export interface SelectOption {
         [class.disabled]="disabled()"
       >
         <div style="display: flex; align-items: center; gap: 8px;">
-          @if (selectedOption?.hex) {
+          @if (selectedOption?.iconUrl) {
+            <span
+              class="option-icon"
+              [style.--icon-url]="'url(' + selectedOption?.iconUrl + ')'"
+              aria-hidden="true"
+            ></span>
+          } @else if (selectedOption?.hex) {
             <span
               class="color-swatch"
               [style.backgroundColor]="selectedOption?.hex"
@@ -89,7 +96,13 @@ export interface SelectOption {
                 [class.selected]="opt.value === value()"
               >
                 <div style="display: flex; align-items: center; gap: 8px;">
-                  @if (opt.hex) {
+                  @if (opt.iconUrl) {
+                    <span
+                      class="option-icon"
+                      [style.--icon-url]="'url(' + opt.iconUrl + ')'"
+                      aria-hidden="true"
+                    ></span>
+                  } @else if (opt.hex) {
                     <span
                       class="color-swatch"
                       [style.backgroundColor]="opt.hex"
@@ -134,6 +147,16 @@ export interface SelectOption {
       display: inline-block;
       flex-shrink: 0;
       box-sizing: border-box;
+    }
+
+    .option-icon {
+      width: 1.8rem;
+      height: 1.8rem;
+      display: inline-block;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: var(--icon-url) no-repeat center / contain;
+      mask: var(--icon-url) no-repeat center / contain;
     }
 
     .select-button {

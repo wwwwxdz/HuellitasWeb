@@ -21,7 +21,7 @@ export class TagsInputComponent {
   readonly query = signal<string>('');
   readonly isFocused = signal<boolean>(false);
 
-  readonly trimmedQuery = computed<string>(() => this.query().trim().replace(/,$/, '').trim());
+  readonly trimmedQuery = computed<string>(() => this.query().replace(/,/g, '').trim());
 
   readonly isDuplicate = computed<boolean>(() => {
     const val = this.trimmedQuery().toLowerCase();
@@ -52,8 +52,20 @@ export class TagsInputComponent {
     this.tags.update((prev) => prev.filter((_, i) => i !== index));
   }
 
+  onQueryChange(value: string, inputEl?: HTMLInputElement): void {
+    const sanitized = (value ?? '').replace(/,/g, '');
+    this.query.set(sanitized);
+    if (inputEl && inputEl.value !== sanitized) {
+      inputEl.value = sanitized;
+    }
+  }
+
   onKeyDown(event: KeyboardEvent, inputEl: HTMLInputElement): void {
-    if (event.key === 'Enter' || event.key === ',') {
+    if (event.key === ',') {
+      event.preventDefault();
+      return;
+    }
+    if (event.key === 'Enter') {
       event.preventDefault();
       this.addCurrentTag(inputEl);
     } else if (event.key === 'Backspace' && !this.query() && this.tags().length > 0) {

@@ -105,6 +105,7 @@ export interface ReporteMascotaPuntoMapa {
 export interface Especie {
   id_especie: string;
   nombre: string;
+  icono_url?: string;
   creado_en?: string;
   actualizado_en?: string;
 }

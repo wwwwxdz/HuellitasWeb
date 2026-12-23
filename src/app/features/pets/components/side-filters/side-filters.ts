@@ -7,6 +7,9 @@ import { Especie, Raza, Color } from '../../../../core/models/pet.model';
 import { Select, SelectOption } from '../../../../shared/components/select/select';
 import { SelectOptionsPipe, toSelectOptions } from '../../../../shared/pipes/select-options.pipe';
 import { LabelComponent } from '../../../../shared/components/label/label';
+import { OtherSpeciesModalComponent } from '../../../../shared/components/other-species-modal/other-species-modal';
+
+const OTHER_SPECIES_TRIGGER = '__otros__';
 
 export interface FilterValues {
   search: string;
@@ -39,7 +42,7 @@ const PELOS = [
 @Component({
   selector: 'app-side-filters',
   standalone: true,
-  imports: [FormsModule, Select, SelectOptionsPipe, LabelComponent],
+  imports: [FormsModule, Select, SelectOptionsPipe, LabelComponent, OtherSpeciesModalComponent],
   templateUrl: './side-filters.html',
   styleUrl: './side-filters.scss'
 })
@@ -76,11 +79,79 @@ export class SideFilters implements OnInit, OnDestroy {
   loadingColores  = signal<boolean>(true);
 
 
+  readonly isOtherSpeciesModalOpen = signal<boolean>(false);
+  readonly especieSelectValue = signal<string>('');
+
+  private isMainSpecies(e: Especie): boolean {
+    const n = e.nombre.toLowerCase().trim();
+    return (
+      n.includes('perro') ||
+      n.includes('can') ||
+      n.includes('dog') ||
+      n.includes('gato') ||
+      n.includes('felin') ||
+      n.includes('cat')
+    );
+  }
+
+  readonly otherSpeciesList = computed<Especie[]>(() => {
+    const list = this.especies().filter((e) => !this.isMainSpecies(e));
+    return [...list].sort((a, b) => {
+      const aGeneric = /^otros?$/i.test(a.nombre.trim()) ? 1 : 0;
+      const bGeneric = /^otros?$/i.test(b.nombre.trim()) ? 1 : 0;
+      if (aGeneric !== bGeneric) return aGeneric - bGeneric;
+      return a.nombre.localeCompare(b.nombre, 'es');
+    });
+  });
+
   especieOptions = computed<SelectOption[]>(() => {
-    const opts = toSelectOptions(this.especies(), { valueKey: 'id_especie', labelKey: 'nombre', capitalize: 'first' });
-    if (opts.length > 0) {
-      opts.push({ value: 'otros', label: 'Otros' });
+    const list = this.especies();
+    const opts: SelectOption[] = [];
+
+    const perro = list.find((e) => {
+      const n = e.nombre.toLowerCase();
+      return n.includes('perro') || n.includes('can') || n.includes('dog');
+    });
+    const gato = list.find((e) => {
+      const n = e.nombre.toLowerCase();
+      return n.includes('gato') || n.includes('felin') || n.includes('cat');
+    });
+
+    if (perro) {
+      opts.push({
+        value: perro.id_especie,
+        label: perro.nombre,
+        iconUrl: perro.icono_url || '/icons/perroIcon.svg',
+      });
     }
+
+    if (gato) {
+      opts.push({
+        value: gato.id_especie,
+        label: gato.nombre,
+        iconUrl: gato.icono_url || '/icons/gatoIcon.svg',
+      });
+    }
+
+    const selectedId = this.idEspecie();
+    const selectedOther = this.otherSpeciesList().find((e) => e.id_especie === selectedId);
+    if (selectedOther) {
+      opts.push({
+        value: selectedOther.id_especie,
+        label: selectedOther.nombre,
+        iconUrl: selectedOther.icono_url || '/icons/HuellaIcon.svg',
+      });
+    }
+
+    if (this.otherSpeciesList().length > 0) {
+      const otrosIcon = this.otherSpeciesList().find((e) => /^otros?$/i.test(e.nombre.trim()))?.icono_url;
+      opts.push({
+        value: OTHER_SPECIES_TRIGGER,
+        label: selectedOther ? 'Cambiar otra especie...' : 'Otros',
+        iconUrl: otrosIcon || '/icons/HuellaIcon.svg',
+      });
+    }
+
     return opts;
   });
 
@@ -110,6 +181,7 @@ export class SideFilters implements OnInit, OnDestroy {
         if (filters.search      !== this.search())    this.search.set(filters.search);
         if (filters.id_especie  !== this.idEspecie()) {
           this.idEspecie.set(filters.id_especie);
+          this.especieSelectValue.set(filters.id_especie);
           this.loadRazas(filters.id_especie);
         }
         if (filters.id_raza     !== this.idRaza())    this.idRaza.set(filters.id_raza);
@@ -179,7 +251,29 @@ export class SideFilters implements OnInit, OnDestroy {
 
   // ── Handlers de cambio ───────────────────────────────────────
 
-  onEspecieChange(v: string): void   { this.idEspecie.set(v);  this.idRaza.set(''); this.loadRazas(v); this.triggerChange(); }
+  onEspecieChange(v: string): void {
+    if (v === OTHER_SPECIES_TRIGGER) {
+      this.especieSelectValue.set(OTHER_SPECIES_TRIGGER);
+      queueMicrotask(() => this.especieSelectValue.set(this.idEspecie()));
+      this.isOtherSpeciesModalOpen.set(true);
+      return;
+    }
+    this.idEspecie.set(v);
+    this.especieSelectValue.set(v);
+    this.idRaza.set('');
+    this.loadRazas(v);
+    this.triggerChange();
+  }
+
+  onOtherSpeciesPicked(especie: Especie): void {
+    const isGeneric = /^otros?$/i.test(especie.nombre.trim());
+    const val = isGeneric ? 'otros' : especie.id_especie;
+    this.idEspecie.set(val);
+    this.especieSelectValue.set(val);
+    this.idRaza.set('');
+    this.loadRazas(isGeneric ? '' : especie.id_especie);
+    this.triggerChange();
+  }
   onRazaChange(v: string): void      { this.idRaza.set(v);     this.triggerChange(); }
   onSearchChange(v: string): void    { this.search.set(v);     this.triggerChange(); }
   onRewardChange(v: boolean): void   { this.withReward.set(v); this.triggerChange(); }

@@ -64,14 +64,15 @@ export class PetsCarouselComponent implements AfterViewInit, OnDestroy {
   /** Mascotas filtradas según la especie seleccionada */
   readonly filteredPets = computed<PetCardModel[]>(() => {
     const list = this.pets();
-    const species = this.activeSpecies();
+    const species = this.activeSpecies().toLowerCase().trim();
     if (species === 'todos') return list;
 
     return list.filter((pet) => {
       const tipo = (pet.tipo ?? '').toLowerCase();
       if (species === 'perro') return tipo.includes('perro');
       if (species === 'gato') return tipo.includes('gato');
-      return !tipo.includes('perro') && !tipo.includes('gato');
+      if (species === 'otro') return !tipo.includes('perro') && !tipo.includes('gato');
+      return tipo.includes(species);
     });
   });
 

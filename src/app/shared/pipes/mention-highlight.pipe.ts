@@ -1,5 +1,6 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { MENTIONS_ENABLED } from '../../core/services/mention.service';
 
 @Pipe({
   name: 'mentionHighlight',
@@ -13,6 +14,11 @@ export class MentionHighlightPipe implements PipeTransform {
 
     // 1. Escapamos primero cualquier carácter HTML para prevenir Stored XSS
     const escaped = this.escapeHtml(value);
+
+    // Si las menciones están ocultas, devolvemos el texto limpio sin resaltado
+    if (!MENTIONS_ENABLED) {
+      return this.sanitizer.bypassSecurityTrustHtml(escaped.replace(/\u200B/g, ''));
+    }
 
     // 2. Solo resaltamos menciones que tengan el delimitador invisible \u200B
     // Esto garantiza que la mención fue seleccionada del typeahead y no es solo texto aleatorio.

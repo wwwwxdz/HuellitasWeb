@@ -1,7 +1,7 @@
 import {
   Directive, ElementRef, inject, input, output, OnDestroy, HostListener
 } from '@angular/core';
-import { MentionService } from '../../core/services/mention.service';
+import { MentionService, MENTIONS_ENABLED } from '../../core/services/mention.service';
 import { UsuarioMencion } from '../../core/models/user.model';
 import { MentionUtils } from '../../core/utils/mention.utils';
 
@@ -24,6 +24,7 @@ export class MentionInputDirective implements OnDestroy {
 
   @HostListener('input', ['$event'])
   onInput(event: Event) {
+    if (!MENTIONS_ENABLED) return;
     const el = this.el.nativeElement;
     const text = el.value;
     const cursorPos = el.selectionStart ?? text.length;

@@ -4,6 +4,7 @@ export interface User {
   email: string;
   telefono?: string;
   foto_perfil?: string | null;
+  foto_portada?: string | null;
   bio?: string | null;
   id_role?: string;
   esta_baneado: boolean;

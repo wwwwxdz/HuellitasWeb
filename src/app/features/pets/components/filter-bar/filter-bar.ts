@@ -1,12 +1,13 @@
-import { Component, input, model, output, inject, computed } from '@angular/core';
+import { Component, input, model, output, inject, computed, signal } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Especie } from '../../../../core/models/pet.model';
 import { Select, SelectOption } from '../../../../shared/components/select/select';
+import { OtherSpeciesModalComponent } from '../../../../shared/components/other-species-modal/other-species-modal';
 
 @Component({
   selector: 'app-filter-bar',
   standalone: true,
-  imports: [Select],
+  imports: [Select, OtherSpeciesModalComponent],
   templateUrl: './filter-bar.html',
   styleUrl: './filter-bar.scss'
 })
@@ -24,26 +25,82 @@ export class FilterBar {
   withReward = model<boolean>(false);
   radio = model<number>(0);
 
-  // Computed para buscar IDs de Perro y Gato a partir de especies
-  idPerro = computed(() => {
-    const list = this.especies();
-    const p = list.find(e => 
-      e.nombre.toLowerCase().includes('perro') || 
-      e.nombre.toLowerCase().includes('can') || 
-      e.nombre.toLowerCase().includes('dog')
+  // Computed para buscar especies Perro y Gato (ID e icono_url)
+  private readonly especiePerro = computed(() =>
+    this.especies().find((e) => {
+      const n = e.nombre.toLowerCase();
+      return n.includes('perro') || n.includes('can') || n.includes('dog');
+    }) ?? null,
+  );
+
+  private readonly especieGato = computed(() =>
+    this.especies().find((e) => {
+      const n = e.nombre.toLowerCase();
+      return n.includes('gato') || n.includes('felin') || n.includes('cat');
+    }) ?? null,
+  );
+
+  idPerro = computed(() => this.especiePerro()?.id_especie ?? null);
+  iconoPerro = computed(() => this.especiePerro()?.icono_url || null);
+
+  idGato = computed(() => this.especieGato()?.id_especie ?? null);
+  iconoGato = computed(() => this.especieGato()?.icono_url || null);
+
+  readonly isOtherSpeciesModalOpen = signal<boolean>(false);
+
+  private isMainSpecies(e: Especie): boolean {
+    const n = e.nombre.toLowerCase().trim();
+    return (
+      n.includes('perro') ||
+      n.includes('can') ||
+      n.includes('dog') ||
+      n.includes('gato') ||
+      n.includes('felin') ||
+      n.includes('cat')
     );
-    return p ? p.id_especie : null;
+  }
+
+  readonly otherSpeciesList = computed<Especie[]>(() => {
+    const list = this.especies().filter((e) => !this.isMainSpecies(e));
+    return [...list].sort((a, b) => {
+      const aGeneric = /^otros?$/i.test(a.nombre.trim()) ? 1 : 0;
+      const bGeneric = /^otros?$/i.test(b.nombre.trim()) ? 1 : 0;
+      if (aGeneric !== bGeneric) return aGeneric - bGeneric;
+      return a.nombre.localeCompare(b.nombre, 'es');
+    });
   });
 
-  idGato = computed(() => {
-    const list = this.especies();
-    const g = list.find(e => 
-      e.nombre.toLowerCase().includes('gato') || 
-      e.nombre.toLowerCase().includes('felin') || 
-      e.nombre.toLowerCase().includes('cat')
-    );
-    return g ? g.id_especie : null;
+  readonly selectedOtherSpecies = computed<Especie | null>(() => {
+    const id = this.selectedEspecieId();
+    if (!id || id === 'otros') return null;
+    return this.otherSpeciesList().find((e) => e.id_especie === id) ?? null;
   });
+
+  readonly isOtrosActive = computed<boolean>(
+    () => this.selectedEspecieId() === 'otros' || this.selectedOtherSpecies() !== null,
+  );
+
+  readonly iconoOtros = computed<string>(() => {
+    const selected = this.selectedOtherSpecies();
+    if (selected?.icono_url) return selected.icono_url;
+    const generic = this.otherSpeciesList().find((e) => /^otros?$/i.test(e.nombre.trim()));
+    return generic?.icono_url || '/icons/HuellaIcon.svg';
+  });
+
+  onOtrosClick(): void {
+    const others = this.otherSpeciesList();
+    const hasSpecific = others.some((e) => !/^otros?$/i.test(e.nombre.trim()));
+    if (hasSpecific || others.length > 1) {
+      this.isOtherSpeciesModalOpen.set(true);
+      return;
+    }
+    this.selectEspecie('otros');
+  }
+
+  onOtherSpeciesPicked(especie: Especie): void {
+    const isGeneric = /^otros?$/i.test(especie.nombre.trim());
+    this.selectEspecie(isGeneric ? 'otros' : especie.id_especie);
+  }
 
   // Evento para abrir el modal del mapa
   openMap = output<void>();

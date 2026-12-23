@@ -19,7 +19,7 @@ export class CloudinaryService {
    */
   private compressImage(file: File, maxWidth = 1200, maxHeight = 1200, quality = 0.82): Promise<Blob> {
     return new Promise((resolve, reject) => {
-      if (!file.type.startsWith('image/')) {
+      if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
         return resolve(file);
       }
 
@@ -86,16 +86,18 @@ export class CloudinaryService {
   async uploadImage(file: File, carpeta = 'perfiles'): Promise<string> {
     const formData = new FormData();
     
-    // Comprimir imagen en el cliente de forma asíncrona (WebP 82% / máx 1200px)
+    // Comprimir imagen en el cliente (WebP 82% / máx 1200px), excepto SVG que se sube original
     let fileToUpload: Blob = file;
     let uploadName = file.name;
-    try {
-      fileToUpload = await this.compressImage(file, 1200, 1200, 0.82);
-      if (fileToUpload.type === 'image/webp') {
-        uploadName = file.name.replace(/\.[^.]+$/, '') + '.webp';
+    if (file.type !== 'image/svg+xml') {
+      try {
+        fileToUpload = await this.compressImage(file, 1200, 1200, 0.82);
+        if (fileToUpload.type === 'image/webp') {
+          uploadName = file.name.replace(/\.[^.]+$/, '') + '.webp';
+        }
+      } catch (err) {
+        console.warn('No se pudo comprimir la imagen en el cliente, subiendo original:', err);
       }
-    } catch (err) {
-      console.warn('No se pudo comprimir la imagen en el cliente, subiendo original:', err);
     }
 
     formData.append('file', fileToUpload, uploadName);

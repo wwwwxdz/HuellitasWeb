@@ -8,6 +8,7 @@ import { PaginationComponent } from '../../shared/components/pagination/paginati
 import { InputComponent } from '../../shared/components/input/input';
 import { Select, SelectOption } from '../../shared/components/select/select';
 import { LabelComponent } from '../../shared/components/label/label';
+import { OtherSpeciesModalComponent } from '../../shared/components/other-species-modal/other-species-modal';
 import { PetService } from '../../core/services/pet.service';
 import { PetCardModel, Especie, GetReportesFilters } from '../../core/models/pet.model';
 
@@ -30,6 +31,7 @@ const PAGE_SIZE = 12;
     InputComponent,
     Select,
     LabelComponent,
+    OtherSpeciesModalComponent,
   ],
   templateUrl: './adoptions.html',
   styleUrl: './adoptions.scss',
@@ -49,11 +51,62 @@ export class AdoptionsComponent implements OnInit, OnDestroy {
 
   // Filtros
   readonly isMobileFiltersOpen = signal<boolean>(false);
+  readonly isOtherSpeciesModalOpen = signal<boolean>(false);
   readonly selectedEspecieId = signal<string>('');
   readonly selectedGender = signal<GenderFilter>('todos');
   readonly selectedOrder = signal<OrderFilter>('desc');
   readonly searchInput = signal<string>('');
   readonly debouncedSearch = signal<string>('');
+
+  private isMainSpecies(e: Especie): boolean {
+    const n = e.nombre.toLowerCase().trim();
+    return (
+      n.includes('perro') ||
+      n.includes('can') ||
+      n.includes('dog') ||
+      n.includes('gato') ||
+      n.includes('felin') ||
+      n.includes('cat')
+    );
+  }
+
+  readonly especiePerro = computed<Especie | null>(
+    () =>
+      this.especies().find((e) => {
+        const n = e.nombre.toLowerCase();
+        return n.includes('perro') || n.includes('can') || n.includes('dog');
+      }) ?? null,
+  );
+
+  readonly especieGato = computed<Especie | null>(
+    () =>
+      this.especies().find((e) => {
+        const n = e.nombre.toLowerCase();
+        return n.includes('gato') || n.includes('felin') || n.includes('cat');
+      }) ?? null,
+  );
+
+  /** Especies secundarias mostradas al abrir el modal "Otros" */
+  readonly otherSpeciesList = computed<Especie[]>(() => {
+    const list = this.especies().filter((e) => !this.isMainSpecies(e));
+    return [...list].sort((a, b) => {
+      const aGeneric = /^otros?$/i.test(a.nombre.trim()) ? 1 : 0;
+      const bGeneric = /^otros?$/i.test(b.nombre.trim()) ? 1 : 0;
+      if (aGeneric !== bGeneric) return aGeneric - bGeneric;
+      return a.nombre.localeCompare(b.nombre, 'es');
+    });
+  });
+
+  readonly selectedOtherSpecies = computed<Especie | null>(() => {
+    const id = this.selectedEspecieId();
+    if (!id) return null;
+    return this.otherSpeciesList().find((e) => e.id_especie === id) ?? null;
+  });
+
+  readonly otrosDefaultIcon = computed<string>(() => {
+    const generic = this.otherSpeciesList().find((e) => /^otros?$/i.test(e.nombre.trim()));
+    return generic?.icono_url || '/icons/HuellaIcon.svg';
+  });
 
   readonly activeFiltersCount = computed<number>(() => {
     let count = 0;
@@ -127,6 +180,24 @@ export class AdoptionsComponent implements OnInit, OnDestroy {
 
   selectEspecie(id: string): void {
     this.selectedEspecieId.set(this.selectedEspecieId() === id ? '' : id);
+  }
+
+  openOtherSpeciesModal(): void {
+    const others = this.otherSpeciesList();
+    const hasSpecific = others.some((e) => !/^otros?$/i.test(e.nombre.trim()));
+    if (hasSpecific || others.length > 1) {
+      this.isOtherSpeciesModalOpen.set(true);
+    } else if (others.length === 1) {
+      this.selectEspecie(others[0].id_especie);
+    }
+  }
+
+  onOtherSpeciesPicked(especie: Especie): void {
+    this.selectedEspecieId.set(especie.id_especie);
+  }
+
+  isSvgUrl(url?: string | null): boolean {
+    return !!url && /\.svg(\?|#|$)/i.test(url);
   }
 
   selectGender(gender: GenderFilter): void {

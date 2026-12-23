@@ -99,6 +99,7 @@ export class PerfilComponent implements OnInit {
 
   isLoading = signal<boolean>(false);
   isUploadingAvatar = signal<boolean>(false);
+  isUploadingCover = signal<boolean>(false);
   isCropperOpen = signal<boolean>(false);
   pendingAvatarFile = signal<File | null>(null);
 
@@ -292,6 +293,38 @@ export class PerfilComponent implements OnInit {
       alert(err.message || 'Hubo un error al actualizar la foto de perfil.');
     } finally {
       this.isUploadingAvatar.set(false);
+    }
+  }
+
+  async onCoverSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Por favor selecciona una imagen válida.');
+      return;
+    }
+
+    const user = this.usuario();
+    if (!user || !user.id_usuario) return;
+
+    this.isUploadingCover.set(true);
+
+    try {
+      const secureUrl = await this.cloudinaryService.uploadImage(
+        file,
+        `usuarios/${user.id_usuario}/portada`,
+      );
+      await this.userService.updateUsuario(user.id_usuario, { foto_portada: secureUrl });
+
+      this.perfilUsuario.update((u) => (u ? { ...u, foto_portada: secureUrl } : u));
+    } catch (err: any) {
+      console.error('Error al actualizar portada:', err);
+      alert(err.message || 'Hubo un error al actualizar la foto de portada.');
+    } finally {
+      this.isUploadingCover.set(false);
     }
   }
 

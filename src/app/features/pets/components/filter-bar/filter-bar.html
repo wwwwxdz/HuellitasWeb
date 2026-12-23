@@ -18,7 +18,14 @@
       [disabled]="idGato() === null"
       (click)="selectEspecie(idGato() || '')"
     >
-      @if (idGato() !== null && getEspecieSvg('gato'); as svg) {
+      @if (iconoGato(); as iconUrl) {
+        <span
+          class="species-icon-mask"
+          aria-hidden="true"
+          style="width: 1.6rem; height: 1.6rem; display: inline-block; margin-right: 4px; flex-shrink: 0; background-color: currentColor; -webkit-mask: var(--icon-url) no-repeat center / contain; mask: var(--icon-url) no-repeat center / contain;"
+          [style.--icon-url]="'url(' + iconUrl + ')'"
+        ></span>
+      } @else if (idGato() !== null && getEspecieSvg('gato'); as svg) {
         <span class="species-svg-icon" [innerHTML]="svg" style="margin-right: 6px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex-shrink: 0;"></span>
       } @else {
         <i class="material-icons notranslate" style="font-size: 1.15rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; margin-right: 4px;">pets</i>
@@ -33,7 +40,14 @@
       [disabled]="idPerro() === null"
       (click)="selectEspecie(idPerro() || '')"
     >
-      @if (idPerro() !== null && getEspecieSvg('perro'); as svg) {
+      @if (iconoPerro(); as iconUrl) {
+        <span
+          class="species-icon-mask"
+          aria-hidden="true"
+          style="width: 1.6rem; height: 1.6rem; display: inline-block; margin-right: 4px; flex-shrink: 0; background-color: currentColor; -webkit-mask: var(--icon-url) no-repeat center / contain; mask: var(--icon-url) no-repeat center / contain;"
+          [style.--icon-url]="'url(' + iconUrl + ')'"
+        ></span>
+      } @else if (idPerro() !== null && getEspecieSvg('perro'); as svg) {
         <span class="species-svg-icon" [innerHTML]="svg" style="margin-right: 6px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex-shrink: 0;"></span>
       } @else {
         <i class="material-icons notranslate" style="font-size: 1.15rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; margin-right: 4px;">pets</i>
@@ -44,11 +58,16 @@
     <button
       id="cat-otros"
       class="cat-pill"
-      [class.active]="selectedEspecieId() === 'otros'"
-      (click)="selectEspecie('otros')"
+      [class.active]="isOtrosActive()"
+      (click)="onOtrosClick()"
     >
-      <i class="material-icons notranslate" style="font-size: 1.15rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; margin-right: 4px;">pets</i>
-      <span>Otros</span>
+      <span
+        class="species-icon-mask"
+        aria-hidden="true"
+        style="width: 1.6rem; height: 1.6rem; display: inline-block; margin-right: 4px; flex-shrink: 0; background-color: currentColor; -webkit-mask: var(--icon-url) no-repeat center / contain; mask: var(--icon-url) no-repeat center / contain;"
+        [style.--icon-url]="'url(' + iconoOtros() + ')'"
+      ></span>
+      <span>{{ selectedOtherSpecies()?.nombre || 'Otros' }}</span>
     </button>
   </div>
 
@@ -106,3 +125,10 @@
     </div>
   </div>
 </div>
+
+<app-other-species-modal
+  [(isOpen)]="isOtherSpeciesModalOpen"
+  [species]="otherSpeciesList()"
+  [selectedId]="selectedEspecieId()"
+  (speciesSelected)="onOtherSpeciesPicked($event)"
+></app-other-species-modal>

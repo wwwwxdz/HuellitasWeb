@@ -41,9 +41,39 @@
       <!-- ══ HEADER PRINCIPAL DE PERFIL ══════════════════════════ -->
       @if (perfilUsuario(); as user) {
         <section class="profile-header-card">
-          <!-- Banner de fondo decorativo -->
-          <div class="profile-banner">
+          <!-- Banner de fondo decorativo / Portada -->
+          <div
+            class="profile-banner"
+            [class.has-cover]="!!user.foto_portada"
+            [style.background-image]="user.foto_portada ? 'url(' + user.foto_portada + ')' : null"
+          >
             <div class="banner-overlay"></div>
+
+            @if (esPerfilPropio()) {
+              <button
+                type="button"
+                class="banner-edit-btn"
+                [disabled]="isUploadingCover()"
+                (click)="coverInput.click()"
+                title="Cambiar foto de portada"
+              >
+                @if (isUploadingCover()) {
+                  <i class="material-icons loading-spin" aria-hidden="true">sync</i>
+                  <span>Subiendo...</span>
+                } @else {
+                  <i class="material-icons" aria-hidden="true">photo_camera</i>
+                  <span>{{ user.foto_portada ? 'Cambiar portada' : 'Agregar portada' }}</span>
+                }
+              </button>
+
+              <input
+                type="file"
+                #coverInput
+                (change)="onCoverSelected($event)"
+                accept="image/*"
+                style="display: none;"
+              />
+            }
           </div>
 
           <!-- Fila de Avatar y Botón de Acción -->

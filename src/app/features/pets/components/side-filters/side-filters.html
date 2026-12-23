@@ -46,7 +46,7 @@
     } @else {
       <app-select
         id="filter-species"
-        [value]="idEspecie()"
+        [value]="especieSelectValue()"
         (valueChange)="onEspecieChange($event)"
         placeholder="Todos los animales"
         [options]="especieOptions()"
@@ -169,3 +169,10 @@
   </div>
 
 </aside>
+
+<app-other-species-modal
+  [(isOpen)]="isOtherSpeciesModalOpen"
+  [species]="otherSpeciesList()"
+  [selectedId]="idEspecie()"
+  (speciesSelected)="onOtherSpeciesPicked($event)"
+></app-other-species-modal>

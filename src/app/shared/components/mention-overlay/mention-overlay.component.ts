@@ -2,6 +2,7 @@ import { Component, inject, signal, output, HostListener, DestroyRef, effect } f
 
 import { UserService } from '../../../core/services/user.service';
 import { AuthService } from '../../../core/auth/auth.service';
+import { MENTIONS_ENABLED } from '../../../core/services/mention.service';
 import { UsuarioMencion } from '../../../core/models/user.model';
 import { Subject, finalize, debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -151,6 +152,10 @@ export class MentionOverlayComponent {
 
     // Reaccionar a cambios de query y show usando effect
     effect(() => {
+      if (!MENTIONS_ENABLED) {
+        this.users.set([]);
+        return;
+      }
       const q = this.query();
       const isActive = this.show();
       if (isActive) {

@@ -80,7 +80,7 @@
           ></app-input>
         </div>
 
-        <!-- Especie -->
+        <!-- Especie (solo Todas, Perro, Gato y Otros -> modal) -->
         <div class="filter-group">
           <span class="filter-label">Especie</span>
           <div class="species-chips" role="group" aria-label="Filtrar por especie">
@@ -92,14 +92,88 @@
             >
               Todas
             </button>
-            @for (esp of especies(); track esp.id_especie) {
+
+            @if (especiePerro(); as perro) {
               <button
                 type="button"
                 class="species-chip"
-                [class.active]="selectedEspecieId() === esp.id_especie"
-                (click)="selectEspecie(esp.id_especie)"
+                [class.active]="selectedEspecieId() === perro.id_especie"
+                (click)="selectEspecie(perro.id_especie)"
               >
-                {{ esp.nombre }}
+                @let perroIcon = perro.icono_url || '/icons/perroIcon.svg';
+                @if (isSvgUrl(perroIcon)) {
+                  <span
+                    class="species-chip__icon"
+                    [style.--icon-url]="'url(' + perroIcon + ')'"
+                    aria-hidden="true"
+                  ></span>
+                } @else {
+                  <img
+                    [src]="perroIcon"
+                    alt=""
+                    class="species-chip__icon-img"
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                }
+                <span>{{ perro.nombre }}</span>
+              </button>
+            }
+
+            @if (especieGato(); as gato) {
+              <button
+                type="button"
+                class="species-chip"
+                [class.active]="selectedEspecieId() === gato.id_especie"
+                (click)="selectEspecie(gato.id_especie)"
+              >
+                @let gatoIcon = gato.icono_url || '/icons/gatoIcon.svg';
+                @if (isSvgUrl(gatoIcon)) {
+                  <span
+                    class="species-chip__icon"
+                    [style.--icon-url]="'url(' + gatoIcon + ')'"
+                    aria-hidden="true"
+                  ></span>
+                } @else {
+                  <img
+                    [src]="gatoIcon"
+                    alt=""
+                    class="species-chip__icon-img"
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                }
+                <span>{{ gato.nombre }}</span>
+              </button>
+            }
+
+            @if (otherSpeciesList().length > 0) {
+              <button
+                type="button"
+                class="species-chip"
+                [class.active]="selectedOtherSpecies() !== null"
+                (click)="openOtherSpeciesModal()"
+              >
+                @let otherIcon = selectedOtherSpecies()?.icono_url || otrosDefaultIcon();
+                @if (isSvgUrl(otherIcon)) {
+                  <span
+                    class="species-chip__icon"
+                    [style.--icon-url]="'url(' + otherIcon + ')'"
+                    aria-hidden="true"
+                  ></span>
+                } @else {
+                  <img
+                    [src]="otherIcon"
+                    alt=""
+                    class="species-chip__icon-img"
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                }
+                <span>{{ selectedOtherSpecies()?.nombre || 'Otros' }}</span>
               </button>
             }
           </div>
@@ -216,5 +290,12 @@
     </div>
   </div>
 </main>
+
+<app-other-species-modal
+  [(isOpen)]="isOtherSpeciesModalOpen"
+  [species]="otherSpeciesList()"
+  [selectedId]="selectedEspecieId()"
+  (speciesSelected)="onOtherSpeciesPicked($event)"
+></app-other-species-modal>
 
 <app-footer></app-footer>

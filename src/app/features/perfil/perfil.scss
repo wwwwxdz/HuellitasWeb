@@ -176,10 +176,79 @@
     height: 13rem;
   }
 
+  &.has-cover {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
   .banner-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(17, 21, 0, 0.1) 0%, rgba(17, 21, 0, 0.42) 100%);
+  }
+
+  .banner-edit-btn {
+    position: absolute;
+    right: 1.6rem;
+    bottom: 1.4rem;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--BorderRadius-Circular);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(17, 21, 0, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(17, 21, 0, 0.28);
+    @include text-caption-1-strong(var(--NeutralForegroundOnBrand-Rest));
+    font-family: $font-main;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    .material-icons {
+      font-size: 1.8rem;
+      color: $brand-02-100;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--BrandBackground4-Rest);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(229, 119, 0, 0.34);
+
+      .material-icons {
+        color: var(--NeutralForegroundOnBrand-Rest);
+        transform: scale(1.08);
+      }
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    @include mobile {
+      right: 1.2rem;
+      bottom: 1.2rem;
+      padding: 0.85rem;
+
+      span {
+        display: none;
+      }
+    }
   }
 }
 

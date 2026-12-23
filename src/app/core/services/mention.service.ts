@@ -3,6 +3,12 @@ import { DOCUMENT } from '@angular/common';
 import { UsuarioMencion } from '../models/user.model';
 import { MentionOverlayComponent } from '../../shared/components/mention-overlay/mention-overlay.component';
 
+/**
+ * Feature flag global para el sistema de menciones (@usuario).
+ * Cambiar a `true` para reactivar el typeahead, overlay y resaltado en toda la app.
+ */
+export const MENTIONS_ENABLED = false;
+
 export interface MentionAnchor {
   rect: DOMRect;
 }
@@ -26,6 +32,7 @@ export class MentionService {
     onSelect: (user: UsuarioMencion) => void,
     onDismiss?: () => void
   ) {
+    if (!MENTIONS_ENABLED) return;
     this._currentRect = anchor.rect;
 
     // Si ya hay un overlay abierto, solo actualiza la query y reposiciona
@@ -82,6 +89,7 @@ export class MentionService {
   }
 
   updateQuery(query: string, anchor?: MentionAnchor) {
+    if (!MENTIONS_ENABLED) return;
     if (anchor) this._currentRect = anchor.rect;
     if (this.overlayRef) {
       this.overlayRef.instance.query.set(query);

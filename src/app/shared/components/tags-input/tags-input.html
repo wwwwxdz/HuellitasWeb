@@ -22,7 +22,7 @@
         [placeholder]="tags().length === 0 ? placeholder() : 'Añadir otra...'"
         [disabled]="isLimitReached()"
         [ngModel]="query()"
-        (ngModelChange)="query.set($event)"
+        (ngModelChange)="onQueryChange($event, tagInput)"
         (focus)="isFocused.set(true)"
         (blur)="isFocused.set(false)"
         (keydown)="onKeyDown($event, tagInput)"

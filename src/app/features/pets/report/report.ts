@@ -23,6 +23,9 @@ import { AnalyticsService } from '../../../core/services/analytics.service';
 import { ButtonComponent } from '../../../shared/components/button/button';
 import { PetCardBadgeComponent } from '../../../shared/components/pet-card-badge/pet-card-badge';
 import { TagsInputComponent } from '../../../shared/components/tags-input/tags-input';
+import { OtherSpeciesModalComponent } from '../../../shared/components/other-species-modal/other-species-modal';
+
+const OTHER_SPECIES_TRIGGER = '__otros__';
 
 @Component({
   selector: 'app-report-page',
@@ -43,6 +46,7 @@ import { TagsInputComponent } from '../../../shared/components/tags-input/tags-i
     ButtonComponent,
     PetCardBadgeComponent,
     TagsInputComponent,
+    OtherSpeciesModalComponent,
   ],
   templateUrl: './report.html',
   styleUrl: './report.scss',
@@ -127,6 +131,78 @@ export class ReportComponent implements OnInit {
   especies = signal<Especie[]>([]);
   razas = signal<Raza[]>([]);
   coloresList = signal<Color[]>([]);
+  isOtherSpeciesModalOpen = signal<boolean>(false);
+
+  private isMainSpecies(e: Especie): boolean {
+    const n = e.nombre.toLowerCase().trim();
+    return n.includes('perro') || n.includes('can') || n.includes('dog') ||
+      n.includes('gato') || n.includes('felin') || n.includes('cat');
+  }
+
+  /** Especies secundarias que aparecen al abrir el modal "Otros" */
+  readonly otherSpeciesList = computed<Especie[]>(() => {
+    const list = this.especies().filter((e) => !this.isMainSpecies(e));
+    // Poner registros genéricos ("Otro" / "Otros") al final de la lista
+    return [...list].sort((a, b) => {
+      const aGeneric = /^otros?$/i.test(a.nombre.trim()) ? 1 : 0;
+      const bGeneric = /^otros?$/i.test(b.nombre.trim()) ? 1 : 0;
+      if (aGeneric !== bGeneric) return aGeneric - bGeneric;
+      return a.nombre.localeCompare(b.nombre, 'es');
+    });
+  });
+
+  /** Opciones del select principal: solo Perro, Gato y Otros (+ la especie secundaria elegida si aplica) */
+  readonly mainSpeciesOptions = computed<SelectOption[]>(() => {
+    const list = this.especies();
+    const opts: SelectOption[] = [];
+
+    const perro = list.find((e) => {
+      const n = e.nombre.toLowerCase();
+      return n.includes('perro') || n.includes('can') || n.includes('dog');
+    });
+    const gato = list.find((e) => {
+      const n = e.nombre.toLowerCase();
+      return n.includes('gato') || n.includes('felin') || n.includes('cat');
+    });
+
+    if (perro) {
+      opts.push({
+        value: perro.id_especie,
+        label: perro.nombre,
+        iconUrl: perro.icono_url || '/icons/perroIcon.svg',
+      });
+    }
+
+    if (gato) {
+      opts.push({
+        value: gato.id_especie,
+        label: gato.nombre,
+        iconUrl: gato.icono_url || '/icons/gatoIcon.svg',
+      });
+    }
+
+    // Si ya seleccionó una especie secundaria desde el modal, mostrarla como seleccionada
+    const selectedId = this.selectedEspecieId();
+    const selectedOther = this.otherSpeciesList().find((e) => e.id_especie === selectedId);
+    if (selectedOther) {
+      opts.push({
+        value: selectedOther.id_especie,
+        label: selectedOther.nombre,
+        iconUrl: selectedOther.icono_url || '/icons/HuellaIcon.svg',
+      });
+    }
+
+    if (this.otherSpeciesList().length > 0) {
+      const otrosIcon = this.otherSpeciesList().find((e) => /^otros?$/i.test(e.nombre.trim()))?.icono_url;
+      opts.push({
+        value: OTHER_SPECIES_TRIGGER,
+        label: selectedOther ? 'Cambiar otra especie...' : 'Otros',
+        iconUrl: otrosIcon || '/icons/HuellaIcon.svg',
+      });
+    }
+
+    return opts;
+  });
 
   readonly sexoOptions: SelectOption[] = [
     { value: 'M', label: 'Macho' },
@@ -162,6 +238,7 @@ export class ReportComponent implements OnInit {
 
   // --- Datos del Paso 1 ---
   selectedEspecieId = signal<string>('');
+  especieSelectValue = signal<string>('');
   selectedRazaId = signal<string>('');
   nombre = signal<string>('');
   estado = signal<number>(2); // 2 = Perdido (defecto), 1 = Encontrado, 3 = Avistado
@@ -286,6 +363,26 @@ export class ReportComponent implements OnInit {
         },
       );
     }
+  }
+
+  // Manejar selección en el select principal de Especie
+  onEspecieSelectChange(value: string): void {
+    if (value === OTHER_SPECIES_TRIGGER) {
+      this.especieSelectValue.set(OTHER_SPECIES_TRIGGER);
+      queueMicrotask(() => this.especieSelectValue.set(this.selectedEspecieId()));
+      this.isOtherSpeciesModalOpen.set(true);
+      return;
+    }
+    this.selectedEspecieId.set(value);
+    this.especieSelectValue.set(value);
+    void this.onEspecieChange(value);
+  }
+
+  // Manejar selección desde el modal "Otras especies"
+  onOtherSpeciesPicked(especie: Especie): void {
+    this.selectedEspecieId.set(especie.id_especie);
+    this.especieSelectValue.set(especie.id_especie);
+    void this.onEspecieChange(especie.id_especie);
   }
 
   // Cargar razas asociadas a la especie seleccionada

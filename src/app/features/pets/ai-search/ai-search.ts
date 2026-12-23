@@ -59,7 +59,11 @@ export class AiSearchComponent implements OnInit {
 
   especies = signal<Especie[]>([]);
   readonly especieOptions = computed<SelectOption[]>(() =>
-    this.especies().map((esp) => ({ value: esp.id_especie, label: esp.nombre })),
+    this.especies().map((esp) => ({
+      value: esp.id_especie,
+      label: esp.nombre,
+      ...(esp.icono_url ? { iconUrl: esp.icono_url } : {}),
+    })),
   );
   cuota = signal<CuotaIA | null>(null);
 

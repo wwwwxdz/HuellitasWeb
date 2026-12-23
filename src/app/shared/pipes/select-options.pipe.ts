@@ -7,6 +7,7 @@ export interface SelectOptionsConfig<T = any> {
   valueKey?: keyof T | string;
   labelKey?: keyof T | string;
   hexKey?: keyof T | string;
+  iconKey?: keyof T | string;
   capitalize?: CapitalizeMode | boolean;
 }
 
@@ -53,12 +54,14 @@ export function toSelectOptions<T = any>(
   let valueKey: string | undefined;
   let labelKey: string | undefined;
   let hexKey: string | undefined;
+  let iconKey: string | undefined;
   let capitalize: CapitalizeMode | boolean = capitalizeMode;
 
   if (typeof configOrValueKey === 'object' && configOrValueKey !== null) {
     valueKey = configOrValueKey.valueKey as string;
     labelKey = configOrValueKey.labelKey as string;
     hexKey = configOrValueKey.hexKey as string;
+    iconKey = configOrValueKey.iconKey as string;
     capitalize = configOrValueKey.capitalize ?? capitalizeMode;
   } else if (typeof configOrValueKey === 'string') {
     valueKey = configOrValueKey;
@@ -82,20 +85,24 @@ export function toSelectOptions<T = any>(
 
     // Caso B: Claves explícitas
     if (valueKey && labelKey) {
+      const resolvedIcon = iconKey ? obj[iconKey] : (obj['icono_url'] || obj['iconUrl']);
       acc.push({
         value: String(obj[valueKey] ?? ''),
         label: formatOptionLabel(String(obj[labelKey] ?? ''), capitalize),
-        ...(hexKey && obj[hexKey] ? { hex: String(obj[hexKey]) } : {})
+        ...(hexKey && obj[hexKey] ? { hex: String(obj[hexKey]) } : {}),
+        ...(resolvedIcon ? { iconUrl: String(resolvedIcon) } : {}),
       });
       return acc;
     }
 
     // Caso C: Si ya cumple la interfaz SelectOption
     if ('value' in obj && 'label' in obj) {
+      const resolvedIcon = obj['iconUrl'] || obj['icono_url'];
       acc.push({
         value: String(obj['value'] ?? ''),
         label: formatOptionLabel(String(obj['label'] ?? ''), capitalize),
-        ...(obj['hex'] ? { hex: String(obj['hex']) } : {})
+        ...(obj['hex'] ? { hex: String(obj['hex']) } : {}),
+        ...(resolvedIcon ? { iconUrl: String(resolvedIcon) } : {}),
       });
       return acc;
     }
@@ -129,11 +136,13 @@ export function toSelectOptions<T = any>(
       inferredValue;
 
     const inferredHex = hexKey ? obj[hexKey] : (obj['hex'] || obj['color_hex']);
+    const inferredIcon = iconKey ? obj[iconKey] : (obj['icono_url'] || obj['iconUrl']);
 
     acc.push({
       value: String(inferredValue),
       label: formatOptionLabel(String(inferredLabel), capitalize),
-      ...(inferredHex ? { hex: String(inferredHex) } : {})
+      ...(inferredHex ? { hex: String(inferredHex) } : {}),
+      ...(inferredIcon ? { iconUrl: String(inferredIcon) } : {}),
     });
 
     return acc;

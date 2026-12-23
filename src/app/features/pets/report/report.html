@@ -133,9 +133,9 @@
                   <app-label forId="especie" [required]="true">Especie</app-label>
                   <app-select
                     id="especie"
-                    [options]="especies() | appSelectOptions"
-                    [value]="selectedEspecieId()"
-                    (valueChange)="selectedEspecieId.set($event); onEspecieChange($event)"
+                    [options]="mainSpeciesOptions()"
+                    [value]="especieSelectValue()"
+                    (valueChange)="onEspecieSelectChange($event)"
                     placeholder="Seleccionar Especie..."
                   ></app-select>
                 </div>
@@ -764,5 +764,12 @@
 
   </div>
 </div>
+
+<app-other-species-modal
+  [(isOpen)]="isOtherSpeciesModalOpen"
+  [species]="otherSpeciesList()"
+  [selectedId]="selectedEspecieId()"
+  (speciesSelected)="onOtherSpeciesPicked($event)"
+></app-other-species-modal>
 
 <app-footer></app-footer>

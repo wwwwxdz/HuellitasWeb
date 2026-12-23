@@ -4,19 +4,28 @@
   role="tablist"
   aria-label="Filtrar mascotas por especie"
 >
-  @for (option of options; track option.id) {
+  @for (option of options(); track option.id) {
     <button
       type="button"
       class="pet-species-filter__btn"
-      [class.pet-species-filter__btn--active]="activeFilter() === option.id"
+      [class.pet-species-filter__btn--active]="isOptionActive(option.id)"
       role="tab"
-      [attr.aria-selected]="activeFilter() === option.id"
+      [attr.aria-selected]="isOptionActive(option.id)"
       (click)="selectFilter(option.id)"
     >
-      @if (option.icon) {
+      @if (option.iconUrl && !isSvgUrl(option.iconUrl)) {
+        <img
+          [src]="option.iconUrl"
+          alt=""
+          class="pet-species-filter__icon-img"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+      } @else if (option.iconUrl || option.icon) {
         <span
           class="pet-species-filter__icon"
-          [style.--icon-url]="'url(' + option.icon + ')'"
+          [style.--icon-url]="'url(' + (option.iconUrl || option.icon) + ')'"
           aria-hidden="true"
         ></span>
       }
@@ -24,3 +33,10 @@
     </button>
   }
 </div>
+
+<app-other-species-modal
+  [(isOpen)]="isOtherModalOpen"
+  [species]="otherSpeciesList()"
+  [selectedId]="selectedOtherSpecies()?.id_especie || ''"
+  (speciesSelected)="onOtherSpeciesPicked($event)"
+></app-other-species-modal>

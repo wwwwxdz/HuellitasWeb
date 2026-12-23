@@ -1,0 +1,61 @@
+<app-modal
+  [(isOpen)]="isOpen"
+  title="Seleccionar otra especie"
+  size="md"
+  [showFooter]="false"
+  (closed)="onClosed()"
+>
+  <div class="other-species">
+    <p class="other-species__subtitle">
+      Elige la especie de la mascota entre las opciones disponibles.
+    </p>
+
+    @if (species().length > 4) {
+      <div class="other-species__search">
+        <app-input
+          variant="neutral"
+          shape="pill"
+          type="search"
+          placeholder="Buscar especie (ej. Conejo, Ave, Tortuga...)"
+          ariaLabel="Buscar especie"
+          [(value)]="searchQuery"
+        ></app-input>
+      </div>
+    }
+
+    @if (filteredSpecies().length > 0) {
+      <div class="other-species__grid" role="listbox" aria-label="Otras especies">
+        @for (esp of filteredSpecies(); track esp.id_especie) {
+          <button
+            type="button"
+            class="other-species__card"
+            [class.other-species__card--selected]="esp.id_especie === selectedId()"
+            role="option"
+            [attr.aria-selected]="esp.id_especie === selectedId()"
+            (click)="onSelect(esp)"
+          >
+            <div class="other-species__icon-wrap">
+              <img
+                [src]="esp.icono_url || '/icons/HuellaIcon.svg'"
+                alt=""
+                class="other-species__icon"
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <span class="other-species__name">{{ esp.nombre }}</span>
+            @if (esp.id_especie === selectedId()) {
+              <i class="material-icons other-species__check" aria-hidden="true">check_circle</i>
+            }
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="other-species__empty">
+        <i class="material-icons" aria-hidden="true">pets</i>
+        <p>No encontramos especies que coincidan con "{{ searchQuery() }}".</p>
+      </div>
+    }
+  </div>
+</app-modal>

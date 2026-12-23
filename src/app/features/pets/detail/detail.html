@@ -65,8 +65,7 @@
                     [src]="report()!.usuario.foto_perfil || 'assets/images/default-avatar.png'"
                     [alt]="report()!.usuario.nombre || 'Usuario'"
                     class="author-avatar clickable-user"
-                    onerror="this.src = 'assets/images/default-avatar.png'"
-                  />
+                    onerror="this.src = 'assets/images/default-avatar.png'" loading="lazy" decoding="async" />
                 </div>
                 <div class="author-info">
                   <div
@@ -108,8 +107,7 @@
                           'https://ui-avatars.com/api/?name=User&background=576812&color=fff'
                         "
                         alt="Avatar"
-                        class="popover-avatar"
-                      />
+                        class="popover-avatar" loading="lazy" decoding="async" />
                       <div class="popover-user-meta">
                         <span class="popover-name">{{ popoverUser().nombre }}</span>
                         <span class="popover-email">{{
@@ -204,9 +202,41 @@
           </div>
         }
 
+        @if (isReportClosed()) {
+          <div class="resolved-status-banner" role="status">
+            <i class="material-icons" aria-hidden="true">check_circle</i>
+            <div>
+              <strong>
+                {{
+                  report()!.estado === 6
+                    ? '¡Esta mascota ya encontró un hogar!'
+                    : '¡Final feliz! Esta mascota ya fue reunida con su familia'
+                }}
+              </strong>
+              <span>Esta publicación fue cerrada por su responsable.</span>
+            </div>
+          </div>
+        } @else if (isOwnReport() && resolutionAction(); as action) {
+          <div class="owner-resolve-banner">
+            <div class="owner-resolve-banner__copy">
+              <strong>{{ action.question }}</strong>
+              <span>{{ action.helperText }}</span>
+            </div>
+            <app-button
+              variant="primary"
+              shape="pill"
+              size="md"
+              icon="check_circle"
+              (btnClick)="openResolveModal()"
+            >
+              {{ action.buttonLabel }}
+            </app-button>
+          </div>
+        }
+
         <!-- ACCIONES PRINCIPALES -->
         <div class="hero-actions-container">
-          @if (!isOwnReport()) {
+          @if (!isOwnReport() && !isReportClosed()) {
             <app-button
               variant="primary"
               shape="pill"
@@ -228,7 +258,7 @@
               Compartir
             </app-button>
 
-            @if (!isOwnReport()) {
+            @if (!isOwnReport() && !isReportClosed()) {
               <app-button
                 id="btn-avisar-sighting"
                 variant="outline"
@@ -419,8 +449,7 @@
                         [src]="s.imagenes[0].url"
                         class="sighting-card-photo"
                         alt="Foto del avistamiento"
-                        (click)="activeViewerImage.set(s.imagenes[0].url)"
-                      />
+                        (click)="activeViewerImage.set(s.imagenes[0].url)" loading="lazy" decoding="async" />
                     </div>
                   } @else {
                     <div class="sighting-card-no-photo">
@@ -437,8 +466,7 @@
                             s.usuario_informante?.foto_perfil || 'assets/images/default-avatar.png'
                           "
                           class="sighting-card-avatar"
-                          onerror="this.src = 'assets/images/default-avatar.png'"
-                        />
+                          onerror="this.src = 'assets/images/default-avatar.png'" loading="lazy" decoding="async" />
                         <div class="informant-meta">
                           <span class="sighting-user-name">{{
                             s.usuario_informante?.nombre || 'Usuario Anónimo'
@@ -484,7 +512,7 @@
                             icon="check"
                             [loading]="resolvingSightings().has(s.id_avistamiento)"
                             [disabled]="resolvingSightings().has(s.id_avistamiento)"
-                            (btnClick)="resolverAvistamiento(s.id_avistamiento, 1)"
+                            (btnClick)="openSightingActionModal(s, 1)"
                           >
                             Aceptar
                           </app-button>
@@ -493,7 +521,7 @@
                             icon="close"
                             [loading]="resolvingSightings().has(s.id_avistamiento)"
                             [disabled]="resolvingSightings().has(s.id_avistamiento)"
-                            (btnClick)="resolverAvistamiento(s.id_avistamiento, 3)"
+                            (btnClick)="openSightingActionModal(s, 3)"
                           >
                             Rechazar
                           </app-button>
@@ -651,7 +679,7 @@
             <div class="sighting-images-uploader-grid">
               @for (preview of sightingImagePreviews(); track preview; let idx = $index) {
                 <div class="uploader-preview-card">
-                  <img [src]="preview" alt="Vista previa" />
+                  <img [src]="preview" alt="Vista previa" loading="lazy" decoding="async" />
                   <button
                     type="button"
                     class="uploader-remove-btn"
@@ -838,8 +866,7 @@
                   [src]="s.imagenes[0].url"
                   class="sighting-card-photo"
                   alt="Foto del avistamiento"
-                  (click)="activeViewerImage.set(s.imagenes[0].url)"
-                />
+                  (click)="activeViewerImage.set(s.imagenes[0].url)" loading="lazy" decoding="async" />
               </div>
             } @else {
               <div class="sighting-card-no-photo">
@@ -854,8 +881,7 @@
                   <img
                     [src]="s.usuario_informante?.foto_perfil || 'assets/images/default-avatar.png'"
                     class="sighting-card-avatar"
-                    onerror="this.src = 'assets/images/default-avatar.png'"
-                  />
+                    onerror="this.src = 'assets/images/default-avatar.png'" loading="lazy" decoding="async" />
                   <div class="informant-meta">
                     <span class="sighting-user-name">{{
                       s.usuario_informante?.nombre || 'Usuario Anónimo'
@@ -899,7 +925,7 @@
                       icon="check"
                       [loading]="resolvingSightings().has(s.id_avistamiento)"
                       [disabled]="resolvingSightings().has(s.id_avistamiento)"
-                      (btnClick)="resolverAvistamiento(s.id_avistamiento, 1)"
+                      (btnClick)="openSightingActionModal(s, 1)"
                     >
                       Aceptar
                     </app-button>
@@ -908,7 +934,7 @@
                       icon="close"
                       [loading]="resolvingSightings().has(s.id_avistamiento)"
                       [disabled]="resolvingSightings().has(s.id_avistamiento)"
-                      (btnClick)="resolverAvistamiento(s.id_avistamiento, 3)"
+                      (btnClick)="openSightingActionModal(s, 3)"
                     >
                       Rechazar
                     </app-button>
@@ -919,6 +945,128 @@
           </div>
         }
       </div>
+    </div>
+  </app-modal>
+
+  <!-- Modal de Confirmación para Aceptar / Rechazar Avistamiento -->
+  <app-modal
+    [isOpen]="isSightingActionModalOpen()"
+    (closed)="closeSightingActionModal()"
+    [title]="sightingActionTarget()?.nuevoEstado === 1 ? 'Aceptar avistamiento' : 'Rechazar avistamiento'"
+    [showFooter]="true"
+    size="sm"
+  >
+    @if (sightingActionTarget(); as target) {
+      <div class="sighting-confirm-modal">
+        <div
+          class="sighting-confirm-modal__icon"
+          [class.sighting-confirm-modal__icon--accept]="target.nuevoEstado === 1"
+          [class.sighting-confirm-modal__icon--reject]="target.nuevoEstado === 3"
+        >
+          <i class="material-icons">
+            {{ target.nuevoEstado === 1 ? 'check_circle' : 'cancel' }}
+          </i>
+        </div>
+
+        <div class="sighting-confirm-modal__copy">
+          <h4 class="sighting-confirm-modal__heading">
+            {{
+              target.nuevoEstado === 1
+                ? '¿Confirmas este avistamiento?'
+                : '¿Deseas rechazar este avistamiento?'
+            }}
+          </h4>
+          <p class="sighting-confirm-modal__desc">
+            @if (target.nuevoEstado === 1) {
+              Su ubicación se marcará como verificada y aparecerá en el mapa del reporte para ayudar a rastrear a
+              <strong>{{ report()?.nombre || 'esta mascota' }}</strong>.
+            } @else {
+              El avistamiento quedará marcado como rechazado y no se mostrará en el mapa público del reporte.
+            }
+          </p>
+        </div>
+
+        <div class="sighting-confirm-modal__preview">
+          <div class="sighting-confirm-modal__preview-row">
+            <i class="material-icons">person</i>
+            <span>{{ target.sighting.usuario_informante?.nombre || 'Usuario Anónimo' }}</span>
+            <span class="sighting-confirm-modal__dot">•</span>
+            <span class="sighting-confirm-modal__time">{{ getFechaRelativa(target.sighting.creado_en) }}</span>
+          </div>
+          <div class="sighting-confirm-modal__preview-row">
+            <i class="material-icons">place</i>
+            <span>{{ getFormattedLocation(target.sighting.ubicacion) }}</span>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div modal-footer class="sighting-confirm-modal__footer">
+      <app-button
+        variant="outline"
+        shape="pill"
+        [disabled]="isConfirmingSightingAction()"
+        (btnClick)="closeSightingActionModal()"
+      >
+        Cancelar
+      </app-button>
+      @if (sightingActionTarget(); as target) {
+        <app-button
+          [variant]="target.nuevoEstado === 1 ? 'primary' : 'secondary'"
+          shape="pill"
+          [icon]="target.nuevoEstado === 1 ? 'check' : 'close'"
+          [loading]="isConfirmingSightingAction()"
+          [disabled]="isConfirmingSightingAction()"
+          (btnClick)="confirmSightingAction()"
+        >
+          {{ target.nuevoEstado === 1 ? 'Sí, aceptar' : 'Sí, rechazar' }}
+        </app-button>
+      }
+    </div>
+  </app-modal>
+
+  <!-- Modal de Confirmación para Marcar Mascota como Reunida / Adoptada -->
+  <app-modal
+    [isOpen]="isResolveModalOpen()"
+    (closed)="closeResolveModal()"
+    [title]="resolutionAction()?.modalTitle || 'Confirmar cambio de estado'"
+    [showFooter]="true"
+    size="sm"
+  >
+    @if (resolutionAction(); as action) {
+      <div class="sighting-confirm-modal">
+        <div class="sighting-confirm-modal__icon sighting-confirm-modal__icon--accept">
+          <i class="material-icons">favorite</i>
+        </div>
+
+        <div class="sighting-confirm-modal__copy">
+          <h4 class="sighting-confirm-modal__heading">{{ action.modalHeading }}</h4>
+          <p class="sighting-confirm-modal__desc">{{ action.modalDescription }}</p>
+        </div>
+      </div>
+    }
+
+    <div modal-footer class="sighting-confirm-modal__footer">
+      <app-button
+        variant="outline"
+        shape="pill"
+        [disabled]="isResolvingReport()"
+        (btnClick)="closeResolveModal()"
+      >
+        Cancelar
+      </app-button>
+      @if (resolutionAction(); as action) {
+        <app-button
+          variant="primary"
+          shape="pill"
+          icon="check_circle"
+          [loading]="isResolvingReport()"
+          [disabled]="isResolvingReport()"
+          (btnClick)="confirmResolveReport()"
+        >
+          {{ action.confirmLabel }}
+        </app-button>
+      }
     </div>
   </app-modal>
 

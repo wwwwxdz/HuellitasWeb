@@ -15,8 +15,7 @@
           (notification().actor?.nombre || 'U') +
           '&background=106063&color=fff'
       "
-      [alt]="notification().actor?.nombre || 'Usuario'"
-    />
+      [alt]="notification().actor?.nombre || 'Usuario'" loading="lazy" decoding="async" />
     <div class="type-badge" [class]="notification().tipo.toLowerCase()">
       <i class="material-icons">
         {{

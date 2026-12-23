@@ -1,8 +1,16 @@
 import { Component, input, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-export type PetCardBadgeStatus = 'perdido' | 'encontrado' | 'adopcion' | 'blog' | string | number;
-export type BadgeColor = 'brand' | 'danger' | 'warning' | 'blue' | 'gray';
+export type PetCardBadgeStatus =
+  | 'perdido'
+  | 'encontrado'
+  | 'adopcion'
+  | 'reunido'
+  | 'adoptado'
+  | 'blog'
+  | string
+  | number;
+export type BadgeColor = 'brand' | 'danger' | 'warning' | 'blue' | 'success' | 'gray';
 export type BadgeVariant = 'filled' | 'tint';
 
 @Component({
@@ -32,13 +40,17 @@ export class PetCardBadgeComponent {
   readonly customLabel = input<string | null>(null);
 
   /** Normaliza el estado si se pasa */
-  readonly normalizedStatus = computed<'perdido' | 'encontrado' | 'adopcion' | 'blog' | null>(() => {
+  readonly normalizedStatus = computed<
+    'perdido' | 'encontrado' | 'adopcion' | 'reunido' | 'adoptado' | 'blog' | null
+  >(() => {
     if (this.status() === null || this.status() === undefined) return null;
     
     const raw = String(this.status()).toLowerCase().trim();
     if (raw === 'blog') return 'blog';
     if (raw === '1' || raw === 'encontrado' || raw === 'encontrada') return 'encontrado';
+    if (raw === '4' || raw === 'reunido' || raw === 'reunida') return 'reunido';
     if (raw === '5' || raw === 'adopcion' || raw === 'adopción' || raw === 'adopt') return 'adopcion';
+    if (raw === '6' || raw === 'adoptado' || raw === 'adoptada') return 'adoptado';
     return 'perdido';
   });
 
@@ -49,7 +61,10 @@ readonly resolvedColor = computed<BadgeColor>(() => {
 
     switch (this.normalizedStatus()) {
       case 'encontrado':
-        return 'warning'; 
+        return 'warning';
+      case 'reunido':
+      case 'adoptado':
+        return 'success';
       case 'blog':
         return 'brand';
       case 'adopcion':
@@ -67,8 +82,12 @@ readonly resolvedColor = computed<BadgeColor>(() => {
     switch (this.normalizedStatus()) {
       case 'encontrado':
         return 'Encontrado';
+      case 'reunido':
+        return 'Reunido';
       case 'adopcion':
         return 'En adopción';
+      case 'adoptado':
+        return 'Adoptado';
       case 'blog':
         return 'Blog';
       case 'perdido':

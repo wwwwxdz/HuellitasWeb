@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/pets/list/pets-list').then((m) => m.PetsListComponent),
   },
   {
+    path: 'adoptions',
+    loadComponent: () =>
+      import('./features/adoptions/adoptions').then((m) => m.AdoptionsComponent),
+  },
+  {
     path: 'map',
     loadComponent: () => import('./features/pets/map/map').then((m) => m.MapComponent),
   },

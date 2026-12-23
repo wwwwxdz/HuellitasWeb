@@ -49,9 +49,9 @@ export class CollectionsComponent {
   private readonly toast = inject(ToastService);
 
   readonly collections = signal<CollectionItem[]>([
-    { id: 'fav', name: 'Favoritos', visibility: 'Solo yo', coverUrl: '/images/lost-luna.png' },
+    { id: 'fav', name: 'Favoritos', visibility: 'Solo yo', coverUrl: '/images/lost-luna.webp' },
     { id: 'later', name: 'Para más tarde', visibility: 'Solo yo' },
-    { id: 'adopt', name: 'Adopciones', visibility: 'Solo yo', coverUrl: '/images/pet-cat.png' },
+    { id: 'adopt', name: 'Adopciones', visibility: 'Solo yo', coverUrl: '/images/pet-cat.webp' },
   ]);
 
   readonly savedItems = signal<SavedPetEntry[]>([
@@ -61,8 +61,8 @@ export class CollectionsComponent {
       title: 'Luna - Gatita vista cerca de Av. Argentina',
       category: 'Gato',
       authorName: 'Juan Pérez',
-      authorAvatar: '/images/avatar-maria.png',
-      imageUrl: '/images/lost-luna.png',
+      authorAvatar: '/images/avatar-maria.webp',
+      imageUrl: '/images/lost-luna.webp',
       status: 2,
       collectionIds: ['fav'],
       savedAt: 'Hoy',
@@ -73,8 +73,8 @@ export class CollectionsComponent {
       title: 'Rocky - Perro encontrado en Buenos Aires',
       category: 'Perro',
       authorName: 'Carlos Soto',
-      authorAvatar: '/images/avatar-carlos.png',
-      imageUrl: '/images/lost-rocky.png',
+      authorAvatar: '/images/avatar-carlos.webp',
+      imageUrl: '/images/lost-rocky.webp',
       status: 1,
       collectionIds: ['later'],
       savedAt: 'Ayer',
@@ -85,8 +85,8 @@ export class CollectionsComponent {
       title: 'Mía - Siamés en búsqueda de su familia',
       category: 'Gato',
       authorName: 'Lucía Gómez',
-      authorAvatar: '/images/avatar-lucia.png',
-      imageUrl: '/images/lost-mia.png',
+      authorAvatar: '/images/avatar-lucia.webp',
+      imageUrl: '/images/lost-mia.webp',
       status: 2,
       collectionIds: ['fav'],
       savedAt: 'Hace 2 días',
@@ -97,8 +97,8 @@ export class CollectionsComponent {
       title: 'Genaro - En adopción responsable',
       category: 'Gato',
       authorName: 'Refugio Huellitas',
-      authorAvatar: '/images/avatar-maria.png',
-      imageUrl: '/images/pet-cat.png',
+      authorAvatar: '/images/avatar-maria.webp',
+      imageUrl: '/images/pet-cat.webp',
       status: 5,
       collectionIds: ['adopt'],
       savedAt: 'Hace 3 días',

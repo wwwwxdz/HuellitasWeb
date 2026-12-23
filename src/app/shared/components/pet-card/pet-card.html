@@ -18,8 +18,7 @@
           [alt]="pet().nombre + ' - foto ' + ($index + 1)"
           class="pet-card__image"
           draggable="false"
-          loading="lazy"
-        />
+          loading="lazy" decoding="async" />
       }
     </div>
 
@@ -133,7 +132,7 @@
     </div>
 
     <div class="pet-card__location">
-      <img src="/icons/locateIcon.svg" alt="" class="pet-card__location-icon" aria-hidden="true" />
+      <img src="/icons/locateIcon.svg" alt="" class="pet-card__location-icon" aria-hidden="true" loading="lazy" decoding="async" />
       <span class="pet-card__location-text">{{ location() }}</span>
     </div>
   </div>
@@ -161,8 +160,7 @@
         [src]="isSaved() ? '/icons/bookMakerSolidICon.svg' : '/icons/bookMakerIcon.svg'"
         alt=""
         class="pet-card__save-icon"
-        aria-hidden="true"
-      />
+        aria-hidden="true" loading="lazy" decoding="async" />
     </button>
   </div>
 </div>

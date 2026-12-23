@@ -24,8 +24,16 @@
       </div>
     } @else if (!isSubmitted()) {
       <div class="single-page-form wizard-form">
-        <h2 class="form-title">Reportar una Mascota</h2>
-        <p class="form-subtitle" style="margin-bottom: 2rem;">Completa los detalles de la mascota y la ubicación para publicar la alerta en tiempo real</p>
+        <h2 class="form-title">
+          {{ isAdopcion() ? 'Publicar Mascota en Adopción' : 'Reportar una Mascota' }}
+        </h2>
+        <p class="form-subtitle" style="margin-bottom: 2rem;">
+          {{
+            isAdopcion()
+              ? 'Completa los detalles de la mascota para ayudarle a encontrar una familia responsable'
+              : 'Completa los detalles de la mascota y la ubicación para publicar la alerta en tiempo real'
+          }}
+        </p>
 
         <!-- Indicador de Pasos Premium (4 Pasos) -->
         <div class="steps-indicator">
@@ -50,20 +58,22 @@
             </div>
             <span class="step-label">Detalles</span>
           </div>
-          <div class="step-line" [class.active]="currentStep() >= 3"></div>
-          <div class="step-badge" [class.active]="currentStep() === 3" [class.completed]="currentStep() > 3" (click)="currentStep() > 3 ? currentStep.set(3) : null">
-            <div class="step-num">
-              @if (currentStep() > 3) {
-                <i class="material-icons">check</i>
-              } @else {
-                3
-              }
+          @if (!isAdopcion()) {
+            <div class="step-line" [class.active]="currentStep() >= 3"></div>
+            <div class="step-badge" [class.active]="currentStep() === 3" [class.completed]="currentStep() > 3" (click)="currentStep() > 3 ? currentStep.set(3) : null">
+              <div class="step-num">
+                @if (currentStep() > 3) {
+                  <i class="material-icons">check</i>
+                } @else {
+                  3
+                }
+              </div>
+              <span class="step-label">Ubicación</span>
             </div>
-            <span class="step-label">Ubicación</span>
-          </div>
+          }
           <div class="step-line" [class.active]="currentStep() >= 4"></div>
           <div class="step-badge" [class.active]="currentStep() === 4">
-            <div class="step-num">4</div>
+            <div class="step-num">{{ isAdopcion() ? 3 : 4 }}</div>
             <span class="step-label">Publicación</span>
           </div>
         </div>
@@ -240,58 +250,97 @@
                 <app-label>Características Especiales</app-label>
                 <app-tags-input
                   [(tags)]="caracteristicasTags"
-                  placeholder="Ej: Cojea de una pata, collar de cuero..."
+                  [placeholder]="
+                    isAdopcion()
+                      ? 'Ej: Juguetón, cariñoso, sabe pasear con correa...'
+                      : 'Ej: Cojea de una pata, collar de cuero...'
+                  "
                 ></app-tags-input>
               </div>
 
-              <!-- Tiene Collar? y Recompensa en fila -->
-              <div class="form-row" style="margin-top: 1.5rem;">
-                <div class="form-group">
-                  <app-checkbox
-                    [value]="collar()"
-                    (valueChange)="collar.set($event)"
-                  >
-                    ¿Llevaba collar al perderse/avistarse?
-                  </app-checkbox>
-                  @if (collar()) {
-                    <div style="margin-top: 0.75rem;">
-                      <app-label forId="collarColor">Color del collar</app-label>
-                      <input 
-                        type="text" 
-                        id="collarColor" 
-                        class="form-control" 
-                        placeholder="Ej: Collar rojo con placa"
-                        [ngModel]="collarColor()"
-                        (ngModelChange)="collarColor.set($event)"
-                      />
-                    </div>
-                  }
+              @if (isAdopcion()) {
+                <!-- Datos específicos de Adopción -->
+                <div class="form-group" style="margin-top: 1.5rem;">
+                  <app-label forId="edad">Edad aproximada</app-label>
+                  <app-select
+                    id="edad"
+                    [options]="edadOptions"
+                    [value]="edad()"
+                    (valueChange)="edad.set($event)"
+                    placeholder="Seleccionar edad aproximada..."
+                  ></app-select>
                 </div>
 
-                @if (estado() !== 1) {
+                <div class="form-group" style="margin-top: 1.5rem;">
+                  <app-label>Salud y convivencia</app-label>
+                  <div class="form-row" style="margin-top: 0.75rem;">
+                    <app-checkbox [value]="vacunado()" (valueChange)="vacunado.set($event)">
+                      Vacunado al día
+                    </app-checkbox>
+                    <app-checkbox [value]="esterilizado()" (valueChange)="esterilizado.set($event)">
+                      Esterilizado / Castrado
+                    </app-checkbox>
+                    <app-checkbox [value]="desparasitado()" (valueChange)="desparasitado.set($event)">
+                      Desparasitado
+                    </app-checkbox>
+                    <app-checkbox [value]="amigableNinos()" (valueChange)="amigableNinos.set($event)">
+                      Amigable con niños y mascotas
+                    </app-checkbox>
+                    <app-checkbox [value]="idealDepartamento()" (valueChange)="idealDepartamento.set($event)">
+                      Ideal para departamento
+                    </app-checkbox>
+                  </div>
+                </div>
+              } @else {
+                <!-- Tiene Collar? y Recompensa en fila -->
+                <div class="form-row" style="margin-top: 1.5rem;">
                   <div class="form-group">
                     <app-checkbox
-                      [value]="recompensa()"
-                      (valueChange)="recompensa.set($event)"
+                      [value]="collar()"
+                      (valueChange)="collar.set($event)"
                     >
-                      ¿Ofreces recompensa económica?
+                      ¿Llevaba collar al perderse/avistarse?
                     </app-checkbox>
-                    @if (recompensa()) {
+                    @if (collar()) {
                       <div style="margin-top: 0.75rem;">
-                        <app-label forId="montoRecompensa">Monto de la recompensa (S/.)</app-label>
+                        <app-label forId="collarColor">Color del collar</app-label>
                         <input 
-                          type="number" 
-                          id="montoRecompensa" 
+                          type="text" 
+                          id="collarColor" 
                           class="form-control" 
-                          placeholder="Ej: 200, 500"
-                          [ngModel]="montoRecompensa()"
-                          (ngModelChange)="montoRecompensa.set($event)"
+                          placeholder="Ej: Collar rojo con placa"
+                          [ngModel]="collarColor()"
+                          (ngModelChange)="collarColor.set($event)"
                         />
                       </div>
                     }
                   </div>
-                }
-              </div>
+
+                  @if (estado() !== 1) {
+                    <div class="form-group">
+                      <app-checkbox
+                        [value]="recompensa()"
+                        (valueChange)="recompensa.set($event)"
+                      >
+                        ¿Ofreces recompensa económica?
+                      </app-checkbox>
+                      @if (recompensa()) {
+                        <div style="margin-top: 0.75rem;">
+                          <app-label forId="montoRecompensa">Monto de la recompensa (S/.)</app-label>
+                          <input 
+                            type="number" 
+                            id="montoRecompensa" 
+                            class="form-control" 
+                            placeholder="Ej: 200, 500"
+                            [ngModel]="montoRecompensa()"
+                            (ngModelChange)="montoRecompensa.set($event)"
+                          />
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
             </div>
           }
 
@@ -300,31 +349,33 @@
             <div class="step-content animate-slide-in">
               <div class="form-section-header">
                 <i class="material-icons">location_on</i>
-                <h3>3. Ubicación y Avistamiento</h3>
+                <h3>{{ isAdopcion() ? '3. Ubicación de la Mascota' : '3. Ubicación y Avistamiento' }}</h3>
               </div>
 
-              <!-- Fecha y Hora -->
-              <div class="form-row">
-                <div class="form-group">
-                  <app-label forId="fecha" [required]="true">Fecha del suceso</app-label>
-                  <app-date-picker
-                    id="fecha"
-                    mode="single"
-                    placeholder="Seleccionar fecha..."
-                    [value]="fechaAvistamientoDate()"
-                    (valueChange)="fechaAvistamientoDate.set($event)"
-                  ></app-date-picker>
-                </div>
+              <!-- Fecha y Hora (no aplica para adopción) -->
+              @if (!isAdopcion()) {
+                <div class="form-row">
+                  <div class="form-group">
+                    <app-label forId="fecha" [required]="true">Fecha del suceso</app-label>
+                    <app-date-picker
+                      id="fecha"
+                      mode="single"
+                      placeholder="Seleccionar fecha..."
+                      [value]="fechaAvistamientoDate()"
+                      (valueChange)="fechaAvistamientoDate.set($event)"
+                    ></app-date-picker>
+                  </div>
 
-                <div class="form-group">
-                  <app-label forId="hora" [required]="true">Hora aproximada</app-label>
-                  <app-time-picker
-                    id="hora"
-                    [ngModel]="horaAvistamiento()"
-                    (ngModelChange)="horaAvistamiento.set($event)"
-                  ></app-time-picker>
+                  <div class="form-group">
+                    <app-label forId="hora" [required]="true">Hora aproximada</app-label>
+                    <app-time-picker
+                      id="hora"
+                      [ngModel]="horaAvistamiento()"
+                      (ngModelChange)="horaAvistamiento.set($event)"
+                    ></app-time-picker>
+                  </div>
                 </div>
-              </div>
+              }
 
               <!-- Referencia de Ubicación -->
               <div class="form-group">
@@ -381,22 +432,24 @@
                 />
               </div>
 
-              <!-- Radio de Búsqueda -->
-              <div class="form-group" style="margin-bottom: 1.5rem;">
-                <app-label>Radio de búsqueda / cobertura: {{ radio() }} metros</app-label>
-                <div style="display: flex; gap: 1rem; align-items: center;">
-                  <input 
-                    type="range" 
-                    min="50" 
-                    max="5000" 
-                    step="50" 
-                    [ngModel]="radio()" 
-                    (ngModelChange)="radio.set($event)" 
-                    style="flex: 1; accent-color: var(--primary-color); cursor: pointer;"
-                  />
-                  <span style="font-size: 1.4rem; font-weight: 700; color: var(--primary-color); min-width: 90px; text-align: right;">{{ radio() }} m</span>
+              <!-- Radio de Búsqueda (solo para reportes en mapa) -->
+              @if (!isAdopcion()) {
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                  <app-label>Radio de búsqueda / cobertura: {{ radio() }} metros</app-label>
+                  <div style="display: flex; gap: 1rem; align-items: center;">
+                    <input 
+                      type="range" 
+                      min="50" 
+                      max="5000" 
+                      step="50" 
+                      [ngModel]="radio()" 
+                      (ngModelChange)="radio.set($event)" 
+                      style="flex: 1; accent-color: var(--primary-color); cursor: pointer;"
+                    />
+                    <span style="font-size: 1.4rem; font-weight: 700; color: var(--primary-color); min-width: 90px; text-align: right;">{{ radio() }} m</span>
+                  </div>
                 </div>
-              </div>
+              }
             </div>
           }
 
@@ -409,7 +462,7 @@
                 <div class="form-column">
                   <div class="form-section-header">
                     <i class="material-icons">photo_camera</i>
-                    <h3>4. Fotos y Descripción</h3>
+                    <h3>{{ isAdopcion() ? '3. Fotos y Descripción' : '4. Fotos y Descripción' }}</h3>
                   </div>
 
                   <!-- Subida de Fotos -->
@@ -434,7 +487,7 @@
                       <div class="preview-grid">
                         @for (img of uploadedImages(); track img; let idx = $index) {
                           <div class="preview-item">
-                            <img [src]="img" alt="Vista previa de mascota">
+                            <img [src]="img" alt="Vista previa de mascota" loading="lazy" decoding="async">
                             <span class="remove-btn" (click)="removeImage(idx)">×</span>
                           </div>
                         }
@@ -458,12 +511,27 @@
 
                 <!-- Lado Derecho: Resumen Visual Premium -->
                 <div class="form-column report-summary-card">
-                  <h4 class="summary-title">Resumen del Reporte</h4>
+                  <h4 class="summary-title">
+                    {{ isAdopcion() ? 'Resumen de Adopción' : 'Resumen del Reporte' }}
+                  </h4>
                   <div class="summary-details">
                     <div class="summary-item">
                       <span class="label">Estado:</span>
-                      <span class="value state-badge" [class.lost]="estado() === 2" [class.found]="estado() === 1" [class.sighted]="estado() === 3">
-                        {{ estado() === 2 ? 'Se Perdió' : estado() === 1 ? 'La Encontré' : 'La Avisté' }}
+                      <span
+                        class="value state-badge"
+                        [class.lost]="estado() === 2"
+                        [class.found]="estado() === 1 || estado() === 5"
+                        [class.sighted]="estado() === 3"
+                      >
+                        {{
+                          estado() === 5
+                            ? 'En Adopción'
+                            : estado() === 2
+                              ? 'Se Perdió'
+                              : estado() === 1
+                                ? 'La Encontré'
+                                : 'La Avisté'
+                        }}
                       </span>
                     </div>
                     @if (nombre().trim()) {
@@ -486,14 +554,24 @@
                       <span class="label">Tamaño / Pelo:</span>
                       <span class="value" style="text-transform: capitalize;">{{ tamano() }} / {{ pelo() }}</span>
                     </div>
-                    <div class="summary-item">
-                      <span class="label">Fecha / Hora:</span>
-                      <span class="value">{{ fechaAvistamiento() }} a las {{ horaAvistamiento() }}</span>
-                    </div>
-                    <div class="summary-item location-item">
-                      <span class="label">Dirección:</span>
-                      <span class="value">{{ direccion() }}</span>
-                    </div>
+                    @if (isAdopcion() && edad()) {
+                      <div class="summary-item">
+                        <span class="label">Edad:</span>
+                        <span class="value" style="text-transform: capitalize;">{{ edad() }}</span>
+                      </div>
+                    }
+                    @if (!isAdopcion()) {
+                      <div class="summary-item">
+                        <span class="label">Fecha / Hora:</span>
+                        <span class="value">{{ fechaAvistamiento() }} a las {{ horaAvistamiento() }}</span>
+                      </div>
+                    }
+                    @if (!isAdopcion()) {
+                      <div class="summary-item location-item">
+                        <span class="label">Dirección:</span>
+                        <span class="value">{{ direccion() }}</span>
+                      </div>
+                    }
                     @if (collar()) {
                       <div class="summary-item">
                         <span class="label">Collar:</span>
@@ -534,9 +612,12 @@
           } @else {
             <button class="btn btn-primary" (click)="submitReport()" [disabled]="isLoading()">
               @if (isLoading()) {
-                <span>Publicando Alerta...</span>
+                <span>{{ isAdopcion() ? 'Publicando Adopción...' : 'Publicando Alerta...' }}</span>
               } @else {
-                <span>Publicar Alerta <i class="material-icons">send</i></span>
+                <span>
+                  {{ isAdopcion() ? 'Publicar en Adopción' : 'Publicar Alerta' }}
+                  <i class="material-icons">send</i>
+                </span>
               }
             </button>
           }
@@ -565,8 +646,7 @@
               <img
                 [src]="uploadedImages()[0]"
                 [alt]="nombre() || 'Mascota reportada'"
-                class="success-card__photo"
-              />
+                class="success-card__photo" loading="lazy" decoding="async" />
               <span class="success-card__polaroid-caption">
                 {{ nombre().trim() || 'Huellita en camino a casa' }}
               </span>
@@ -582,7 +662,7 @@
         <header class="success-card__header">
           <span class="success-card__pill-status">
             <i class="material-icons" aria-hidden="true">favorite</i>
-            Alerta publicada en tiempo real
+            {{ isAdopcion() ? 'Adopción publicada' : 'Alerta publicada en tiempo real' }}
           </span>
           <h2 class="success-card__title">{{ successHeadline() }}</h2>
           <p class="success-card__subtitle">{{ successMessage() }}</p>
@@ -590,18 +670,33 @@
 
         <!-- Impacto inmediato -->
         <div class="success-card__impact">
-          <div class="success-card__impact-item">
-            <i class="material-icons" aria-hidden="true">location_on</i>
-            <span>Visible en el mapa ({{ radio() }} m)</span>
-          </div>
-          <div class="success-card__impact-item">
-            <i class="material-icons" aria-hidden="true">notifications_active</i>
-            <span>Vecinos de la zona alertados</span>
-          </div>
-          <div class="success-card__impact-item">
-            <i class="material-icons" aria-hidden="true">volunteer_activism</i>
-            <span>Lista para difundir y ayudar</span>
-          </div>
+          @if (isAdopcion()) {
+            <div class="success-card__impact-item">
+              <i class="material-icons" aria-hidden="true">favorite</i>
+              <span>Visible en la sección de Adopciones</span>
+            </div>
+            <div class="success-card__impact-item">
+              <i class="material-icons" aria-hidden="true">chat_bubble_outline</i>
+              <span>Los interesados coordinan directo contigo</span>
+            </div>
+            <div class="success-card__impact-item">
+              <i class="material-icons" aria-hidden="true">volunteer_activism</i>
+              <span>Lista para difundir y encontrar hogar</span>
+            </div>
+          } @else {
+            <div class="success-card__impact-item">
+              <i class="material-icons" aria-hidden="true">location_on</i>
+              <span>Visible en el mapa ({{ radio() }} m)</span>
+            </div>
+            <div class="success-card__impact-item">
+              <i class="material-icons" aria-hidden="true">notifications_active</i>
+              <span>Vecinos de la zona alertados</span>
+            </div>
+            <div class="success-card__impact-item">
+              <i class="material-icons" aria-hidden="true">volunteer_activism</i>
+              <span>Lista para difundir y ayudar</span>
+            </div>
+          }
         </div>
 
         <!-- Acciones -->
@@ -613,10 +708,26 @@
             [icon]="copiedShareLink() ? 'check' : 'share'"
             (btnClick)="shareCreatedReport()"
           >
-            {{ copiedShareLink() ? '¡Enlace copiado!' : 'Compartir alerta ahora' }}
+            {{
+              copiedShareLink()
+                ? '¡Enlace copiado!'
+                : isAdopcion()
+                  ? 'Compartir adopción ahora'
+                  : 'Compartir alerta ahora'
+            }}
           </app-button>
 
-          @if (createdReportId()) {
+          @if (isAdopcion()) {
+            <app-button
+              variant="secondary"
+              size="lg"
+              shape="pill"
+              icon="favorite"
+              (btnClick)="goToAdoptions()"
+            >
+              Ver en Adopciones
+            </app-button>
+          } @else if (createdReportId()) {
             <app-button
               variant="secondary"
               size="lg"

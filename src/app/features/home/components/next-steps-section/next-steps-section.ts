@@ -30,7 +30,7 @@ export class NextStepsSectionComponent {
         'Ya sea que hayas perdido, encontrado o quieras dar en adopción a una mascota, puedes publicar su caso aquí.',
       ctaLabel: 'Crear un reporte',
       ctaRoute: '/report',
-      imageUrl: '/images/step1.jpg',
+      imageUrl: '/images/step1.webp',
       imageAlt: 'Gatitos en caja de cartón',
     },
     {
@@ -41,7 +41,7 @@ export class NextStepsSectionComponent {
         'Responde unas breves preguntas y te ayudaremos a encontrar a tu compañero perfecto.',
       ctaLabel: 'Ver Mascotas',
       ctaRoute: '/adoptions',
-      imageUrl: '/images/step2.jpg',
+      imageUrl: '/images/step2.webp',
       imageAlt: 'Persona sosteniendo un perro en adopción',
     },
     {
@@ -52,7 +52,7 @@ export class NextStepsSectionComponent {
         'Responde unas breves preguntas y te ayudaremos a encontrar a tu compañero perfecto.',
       ctaLabel: 'Realizar quizz',
       ctaRoute: '/adoptions',
-      imageUrl: '/images/step3.jpg',
+      imageUrl: '/images/step3.webp',
       imageAlt: 'Perro y gato juntos',
     },
   ];

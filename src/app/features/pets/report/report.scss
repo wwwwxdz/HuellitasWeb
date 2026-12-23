@@ -112,7 +112,7 @@
   padding: 1.2rem 1.8rem;
   border-radius: var(--BorderRadius-Circular);
   border: 1px solid var(--NeutralStroke3-Rest);
-  background-color: var(--Colors-Neutral-White);
+  background-color: var(--NeutralBackground1-Rest);
   color: $NeutralForeground1-Rest;
   font-family: var(--font-body), sans-serif;
   font-size: 1.5rem;
@@ -125,7 +125,7 @@
 .form-control:focus {
   border-color: var(--BrandBackground4-Rest);
   box-shadow: 0 0 0 3px rgba(229, 119, 0, 0.14);
-  background-color: var(--Colors-Neutral-White);
+  background-color: var(--NeutralBackground1-Rest);
 }
 
 .form-control::placeholder {
@@ -142,7 +142,7 @@ textarea.form-control {
 /* --- Photo Upload Dropzone --- */
 .photo-dropzone {
   border: 2px dashed var(--NeutralStroke3-Rest);
-  background-color: var(--Colors-Neutral-White);
+  background-color: var(--NeutralBackground1-Rest);
   border-radius: var(--CornerRadius-240);
   padding: 3rem 1.5rem;
   text-align: center;
@@ -446,7 +446,7 @@ textarea.form-control {
     gap: 0.6rem;
     padding: 0.8rem 1.4rem;
     border-radius: var(--CornerRadius-120);
-    background-color: var(--Colors-Neutral-White);
+    background-color: var(--NeutralBackground1-Rest);
     border: 1px solid var(--NeutralStroke2-Rest);
     @include text-caption-1-strong($NeutralForeground1-Rest);
 

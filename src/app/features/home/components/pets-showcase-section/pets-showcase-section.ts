@@ -27,13 +27,13 @@ export class PetsShowcaseSectionComponent implements OnInit {
     {
       id: 'lost',
       label: 'Mascotas perdidas',
-      iconSrc: '/images/exclamacion.png',
+      iconSrc: '/images/exclamacion.webp',
       iconVariant: 'exclamation',
     },
     {
       id: 'found',
       label: 'Mascotas encontradas',
-      iconSrc: '/images/corazon.png',
+      iconSrc: '/images/corazon.webp',
       iconVariant: 'heart',
     },
   ];
@@ -78,7 +78,7 @@ export class PetsShowcaseSectionComponent implements OnInit {
         creado_en: new Date(Date.now() - 3600000 * 24).toISOString(),
         recompensa: false,
         monto_recompensa: 0,
-        imagenes: ['/images/lost-luna.png'],
+        imagenes: ['/images/lost-luna.webp'],
       },
       {
         id_reporte_mascota: 'demo-5',
@@ -92,7 +92,7 @@ export class PetsShowcaseSectionComponent implements OnInit {
         creado_en: new Date(Date.now() - 3600000 * 30).toISOString(),
         recompensa: false,
         monto_recompensa: 0,
-        imagenes: ['/images/lost-rocky.png'],
+        imagenes: ['/images/lost-rocky.webp'],
       },
       {
         id_reporte_mascota: 'demo-6',
@@ -106,7 +106,7 @@ export class PetsShowcaseSectionComponent implements OnInit {
         creado_en: new Date(Date.now() - 3600000 * 48).toISOString(),
         recompensa: false,
         monto_recompensa: 0,
-        imagenes: ['/images/lost-mia.png'],
+        imagenes: ['/images/lost-mia.webp'],
       },
       {
         id_reporte_mascota: 'demo-7',
@@ -120,7 +120,7 @@ export class PetsShowcaseSectionComponent implements OnInit {
         creado_en: new Date(Date.now() - 3600000 * 24).toISOString(),
         recompensa: false,
         monto_recompensa: 0,
-        imagenes: ['/images/lost-max.png'],
+        imagenes: ['/images/lost-max.webp'],
       },
     ];
 

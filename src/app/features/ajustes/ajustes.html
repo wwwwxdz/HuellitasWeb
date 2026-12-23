@@ -10,8 +10,7 @@
           <img
             [src]="currentPhotoSrc"
             [alt]="usuario()?.nombre || 'Usuario'"
-            class="sidebar-user-card__avatar"
-          />
+            class="sidebar-user-card__avatar" loading="lazy" decoding="async" />
           <div class="sidebar-user-card__meta">
             <strong>{{ usuario()?.nombre || 'Mi cuenta' }}</strong>
             <a routerLink="/perfil" class="sidebar-user-card__link">
@@ -111,7 +110,7 @@
             <!-- Tarjeta de Foto Horizontal -->
             <div class="avatar-card-horizontal">
               <div class="avatar-card-left">
-                <img [src]="currentPhotoSrc" [alt]="usuario()?.nombre" />
+                <img [src]="currentPhotoSrc" [alt]="usuario()?.nombre" loading="lazy" decoding="async" />
                 <div class="avatar-card-text">
                   <strong>{{ usuario()?.nombre || 'Usuario' }}</strong>
                   <span>{{ usuario()?.email }}</span>

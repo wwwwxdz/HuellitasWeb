@@ -42,7 +42,7 @@
             >
               <div class="collections-sidebar__col-thumb">
                 @if (col.coverUrl) {
-                  <img [src]="col.coverUrl" [alt]="col.name" class="collections-sidebar__col-img" />
+                  <img [src]="col.coverUrl" [alt]="col.name" class="collections-sidebar__col-img" loading="lazy" decoding="async" />
                 } @else {
                   <span class="material-icons collections-sidebar__col-placeholder" aria-hidden="true">
                     folder
@@ -95,7 +95,7 @@
                 class="saved-card__badge"
                 [status]="item.status"
               ></app-pet-card-badge>
-              <img [src]="item.imageUrl" [alt]="item.title" class="saved-card__img" />
+              <img [src]="item.imageUrl" [alt]="item.title" class="saved-card__img" loading="lazy" decoding="async" />
             </a>
 
             <div class="saved-card__body">

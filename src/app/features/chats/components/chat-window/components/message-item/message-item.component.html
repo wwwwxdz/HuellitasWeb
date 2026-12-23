@@ -11,15 +11,14 @@
     <img
       [src]="otherAvatar()"
       [alt]="message().remitente.nombre"
-      class="msg-avatar"
-    >
+      class="msg-avatar" loading="lazy" decoding="async">
   }
   <div class="msg-bubble" [class.mine]="isMine()">
     @if (message().tipo === 'reporte' && message().reporte_mascota) {
       <!-- Card de reporte embebido -->
       <a class="reporte-card" [routerLink]="['/reports', message().reporte_mascota?.id_reporte_mascota]" (click)="$event.stopPropagation()">
         @if (message().reporte_mascota?.imagen_principal?.url) {
-          <img [src]="message().reporte_mascota!.imagen_principal!.url" [alt]="message().reporte_mascota!.nombre" class="reporte-card-img">
+          <img [src]="message().reporte_mascota!.imagen_principal!.url" [alt]="message().reporte_mascota!.nombre" class="reporte-card-img" loading="lazy" decoding="async">
         } @else {
           <div class="reporte-card-no-img"><i class="material-icons">pets</i></div>
         }

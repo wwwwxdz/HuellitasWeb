@@ -18,6 +18,7 @@ import { Tabs, TabOption } from '../../../shared/components/tabs/tabs';
 import { FilterBar } from '../components/filter-bar/filter-bar';
 import { SideFilters, FilterValues } from '../components/side-filters/side-filters';
 import { PetCardComponent } from '../../../shared/components/pet-card/pet-card';
+import { PaginationComponent } from '../../../shared/components/pagination/pagination';
 import { LocationFilterModal } from '../components/location-filter-modal/location-filter-modal';
 import { MapComponent } from '../components/map-component/map-component';
 import { PetService } from '../../../core/services/pet.service';
@@ -71,6 +72,7 @@ const PETS_LIST_TABS: Record<PetsListTab, PetsListTabConfig> = {
     FilterBar,
     SideFilters,
     PetCardComponent,
+    PaginationComponent,
     LocationFilterModal,
     MapComponent,
   ],
@@ -122,15 +124,16 @@ export class PetsListComponent implements OnInit, OnDestroy {
   private readonly initialGeo = this.userService.getCachedGeoPreferences();
 
   // Datos y estado
+  readonly pageSize = 12;
   readonly reports = signal<PetCardModel[]>([]);
   readonly loading = signal<boolean>(true);
-  readonly loadingMore = signal<boolean>(false);
   readonly error = signal<string | null>(null);
   readonly page = signal<number>(1);
   readonly hasMore = signal<boolean>(false);
   readonly totalResults = signal<number>(0);
   readonly isMapModalOpen = signal<boolean>(false);
   readonly especies = signal<Especie[]>([]);
+  private fetchSeq = 0;
 
   /** Centro actual del mapa (mini-map preview) */
   readonly center = signal<[number, number]>(
@@ -225,7 +228,7 @@ export class PetsListComponent implements OnInit, OnDestroy {
 
       untracked(() => {
         this.page.set(1);
-        this.fetchReports(tab, adv, order, geo, 1, false);
+        this.fetchReports(tab, adv, order, geo, 1);
       });
     });
   }
@@ -378,7 +381,8 @@ export class PetsListComponent implements OnInit, OnDestroy {
   }
 
   private handleReportCreated = (): void => {
-    this.fetchReports(this.activeTab(), this.advancedFilters(), this.selectedOrder(), this.geoFilter(), 1, false);
+    this.page.set(1);
+    this.fetchReports(this.activeTab(), this.advancedFilters(), this.selectedOrder(), this.geoFilter(), 1);
   };
 
   private async loadEspecies(): Promise<void> {
@@ -395,16 +399,12 @@ export class PetsListComponent implements OnInit, OnDestroy {
     order: 'asc' | 'desc',
     geo: GeoFilter,
     pageNum: number,
-    append: boolean,
   ): Promise<void> {
     const cfg = PETS_LIST_TABS[tab];
+    const seq = ++this.fetchSeq;
 
-    if (append) {
-      this.loadingMore.set(true);
-    } else {
-      this.loading.set(true);
-      this.error.set(null);
-    }
+    this.loading.set(true);
+    this.error.set(null);
 
     try {
       const especieId = f.id_especie;
@@ -420,11 +420,11 @@ export class PetsListComponent implements OnInit, OnDestroy {
         radio: geo.active ? geo.radio : undefined,
         order,
         page: pageNum,
-        limit: 12,
+        limit: this.pageSize,
       });
 
-      // Evita pintar respuestas de una pestaña que ya no está activa
-      if (tab !== this.activeTab()) return;
+      // Evita pintar respuestas obsoletas o de una pestaña que ya no está activa
+      if (seq !== this.fetchSeq || tab !== this.activeTab()) return;
 
       let newData = (response.data || []).filter((r) => cfg.estados.includes(r.estado));
 
@@ -435,15 +435,18 @@ export class PetsListComponent implements OnInit, OnDestroy {
         newData = newData.filter((r) => this.tieneRecompensa(r));
       }
 
+      const deduplicated = this.deduplicar(newData);
       this.hasMore.set(response.hasMore);
-      this.totalResults.set(cfg.apiEstado !== undefined ? response.total : newData.length);
-      this.reports.set(append ? this.deduplicar([...this.reports(), ...newData]) : this.deduplicar(newData));
+      this.totalResults.set(response.total > 0 ? response.total : deduplicated.length);
+      this.reports.set(deduplicated);
     } catch (err) {
+      if (seq !== this.fetchSeq) return;
       console.error('Error al obtener reportes:', err);
       this.error.set('No se pudieron cargar los reportes. Verifica tu conexión.');
     } finally {
-      this.loading.set(false);
-      this.loadingMore.set(false);
+      if (seq === this.fetchSeq) {
+        this.loading.set(false);
+      }
     }
   }
 
@@ -451,14 +454,29 @@ export class PetsListComponent implements OnInit, OnDestroy {
     this.advancedFilters.set(newFilters);
   }
 
-  handleLoadMore(): void {
-    const nextPage = this.page() + 1;
-    this.page.set(nextPage);
-    this.fetchReports(this.activeTab(), this.advancedFilters(), this.selectedOrder(), this.geoFilter(), nextPage, true);
+  onPageChange(newPage: number): void {
+    if (newPage === this.page() || this.loading()) return;
+    this.page.set(newPage);
+    this.fetchReports(
+      this.activeTab(),
+      this.advancedFilters(),
+      this.selectedOrder(),
+      this.geoFilter(),
+      newPage,
+    );
+    if (this.isBrowser) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   reloadReports(): void {
-    this.fetchReports(this.activeTab(), this.advancedFilters(), this.selectedOrder(), this.geoFilter(), 1, false);
+    this.fetchReports(
+      this.activeTab(),
+      this.advancedFilters(),
+      this.selectedOrder(),
+      this.geoFilter(),
+      this.page(),
+    );
   }
 
   handleMapFilterApply(event: { center: [number, number]; radius: number; active: boolean }): void {

@@ -24,7 +24,7 @@ export class BlogSectionComponent {
     {
       id: 1,
       category: 'Cuidado animal',
-      image: '/images/blogImg.jpg',
+      image: '/images/blogImg.webp',
       date: '8 de diciembre, 2026',
       readTime: '5 min',
       title: '¿Encontraste un gatito en la calle? Esto es lo que debes hacer',
@@ -32,7 +32,7 @@ export class BlogSectionComponent {
     {
       id: 2,
       category: 'Cuidado animal',
-      image: '/images/blogImg.jpg',
+      image: '/images/blogImg.webp',
       date: '8 de diciembre, 2026',
       readTime: '5 min',
       title: '¿Encontraste un gatito en la calle? Esto es lo que debes hacer',
@@ -40,7 +40,7 @@ export class BlogSectionComponent {
     {
       id: 3,
       category: 'Cuidado animal',
-      image: '/images/blogImg.jpg',
+      image: '/images/blogImg.webp',
       date: '8 de diciembre, 2026',
       readTime: '5 min',
       title: '¿Encontraste un gatito en la calle? Esto es lo que debes hacer',
@@ -48,7 +48,7 @@ export class BlogSectionComponent {
     {
       id: 4,
       category: 'Cuidado animal',
-      image: '/images/blogImg.jpg',
+      image: '/images/blogImg.webp',
       date: '8 de diciembre, 2026',
       readTime: '5 min',
       title: '¿Encontraste un gatito en la calle? Esto es lo que debes hacer',

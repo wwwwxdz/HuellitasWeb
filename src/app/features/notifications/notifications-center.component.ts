@@ -4,12 +4,15 @@ import { RouterModule, Router } from '@angular/router';
 import { NotificationService } from '../../core/services/notification.service';
 import { Notification } from '../../core/models/notification.model';
 import { NotificationItemComponent } from '../../shared/components/notification-item/notification-item.component';
+import { Navbar } from '../../shared/components/navbar/navbar';
+import { Footer } from '../../shared/components/footer/footer';
+import { ButtonComponent } from '../../shared/components/button/button';
 import { take } from 'rxjs';
 
 @Component({
   selector: 'app-notifications-center',
   standalone: true,
-  imports: [RouterModule, NotificationItemComponent],
+  imports: [RouterModule, NotificationItemComponent, Navbar, Footer, ButtonComponent],
   templateUrl: './notifications-center.component.html',
   styleUrl: './notifications-center.component.scss',
 })

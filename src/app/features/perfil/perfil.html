@@ -61,8 +61,7 @@
                   'https://ui-avatars.com/api/?name=User&background=576812&color=fff'
                 "
                 [alt]="user.nombre"
-                onerror="this.src='https://ui-avatars.com/api/?name=User&background=576812&color=fff'"
-              />
+                onerror="this.src='https://ui-avatars.com/api/?name=User&background=576812&color=fff'" loading="lazy" decoding="async" />
 
               @if (esPerfilPropio()) {
                 <div class="avatar-overlay">

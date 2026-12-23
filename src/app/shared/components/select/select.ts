@@ -1,4 +1,15 @@
-import { Component, input, model, HostListener, ElementRef, inject, signal, computed } from '@angular/core';
+import {
+  Component,
+  input,
+  model,
+  HostListener,
+  ElementRef,
+  inject,
+  signal,
+  computed,
+  viewChild,
+  effect,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 export interface SelectOption {
@@ -48,15 +59,17 @@ export interface SelectOption {
             <div class="select-search-box">
               <i class="material-icons search-icon">search</i>
               <input
+                #searchInput
                 type="text"
                 class="select-search-input"
                 [placeholder]="searchPlaceholder()"
                 [ngModel]="searchQuery()"
                 (ngModelChange)="searchQuery.set($event)"
                 (click)="$event.stopPropagation()"
+                (keydown.escape)="closeDropdown()"
               />
               @if (searchQuery()) {
-                <i class="material-icons clear-icon" (click)="searchQuery.set(''); $event.stopPropagation()">close</i>
+                <i class="material-icons clear-icon" (click)="clearSearch($event)">close</i>
               }
             </div>
           }
@@ -313,6 +326,18 @@ export class Select {
 
   isOpen = signal<boolean>(false);
   searchQuery = signal<string>('');
+  private readonly searchInputRef = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+
+  constructor() {
+    effect(() => {
+      if (this.isOpen() && this.searchable()) {
+        const inputEl = this.searchInputRef()?.nativeElement;
+        if (inputEl) {
+          queueMicrotask(() => inputEl.focus());
+        }
+      }
+    });
+  }
 
   filteredOptions = computed(() => {
     const query = this.searchQuery().toLowerCase().trim();
@@ -336,6 +361,17 @@ export class Select {
         this.searchQuery.set('');
       }
     }
+  }
+
+  clearSearch(event: MouseEvent): void {
+    event.stopPropagation();
+    this.searchQuery.set('');
+    this.searchInputRef()?.nativeElement.focus();
+  }
+
+  closeDropdown(): void {
+    this.isOpen.set(false);
+    this.searchQuery.set('');
   }
 
   handleSelect(val: string): void {

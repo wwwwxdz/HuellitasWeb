@@ -8,6 +8,12 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { CloudinaryService } from '../../../core/services/cloudinary.service';
 import { UserService } from '../../../core/services/user.service';
 import { PetReport, Avistamiento, CreateAvistamientoRequest } from '../../../core/models/pet.model';
+import {
+  PET_STATUS,
+  getPetResolutionAction,
+  isClosedPetStatus,
+  PetResolutionAction,
+} from '../../../core/constants/pet-status.constants';
 import { Comentario } from '../../../core/models/comment.model';
 import { LocationService } from '../../../core/services/location.service';
 import { Navbar } from '../../../shared/components/navbar/navbar';
@@ -28,6 +34,7 @@ import { formatTimeAgo } from '../../../core/utils/date.utils';
 import { FlagModalComponent } from '../../../shared/components/flag-modal/flag-modal';
 import { FlagService } from '../../../core/services/flag.service';
 import { AnalyticsService } from '../../../core/services/analytics.service';
+import { ToastService } from '../../../core/services/toast.service';
 import { MotivoDenuncia } from '../../../core/models/flag.model';
 
 @Component({
@@ -65,6 +72,7 @@ export class PetDetailComponent implements OnInit {
   private flagService = inject(FlagService);
   private userService = inject(UserService);
   private analytics = inject(AnalyticsService);
+  private toastService = inject(ToastService);
   private cdr = inject(ChangeDetectorRef);
 
   // Estado
@@ -78,6 +86,16 @@ export class PetDetailComponent implements OnInit {
   // Historial de cambios
   historial = signal<any[]>([]);
   isContactModalOpen = signal(false);
+
+  // Resolución del reporte por el dueño (Reunido / Adoptado)
+  isResolveModalOpen = signal<boolean>(false);
+  isResolvingReport = signal<boolean>(false);
+  readonly isReportClosed = computed<boolean>(() => isClosedPetStatus(this.report()?.estado));
+  readonly resolutionAction = computed<PetResolutionAction | null>(() => {
+    const r = this.report();
+    if (!r) return null;
+    return getPetResolutionAction(r.estado, r.nombre);
+  });
 
   // Estado de Denuncias
   isFlagModalOpen = signal<boolean>(false);
@@ -102,6 +120,14 @@ export class PetDetailComponent implements OnInit {
   // Visualización de mapa en modal para un avistamiento individual
   isSightingMapModalOpen = signal(false);
   selectedSightingForMap = signal<Avistamiento | null>(null);
+
+  // Modal de confirmación para aceptar/rechazar avistamiento
+  sightingActionTarget = signal<{ sighting: Avistamiento; nuevoEstado: 1 | 3 } | null>(null);
+  isSightingActionModalOpen = computed(() => this.sightingActionTarget() !== null);
+  isConfirmingSightingAction = computed(() => {
+    const id = this.sightingActionTarget()?.sighting.id_avistamiento;
+    return !!id && this.resolvingSightings().has(id);
+  });
 
   sightingForm = signal<CreateAvistamientoRequest>({
     latitud: -12.046374,
@@ -367,7 +393,7 @@ export class PetDetailComponent implements OnInit {
 
     const formVal = this.sightingForm();
     if (!formVal.ubicacion.trim()) {
-      alert('Por favor, ingresa la ubicación o referencia descriptiva del avistamiento.');
+      this.toastService.warning('Por favor, ingresa la ubicación o referencia descriptiva del avistamiento.');
       return;
     }
 
@@ -401,9 +427,11 @@ export class PetDetailComponent implements OnInit {
         images_count: imageUrls.length,
       });
       this.isSightingModalOpen.set(false);
+      this.toastService.success('Avistamiento enviado correctamente.');
       await this.loadSightings(r.id_reporte_mascota);
     } catch (err) {
       console.error('Error al enviar avistamiento:', err);
+      this.toastService.error('No se pudo enviar el avistamiento. Inténtalo de nuevo.');
     } finally {
       this.isSubmittingSighting.set(false);
     }
@@ -413,15 +441,38 @@ export class PetDetailComponent implements OnInit {
     this.sightingForm.update(f => ({ ...f, [key]: value }));
   }
 
-  async resolverAvistamiento(idAvistamiento: string | undefined, nuevoEstado: 1 | 2 | 3): Promise<void> {
-    if (!idAvistamiento) return;
+  openSightingActionModal(sighting: Avistamiento, nuevoEstado: 1 | 3): void {
+    if (!sighting.id_avistamiento) return;
+    if (!this.isOwnReport()) {
+      this.toastService.warning('Solo el creador del reporte puede aceptar o rechazar avistamientos.');
+      return;
+    }
+    this.sightingActionTarget.set({ sighting, nuevoEstado });
+  }
+
+  closeSightingActionModal(): void {
+    if (this.isConfirmingSightingAction()) return;
+    this.sightingActionTarget.set(null);
+  }
+
+  async confirmSightingAction(): Promise<void> {
+    const target = this.sightingActionTarget();
+    if (!target?.sighting.id_avistamiento) return;
+    const ok = await this.resolverAvistamiento(target.sighting.id_avistamiento, target.nuevoEstado);
+    if (ok) {
+      this.sightingActionTarget.set(null);
+    }
+  }
+
+  async resolverAvistamiento(idAvistamiento: string | undefined, nuevoEstado: 1 | 2 | 3): Promise<boolean> {
+    if (!idAvistamiento) return false;
     const r = this.report();
-    if (!r) return;
+    if (!r) return false;
 
     // Solo el dueño del post puede aceptar o rechazar avistamientos
     if (!this.isOwnReport()) {
-      alert('Solo el creador del reporte puede aceptar o rechazar avistamientos.');
-      return;
+      this.toastService.warning('Solo el creador del reporte puede aceptar o rechazar avistamientos.');
+      return false;
     }
 
     this.resolvingSightings.update(set => {
@@ -432,20 +483,22 @@ export class PetDetailComponent implements OnInit {
 
     try {
       await this.petService.updateSightingStatus(idAvistamiento, nuevoEstado);
-      
-      if (nuevoEstado === 1) {
-        alert('El avistamiento ha sido aceptado correctamente.');
-      } else if (nuevoEstado === 3) {
-        alert('El avistamiento ha sido rechazado correctamente.');
-      }
 
       // Actualizar localmente el estado del avistamiento modificado
       this.sightings.update(list =>
         list.map(s => s.id_avistamiento === idAvistamiento ? { ...s, estado: nuevoEstado } : s)
       );
+
+      if (nuevoEstado === 1) {
+        this.toastService.success('Avistamiento aceptado y añadido al mapa del reporte.');
+      } else if (nuevoEstado === 3) {
+        this.toastService.info('Avistamiento rechazado.');
+      }
+      return true;
     } catch (err) {
       console.error('Error al actualizar el estado del avistamiento:', err);
-      alert('No se pudo actualizar el estado del avistamiento. Inténtalo de nuevo.');
+      this.toastService.error('No se pudo actualizar el estado del avistamiento. Inténtalo de nuevo.');
+      return false;
     } finally {
       this.resolvingSightings.update(set => {
         const copy = new Set(set);
@@ -470,7 +523,7 @@ export class PetDetailComponent implements OnInit {
       });
     }
     if (urls.length === 0) {
-      urls.push('/images/pet-max.png');
+      urls.push('/images/pet-max.webp');
     }
     return urls;
   }
@@ -480,10 +533,49 @@ export class PetDetailComponent implements OnInit {
     return s.imagenes.map(img => optimizeCloudinaryUrl(img.url, 600));
   }
 
-  getStatusLabel(estado: number): 'perdido' | 'avistado' | 'encontrado' | 'reunido' {
-    if (estado === 1) return 'encontrado';
-    if (estado === 2) return 'perdido';
-    if (estado === 3) return 'avistado';
+  openResolveModal(): void {
+    if (!this.resolutionAction() || this.isResolvingReport()) return;
+    this.isResolveModalOpen.set(true);
+  }
+
+  closeResolveModal(): void {
+    if (this.isResolvingReport()) return;
+    this.isResolveModalOpen.set(false);
+  }
+
+  async confirmResolveReport(): Promise<void> {
+    const current = this.report();
+    const action = this.resolutionAction();
+    if (!current || !action || this.isResolvingReport()) return;
+
+    this.isResolvingReport.set(true);
+    try {
+      await this.petService.updateReporte(current.id_reporte_mascota, {
+        estado: action.targetStatus,
+      });
+
+      this.report.update((r) => (r ? { ...r, estado: action.targetStatus } : r));
+      this.analytics.capture('report_marked_resolved', {
+        report_id: current.id_reporte_mascota,
+        previous_estado: current.estado,
+        new_estado: action.targetStatus,
+      });
+      this.toastService.success(action.successToast);
+      this.isResolveModalOpen.set(false);
+    } catch (err) {
+      console.error('Error al actualizar estado del reporte:', err);
+      this.toastService.error('No se pudo actualizar el estado. Inténtalo de nuevo.');
+    } finally {
+      this.isResolvingReport.set(false);
+    }
+  }
+
+  getStatusLabel(estado: number): 'perdido' | 'avistado' | 'encontrado' | 'reunido' | 'adopcion' | 'adoptado' {
+    if (estado === PET_STATUS.ENCONTRADO) return 'encontrado';
+    if (estado === PET_STATUS.PERDIDO) return 'perdido';
+    if (estado === PET_STATUS.AVISTADO) return 'avistado';
+    if (estado === PET_STATUS.EN_ADOPCION) return 'adopcion';
+    if (estado === PET_STATUS.ADOPTADO) return 'adoptado';
     return 'reunido';
   }
 
@@ -560,10 +652,12 @@ export class PetDetailComponent implements OnInit {
     
     if (fields.includes('estado')) {
       const nuevoEstado = entry.cambios['estado']?.nuevo;
-      if (nuevoEstado === 1) return 'Se marcó como encontrado';
-      if (nuevoEstado === 2) return 'Se marcó como perdido';
-      if (nuevoEstado === 3) return 'Se marcó como avistado';
-      if (nuevoEstado === 4) return 'Se marcó como reunido';
+      if (nuevoEstado === PET_STATUS.ENCONTRADO) return 'Se marcó como encontrado';
+      if (nuevoEstado === PET_STATUS.PERDIDO) return 'Se marcó como perdido';
+      if (nuevoEstado === PET_STATUS.AVISTADO) return 'Se marcó como avistado';
+      if (nuevoEstado === PET_STATUS.REUNIDO) return 'Se marcó como reunido';
+      if (nuevoEstado === PET_STATUS.EN_ADOPCION) return 'Se publicó en adopción';
+      if (nuevoEstado === PET_STATUS.ADOPTADO) return 'Se marcó como adoptado';
       return 'Se actualizó el estado del reporte';
     }
 
@@ -644,12 +738,12 @@ export class PetDetailComponent implements OnInit {
         motivo: this.flagMotivo(),
         descripcion: this.flagDescripcion()
       });
-      alert('Denuncia enviada correctamente. Gracias por colaborar con la comunidad.');
+      this.toastService.success('Denuncia enviada correctamente. Gracias por colaborar con la comunidad.');
       this.closeFlagModal();
     } catch (error: any) {
       console.error('Error al enviar la denuncia:', error);
       const errMsg = error?.error?.error || 'No se pudo enviar la denuncia. Inténtalo de nuevo más tarde.';
-      alert(errMsg === 'ya has denunciado este contenido anteriormente'
+      this.toastService.error(errMsg === 'ya has denunciado este contenido anteriormente'
         ? 'Ya has reportado este contenido anteriormente.'
         : errMsg);
     } finally {

@@ -252,16 +252,24 @@
 .hero-header-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
 .hero-header-badge-group {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 0.8rem;
+
+  > app-pet-card-badge:first-child {
+    margin-top: -2.2rem;
+
+    @include mobile {
+      margin-top: -1.6rem;
+    }
+  }
 }
 
 .pet-species-pill {
@@ -1418,4 +1426,168 @@
 
 ::ng-deep .modal-overlay .modal-content.lg {
   max-width: 840px !important;
+}
+
+/* Modal de confirmación de avistamiento (Aceptar / Rechazar) */
+.sighting-confirm-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.4rem;
+  padding: 0.4rem 0 0.6rem;
+
+  &__icon {
+    width: 5.4rem;
+    height: 5.4rem;
+    border-radius: var(--BorderRadius-Circular);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i {
+      font-size: 2.8rem;
+    }
+
+    &--accept {
+      background-color: color-mix(in srgb, var(--BrandBackground1-Rest) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--BrandBackground1-Rest) 32%, transparent);
+      color: var(--BrandBackground1-Rest);
+    }
+
+    &--reject {
+      background-color: color-mix(in srgb, #c43501 14%, transparent);
+      border: 1px solid color-mix(in srgb, #c43501 32%, transparent);
+      color: #c43501;
+    }
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 34rem;
+  }
+
+  &__heading {
+    @include text-body-1-strong($NeutralForeground1-Rest);
+    font-size: 1.65rem;
+    margin: 0;
+  }
+
+  &__desc {
+    @include text-caption-1($NeutralForeground2-Rest);
+    font-size: 1.35rem;
+    line-height: 1.5;
+    margin: 0;
+
+    strong {
+      color: var(--NeutralForeground1-Rest);
+      font-weight: 600;
+    }
+  }
+
+  &__preview {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.1rem 1.3rem;
+    border-radius: var(--CornerRadius-120);
+    background-color: var(--NeutralBackground2-Rest);
+    border: 1px solid var(--NeutralStroke2-Rest);
+    text-align: left;
+  }
+
+  &__preview-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    @include text-caption-1($NeutralForeground1-Rest);
+
+    i {
+      font-size: 1.6rem;
+      color: var(--BrandBackground4-Rest);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+  }
+
+  &__dot,
+  &__time {
+    color: var(--NeutralForeground3-Rest);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    width: 100%;
+  }
+}
+
+/* Banner de acción del dueño (¿Ya encontraste a tu mascota?) y estado cerrado */
+.owner-resolve-banner,
+.resolved-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: var(--CornerRadius-160, 1.6rem);
+  margin-bottom: 1.4rem;
+}
+
+.owner-resolve-banner {
+  background-color: var(--NeutralBackground2-Rest);
+  border: 1px solid var(--BrandBackground4-Rest);
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1 1 20rem;
+
+    strong {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--NeutralForeground1-Rest);
+    }
+
+    span {
+      font-size: 1.25rem;
+      color: var(--NeutralForeground2-Rest);
+    }
+  }
+}
+
+.resolved-status-banner {
+  justify-content: flex-start;
+  background-color: rgba(16, 124, 16, 0.12);
+  border: 1px solid rgba(16, 124, 16, 0.35);
+
+  i {
+    font-size: 2.6rem;
+    color: #107c10;
+    flex-shrink: 0;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  strong {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--NeutralForeground1-Rest);
+  }
+
+  span {
+    font-size: 1.25rem;
+    color: var(--NeutralForeground2-Rest);
+  }
 }

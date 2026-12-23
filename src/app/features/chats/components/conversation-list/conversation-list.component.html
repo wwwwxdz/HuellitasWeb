@@ -38,8 +38,7 @@
           <img
             [src]="getAvatar(getOtherUser(chat).nombre, getOtherUser(chat).foto_perfil)"
             [alt]="getOtherUser(chat).nombre"
-            class="conv-avatar"
-          />
+            class="conv-avatar" loading="lazy" decoding="async" />
           <span class="status-dot" [class.online]="getOtherUser(chat).activo"></span>
           @if (hasUnread(chat)) {
             <span class="unread-dot"></span>

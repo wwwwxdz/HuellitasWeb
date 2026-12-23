@@ -176,14 +176,14 @@ export class PetService {
           imagen_principal: {
             id_imagen_mascota: 'img1',
             id_reporte_mascota: '1',
-            url: '/images/pet-max.png',
+            url: '/images/pet-max.webp',
             es_principal: true,
             creado_en: new Date().toISOString(),
           },
           usuario: {
             id_usuario: 'usr1',
             nombre: 'Juan Pérez',
-            foto_perfil: '/images/avatar-maria.png',
+            foto_perfil: '/images/avatar-maria.webp',
           },
           total_likes: 12,
           total_comentarios: 3,
@@ -205,14 +205,14 @@ export class PetService {
           imagen_principal: {
             id_imagen_mascota: 'img2',
             id_reporte_mascota: '2',
-            url: '/images/pet-cat.png',
+            url: '/images/pet-cat.webp',
             es_principal: true,
             creado_en: new Date().toISOString(),
           },
           usuario: {
             id_usuario: 'usr2',
             nombre: 'Lucía Gómez',
-            foto_perfil: '/images/avatar-lucia.png',
+            foto_perfil: '/images/avatar-lucia.webp',
           },
           total_likes: 24,
           total_comentarios: 8,
@@ -234,14 +234,14 @@ export class PetService {
           imagen_principal: {
             id_imagen_mascota: 'img3',
             id_reporte_mascota: '3',
-            url: '/images/pet-toby.png',
+            url: '/images/pet-toby.webp',
             es_principal: true,
             creado_en: new Date().toISOString(),
           },
           usuario: {
             id_usuario: 'usr3',
             nombre: 'Carlos Soto',
-            foto_perfil: '/images/avatar-carlos.png',
+            foto_perfil: '/images/avatar-carlos.webp',
           },
           recompensa: true,
           monto_recompensa: 230,
@@ -266,14 +266,14 @@ export class PetService {
           imagen_principal: {
             id_imagen_mascota: 'img4',
             id_reporte_mascota: '4',
-            url: '/images/lost-luna.png',
+            url: '/images/lost-luna.webp',
             es_principal: true,
             creado_en: new Date().toISOString(),
           },
           usuario: {
             id_usuario: 'usr1',
             nombre: 'Juan Pérez',
-            foto_perfil: '/images/avatar-maria.png',
+            foto_perfil: '/images/avatar-maria.webp',
           },
           caracteristicas: { sexo: 'Hembra' },
           total_likes: 9,
@@ -296,14 +296,14 @@ export class PetService {
           imagen_principal: {
             id_imagen_mascota: 'img5',
             id_reporte_mascota: '5',
-            url: '/images/lost-rocky.png',
+            url: '/images/lost-rocky.webp',
             es_principal: true,
             creado_en: new Date().toISOString(),
           },
           usuario: {
             id_usuario: 'usr3',
             nombre: 'Carlos Soto',
-            foto_perfil: '/images/avatar-carlos.png',
+            foto_perfil: '/images/avatar-carlos.webp',
           },
           caracteristicas: { sexo: 'Macho' },
           total_likes: 14,
@@ -326,14 +326,14 @@ export class PetService {
           imagen_principal: {
             id_imagen_mascota: 'img6',
             id_reporte_mascota: '6',
-            url: '/images/lost-mia.png',
+            url: '/images/lost-mia.webp',
             es_principal: true,
             creado_en: new Date().toISOString(),
           },
           usuario: {
             id_usuario: 'usr2',
             nombre: 'Lucía Gómez',
-            foto_perfil: '/images/avatar-lucia.png',
+            foto_perfil: '/images/avatar-lucia.webp',
           },
           caracteristicas: { sexo: 'Hembra' },
           total_likes: 11,
@@ -356,14 +356,14 @@ export class PetService {
           imagen_principal: {
             id_imagen_mascota: 'img7',
             id_reporte_mascota: '7',
-            url: '/images/lost-max.png',
+            url: '/images/lost-max.webp',
             es_principal: true,
             creado_en: new Date().toISOString(),
           },
           usuario: {
             id_usuario: 'usr1',
             nombre: 'Juan Pérez',
-            foto_perfil: '/images/avatar-maria.png',
+            foto_perfil: '/images/avatar-maria.webp',
           },
           caracteristicas: { sexo: 'Macho' },
           total_likes: 17,
@@ -431,7 +431,7 @@ export class PetService {
           latitud: -9.1214,
           longitud: -78.5308,
           id_especie: 'esp-dog-id',
-          foto_principal: '/images/pet-max.png',
+          foto_principal: '/images/pet-max.webp',
         },
         {
           id_reporte_mascota: '2',
@@ -440,7 +440,7 @@ export class PetService {
           latitud: -9.125,
           longitud: -78.528,
           id_especie: 'esp-cat-id',
-          foto_principal: '/images/pet-cat.png',
+          foto_principal: '/images/pet-cat.webp',
         },
         {
           id_reporte_mascota: '3',
@@ -449,7 +449,7 @@ export class PetService {
           latitud: -9.13,
           longitud: -78.535,
           id_especie: 'esp-dog-id',
-          foto_principal: '/images/pet-toby.png',
+          foto_principal: '/images/pet-toby.webp',
         },
       ];
       return { data: mockPoints };
@@ -597,17 +597,17 @@ export class PetService {
           id_reporte_mascota: id,
           url:
             id === '1'
-              ? '/images/pet-max.png'
+              ? '/images/pet-max.webp'
               : id === '2'
-                ? '/images/pet-cat.png'
-                : '/images/pet-toby.png',
+                ? '/images/pet-cat.webp'
+                : '/images/pet-toby.webp',
           es_principal: true,
           creado_en: new Date().toISOString(),
         },
         usuario: {
           id_usuario: 'usr-' + id,
           nombre: 'Usuario Guardián',
-          foto_perfil: '/images/avatar-maria.png',
+          foto_perfil: '/images/avatar-maria.webp',
         },
         total_likes: 15,
         total_comentarios: 2,
@@ -651,7 +651,7 @@ export class PetService {
         usuario: {
           id_usuario: data.id_usuario,
           nombre: 'Guardián Activo',
-          foto_perfil: '/images/avatar-maria.png',
+          foto_perfil: '/images/avatar-maria.webp',
         },
         total_likes: 0,
         total_comentarios: 0,

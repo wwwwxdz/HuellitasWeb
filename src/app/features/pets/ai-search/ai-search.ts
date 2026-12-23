@@ -1,9 +1,14 @@
-import { Component, HostListener, OnInit, inject, signal } from '@angular/core';
+import { Component, HostListener, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Navbar } from '../../../shared/components/navbar/navbar';
 import { Footer } from '../../../shared/components/footer/footer';
+import { InputComponent } from '../../../shared/components/input/input';
+import { Select, SelectOption } from '../../../shared/components/select/select';
+import { LabelComponent } from '../../../shared/components/label/label';
+import { CheckboxComponent } from '../../../shared/components/checkbox/checkbox';
+import { ButtonComponent } from '../../../shared/components/button/button';
+import { PetCardBadgeComponent } from '../../../shared/components/pet-card-badge/pet-card-badge';
 import { PetService } from '../../../core/services/pet.service';
 import { Especie } from '../../../core/models/pet.model';
 import {
@@ -20,7 +25,18 @@ interface UploadedQueryPhoto {
 @Component({
   selector: 'app-ai-search',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, Navbar, Footer],
+  imports: [
+    CommonModule,
+    RouterLink,
+    Navbar,
+    Footer,
+    InputComponent,
+    Select,
+    LabelComponent,
+    CheckboxComponent,
+    ButtonComponent,
+    PetCardBadgeComponent,
+  ],
   templateUrl: './ai-search.html',
   styleUrl: './ai-search.scss',
 })
@@ -29,12 +45,22 @@ export class AiSearchComponent implements OnInit {
   private readonly petService = inject(PetService);
 
   readonly maxPhotos = 3;
-  readonly modelos = [
-    { id: 'dinov2-base-fp32-onnx', label: 'DINOv2-base FP32 (768d — Mayor precisión)' },
-    { id: 'dinov2-small-fp32-onnx', label: 'DINOv2-small FP32 (384d — Más rápido)' },
+  readonly modeloOptions: SelectOption[] = [
+    { value: 'dinov2-base-fp32-onnx', label: 'DINOv2-base FP32 (768d — Mayor precisión)' },
+    { value: 'dinov2-small-fp32-onnx', label: 'DINOv2-small FP32 (384d — Más rápido)' },
+  ];
+
+  readonly estadoOptions: SelectOption[] = [
+    { value: '2', label: 'Perdidos' },
+    { value: '1', label: 'Encontrados' },
+    { value: '3', label: 'Avistados' },
+    { value: '5', label: 'En adopción' },
   ];
 
   especies = signal<Especie[]>([]);
+  readonly especieOptions = computed<SelectOption[]>(() =>
+    this.especies().map((esp) => ({ value: esp.id_especie, label: esp.nombre })),
+  );
   cuota = signal<CuotaIA | null>(null);
 
   // Soporte multi-foto (hasta 3 imágenes a la vez)

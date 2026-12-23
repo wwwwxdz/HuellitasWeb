@@ -1,0 +1,51 @@
+@if (totalPages() > 1) {
+  <nav class="pagination" aria-label="Paginación de resultados">
+    @if (rangeLabel()) {
+      <span class="pagination__info">{{ rangeLabel() }}</span>
+    }
+
+    <div class="pagination__controls">
+      <app-button
+        variant="outline"
+        size="sm"
+        shape="pill"
+        icon="chevron_left"
+        [disabled]="!canGoPrev()"
+        (btnClick)="prev()"
+      >
+        <span class="pagination__nav-label">Anterior</span>
+      </app-button>
+
+      <div class="pagination__pages">
+        @for (token of pageTokens(); track $index) {
+          @if (token === 'ellipsis') {
+            <span class="pagination__ellipsis" aria-hidden="true">…</span>
+          } @else {
+            <app-button
+              [variant]="token === currentPage() ? 'primary' : 'outline'"
+              size="sm"
+              shape="circle"
+              [selected]="token === currentPage()"
+              [disabled]="disabled()"
+              (btnClick)="goToPage(token)"
+            >
+              {{ token }}
+            </app-button>
+          }
+        }
+      </div>
+
+      <app-button
+        variant="outline"
+        size="sm"
+        shape="pill"
+        icon="chevron_right"
+        iconPosition="right"
+        [disabled]="!canGoNext()"
+        (btnClick)="next()"
+      >
+        <span class="pagination__nav-label">Siguiente</span>
+      </app-button>
+    </div>
+  </nav>
+}

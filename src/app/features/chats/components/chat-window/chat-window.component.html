@@ -23,8 +23,7 @@
           <img
             [src]="getAvatar(otherUser()!.nombre, otherUser()!.foto_perfil)"
             [alt]="otherUser()!.nombre"
-            class="header-avatar"
-          />
+            class="header-avatar" loading="lazy" decoding="async" />
           <span class="status-dot" [class.online]="otherUser()!.activo"></span>
         </div>
         <div class="header-info">

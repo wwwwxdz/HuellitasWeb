@@ -179,12 +179,15 @@
           }
         </div>
 
-        @if (hasMore() && !loading()) {
-          <div class="load-more-container">
-            <button (click)="handleLoadMore()" class="load-more-btn" [disabled]="loadingMore()">
-              {{ loadingMore() ? 'Cargando más...' : 'Cargar más mascotas' }}
-            </button>
-          </div>
+        @if (!loading() && reports().length > 0) {
+          <app-pagination
+            [currentPage]="page()"
+            [totalItems]="totalResults()"
+            [pageSize]="pageSize"
+            [hasMore]="hasMore()"
+            [disabled]="loading()"
+            (pageChange)="onPageChange($event)"
+          ></app-pagination>
         }
       </section>
     </div>

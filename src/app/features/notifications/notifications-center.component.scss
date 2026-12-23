@@ -1,10 +1,9 @@
 @use "styles/variables" as *;
 @use "styles/breakpoints" as *;
-@use "styles/typography" as *;
 
 :host {
   display: block;
-  min-height: calc(100vh - 8rem);
+  min-height: 100vh;
   background-color: var(--NeutralBackground3-Rest);
   transition: background-color 0.25s ease;
 }
@@ -13,6 +12,7 @@
   padding: 3.6rem 2rem 5.6rem;
   max-width: 92rem;
   margin: 0 auto;
+  min-height: calc(100vh - 24rem);
   animation: fadeIn 0.35s ease-out;
 
   @include tablet {
@@ -35,7 +35,7 @@
   }
 
   h1 {
-    @include text-title-2(var(--BrandForeground3-Rest));
+    @include text-title-1(var(--BrandForeground3-Rest));
     margin: 0 0 0.6rem;
   }
 
@@ -45,50 +45,26 @@
   }
 }
 
-.btn-text {
-  background: var(--BrandBackground2-Rest);
-  border: 1px solid var(--BrandStroke2-Rest);
-  color: var(--BrandForeground3-Rest);
-  padding: 1rem 1.8rem;
-  border-radius: var(--BorderRadius-Circular);
-  font-family: $font-main;
-  font-weight: 700;
-  font-size: 1.4rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-danger-outline ::ng-deep .btn {
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
 
   &:hover:not(:disabled) {
-    background: var(--BrandBackground2-Hover);
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  i {
-    font-size: 1.7rem;
-  }
-
-  &.btn-danger-custom {
-    color: var(--danger-text);
-    background: var(--danger-bg);
-    border-color: var(--danger-border);
-
-    &:hover:not(:disabled) {
-      background: var(--danger-bg-hover);
-    }
+    background-color: var(--danger-bg-hover);
   }
 }
 
 .notifications-container {
   background: var(--NeutralBackground1-Rest);
   border: 1px solid var(--NeutralStroke2-Rest);
-  border-radius: 2.2rem;
+  border-radius: var(--CornerRadius-240);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
   overflow: hidden;
   min-height: 40rem;
@@ -107,7 +83,7 @@
     width: 8rem;
     height: 8rem;
     background: var(--BrandBackground2-Rest);
-    border-radius: 50%;
+    border-radius: var(--BorderRadius-Circular);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -137,8 +113,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--NeutralForeground3-Rest);
-  font-size: 1.45rem;
+  @include text-body-1(var(--NeutralForeground3-Rest));
 }
 
 .spinner-mini {
@@ -146,7 +121,7 @@
   height: 3rem;
   border: 3px solid var(--BrandBackground2-Rest);
   border-top-color: $BrandBackground1-Rest;
-  border-radius: 50%;
+  border-radius: var(--BorderRadius-Circular);
   animation: spinner 0.8s linear infinite;
   margin-bottom: 1.2rem;
 }
@@ -161,30 +136,6 @@
   padding: 2.8rem;
   display: flex;
   justify-content: center;
-}
-
-.btn-load-more {
-  background: var(--NeutralBackground1-Rest);
-  border: 1px solid var(--NeutralStroke2-Rest);
-  color: var(--BrandForeground3-Rest);
-  padding: 1.1rem 2.8rem;
-  border-radius: var(--BorderRadius-Circular);
-  font-family: $font-main;
-  font-size: 1.45rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-
-  &:hover:not(:disabled) {
-    background: var(--BrandBackground2-Rest);
-    border-color: var(--BrandStroke2-Rest);
-    color: var(--BrandForeground3-Rest);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: wait;
-  }
 }
 
 @keyframes fadeIn {

@@ -19,7 +19,7 @@ export class MiniPetCardComponent {
 
   imageUrl = computed(() => {
     const p = this.pet();
-    let raw = '/images/pet-max.png';
+    let raw = '/images/pet-max.webp';
     if ('imagenes' in p && Array.isArray(p.imagenes) && p.imagenes.length > 0) {
       const first = p.imagenes[0];
       if (typeof first === 'string' && first) raw = first;

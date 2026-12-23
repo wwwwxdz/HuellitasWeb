@@ -123,7 +123,7 @@ export class PostCardSocialComponent {
       });
     }
     if (urls.length === 0) {
-      urls.push('/images/pet-max.png');
+      urls.push('/images/pet-max.webp');
     }
     return urls;
   }

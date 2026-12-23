@@ -117,10 +117,10 @@ export class PetCardComponent {
     return parts.length ? parts.join(', ') : 'Perú';
   });
 
-  /** Texto de recompensa si el reporte ofrece recompensa (no aplica en encontrados) */
+  /** Texto de recompensa si el reporte ofrece recompensa (no aplica en encontrados ni adopciones) */
   readonly rewardText = computed<string | null>(() => {
     const p = this.pet();
-    if (p.estado === 1) return null;
+    if (p.estado === 1 || p.estado === 5) return null;
     const hasReward =
       Boolean(p.recompensa) ||
       (typeof p.monto_recompensa === 'number' && p.monto_recompensa > 0);
@@ -214,9 +214,12 @@ export class PetCardComponent {
       report_id: p.id_reporte_mascota,
       estado: p.estado,
     });
-    const estado = p.estado === 1 ? 'Encontrado' : 'Perdido';
+    const isAdoption = p.estado === 5;
+    const estado = isAdoption ? 'En adopción' : p.estado === 1 ? 'Encontrado' : 'Perdido';
     const title = `${estado}: ${p.nombre}`;
-    const text = `Ayúdanos a encontrar a ${p.nombre} en ${this.location()}`;
+    const text = isAdoption
+      ? `Conoce a ${p.nombre} en adopción en ${this.location()}`
+      : `Ayúdanos a encontrar a ${p.nombre} en ${this.location()}`;
     const url = window.location.origin + `/reports/${p.id_reporte_mascota}`;
 
     if (navigator.share) {

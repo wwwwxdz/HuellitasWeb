@@ -1,26 +1,23 @@
 <section class="adoption-section">
   <!-- Ola decorativa superior detrás de las plantas -->
-  <img src="/images/wiveTop.png" alt="" class="adoption-section__wave-top" aria-hidden="true" />
+  <img src="/images/wiveTop.webp" alt="" class="adoption-section__wave-top" aria-hidden="true" loading="lazy" decoding="async" />
 
   <!-- Plantas decorativas superiores -->
   <img
-    src="/images/adoptPlantasLeft.png"
+    src="/images/adoptPlantasLeft.webp"
     alt=""
     class="adoption-section__plant adoption-section__plant--left"
-    aria-hidden="true"
-  />
+    aria-hidden="true" loading="lazy" decoding="async" />
   <img
-    src="/images/adoptPlantaCenter.png"
+    src="/images/adoptPlantaCenter.webp"
     alt=""
     class="adoption-section__plant adoption-section__plant--center"
-    aria-hidden="true"
-  />
+    aria-hidden="true" loading="lazy" decoding="async" />
   <img
-    src="/images/adoptPlantasRight.png"
+    src="/images/adoptPlantasRight.webp"
     alt=""
     class="adoption-section__plant adoption-section__plant--right"
-    aria-hidden="true"
-  />
+    aria-hidden="true" loading="lazy" decoding="async" />
 
   <!-- Contenedor de Título y Descripción -->
   <div class="adoption-section__header-wrap" appScrollReveal>
@@ -42,7 +39,7 @@
     [pets]="adoptionPets()"
     [savedIds]="savedPetIds()"
     theme="light"
-    ctaText="Ver Todos los Reportes"
+    ctaText="Ver Todas las Adopciones"
     ctaRoute="/adoptions"
     (save)="toggleSave($event)"
   ></app-pets-carousel>
@@ -52,6 +49,5 @@
     src="/images/huellasShort.svg"
     alt=""
     class="adoption-section__paws-bottom"
-    aria-hidden="true"
-  />
+    aria-hidden="true" loading="lazy" decoding="async" />
 </section>

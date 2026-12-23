@@ -1,186 +1,253 @@
 <app-navbar></app-navbar>
 
-<main class="ai-page container">
-  <header class="ai-header">
-    <div>
-      <h1>Búsqueda Visual con IA</h1>
-      <p>Sube hasta 3 fotos de la mascota (o pégalas con Ctrl+V) para encontrar los reportes más parecidos.</p>
-    </div>
-    @if (cuota(); as q) {
-      <div class="quota-chip">
-        <i class="material-icons">bolt</i>
-        <span>Búsquedas usadas: <strong>{{ q.intentos_usados }} / {{ q.intentos_maximos }}</strong></span>
+<main class="ai-page">
+  <div class="container">
+    <header class="ai-header">
+      <div class="ai-header__copy">
+        <h1>Búsqueda Visual con IA</h1>
+        <p>
+          Sube hasta {{ maxPhotos }} fotos de la mascota (o pégalas con Ctrl+V) para encontrar los
+          reportes más parecidos.
+        </p>
       </div>
-    }
-  </header>
-
-  <div class="ai-grid">
-    <!-- PANEL DE ENTRADA -->
-    <section class="ai-card">
-      <h2><i class="material-icons">photo_camera</i> 1. Fotos de la mascota (hasta {{ maxPhotos }})</h2>
-
-      <div
-        class="dropzone"
-        [class.dragging]="isDragging()"
-        (click)="fileInput.click()"
-        (dragover)="onDragOver($event)"
-        (dragleave)="onDragLeave()"
-        (drop)="onDrop($event)"
-      >
-        <i class="material-icons drop-icon">cloud_upload</i>
-        <p><strong>Arrastra varias fotos, haz clic o presiona Ctrl+V</strong></p>
-        <small>Puedes subir hasta {{ maxPhotos }} ángulos distintos a la vez (JPG, PNG, WebP)</small>
-        <input
-          #fileInput
-          type="file"
-          accept="image/*"
-          multiple
-          hidden
-          (change)="onFilesSelected($event)"
-        />
-      </div>
-
-      @if (photos().length > 0) {
-        <div class="thumbs-grid">
-          @for (item of photos(); track item.previewUrl; let i = $index) {
-            <div class="thumb-item">
-              <img [src]="item.previewUrl" alt="Foto seleccionada" />
-              <button type="button" class="remove-thumb" (click)="removePhoto(i)" title="Quitar">×</button>
-            </div>
-          }
+      @if (cuota(); as q) {
+        <div class="quota-chip">
+          <i class="material-icons" aria-hidden="true">bolt</i>
+          <span>
+            Búsquedas usadas: <strong>{{ q.intentos_usados }} / {{ q.intentos_maximos }}</strong>
+          </span>
         </div>
       }
+    </header>
 
-      <input
-        type="url"
-        class="ai-input"
-        placeholder="O pega la URL directa de una foto..."
-        [ngModel]="imageUrlInput()"
-        (ngModelChange)="imageUrlInput.set($event)"
-      />
+    <div class="ai-grid">
+      <!-- PANEL DE ENTRADA -->
+      <section class="ai-card">
+        <h2 class="ai-card__title">
+          <i class="material-icons" aria-hidden="true">photo_camera</i>
+          1. Fotos de la mascota (hasta {{ maxPhotos }})
+        </h2>
 
-      <div class="field">
-        <label>Modelo de IA</label>
-        <select class="ai-input" [ngModel]="selectedModelo()" (ngModelChange)="selectedModelo.set($event)">
-          @for (m of modelos; track m.id) {
-            <option [value]="m.id">{{ m.label }}</option>
-          }
-        </select>
-      </div>
-
-      <div class="filters-row">
-        <div class="field">
-          <label>Especie</label>
-          <select class="ai-input" [ngModel]="selectedEspecie()" (ngModelChange)="selectedEspecie.set($event)">
-            <option value="">Todas las especies</option>
-            @for (esp of especies(); track esp.id_especie) {
-              <option [value]="esp.id_especie">{{ esp.nombre }}</option>
-            }
-          </select>
+        <div
+          class="dropzone"
+          [class.dragging]="isDragging()"
+          (click)="fileInput.click()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave()"
+          (drop)="onDrop($event)"
+        >
+          <i class="material-icons dropzone__icon" aria-hidden="true">cloud_upload</i>
+          <p class="dropzone__title">Arrastra varias fotos, haz clic o presiona Ctrl+V</p>
+          <span class="dropzone__hint">
+            Puedes subir hasta {{ maxPhotos }} ángulos distintos a la vez (JPG, PNG, WebP)
+          </span>
+          <input
+            #fileInput
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            (change)="onFilesSelected($event)"
+          />
         </div>
 
-        <div class="field">
-          <label>Estado</label>
-          <select class="ai-input" [ngModel]="selectedEstado()" (ngModelChange)="selectedEstado.set($event)">
-            <option value="">Todos los activos</option>
-            <option value="2">Perdidos</option>
-            <option value="1">Encontrados</option>
-            <option value="3">Avistados</option>
-          </select>
-        </div>
-      </div>
-
-      <label class="vlm-toggle">
-        <input type="checkbox" [ngModel]="usarVlm()" (ngModelChange)="usarVlm.set($event)" />
-        <div>
-          <strong>Activar Etapa 2 — Juez Visual Facial (VLM)</strong>
-          <small>Compara cara, hocico y manchas del Top 3 para desempatar mascotas casi iguales</small>
-        </div>
-      </label>
-
-      @if (errorMsg()) {
-        <div class="error-box">
-          <i class="material-icons">error_outline</i>
-          <span>{{ errorMsg() }}</span>
-        </div>
-      }
-
-      <div class="actions-row">
-        <button type="button" class="btn-ai-primary" [disabled]="loading()" (click)="buscar()">
-          <i class="material-icons">image_search</i>
-          {{ loading() ? 'Buscando coincidencias...' : 'Buscar con IA' }}
-        </button>
-        <button type="button" class="btn-ai-secondary" [disabled]="loading()" (click)="limpiar()">
-          Limpiar
-        </button>
-      </div>
-    </section>
-
-    <!-- PANEL DE RESULTADOS -->
-    <section class="ai-card">
-      <div class="results-header">
-        <h2><i class="material-icons">auto_awesome</i> 2. Mascotas más parecidas</h2>
-        @if (metaInfo(); as meta) {
-          <span class="meta-pill">{{ meta.modelo }} · {{ meta.elapsedMs }} ms</span>
-        }
-      </div>
-
-      @if (loading()) {
-        <div class="empty-state">
-          <div class="spinner"></div>
-          <p>Analizando rasgos visuales con IA...</p>
-        </div>
-      } @else if (searched() && coincidencias().length === 0) {
-        <div class="empty-state">
-          <i class="material-icons">search_off</i>
-          <p>No encontramos coincidencias fuertes con esos filtros.</p>
-          <small>Prueba quitar el filtro de especie/estado o subir una foto más clara de frente.</small>
-        </div>
-      } @else if (coincidencias().length > 0) {
-        <div class="matches-list">
-          @for (item of coincidencias(); track item.id_reporte_mascota; let idx = $index) {
-            <article class="match-card">
-              <img [src]="item.url_imagen" [alt]="item.nombre_mascota" class="match-photo" />
-              <div class="match-info">
-                <div class="match-top">
-                  <div>
-                    <span class="rank">#{{ idx + 1 }}</span>
-                    <strong>{{ item.nombre_mascota || 'Sin nombre' }}</strong>
-                    <span class="estado-pill">{{ estadoLabel(item.estado) }}</span>
-                  </div>
-                  <span class="score-badge">
-                    {{ item.similitud_pct }}%
-                    <small>(cos {{ (item.coseno * 100) | number:'1.1-1' }}%)</small>
-                  </span>
-                </div>
-
-                <div class="match-loc">
-                  <i class="material-icons">location_on</i>
-                  <span>{{ item.distrito || item.departamento || 'Ubicación no especificada' }}</span>
-                </div>
-
-                @if (item.vlm_probabilidad !== null && item.vlm_probabilidad !== undefined) {
-                  <div class="vlm-card">
-                    <strong>🧠 Juez Visual: {{ item.vlm_probabilidad | number:'1.0-0' }}% ({{ item.vlm_veredicto }})</strong>
-                    <p>{{ item.vlm_razon }}</p>
-                  </div>
-                }
-
-                <a class="view-link" [routerLink]="['/reports', item.id_reporte_mascota]">
-                  Ver reporte completo <i class="material-icons">arrow_forward</i>
-                </a>
+        @if (photos().length > 0) {
+          <div class="thumbs-grid">
+            @for (item of photos(); track item.previewUrl; let i = $index) {
+              <div class="thumb-item">
+                <img
+                  [src]="item.previewUrl"
+                  alt="Foto seleccionada"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <button
+                  type="button"
+                  class="remove-thumb"
+                  (click)="removePhoto(i)"
+                  aria-label="Quitar foto"
+                >
+                  ×
+                </button>
               </div>
-            </article>
+            }
+          </div>
+        }
+
+        <div class="field">
+          <app-label forId="ai-url">URL directa de imagen (Opcional)</app-label>
+          <app-input
+            variant="neutral"
+            shape="rounded"
+            type="url"
+            placeholder="O pega la URL directa de una foto..."
+            ariaLabel="URL directa de imagen"
+            [(value)]="imageUrlInput"
+          ></app-input>
+        </div>
+
+        <div class="field">
+          <app-label forId="ai-model">Modelo de IA</app-label>
+          <app-select
+            id="ai-model"
+            [options]="modeloOptions"
+            [(value)]="selectedModelo"
+            placeholder="Seleccionar modelo..."
+          ></app-select>
+        </div>
+
+        <div class="filters-row">
+          <div class="field">
+            <app-label forId="ai-species">Especie</app-label>
+            <app-select
+              id="ai-species"
+              [options]="especieOptions()"
+              [(value)]="selectedEspecie"
+              placeholder="Todas las especies"
+            ></app-select>
+          </div>
+
+          <div class="field">
+            <app-label forId="ai-status">Estado</app-label>
+            <app-select
+              id="ai-status"
+              [options]="estadoOptions"
+              [(value)]="selectedEstado"
+              placeholder="Todos los activos"
+            ></app-select>
+          </div>
+        </div>
+
+        <div class="vlm-toggle">
+          <app-checkbox [(value)]="usarVlm">
+            <span class="vlm-toggle__copy">
+              <strong>Activar Etapa 2 — Juez Visual Facial (VLM)</strong>
+              <small>
+                Compara cara, hocico y manchas del Top 3 para desempatar mascotas casi iguales
+              </small>
+            </span>
+          </app-checkbox>
+        </div>
+
+        @if (errorMsg()) {
+          <div class="error-box" role="alert">
+            <i class="material-icons" aria-hidden="true">error_outline</i>
+            <span>{{ errorMsg() }}</span>
+          </div>
+        }
+
+        <div class="actions-row">
+          <app-button
+            variant="primary"
+            size="md"
+            shape="pill"
+            icon="image_search"
+            [fullWidth]="true"
+            [loading]="loading()"
+            [disabled]="loading()"
+            (btnClick)="buscar()"
+          >
+            {{ loading() ? 'Buscando coincidencias...' : 'Buscar con IA' }}
+          </app-button>
+          <app-button
+            variant="outline"
+            size="md"
+            shape="pill"
+            [disabled]="loading()"
+            (btnClick)="limpiar()"
+          >
+            Limpiar
+          </app-button>
+        </div>
+      </section>
+
+      <!-- PANEL DE RESULTADOS -->
+      <section class="ai-card">
+        <div class="results-header">
+          <h2 class="ai-card__title">
+            <i class="material-icons" aria-hidden="true">auto_awesome</i>
+            2. Mascotas más parecidas
+          </h2>
+          @if (metaInfo(); as meta) {
+            <span class="meta-pill">{{ meta.modelo }} · {{ meta.elapsedMs }} ms</span>
           }
         </div>
-      } @else {
-        <div class="empty-state">
-          <i class="material-icons">pets</i>
-          <p>Sube o pega hasta 3 fotos en el Paso 1 para buscar coincidencias reales.</p>
-          <small>Cada reporte creado o editado en Huellitas se indexa automáticamente.</small>
-        </div>
-      }
-    </section>
+
+        @if (loading()) {
+          <div class="empty-state">
+            <div class="spinner"></div>
+            <p>Analizando rasgos visuales con IA...</p>
+          </div>
+        } @else if (searched() && coincidencias().length === 0) {
+          <div class="empty-state">
+            <i class="material-icons" aria-hidden="true">search_off</i>
+            <p>No encontramos coincidencias fuertes con esos filtros.</p>
+            <small>
+              Prueba quitar el filtro de especie/estado o subir una foto más clara de frente.
+            </small>
+          </div>
+        } @else if (coincidencias().length > 0) {
+          <div class="matches-list">
+            @for (item of coincidencias(); track item.id_reporte_mascota; let idx = $index) {
+              <article class="match-card">
+                <img
+                  [src]="item.url_imagen"
+                  [alt]="item.nombre_mascota"
+                  class="match-photo"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="match-info">
+                  <div class="match-top">
+                    <div class="match-top__title">
+                      <span class="rank">#{{ idx + 1 }}</span>
+                      <strong>{{ item.nombre_mascota || 'Sin nombre' }}</strong>
+                      <app-pet-card-badge
+                        variant="tint"
+                        [status]="item.estado"
+                      ></app-pet-card-badge>
+                    </div>
+                    <span class="score-badge">
+                      {{ item.similitud_pct }}%
+                      <small>(cos {{ item.coseno * 100 | number: '1.1-1' }}%)</small>
+                    </span>
+                  </div>
+
+                  <div class="match-loc">
+                    <i class="material-icons" aria-hidden="true">location_on</i>
+                    <span>
+                      {{ item.distrito || item.departamento || 'Ubicación no especificada' }}
+                    </span>
+                  </div>
+
+                  @if (item.vlm_probabilidad !== null && item.vlm_probabilidad !== undefined) {
+                    <div class="vlm-card">
+                      <strong>
+                        Juez Visual: {{ item.vlm_probabilidad | number: '1.0-0' }}% ({{
+                          item.vlm_veredicto
+                        }})
+                      </strong>
+                      <p>{{ item.vlm_razon }}</p>
+                    </div>
+                  }
+
+                  <a class="view-link" [routerLink]="['/reports', item.id_reporte_mascota]">
+                    Ver reporte completo
+                    <i class="material-icons" aria-hidden="true">arrow_forward</i>
+                  </a>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="empty-state">
+            <i class="material-icons" aria-hidden="true">pets</i>
+            <p>Sube o pega hasta {{ maxPhotos }} fotos en el Paso 1 para buscar coincidencias.</p>
+            <small>Cada reporte creado o editado en Huellitas se indexa automáticamente.</small>
+          </div>
+        }
+      </section>
+    </div>
   </div>
 </main>
 

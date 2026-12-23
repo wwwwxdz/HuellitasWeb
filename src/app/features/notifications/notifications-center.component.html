@@ -1,22 +1,37 @@
-<div class="notifications-page">
+<app-navbar></app-navbar>
+
+<main class="notifications-page">
   <header class="page-header">
     <div class="header-content">
       <h1>Notificaciones</h1>
       <p>Mantente al día con lo que sucede en tu comunidad</p>
     </div>
-    <div class="header-actions" style="display: flex; gap: 12px;">
-      <button class="btn-text" (click)="markAllRead()" [disabled]="!hasNotifications()">
-        <i class="material-icons">done_all</i>
+    <div class="header-actions">
+      <app-button
+        variant="secondary"
+        size="sm"
+        shape="pill"
+        icon="done_all"
+        [disabled]="!hasNotifications()"
+        (btnClick)="markAllRead()"
+      >
         Marcar todas como leídas
-      </button>
-      <button class="btn-text btn-danger-custom" (click)="clearAll()" [disabled]="!hasNotifications()">
-        <i class="material-icons">delete_sweep</i>
+      </app-button>
+      <app-button
+        variant="outline"
+        size="sm"
+        shape="pill"
+        icon="delete_sweep"
+        class="btn-danger-outline"
+        [disabled]="!hasNotifications()"
+        (btnClick)="clearAll()"
+      >
         Borrar todas
-      </button>
+      </app-button>
     </div>
   </header>
 
-  <div class="notifications-container shadow-xl">
+  <div class="notifications-container">
     @if (isLoading() && !hasNotifications()) {
       <div class="loading-state">
         <div class="spinner-mini"></div>
@@ -31,11 +46,10 @@
             (clicked)="markAsRead($event)"
             (delete)="deleteNotification($event)"
           />
-        }
- @empty {
+        } @empty {
           <div class="empty-state">
             <div class="empty-icon">
-              <i class="material-icons">notifications_none</i>
+              <i class="material-icons" aria-hidden="true">notifications_none</i>
             </div>
             <h3>No hay notificaciones</h3>
             <p>Cuando alguien interactúe contigo, aparecerá aquí.</p>
@@ -44,12 +58,21 @@
 
         @if (canLoadMore()) {
           <div class="load-more-container">
-            <button class="btn-load-more" (click)="loadMore()" [disabled]="isLoading()">
+            <app-button
+              variant="outline"
+              size="md"
+              shape="pill"
+              [loading]="isLoading()"
+              [disabled]="isLoading()"
+              (btnClick)="loadMore()"
+            >
               {{ isLoading() ? 'Cargando...' : 'Cargar más notificaciones' }}
-            </button>
+            </app-button>
           </div>
         }
       </div>
     }
   </div>
-</div>
+</main>
+
+<app-footer></app-footer>

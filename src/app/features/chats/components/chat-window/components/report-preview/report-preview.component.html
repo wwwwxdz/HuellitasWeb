@@ -10,7 +10,7 @@
       <div class="report-header">
         <div class="report-img-wrapper">
           @if (message()!.reporte_mascota?.imagen_principal?.url) {
-            <img [src]="message()!.reporte_mascota!.imagen_principal!.url" alt="Mascota">
+            <img [src]="message()!.reporte_mascota!.imagen_principal!.url" alt="Mascota" loading="lazy" decoding="async">
           } @else {
             <div class="no-img"><i class="material-icons">pets</i></div>
           }

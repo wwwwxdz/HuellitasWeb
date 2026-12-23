@@ -9,8 +9,7 @@
   <div class="img-wrapper">
     <img
       [src]="imageUrl()"
-      [alt]="pet().nombre || 'Mascota'"
-    />
+      [alt]="pet().nombre || 'Mascota'" loading="lazy" decoding="async" />
     <div class="status-indicator-dot" [class]="statusClass()"></div>
   </div>
 

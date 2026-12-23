@@ -25,7 +25,7 @@ export class AdoptionSectionComponent {
       creado_en: new Date(Date.now() - 86_400_000).toISOString(),
       recompensa: false,
       monto_recompensa: 0,
-      imagenes: ['/images/pet-cat.png'],
+      imagenes: ['/images/pet-cat.webp'],
     },
     {
       id_reporte_mascota: 'adopt-2',
@@ -39,7 +39,7 @@ export class AdoptionSectionComponent {
       creado_en: new Date(Date.now() - 86_400_000).toISOString(),
       recompensa: false,
       monto_recompensa: 0,
-      imagenes: ['/images/lost-luna.png'],
+      imagenes: ['/images/lost-luna.webp'],
     },
     {
       id_reporte_mascota: 'adopt-3',
@@ -53,7 +53,7 @@ export class AdoptionSectionComponent {
       creado_en: new Date(Date.now() - 86_400_000).toISOString(),
       recompensa: false,
       monto_recompensa: 0,
-      imagenes: ['/images/lost-mia.png'],
+      imagenes: ['/images/lost-mia.webp'],
     },
     {
       id_reporte_mascota: 'adopt-4',
@@ -67,7 +67,7 @@ export class AdoptionSectionComponent {
       creado_en: new Date(Date.now() - 86_400_000).toISOString(),
       recompensa: false,
       monto_recompensa: 0,
-      imagenes: ['/images/luna-cat.png'],
+      imagenes: ['/images/luna-cat.webp'],
     },
     {
       id_reporte_mascota: 'adopt-5',
@@ -81,7 +81,7 @@ export class AdoptionSectionComponent {
       creado_en: new Date(Date.now() - 86_400_000).toISOString(),
       recompensa: false,
       monto_recompensa: 0,
-      imagenes: ['/images/adopt/golden.png'],
+      imagenes: ['/images/adopt/golden.webp'],
     },
     {
       id_reporte_mascota: 'adopt-6',
@@ -95,7 +95,7 @@ export class AdoptionSectionComponent {
       creado_en: new Date(Date.now() - 86_400_000).toISOString(),
       recompensa: false,
       monto_recompensa: 0,
-      imagenes: ['/images/adopt/bruno.png'],
+      imagenes: ['/images/adopt/bruno.webp'],
     },
   ]);
 

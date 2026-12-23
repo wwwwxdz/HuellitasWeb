@@ -31,7 +31,7 @@
               [customLabel]="article.category"
               class="blog-card__badge"
             ></app-pet-card-badge>
-            <img [src]="article.image" [alt]="article.title" class="blog-card__img" />
+            <img [src]="article.image" [alt]="article.title" class="blog-card__img" loading="lazy" decoding="async" />
           </div>
 
           <div class="blog-card__body">

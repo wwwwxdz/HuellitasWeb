@@ -16,9 +16,8 @@
           [alt]="alt() + ' - ' + (i + 1)" 
           loading="lazy"
           draggable="false"
-          onerror="this.src='/images/pet-max.png'"
-          (click)="onImageClick($event, image)"
-        >
+          onerror="this.src='/images/pet-max.webp'"
+          (click)="onImageClick($event, image)" decoding="async">
       </div>
     }
   </div>

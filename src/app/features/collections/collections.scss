@@ -24,7 +24,7 @@
    SIDEBAR IZQUIERDO
 ───────────────────────────────────────────── */
 .collections-sidebar {
-  background-color: var(--Colors-Neutral-White);
+  background-color: var(--NeutralBackground1-Rest);
   border-right: 1px solid $NeutralStroke2-Rest;
   padding: 2.4rem 1.8rem;
   display: flex;
@@ -259,7 +259,7 @@
   display: flex;
   align-items: stretch;
   gap: 1.8rem;
-  background-color: var(--Colors-Neutral-White);
+  background-color: var(--NeutralBackground1-Rest);
   border: 1px solid $NeutralStroke2-Rest;
   border-radius: var(--CornerRadius-160);
   padding: 1.4rem;
@@ -392,7 +392,7 @@
   text-align: center;
   gap: 0.8rem;
   padding: 6rem 2rem;
-  background-color: var(--Colors-Neutral-White);
+  background-color: var(--NeutralBackground1-Rest);
   border: 1px solid $NeutralStroke2-Rest;
   border-radius: var(--CornerRadius-160);
 

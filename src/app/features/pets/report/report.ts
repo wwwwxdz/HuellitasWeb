@@ -1,7 +1,7 @@
 import { Component, OnInit, signal, inject, computed } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { PetService } from '../../../core/services/pet.service';
 import { AuthService } from '../../../core/auth/auth.service';
 import { MapComponent } from '../components/map-component/map-component';
@@ -51,6 +51,7 @@ export class ReportComponent implements OnInit {
   private readonly petService = inject(PetService);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly locationService = inject(LocationService);
   private readonly cloudinaryService = inject(CloudinaryService);
   private readonly toastService = inject(ToastService);
@@ -62,8 +63,12 @@ export class ReportComponent implements OnInit {
   createdReportId = signal<string | null>(null);
   copiedShareLink = signal<boolean>(false);
 
+  readonly isAdopcion = computed<boolean>(() => this.estado() === 5);
+
   readonly successHeadline = computed<string>(() => {
     switch (this.estado()) {
+      case 5:
+        return '¡Un nuevo hogar está en camino!';
       case 1:
         return '¡Gracias por darle una esperanza!';
       case 3:
@@ -77,6 +82,8 @@ export class ReportComponent implements OnInit {
   readonly successMessage = computed<string>(() => {
     const petName = this.nombre().trim() || 'esta huellita';
     switch (this.estado()) {
+      case 5:
+        return `La ficha de adopción de ${petName} ya está visible en la sección de Adopciones. ¡Compártela para que encuentre a su familia ideal muy pronto!`;
       case 1:
         return `Tu reporte sobre ${petName} ya brilla en el mapa. Acabamos de avisar a las personas de la zona para ayudar a reunirlo con su familia.`;
       case 3:
@@ -91,12 +98,21 @@ export class ReportComponent implements OnInit {
     { value: 2, label: 'Se Perdió', icon: 'error_outline' },
     { value: 1, label: 'La Encontré', icon: 'check_circle_outline' },
     { value: 3, label: 'La Avisté', icon: 'visibility' },
+    { value: 5, label: 'En Adopción', icon: 'favorite' },
   ];
 
   readonly estadoSelectOptions: SelectOption[] = [
     { value: '2', label: 'Se Perdió' },
     { value: '1', label: 'La Encontré' },
     { value: '3', label: 'La Avisté' },
+    { value: '5', label: 'En Adopción' },
+  ];
+
+  readonly edadOptions: SelectOption[] = [
+    { value: 'cachorro', label: 'Cachorro (menor a 1 año)' },
+    { value: 'joven', label: 'Joven (1 a 3 años)' },
+    { value: 'adulto', label: 'Adulto (3 a 7 años)' },
+    { value: 'senior', label: 'Senior (más de 7 años)' },
   ];
 
   readonly condicionEncontradoOptions: SelectOption[] = [
@@ -159,6 +175,14 @@ export class ReportComponent implements OnInit {
   collarColor = signal<string>('');
   recompensa = signal<boolean>(false);
   montoRecompensa = signal<number>(0);
+
+  // --- Datos específicos de Adopción (estado = 5) ---
+  edad = signal<string>('');
+  vacunado = signal<boolean>(false);
+  esterilizado = signal<boolean>(false);
+  desparasitado = signal<boolean>(false);
+  idealDepartamento = signal<boolean>(false);
+  amigableNinos = signal<boolean>(false);
   caracteristicasTags = signal<string[]>([]);
   descripcion = signal<string>('');
   uploadedImages = signal<string[]>([]); // URLs base64 de fotos cargadas para previsualizar
@@ -206,6 +230,17 @@ export class ReportComponent implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
+    // Preseleccionar estado si viene por queryParam (ej. /report?estado=5)
+    const estadoParam = this.route.snapshot.queryParamMap.get('estado');
+    if (estadoParam) {
+      const parsed = Number(estadoParam);
+      if ([1, 2, 3, 5].includes(parsed)) {
+        this.onEstadoChange(parsed);
+      } else if (estadoParam.toLowerCase() === 'adopcion') {
+        this.onEstadoChange(5);
+      }
+    }
+
     // Validar si el usuario está verificado
     const user = this.authService.usuario();
     if (user && user.dni_verificado === false) {
@@ -310,11 +345,16 @@ export class ReportComponent implements OnInit {
 
   onEstadoChange(nuevoEstado: number): void {
     this.estado.set(nuevoEstado);
-    if (nuevoEstado === 1) {
+    if (nuevoEstado === 1 || nuevoEstado === 5) {
       this.recompensa.set(false);
       this.montoRecompensa.set(0);
-    } else {
+    }
+    if (nuevoEstado !== 1) {
       this.condicionEncontrado.set('');
+    }
+    if (nuevoEstado === 5) {
+      this.collar.set(false);
+      this.collarColor.set('');
     }
   }
 
@@ -344,14 +384,14 @@ export class ReportComponent implements OnInit {
         this.toastService.warning('Por favor selecciona el color principal de la mascota.');
         return;
       }
-      this.currentStep.set(3);
+      this.currentStep.set(this.isAdopcion() ? 4 : 3);
       this.analytics.capture('report_step_completed', { step: 2, estado: this.estado() });
     } else if (this.currentStep() === 3) {
-      if (!this.fechaAvistamientoDate()) {
+      if (!this.isAdopcion() && !this.fechaAvistamientoDate()) {
         this.toastService.warning('Por favor selecciona la fecha del suceso.');
         return;
       }
-      if (!this.horaAvistamiento()) {
+      if (!this.isAdopcion() && !this.horaAvistamiento()) {
         this.toastService.warning('Por favor ingresa la hora aproximada.');
         return;
       }
@@ -372,6 +412,10 @@ export class ReportComponent implements OnInit {
   }
 
   prevStep(): void {
+    if (this.currentStep() === 4 && this.isAdopcion()) {
+      this.currentStep.set(2);
+      return;
+    }
     if (this.currentStep() > 1) {
       this.currentStep.set(this.currentStep() - 1);
     }
@@ -379,6 +423,8 @@ export class ReportComponent implements OnInit {
 
   // Envío final del formulario
   async submitReport(): Promise<void> {
+    const isAdopcion = this.isAdopcion();
+
     if (!this.selectedEspecieId()) {
       this.toastService.warning('Por favor selecciona una especie.');
       return;
@@ -387,11 +433,11 @@ export class ReportComponent implements OnInit {
       this.toastService.warning('Las mascotas perdidas requieren ingresar un nombre.');
       return;
     }
-    if (!this.locationSelected() || this.latitud() === null || this.longitud() === null) {
+    if (!isAdopcion && (!this.locationSelected() || this.latitud() === null || this.longitud() === null)) {
       this.toastService.warning('Por favor, selecciona una ubicación exacta en el mapa.');
       return;
     }
-    if (!this.direccion().trim()) {
+    if (!isAdopcion && !this.direccion().trim()) {
       this.toastService.warning('Por favor, ingresa una dirección física aproximada.');
       return;
     }
@@ -424,8 +470,9 @@ export class ReportComponent implements OnInit {
     }
 
     const isEncontrado = this.estado() === 1;
-    const recompensaFinal = isEncontrado ? false : this.recompensa();
-    const montoRecompensaFinal = isEncontrado ? 0 : (this.recompensa() ? Number(this.montoRecompensa()) : 0);
+    const skipReward = isEncontrado || isAdopcion;
+    const recompensaFinal = skipReward ? false : this.recompensa();
+    const montoRecompensaFinal = skipReward ? 0 : (this.recompensa() ? Number(this.montoRecompensa()) : 0);
 
     // Generar características extendidas
     const caracteristicas = {
@@ -435,18 +482,28 @@ export class ReportComponent implements OnInit {
       tamanio: this.tamano(),
       pelo: this.pelo(),
       caracteristicas_especiales: this.caracteristicasTags().join(', '),
-      collar: this.collar(),
-      collar_color: this.collar() ? this.collarColor() : '',
-      referencia: this.referencia().trim() || undefined,
+      collar: isAdopcion ? false : this.collar(),
+      collar_color: !isAdopcion && this.collar() ? this.collarColor() : '',
+      referencia: isAdopcion ? undefined : (this.referencia().trim() || undefined),
       recompensa: recompensaFinal,
       monto_recompensa: montoRecompensaFinal,
       ...(isEncontrado && this.condicionEncontrado()
         ? { condicion_encontrado: this.condicionEncontrado() }
         : {}),
+      ...(isAdopcion
+        ? {
+            edad: this.edad() || undefined,
+            vacunado: this.vacunado(),
+            esterilizado: this.esterilizado(),
+            desparasitado: this.desparasitado(),
+            ideal_departamento: this.idealDepartamento(),
+            amigable_ninos: this.amigableNinos(),
+          }
+        : {}),
     };
 
     let desc = this.descripcion().trim();
-    if (this.referencia().trim()) {
+    if (!isAdopcion && this.referencia().trim()) {
       desc = desc
         ? `${desc}\n\n(Referencia de ubicación: ${this.referencia().trim()})`
         : `Referencia de ubicación: ${this.referencia().trim()}`;
@@ -460,19 +517,19 @@ export class ReportComponent implements OnInit {
       nombre: this.nombre().trim() || undefined,
       caracteristicas,
       descripcion: desc || undefined,
-      latitud: this.latitud(),
-      longitud: this.longitud(),
-      radio: this.radio(),
-      fecha_avistamiento: this.fechaAvistamiento(),
-      hora_avistamiento: this.horaAvistamiento(),
-      direccion: this.direccion().trim() || undefined,
-      ubicacion: this.direccion().trim() || 'Ubicación seleccionada en mapa',
-      departamento: 'Ancash',
-      provincia: 'Santa',
-      distrito: 'Nuevo Chimbote',
+      latitud: isAdopcion ? undefined : this.latitud(),
+      longitud: isAdopcion ? undefined : this.longitud(),
+      radio: isAdopcion ? undefined : this.radio(),
+      fecha_avistamiento: isAdopcion ? undefined : this.fechaAvistamiento(),
+      hora_avistamiento: isAdopcion ? undefined : this.horaAvistamiento(),
+      direccion: isAdopcion ? undefined : (this.direccion().trim() || undefined),
+      ubicacion: isAdopcion ? 'A coordinar' : (this.direccion().trim() || 'Ubicación seleccionada en mapa'),
+      departamento: isAdopcion ? undefined : 'Ancash',
+      provincia: isAdopcion ? undefined : 'Santa',
+      distrito: isAdopcion ? undefined : 'Nuevo Chimbote',
       imagenes: imageUrls,
-      collar: this.collar(),
-      collar_color: this.collar() ? this.collarColor().trim() : '',
+      collar: isAdopcion ? false : this.collar(),
+      collar_color: !isAdopcion && this.collar() ? this.collarColor().trim() : '',
       recompensa: recompensaFinal,
       monto_recompensa: montoRecompensaFinal,
     };
@@ -489,7 +546,11 @@ export class ReportComponent implements OnInit {
         has_reward: recompensaFinal,
         images_count: request.imagenes?.length ?? 0,
       });
-      this.toastService.success('¡Alerta de mascota publicada exitosamente!');
+      this.toastService.success(
+        isAdopcion
+          ? '¡Mascota publicada en adopción exitosamente!'
+          : '¡Alerta de mascota publicada exitosamente!',
+      );
     } catch (err) {
       console.error('Error al guardar reporte:', err);
       this.toastService.error('Hubo un error al guardar el reporte. Inténtalo de nuevo.');
@@ -504,6 +565,10 @@ export class ReportComponent implements OnInit {
 
   goToMap(): void {
     this.router.navigate(['/pets/map']);
+  }
+
+  goToAdoptions(): void {
+    this.router.navigate(['/adoptions']);
   }
 
   viewCreatedReport(): void {
@@ -522,9 +587,11 @@ export class ReportComponent implements OnInit {
       ? `${window.location.origin}/pets/reports/detail/${id}`
       : `${window.location.origin}/pets/map`;
     const text =
-      this.estado() === 2
-        ? `Ayúdanos a encontrar a ${petName}. Comparte esta alerta:`
-        : `Mira este reporte sobre ${petName} en Huellitas al Rescate:`;
+      this.estado() === 5
+        ? `Conoce a ${petName}, está buscando un hogar en adopción:`
+        : this.estado() === 2
+          ? `Ayúdanos a encontrar a ${petName}. Comparte esta alerta:`
+          : `Mira este reporte sobre ${petName} en Huellitas al Rescate:`;
 
     if (navigator.share) {
       try {

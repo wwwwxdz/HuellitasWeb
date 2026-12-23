@@ -7,13 +7,13 @@
   @if (loading()) {
     <span class="btn__spinner" aria-hidden="true"></span>
   } @else {
-    <!-- Icono izquierdo proyectado (<img icon-left>, <svg>, etc.) -->
+    <!-- Icono izquierdo proyectado (<img icon-left loading="lazy" decoding="async">, <svg>, etc.) -->
     <ng-content select="[icon-left], img, svg"></ng-content>
 
     <!-- Icono izquierdo por propiedad [icon] -->
     @if (icon() && iconPosition() === 'left') {
       @if (isImageIcon()) {
-        <img [src]="icon()" alt="" class="btn__icon" aria-hidden="true" />
+        <img [src]="icon()" alt="" class="btn__icon" aria-hidden="true" loading="lazy" decoding="async" />
       } @else {
         <span class="material-icons btn__icon" aria-hidden="true">{{ icon() }}</span>
       }
@@ -34,7 +34,7 @@
     <!-- Icono derecho por propiedad [icon] -->
     @if (icon() && iconPosition() === 'right') {
       @if (isImageIcon()) {
-        <img [src]="icon()" alt="" class="btn__icon" aria-hidden="true" />
+        <img [src]="icon()" alt="" class="btn__icon" aria-hidden="true" loading="lazy" decoding="async" />
       } @else {
         <span class="material-icons btn__icon" aria-hidden="true">{{ icon() }}</span>
       }

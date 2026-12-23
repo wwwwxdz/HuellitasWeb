@@ -10,51 +10,75 @@
 
   <app-features-section appScrollReveal></app-features-section>
 
-  <app-pets-showcase-section></app-pets-showcase-section>
+  @defer (on viewport) {
+    <app-pets-showcase-section></app-pets-showcase-section>
+  } @placeholder {
+    <div style="min-height: 48rem" aria-hidden="true"></div>
+  }
 
-  <div class="map-wrapper" appScrollReveal [delay]="100">
-    <app-alerts-map-section></app-alerts-map-section>
-  </div>
+  @defer (on viewport) {
+    <div class="map-wrapper" appScrollReveal [delay]="100">
+      <app-alerts-map-section></app-alerts-map-section>
+    </div>
+  } @placeholder {
+    <div style="min-height: 52rem" aria-hidden="true"></div>
+  }
 
-  <app-adoption-section appScrollReveal [delay]="100"></app-adoption-section>
+  @defer (on viewport) {
+    <app-adoption-section appScrollReveal [delay]="100"></app-adoption-section>
+  } @placeholder {
+    <div style="min-height: 56rem" aria-hidden="true"></div>
+  }
 
-  <div class="next-steps-wrapper" appScrollReveal [delay]="100">
-    <app-next-steps-section></app-next-steps-section>
-  </div>
+  @defer (on viewport) {
+    <div class="next-steps-wrapper" appScrollReveal [delay]="100">
+      <app-next-steps-section></app-next-steps-section>
+    </div>
+  } @placeholder {
+    <div style="min-height: 44rem" aria-hidden="true"></div>
+  }
 
-  <div class="blog-wrapper" appScrollReveal [delay]="100">
-    <app-blog-section></app-blog-section>
+  @defer (on viewport) {
+    <div class="blog-wrapper" appScrollReveal [delay]="100">
+      <app-blog-section></app-blog-section>
 
-    <!-- Ola y plantas decorativas inferiores -->
-    <img
-      src="/images/wiveTop.png"
-      alt=""
-      class="blog-wrapper__wave-bottom"
-      aria-hidden="true"
-    />
-    <img
-      src="/images/adoptPlantasLeft.png"
-      alt=""
-      class="blog-wrapper__plant blog-wrapper__plant--left"
-      aria-hidden="true"
-    />
-    <img
-      src="/images/adoptPlantaCenter.png"
-      alt=""
-      class="blog-wrapper__plant blog-wrapper__plant--center"
-      aria-hidden="true"
-    />
-    <img
-      src="/images/adoptPlantasRight.png"
-      alt=""
-      class="blog-wrapper__plant blog-wrapper__plant--right"
-      aria-hidden="true"
-    />
-  </div>
+      <!-- Ola y plantas decorativas inferiores -->
+      <img
+        src="/images/wiveTop.webp"
+        alt=""
+        class="blog-wrapper__wave-bottom"
+        aria-hidden="true" loading="lazy" decoding="async" />
+      <img
+        src="/images/adoptPlantasLeft.webp"
+        alt=""
+        class="blog-wrapper__plant blog-wrapper__plant--left"
+        aria-hidden="true" loading="lazy" decoding="async" />
+      <img
+        src="/images/adoptPlantaCenter.webp"
+        alt=""
+        class="blog-wrapper__plant blog-wrapper__plant--center"
+        aria-hidden="true" loading="lazy" decoding="async" />
+      <img
+        src="/images/adoptPlantasRight.webp"
+        alt=""
+        class="blog-wrapper__plant blog-wrapper__plant--right"
+        aria-hidden="true" loading="lazy" decoding="async" />
+    </div>
+  } @placeholder {
+    <div style="min-height: 48rem" aria-hidden="true"></div>
+  }
 
-  <div class="newsletter-wrapper" appScrollReveal [delay]="100">
-    <app-newsletter-section></app-newsletter-section>
-  </div>
+  @defer (on viewport) {
+    <div class="newsletter-wrapper" appScrollReveal [delay]="100">
+      <app-newsletter-section></app-newsletter-section>
+    </div>
+  } @placeholder {
+    <div style="min-height: 36rem" aria-hidden="true"></div>
+  }
 </main>
 
-<app-footer></app-footer>
+@defer (on viewport) {
+  <app-footer></app-footer>
+} @placeholder {
+  <div style="min-height: 28rem" aria-hidden="true"></div>
+}

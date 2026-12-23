@@ -4,6 +4,6 @@
       {{ initials() }}
     </div>
   } @else {
-    <img [src]="src()" [alt]="name()" class="avatar__img" (error)="onImageError()" />
+    <img [src]="src()" [alt]="name()" class="avatar__img" (error)="onImageError()" loading="lazy" decoding="async" />
   }
 </div>

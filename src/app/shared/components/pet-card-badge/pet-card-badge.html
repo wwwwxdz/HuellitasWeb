@@ -1,8 +1,8 @@
 @if (normalizedStatus() === 'perdido') {
-  <img class="pet-card-badge__icon" src="/icons/warningTriangle.svg" alt="warningTriangle">
+  <img class="pet-card-badge__icon" src="/icons/warningTriangle.svg" alt="warningTriangle" loading="lazy" decoding="async">
 } @else if (normalizedStatus() === 'adopcion') {
-  <img class="pet-card-badge__icon" src="/icons/heartIcon.svg" alt="heartIcon">
+  <img class="pet-card-badge__icon" src="/icons/heartIcon.svg" alt="heartIcon" loading="lazy" decoding="async">
 } @else if (normalizedStatus() === 'encontrado') {
-  <img class="pet-card-badge__icon" src="/icons/mapPinIcon.svg" alt="mapPinIcon">
+  <img class="pet-card-badge__icon" src="/icons/mapPinIcon.svg" alt="mapPinIcon" loading="lazy" decoding="async">
 }
 <span>{{ label() }}</span>

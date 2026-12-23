@@ -219,9 +219,8 @@
           <div class="pet-avatar-simple-wrapper">
             <div class="simple-avatar-container">
               <img 
-                [src]="selectedReport()?.imagen_principal?.url || '/images/pet-max.png'" 
-                [alt]="selectedReport()?.nombre" 
-              />
+                [src]="selectedReport()?.imagen_principal?.url || '/images/pet-max.webp'" 
+                [alt]="selectedReport()?.nombre" loading="lazy" decoding="async" />
             </div>
             <h3 class="pet-name-simple">{{ selectedReport()?.nombre || 'Sin nombre' }}</h3>
             <span class="badge-status-simple" [class]="
@@ -327,7 +326,7 @@
                 <div class="sighting-content-wrapper">
                   @if (sighting.imagenes && sighting.imagenes.length > 0) {
                     <div class="sighting-img-prev">
-                      <img [src]="sighting.imagenes[0].url" alt="Avistamiento" />
+                      <img [src]="sighting.imagenes[0].url" alt="Avistamiento" loading="lazy" decoding="async" />
                     </div>
                   }
                   <div class="sighting-info-block">

@@ -15,7 +15,7 @@
     box-sizing: border-box;
     border-radius: var(--CornerRadius-80);
     border: 1px solid var(--NeutralStroke3-Rest);
-    background-color: var(--Colors-Neutral-White);
+    background-color: var(--NeutralBackground1-Rest);
     @include text-body-1($NeutralForeground1-Rest);
     transition:
       border-color 0.2s ease,
@@ -40,11 +40,12 @@
 
   &--neutral {
     .ui-input__control {
-      background-color: $NeutralBackground2-Rest;
-      border-color: $NeutralStroke2-Rest;
+      background-color: var(--NeutralBackground2-Rest);
+      border-color: var(--NeutralStroke2-Rest);
 
       &:focus {
-        border-color: $BrandStroke1-Rest;
+        border-color: var(--BrandBackground4-Rest);
+        background-color: var(--NeutralBackground1-Rest);
       }
     }
   }
